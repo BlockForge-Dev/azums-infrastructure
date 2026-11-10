@@ -15,7 +15,7 @@ patterns = {
 }
 violations = []
 for path in sorted(paths):
-    if path.suffix.lower() not in {".rs", ".toml", ".yaml", ".yml", ".py", ".md", ".json", ".ts", ".txt"} or not path.is_file():
+    if path.suffix.lower() not in {".rs", ".toml", ".yaml", ".yml", ".py", ".md", ".json", ".ts", ".txt", ".js", ".cjs", ".css", ".html"} or not path.is_file():
         continue
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         for name, pattern in patterns.items():

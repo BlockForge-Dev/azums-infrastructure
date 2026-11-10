@@ -25,6 +25,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/bootstrap_local.py
       - run: docker compose up --build -d
-      - run: python3 tools/check_m06.py
+      - name: M06 regression
+        run: python3 tools/check_m06.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/m07/m06-regression
+      - run: python3 tools/check_m07.py
+      - name: Browser test dependencies
+        run: |
+          npm install --prefix .local/qa --no-save --no-package-lock playwright@1.58.2
+          .local/qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tools/check_m07_browser.cjs
       - if: always()
         run: docker compose down

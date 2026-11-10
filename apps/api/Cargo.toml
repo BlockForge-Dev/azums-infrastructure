@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 azums-domain.workspace = true
 azums-platform.workspace = true
+azums-identity.workspace = true
 axum.workspace = true
 tokio.workspace = true
 serde_json.workspace = true

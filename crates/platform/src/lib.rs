@@ -14,7 +14,7 @@ pub mod db {
     };
     pub use sqlx_postgres::PgPool;
     pub mod postgres {
-        pub use sqlx_postgres::{PgPoolOptions, PgRow};
+        pub use sqlx_postgres::{PgConnection, PgPoolOptions, PgRow};
     }
     pub mod migrate {
         pub use sqlx_core::migrate::*;
@@ -28,18 +28,31 @@ pub fn migrator() -> sqlx::migrate::Migrator {
     // Exact SQLx version is pinned; these are the same embedded migration fields
     // used by its macro without importing unrelated database drivers.
     Migrator {
-        migrations: Cow::Owned(vec![Migration::new(
-            1,
-            Cow::Borrowed("m06 foundation"),
-            MigrationType::Simple,
-            Cow::Borrowed(include_str!("../../../migrations/0001_m06_foundation.sql")),
-            false,
-        )]),
+        migrations: Cow::Owned(vec![
+            Migration::new(
+                1,
+                Cow::Borrowed("m06 foundation"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0001_m06_foundation.sql")),
+                false,
+            ),
+            Migration::new(
+                2,
+                Cow::Borrowed("m07 identity"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0002_m07_identity.sql")),
+                false,
+            ),
+        ]),
         ..Migrator::DEFAULT
     }
 }
 
 // Intentionally no Debug: credentials must not appear in error or startup logs.
+#[derive(Clone)]
+pub struct RequestId(pub Uuid);
+
+// Intentionally no Debug on configuration values.
 #[derive(Clone)]
 pub struct Config {
     pub environment: String,
@@ -47,6 +60,7 @@ pub struct Config {
     pub sandbox_token: String,
     pub api_bind: SocketAddr,
     pub faults_enabled: bool,
+    pub identity_key: [u8; 32],
 }
 
 fn secret(name: &str) -> Result<String, &'static str> {
@@ -65,7 +79,7 @@ pub fn validate_environment(value: &str) -> Result<(), &'static str> {
     if matches!(value, "local" | "sandbox") {
         Ok(())
     } else {
-        Err("M06 supports only local and sandbox; production and staging are disabled")
+        Err("only local and sandbox are supported; production and staging are disabled")
     }
 }
 
@@ -90,7 +104,17 @@ impl Config {
             Ok("false") | Err(_) => false,
             _ => return Err("AZUMS_FAULTS_ENABLED must be true or false"),
         };
+        let encoded = secret("AZUMS_IDENTITY_KEY")?;
+        if encoded.len() != 64 || !encoded.is_ascii() {
+            return Err("identity encryption key must be 32 bytes in hex");
+        }
+        let mut identity_key = [0u8; 32];
+        for (index, byte) in identity_key.iter_mut().enumerate() {
+            *byte = u8::from_str_radix(&encoded[index * 2..index * 2 + 2], 16)
+                .map_err(|_| "invalid identity encryption key")?;
+        }
         Ok(Self {
+            identity_key,
             environment,
             database_url,
             sandbox_token,
@@ -145,6 +169,7 @@ pub async fn connect(config: &Config) -> Result<PgPool, &'static str> {
 #[derive(Debug, Serialize)]
 pub struct Job {
     pub id: Uuid,
+    pub organization_id: Option<Uuid>,
     pub request_id: Uuid,
     pub network: String,
     pub asset: String,
@@ -159,6 +184,7 @@ impl<'row> sqlx::FromRow<'row, sqlx::postgres::PgRow> for Job {
         use sqlx::Row;
         Ok(Self {
             id: row.try_get("id")?,
+            organization_id: row.try_get("organization_id")?,
             request_id: row.try_get("request_id")?,
             network: row.try_get("network")?,
             asset: row.try_get("asset")?,
@@ -182,28 +208,59 @@ pub async fn enqueue(
     request_id: Uuid,
     request: &DiagnosticRequest,
 ) -> Result<Job, EnqueueError> {
+    enqueue_scoped(pool, environment, None, key, request_id, request).await
+}
+
+pub async fn enqueue_scoped(
+    pool: &PgPool,
+    environment: &str,
+    organization_id: Option<Uuid>,
+    key: &str,
+    request_id: Uuid,
+    request: &DiagnosticRequest,
+) -> Result<Job, EnqueueError> {
+    let mut tx = pool.begin().await.map_err(|_| EnqueueError::Database)?;
+    let job = enqueue_on(
+        &mut tx,
+        environment,
+        organization_id,
+        key,
+        request_id,
+        request,
+    )
+    .await?;
+    tx.commit().await.map_err(|_| EnqueueError::Database)?;
+    Ok(job)
+}
+pub async fn enqueue_on(
+    conn: &mut sqlx::postgres::PgConnection,
+    environment: &str,
+    organization_id: Option<Uuid>,
+    key: &str,
+    request_id: Uuid,
+    request: &DiagnosticRequest,
+) -> Result<Job, EnqueueError> {
     // Immutable diagnostic input. This queue never accepts signed transactions or keys.
     let payload = serde_json::to_vec(request).map_err(|_| EnqueueError::Database)?;
     let payload_hash = format!("{:x}", Sha256::digest(payload));
-    let mut tx = pool.begin().await.map_err(|_| EnqueueError::Database)?;
-    sqlx::query("INSERT INTO diagnostic_jobs (id, environment, idempotency_key, payload_hash, request_id, network, asset, scenario) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (environment,idempotency_key) DO NOTHING")
+    sqlx::query("INSERT INTO diagnostic_jobs (id, environment, idempotency_key, payload_hash, request_id, network, asset, scenario,organization_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING")
         .bind(Uuid::new_v4()).bind(environment).bind(key).bind(&payload_hash).bind(request_id)
-        .bind(request.network_name()).bind(request.asset_name()).bind(request.scenario.as_str())
-        .execute(&mut *tx).await.map_err(|_| EnqueueError::Database)?;
+        .bind(request.network_name()).bind(request.asset_name()).bind(request.scenario.as_str()).bind(organization_id)
+        .execute(&mut *conn).await.map_err(|_| EnqueueError::Database)?;
     let original: String = sqlx::query_scalar(
-        "SELECT payload_hash FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2",
+        "SELECT payload_hash FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2 AND organization_id IS NOT DISTINCT FROM $3",
     )
     .bind(environment)
     .bind(key)
-    .fetch_one(&mut *tx)
+    .bind(organization_id)
+    .fetch_one(&mut *conn)
     .await
     .map_err(|_| EnqueueError::Database)?;
     if original != payload_hash {
         return Err(EnqueueError::Conflict);
     }
-    let job = sqlx::query_as::<_, Job>("SELECT id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2")
-        .bind(environment).bind(key).fetch_one(&mut *tx).await.map_err(|_| EnqueueError::Database)?;
-    tx.commit().await.map_err(|_| EnqueueError::Database)?;
+    let job = sqlx::query_as::<_, Job>("SELECT id,organization_id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2 AND organization_id IS NOT DISTINCT FROM $3")
+        .bind(environment).bind(key).bind(organization_id).fetch_one(&mut *conn).await.map_err(|_| EnqueueError::Database)?;
     Ok(job)
 }
 
@@ -212,7 +269,7 @@ pub async fn find_job(
     environment: &str,
     id: Uuid,
 ) -> Result<Option<Job>, sqlx::Error> {
-    sqlx::query_as("SELECT id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND id=$2")
+    sqlx::query_as("SELECT id,organization_id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND id=$2 AND organization_id IS NULL")
         .bind(environment).bind(id).fetch_optional(pool).await
 }
 

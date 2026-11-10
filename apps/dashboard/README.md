@@ -1,3 +1,5 @@
-# Dashboard ownership
+# Azums developer workspace
 
-The customer dashboard is delivered at M20; M07 adds onboarding UI. This directory reserves its ownership boundary. M06 runs the API/worker/simulator, not a customer portal. The API's diagnostic endpoints are local tooling, not a tenant or payment interface. A framework choice is still open at M05.
+M07 delivers a local same-origin onboarding and access console: account/email fixture, MFA, organizations, roles, invitations, scoped keys, audit and tenant diagnostic activity. The buildless HTML/CSS/JavaScript assets are embedded by the Rust API; no Node runtime or external frontend hosting is required.
+
+Open `http://127.0.0.1:18080/` after starting the Compose stack. See the [M07 quickstart](../../docs/engineering/m07-quickstart.md). Full payment/obligation/billing views remain M20/later scope. No live chain transfer or production approval is inferred from this console.

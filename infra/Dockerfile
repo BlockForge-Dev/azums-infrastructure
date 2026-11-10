@@ -4,6 +4,7 @@ WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 COPY apps/api ./apps/api
+COPY apps/dashboard ./apps/dashboard
 COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
 COPY migrations ./migrations

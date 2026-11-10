@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
 import json
+import os
 import subprocess
 import time
 import urllib.error
@@ -187,7 +188,8 @@ def main():
     assert any(e.get("event")=="database_unavailable" for e in events)
     assert any(e.get("event")=="simulated_worker_crash" for e in events)
     CHECKS.append({"name":"correlated alert events and no credential/body-canary leakage","status":"PASS"})
-    output=ROOT/"evidence/m06"
+    output=(ROOT/os.environ.get("AZUMS_EVIDENCE_DIRECTORY","evidence/m06")).resolve()
+    assert output.is_relative_to(ROOT),"evidence must remain inside the workspace"
     output.mkdir(parents=True,exist_ok=True)
     (output/"runtime-events.jsonl").write_text("\n".join(json.dumps(e) for e in events)+"\n")
     tracked=subprocess.run(["git","ls-files","--cached","--others","--exclude-standard","-z"],cwd=ROOT,capture_output=True,check=True).stdout.decode().split("\0")

@@ -18,7 +18,7 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
     build:
       context: .
       dockerfile: infra/Dockerfile
@@ -29,16 +29,18 @@ services:
       AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
       AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
       AZUMS_FAULTS_ENABLED: "true"
+      AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
     secrets: &app_secrets
       - database_url
       - sandbox_token
+      - identity_key
     ports:
       - "127.0.0.1:18080:8080"
     depends_on:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
     command: ["azums-worker"]
     environment: *app_environment
     secrets: *app_secrets
@@ -47,7 +49,7 @@ services:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -63,6 +65,8 @@ services:
 secrets:
   postgres_password:
     file: .local/secrets/postgres_password
+  identity_key:
+    file: .local/secrets/identity_key
   database_url:
     file: .local/secrets/database_url
   sandbox_token:

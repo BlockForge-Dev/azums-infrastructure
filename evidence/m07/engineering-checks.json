@@ -1,0 +1,68 @@
+{
+  "milestone": "M07",
+  "recorded_at_utc": "2026-11-10T21:25:47.809953+00:00",
+  "scope": "local engineering verification, not independent certification",
+  "checks": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "status": "PASS"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked --offline -- -D warnings",
+      "status": "PASS"
+    },
+    {
+      "command": "cargo test --workspace --locked --offline",
+      "status": "PASS",
+      "passed_rust_tests": 10
+    },
+    {
+      "command": "node --check apps/dashboard/app.js; node --check tools/check_m07_browser.cjs",
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/secret_scan.py",
+      "status": "PASS",
+      "limitation": "Limited recognizable credential patterns; binary artifacts not inspected"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "check": "OpenAPI local reference and actual route/method parity",
+      "status": "PASS",
+      "paths": 22,
+      "operations": 25
+    }
+  ],
+  "dependency_audit": {
+    "command": "cargo audit --json",
+    "exit_code": 0,
+    "refresh_succeeded": true,
+    "database": {
+      "advisory-count": 1446,
+      "last-commit": "28d73fc95e5972af3403225a217def57dcaba3c4",
+      "last-updated": "2026-11-10T14:45:03+01:00"
+    },
+    "locked_dependencies": 245,
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {},
+    "ignored_advisories": [],
+    "lockfile_sha256": "01f49ba77248f1f7e9f562827bf0259ca92e3cbad32acbcea434aad92ebffcae"
+  },
+  "runtime_validation": {
+    "m07_api_check_groups": 12,
+    "m07_browser_check_groups": 6,
+    "m06_regression_check_groups": 12
+  },
+  "notes": [
+    "M06 historical evidence is preserved unchanged. Its regression report retains legacy open-gate wording; the current dependency audit and IAM results above supersede those historical template notes.",
+    "CI workflow includes M07 API/browser checks; no hosted run or remote publication was performed.",
+    "External mail delivery, independent assessment and live provider acceptance are open."
+  ]
+}

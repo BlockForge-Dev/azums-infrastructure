@@ -6,4 +6,4 @@ services:
     build:
       dockerfile: infra/Dockerfile.offline
       additional_contexts:
-        cargo_vendor: ./.local/vendor
+        cargo_vendor: ${AZUMS_VENDOR_DIRECTORY:-./.local/vendor}

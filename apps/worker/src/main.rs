@@ -8,7 +8,7 @@ async fn tick(pool: &PgPool, config: &Config, owner: Uuid) -> Result<(), &'stati
     sqlx::query("INSERT INTO worker_heartbeats (worker_id,environment) VALUES ($1,$2) ON CONFLICT (worker_id) DO UPDATE SET last_seen=now()")
         .bind(owner).bind(&config.environment).execute(pool).await.map_err(|_| "heartbeat failed")?;
     let mut tx = pool.begin().await.map_err(|_| "claim transaction failed")?;
-    let claimed = sqlx::query_as::<_,Job>("WITH candidate AS (SELECT id FROM diagnostic_jobs WHERE environment=$1 AND (state='queued' OR (state='running' AND lease_until < now())) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE diagnostic_jobs j SET state='running',attempts=attempts+1,lease_owner=$2,lease_until=now()+interval '5 seconds',updated_at=now() FROM candidate WHERE j.id=candidate.id RETURNING j.id,j.request_id,j.network,j.asset,j.scenario,j.state,j.attempts,j.result_code")
+    let claimed = sqlx::query_as::<_,Job>("WITH candidate AS (SELECT id FROM diagnostic_jobs WHERE environment=$1 AND (state='queued' OR (state='running' AND lease_until < now())) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE diagnostic_jobs j SET state='running',attempts=attempts+1,lease_owner=$2,lease_until=now()+interval '5 seconds',updated_at=now() FROM candidate WHERE j.id=candidate.id RETURNING j.id,j.organization_id,j.request_id,j.network,j.asset,j.scenario,j.state,j.attempts,j.result_code")
         .bind(&config.environment).bind(owner).fetch_optional(&mut *tx).await.map_err(|_| "claim failed")?;
     if let Some(job) = &claimed {
         sqlx::query(

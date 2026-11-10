@@ -9,7 +9,7 @@ use axum::{
 };
 use azums_domain::DiagnosticRequest;
 use azums_platform::db as sqlx;
-use azums_platform::{Config, EnqueueError};
+use azums_platform::{Config, EnqueueError, RequestId};
 use serde_json::{Value, json};
 use sqlx::PgPool;
 use std::{sync::Arc, time::Instant};
@@ -20,9 +20,6 @@ struct AppState {
     config: Arc<Config>,
     pool: PgPool,
 }
-
-#[derive(Clone, Copy)]
-struct RequestId(Uuid);
 
 fn problem(status: StatusCode, code: &'static str, message: &'static str, id: Uuid) -> Response {
     (
@@ -52,6 +49,14 @@ async fn observe(mut request: Request<Body>, next: Next) -> Response {
     response
         .headers_mut()
         .insert("cache-control", HeaderValue::from_static("no-store"));
+    response.headers_mut().insert("content-security-policy",HeaderValue::from_static("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    response.headers_mut().insert(
+        "x-content-type-options",
+        HeaderValue::from_static("nosniff"),
+    );
+    response
+        .headers_mut()
+        .insert("referrer-policy", HeaderValue::from_static("no-referrer"));
     response
 }
 
@@ -108,7 +113,7 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"M06","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"M07","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
         "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
@@ -234,21 +239,45 @@ async fn missing(Extension(id): Extension<RequestId>) -> Response {
     )
 }
 
+async fn dashboard() -> axum::response::Html<&'static str> {
+    axum::response::Html(include_str!("../../dashboard/index.html"))
+}
+async fn dashboard_js() -> impl IntoResponse {
+    (
+        [("content-type", "text/javascript; charset=utf-8")],
+        include_str!("../../dashboard/app.js"),
+    )
+}
+async fn dashboard_css() -> impl IntoResponse {
+    (
+        [("content-type", "text/css; charset=utf-8")],
+        include_str!("../../dashboard/app.css"),
+    )
+}
+
 fn router(state: AppState) -> Router {
     let diagnostics = Router::new()
         .route("/jobs", post(submit))
         .route("/jobs/{id}", get(job))
         .route("/diagnostics/error", post(fault))
         .route_layer(middleware::from_fn_with_state(state.clone(), authorize));
+    let identity = azums_identity::router(azums_identity::IdentityState {
+        pool: state.pool.clone(),
+        config: state.config.clone(),
+    });
     Router::new()
+        .route("/", get(dashboard))
+        .route("/assets/app.js", get(dashboard_js))
+        .route("/assets/app.css", get(dashboard_css))
         .route("/health/live", get(live))
         .route("/health/ready", get(ready))
         .route("/v1/system", get(system))
         .nest("/v1/sandbox", diagnostics)
         .fallback(missing)
+        .with_state(state)
+        .merge(identity)
         .layer(DefaultBodyLimit::max(4096))
         .layer(middleware::from_fn(observe))
-        .with_state(state)
 }
 
 #[tokio::main]
@@ -259,6 +288,12 @@ async fn main() -> Result<(), &'static str> {
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    if std::env::args().nth(1).as_deref() == Some("local-mailbox") {
+        let recipient = std::env::args().nth(2).ok_or("recipient required")?;
+        let value = azums_identity::local_mailbox(&pool, &config, &recipient).await?;
+        println!("{value}");
+        return Ok(());
+    }
     let listener = tokio::net::TcpListener::bind(config.api_bind)
         .await
         .map_err(|_| "API bind failed")?;
@@ -268,7 +303,8 @@ async fn main() -> Result<(), &'static str> {
         router(AppState {
             config: Arc::new(config),
             pool,
-        }),
+        })
+        .into_make_service_with_connect_info::<std::net::SocketAddr>(),
     )
     .with_graceful_shutdown(azums_platform::shutdown())
     .await
@@ -287,6 +323,7 @@ mod tests {
             sandbox_token: "x".repeat(64),
             api_bind: ([127, 0, 0, 1], 8080).into(),
             faults_enabled: false,
+            identity_key: [0; 32],
         };
         let pool = sqlx::postgres::PgPoolOptions::new().connect_lazy("postgres://unused/azums");
         let pool = match pool {

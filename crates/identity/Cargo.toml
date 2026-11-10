@@ -1,0 +1,26 @@
+[package]
+name = "azums-identity"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+azums-platform.workspace = true
+azums-domain.workspace = true
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+argon2 = "=0.5.3"
+aes-gcm = "=0.10.3"
+hmac = "=0.12.1"
+sha1 = "=0.10.6"
+data-encoding = "=2.11.1"
+tracing.workspace = true
+
+[lints]
+workspace = true

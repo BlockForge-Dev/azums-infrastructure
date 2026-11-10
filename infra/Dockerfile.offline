@@ -2,10 +2,14 @@
 ARG BUILD_BASE=rust:1.94.1-bookworm@sha256:6ae102bdbf528294bc79ad6e1fae682f6f7c2a6e6621506ba959f9685b308a55
 FROM ${BUILD_BASE} AS build
 WORKDIR /build
+# A reused build stage may contain a different previous vendor layout. Clear
+# only this ephemeral image's vendor tree before copying the verified snapshot.
+RUN rm -rf /opt/vendor
 COPY --from=cargo_vendor / /opt/vendor/
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 COPY apps/api ./apps/api
+COPY apps/dashboard ./apps/dashboard
 COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
 COPY migrations ./migrations

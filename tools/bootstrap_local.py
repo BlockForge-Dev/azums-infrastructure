@@ -18,6 +18,7 @@ def write_once(name, value):
 
 password = write_once("postgres_password", secrets.token_hex(32))
 write_once("sandbox_token", secrets.token_hex(32))
+write_once("identity_key", secrets.token_hex(32))
 write_once("database_url", f"postgres://azums_local:{password}@postgres:5432/azums_local")
 write_once("database_url_host", f"postgres://azums_local:{password}@127.0.0.1:55432/azums_local")
 print("Local credentials prepared under ignored .local/secrets. Values not printed. Production credentials are not used.")

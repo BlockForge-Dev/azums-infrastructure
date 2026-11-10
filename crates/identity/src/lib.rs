@@ -1,0 +1,446 @@
+pub mod crypto;
+mod operations;
+use axum::{
+    Extension, Router,
+    body::to_bytes,
+    extract::{ConnectInfo, Request, State},
+    http::{HeaderMap, HeaderValue, Method, StatusCode},
+    response::{IntoResponse, Response},
+    routing::{delete, get, patch, post},
+};
+use azums_platform::{
+    Config, RequestId,
+    db::{self, PgPool, Row, postgres::PgConnection},
+};
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json};
+use std::{
+    net::SocketAddr,
+    sync::{Arc, OnceLock},
+    time::{SystemTime, UNIX_EPOCH},
+};
+use uuid::Uuid;
+
+#[derive(Clone)]
+pub struct IdentityState {
+    pub pool: PgPool,
+    pub config: Arc<Config>,
+}
+#[derive(Clone, Copy)]
+pub(crate) struct Error(StatusCode, &'static str);
+type Result<T> = std::result::Result<T, Error>;
+impl From<db::Error> for Error {
+    fn from(_: db::Error) -> Self {
+        Self(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "identity persistence unavailable",
+        )
+    }
+}
+fn bad(message: &'static str) -> Error {
+    Error(StatusCode::BAD_REQUEST, message)
+}
+fn denied(message: &'static str) -> Error {
+    Error(StatusCode::FORBIDDEN, message)
+}
+fn missing() -> Error {
+    Error(StatusCode::NOT_FOUND, "object not found")
+}
+fn unauthorized() -> Error {
+    Error(StatusCode::UNAUTHORIZED, "valid authentication required")
+}
+fn internal() -> Error {
+    Error(
+        StatusCode::INTERNAL_SERVER_ERROR,
+        "identity operation unavailable",
+    )
+}
+fn conflict(message: &'static str) -> Error {
+    Error(StatusCode::CONFLICT, message)
+}
+fn parse<T: DeserializeOwned>(body: Value) -> Result<T> {
+    serde_json::from_value(body).map_err(|_| bad("valid request fields required"))
+}
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs())
+}
+fn uid(value: &str) -> Result<Uuid> {
+    Uuid::parse_str(value).map_err(|_| bad("valid object ID required"))
+}
+fn name(value: &str) -> Result<String> {
+    let value = value.trim();
+    if !(2..=80).contains(&value.chars().count()) || value.chars().any(char::is_control) {
+        return Err(bad("name must contain 2-80 characters"));
+    }
+    Ok(value.to_owned())
+}
+fn email(value: &str) -> Result<String> {
+    let value = value.trim().to_ascii_lowercase();
+    if value.len() > 254 || !value.is_ascii() {
+        return Err(bad("valid ASCII email required"));
+    }
+    let Some((local, domain)) = value.split_once('@') else {
+        return Err(bad("valid email required"));
+    };
+    if local.is_empty()
+        || !domain.contains('.')
+        || domain.starts_with('.')
+        || domain.ends_with('.')
+        || !local
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || b"._+-".contains(&c))
+        || !domain
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || b".-".contains(&c))
+    {
+        return Err(bad("valid email required"));
+    }
+    Ok(value)
+}
+fn permissions(role: &str) -> Vec<&'static str> {
+    let mut result = vec!["organization:read", "members:read", "jobs:read"];
+    match role {
+        "owner" | "admin" => result.extend([
+            "members:write",
+            "keys:read",
+            "keys:write",
+            "jobs:write",
+            "audit:read",
+        ]),
+        "developer" => result.extend(["keys:read", "keys:write", "jobs:write"]),
+        "operator" => result.push("jobs:write"),
+        "finance" | "auditor" => result.push("audit:read"),
+        "approver" => {}
+        _ => return vec![],
+    }
+    result
+}
+const KEY_SCOPES: [&str; 5] = [
+    "organization:read",
+    "members:read",
+    "jobs:read",
+    "jobs:write",
+    "audit:read",
+];
+const ROLES: [&str; 7] = [
+    "owner",
+    "admin",
+    "developer",
+    "operator",
+    "finance",
+    "approver",
+    "auditor",
+];
+
+struct Reply {
+    status: StatusCode,
+    body: Value,
+    cookie: Option<String>,
+}
+fn ok(body: Value) -> Reply {
+    Reply {
+        status: StatusCode::OK,
+        body,
+        cookie: None,
+    }
+}
+fn created(body: Value) -> Reply {
+    Reply {
+        status: StatusCode::CREATED,
+        body,
+        cookie: None,
+    }
+}
+fn with_cookie(mut reply: Reply, token: &str) -> Reply {
+    reply.cookie = Some(format!(
+        "azums_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+    ));
+    reply
+}
+struct Session {
+    id: Uuid,
+    user_id: Uuid,
+    email: String,
+    display_name: String,
+    email_verified: bool,
+    mfa_enabled: bool,
+    mfa_verified: bool,
+}
+fn cookie_token(headers: &HeaderMap) -> Result<&str> {
+    headers
+        .get("cookie")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| {
+            v.split(';')
+                .map(str::trim)
+                .find_map(|p| p.strip_prefix("azums_session="))
+        })
+        .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
+        .ok_or_else(unauthorized)
+}
+async fn session(
+    conn: &mut PgConnection,
+    headers: &HeaderMap,
+    require_mfa: bool,
+) -> Result<Session> {
+    let hash = crypto::hash(cookie_token(headers)?);
+    let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,u.email_verified,u.mfa_cipher IS NOT NULL AS mfa_enabled FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now()")
+        .bind(hash).fetch_optional(conn).await?.ok_or_else(unauthorized)?;
+    let result = Session {
+        id: row.try_get("id")?,
+        user_id: row.try_get("user_id")?,
+        email: row.try_get("email")?,
+        display_name: row.try_get("display_name")?,
+        email_verified: row.try_get("email_verified")?,
+        mfa_enabled: row.try_get("mfa_enabled")?,
+        mfa_verified: row.try_get("mfa_verified")?,
+    };
+    if require_mfa && !(result.email_verified && result.mfa_enabled && result.mfa_verified) {
+        return Err(denied("verified email and MFA are required"));
+    }
+    Ok(result)
+}
+async fn new_session(conn: &mut PgConnection, user_id: Uuid, mfa: bool) -> Result<String> {
+    let token = crypto::random_token();
+    db::query("INSERT INTO iam_sessions(id,user_id,token_hash,mfa_verified) VALUES($1,$2,$3,$4)")
+        .bind(Uuid::new_v4())
+        .bind(user_id)
+        .bind(crypto::hash(&token))
+        .bind(mfa)
+        .execute(conn)
+        .await?;
+    Ok(token)
+}
+async fn audit(
+    conn: &mut PgConnection,
+    org: Option<Uuid>,
+    actor: Uuid,
+    action: &str,
+    object: Uuid,
+    request: Uuid,
+    details: Value,
+) -> Result<()> {
+    db::query("INSERT INTO iam_audit(organization_id,actor_id,action,object_id,request_id,details) VALUES($1,$2,$3,$4,$5,$6::jsonb)").bind(org).bind(actor).bind(action).bind(object).bind(request).bind(details.to_string()).execute(conn).await?;
+    Ok(())
+}
+async fn rate(conn: &mut PgConnection, bucket: &str, limit: i32) -> Result<()> {
+    let count:i32=db::query_scalar("INSERT INTO iam_rate_limits(bucket,window_start,count) VALUES($1,floor(extract(epoch FROM now())/60)::bigint,1) ON CONFLICT(bucket,window_start) DO UPDATE SET count=iam_rate_limits.count+1 RETURNING count").bind(crypto::hash(bucket)).fetch_one(conn).await?;
+    if count > limit {
+        return Err(Error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "request quota reached; retry in the next minute",
+        ));
+    }
+    Ok(())
+}
+async fn mail(
+    conn: &mut PgConnection,
+    config: &Config,
+    recipient: &str,
+    kind: &str,
+    token: &str,
+) -> Result<()> {
+    let id = Uuid::new_v4();
+    let cipher = crypto::seal(
+        &config.identity_key,
+        &format!("mail:{id}"),
+        token.as_bytes(),
+    )
+    .map_err(|_| internal())?;
+    db::query("INSERT INTO iam_mail_outbox(id,recipient,kind,token_cipher) VALUES($1,$2,$3,$4)")
+        .bind(id)
+        .bind(recipient)
+        .bind(kind)
+        .bind(cipher)
+        .execute(conn)
+        .await?;
+    Ok(())
+}
+pub async fn local_mailbox(
+    pool: &PgPool,
+    config: &Config,
+    recipient: &str,
+) -> std::result::Result<Value, &'static str> {
+    if config.environment != "local" || !config.faults_enabled {
+        return Err("local delivery fixture is disabled");
+    }
+    let recipient = email(recipient).map_err(|_| "valid recipient required")?;
+    let mut tx = pool.begin().await.map_err(|_| "mailbox unavailable")?;
+    let row=db::query("SELECT id,kind,token_cipher FROM iam_mail_outbox WHERE recipient=$1 AND delivered_at IS NULL ORDER BY created_at DESC LIMIT 1 FOR UPDATE SKIP LOCKED").bind(recipient).fetch_optional(&mut *tx).await.map_err(|_|"mailbox unavailable")?.ok_or("no undelivered local message")?;
+    let id: Uuid = row.try_get("id").map_err(|_| "mailbox unavailable")?;
+    let kind: String = row.try_get("kind").map_err(|_| "mailbox unavailable")?;
+    let cipher: Vec<u8> = row
+        .try_get("token_cipher")
+        .map_err(|_| "mailbox unavailable")?;
+    let token = String::from_utf8(
+        crypto::unseal(&config.identity_key, &format!("mail:{id}"), &cipher)
+            .map_err(|_| "mailbox decryption failed")?,
+    )
+    .map_err(|_| "mailbox unavailable")?;
+    db::query("UPDATE iam_mail_outbox SET delivered_at=now() WHERE id=$1")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .map_err(|_| "mailbox unavailable")?;
+    tx.commit().await.map_err(|_| "mailbox unavailable")?;
+    Ok(json!({"kind":kind,"token":token,"delivery_mode":"local_fixture"}))
+}
+
+static PASSWORD_SLOTS: OnceLock<Arc<tokio::sync::Semaphore>> = OnceLock::new();
+async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Result<T> {
+    let permit = PASSWORD_SLOTS
+        .get_or_init(|| Arc::new(tokio::sync::Semaphore::new(4)))
+        .clone()
+        .acquire_owned()
+        .await
+        .map_err(|_| internal())?;
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        work()
+    })
+    .await
+    .map_err(|_| internal())
+}
+
+pub fn router(state: IdentityState) -> Router {
+    Router::new()
+        .route("/v1/auth/register", post(handle))
+        .route("/v1/auth/login", post(handle))
+        .route("/v1/auth/logout", post(handle))
+        .route("/v1/auth/me", get(handle))
+        .route("/v1/auth/verify-email", post(handle))
+        .route("/v1/auth/resend-verification", post(handle))
+        .route("/v1/auth/mfa/enroll", post(handle))
+        .route("/v1/auth/mfa/confirm", post(handle))
+        .route("/v1/auth/mfa/verify", post(handle))
+        .route("/v1/organizations", get(handle).post(handle))
+        .route("/v1/organizations/{org}", get(handle))
+        .route("/v1/organizations/{org}/members", get(handle))
+        .route("/v1/organizations/{org}/members/{member}", patch(handle))
+        .route("/v1/organizations/{org}/invitations", post(handle))
+        .route("/v1/invitations/accept", post(handle))
+        .route("/v1/organizations/{org}/keys", get(handle).post(handle))
+        .route("/v1/organizations/{org}/keys/{key}", delete(handle))
+        .route("/v1/organizations/{org}/keys/{key}/rotate", post(handle))
+        .route("/v1/organizations/{org}/audit", get(handle))
+        .route(
+            "/v1/organizations/{org}/sandbox/jobs",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/sandbox/jobs/{job}", get(handle))
+        .route("/v1/organizations/{org}/production/activate", post(handle))
+        .with_state(state)
+}
+
+async fn handle(
+    State(state): State<IdentityState>,
+    Extension(request_id): Extension<RequestId>,
+    request: Request,
+) -> Response {
+    let method = request.method().clone();
+    let path = request.uri().path().to_owned();
+    let headers = request.headers().clone();
+    let peer = request
+        .extensions()
+        .get::<ConnectInfo<SocketAddr>>()
+        .map_or("local".to_owned(), |c| c.0.ip().to_string());
+    let result: Result<Reply> = async {
+        if headers
+            .get("x-azums-environment")
+            .and_then(|h| h.to_str().ok())
+            .is_some_and(|v| v != "sandbox")
+        {
+            return Err(denied("production access is disabled"));
+        }
+        if method != Method::GET {
+            if headers
+                .get("origin")
+                .and_then(|h| h.to_str().ok())
+                .is_some_and(|v| !matches!(v, "http://127.0.0.1:18080" | "http://localhost:18080"))
+            {
+                return Err(denied("origin not allowed"));
+            }
+            let api_key = headers
+                .get("authorization")
+                .and_then(|h| h.to_str().ok())
+                .is_some_and(|v| v.starts_with("Bearer azums_test_"));
+            if !api_key && headers.get("x-azums-csrf").and_then(|h| h.to_str().ok()) != Some("1") {
+                return Err(denied("CSRF header required"));
+            }
+        }
+        if path.starts_with("/v1/auth/") && method != Method::GET {
+            let mut conn = state.pool.acquire().await?;
+            rate(&mut conn, &format!("auth:{peer}:{path}"), 30).await?;
+        }
+        let body = if method == Method::GET {
+            json!({})
+        } else {
+            let bytes = to_bytes(request.into_body(), 4096)
+                .await
+                .map_err(|_| bad("request exceeds input limit"))?;
+            if bytes.is_empty() {
+                json!({})
+            } else {
+                serde_json::from_slice(&bytes).map_err(|_| bad("valid JSON required"))?
+            }
+        };
+        operations::execute(&state, &method, &path, &headers, body, request_id.0).await
+    }
+    .await;
+    let mut reply = match result {
+        Ok(reply) => reply,
+        Err(Error(status, message)) => {
+            if status.is_server_error() {
+                tracing::error!(event="identity_operation_failed",request_id=%request_id.0,alert=true)
+            }
+            let code = match status.as_u16() {
+                400 => "invalid_request",
+                401 => "unauthorized",
+                403 => "forbidden",
+                404 => "not_found",
+                409 => "conflict",
+                422 => "invalid_semantics",
+                429 => "rate_limited",
+                _ => "service_unavailable",
+            };
+            Reply {
+                status,
+                body: json!({"code":code,"message":message}),
+                cookie: None,
+            }
+        }
+    };
+    reply.body["request_id"] = json!(request_id.0);
+    let mut response = (reply.status, axum::Json(reply.body)).into_response();
+    if let Some(cookie) = reply.cookie.and_then(|v| HeaderValue::from_str(&v).ok()) {
+        response.headers_mut().insert("set-cookie", cookie);
+    }
+    if reply.status == StatusCode::TOO_MANY_REQUESTS {
+        response
+            .headers_mut()
+            .insert("retry-after", HeaderValue::from_static("60"));
+    }
+    response
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn all_roles_have_explicit_restricted_permissions() {
+        assert!(permissions("unknown").is_empty());
+        for role in ROLES {
+            let p = permissions(role);
+            assert!(p.contains(&"organization:read"));
+            assert_eq!(
+                p.contains(&"members:write"),
+                matches!(role, "owner" | "admin")
+            );
+        }
+        assert!(!permissions("finance").contains(&"jobs:write"));
+        assert!(!permissions("auditor").contains(&"keys:write"));
+        assert!(!permissions("approver").contains(&"jobs:write"));
+    }
+}
