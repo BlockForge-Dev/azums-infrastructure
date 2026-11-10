@@ -1,0 +1,79 @@
+{
+  "milestone": "M06",
+  "checked_at_utc": "2026-11-10T19:33:57.193374+00:00",
+  "scope": "local engineering checks",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--offline",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d4a05ec213eb1787a216cd7ac9bcc37fcccd8293e4bfb72db93b130c2149b290",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "output_sha256": "9f78bbca2fa68b07771b176d07ac29db24d6114c5b5aa9acd3ee0c839cdb536e",
+      "status": "PASS",
+      "passed_rust_tests": 5
+    },
+    {
+      "command": [
+        "python",
+        "tools/secret_scan.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "44e675cad02a7dd543b323d1a1cb5bd9ba3df3d256329279431c22f147beeb0b",
+      "status": "PASS"
+    }
+  ],
+  "dependency_audit": {
+    "refresh_succeeded": false,
+    "refresh_limitation": "RustSec Git fetch unavailable in this environment",
+    "cached_advisory_findings": 0,
+    "cached_database_metadata": {
+      "advisory-count": 1430,
+      "last-commit": null,
+      "last-updated": null
+    },
+    "fresh_security_gate": "OPEN",
+    "ignored_advisories": []
+  },
+  "follow_up_validation": {
+    "recorded_at_utc": "2026-11-10T19:45:01.079426+00:00",
+    "change": "Local-only simulator bypasses inherited HTTP proxy settings",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_all_targets_deny_warnings": "PASS",
+    "cargo_test_workspace": "PASS",
+    "passed_rust_tests": 5,
+    "credential_pattern_scan": "PASS",
+    "dependency_lock_changed": false
+  }
+}

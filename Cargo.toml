@@ -1,0 +1,33 @@
+[workspace]
+members = ["crates/domain", "crates/platform", "apps/api", "apps/worker", "apps/simulator"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[workspace.dependencies]
+azums-domain = { path = "crates/domain" }
+azums-platform = { path = "crates/platform" }
+axum = "=0.8.9"
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "signal", "time", "net"] }
+sqlx-core = { version = "=0.8.6", default-features = false, features = ["_rt-tokio", "_tls-rustls-ring-webpki", "migrate"] }
+sqlx-postgres = { version = "=0.8.6", default-features = false, features = ["uuid", "migrate"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+uuid = { version = "=1.23.0", features = ["v4", "serde"] }
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "json"] }
+sha2 = "=0.10.9"
+subtle = "=2.6.1"
+reqwest = { version = "=0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+tower = { version = "=0.5.3", features = ["util"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

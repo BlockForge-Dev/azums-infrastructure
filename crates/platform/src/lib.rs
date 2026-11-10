@@ -1,0 +1,248 @@
+use azums_domain::DiagnosticRequest;
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use sqlx::{PgPool, postgres::PgPoolOptions};
+use std::{env, net::SocketAddr, time::Duration};
+use subtle::ConstantTimeEq;
+use uuid::Uuid;
+
+// Depend only on PostgreSQL/core, avoiding unused MySQL/SQLite packages in the lockfile.
+pub mod db {
+    pub use sqlx_core::{
+        error::Error, from_row::FromRow, query::query, query_as::query_as,
+        query_scalar::query_scalar, row::Row,
+    };
+    pub use sqlx_postgres::PgPool;
+    pub mod postgres {
+        pub use sqlx_postgres::{PgPoolOptions, PgRow};
+    }
+    pub mod migrate {
+        pub use sqlx_core::migrate::*;
+    }
+}
+use db as sqlx;
+
+pub fn migrator() -> sqlx::migrate::Migrator {
+    use sqlx::migrate::{Migration, MigrationType, Migrator};
+    use std::borrow::Cow;
+    // Exact SQLx version is pinned; these are the same embedded migration fields
+    // used by its macro without importing unrelated database drivers.
+    Migrator {
+        migrations: Cow::Owned(vec![Migration::new(
+            1,
+            Cow::Borrowed("m06 foundation"),
+            MigrationType::Simple,
+            Cow::Borrowed(include_str!("../../../migrations/0001_m06_foundation.sql")),
+            false,
+        )]),
+        ..Migrator::DEFAULT
+    }
+}
+
+// Intentionally no Debug: credentials must not appear in error or startup logs.
+#[derive(Clone)]
+pub struct Config {
+    pub environment: String,
+    pub database_url: String,
+    pub sandbox_token: String,
+    pub api_bind: SocketAddr,
+    pub faults_enabled: bool,
+}
+
+fn secret(name: &str) -> Result<String, &'static str> {
+    let direct = env::var(name).ok();
+    let file = env::var(format!("{name}_FILE")).ok();
+    match (direct, file) {
+        (Some(value), None) if !value.is_empty() => Ok(value),
+        (None, Some(path)) => std::fs::read_to_string(path)
+            .map(|value| value.trim_end_matches(['\r', '\n']).to_owned())
+            .map_err(|_| "secret file unavailable"),
+        _ => Err("provide exactly one secret value or secret file"),
+    }
+}
+
+pub fn validate_environment(value: &str) -> Result<(), &'static str> {
+    if matches!(value, "local" | "sandbox") {
+        Ok(())
+    } else {
+        Err("M06 supports only local and sandbox; production and staging are disabled")
+    }
+}
+
+impl Config {
+    pub fn load() -> Result<Self, &'static str> {
+        let environment = env::var("AZUMS_ENV").unwrap_or_else(|_| "local".to_owned());
+        validate_environment(&environment)?;
+        let sandbox_token = secret("AZUMS_SANDBOX_TOKEN")?;
+        if sandbox_token.len() < 32 || !sandbox_token.is_ascii() {
+            return Err("sandbox token must contain at least 32 ASCII characters");
+        }
+        let database_url = secret("AZUMS_DATABASE_URL")?;
+        if !database_url.starts_with("postgres://") && !database_url.starts_with("postgresql://") {
+            return Err("PostgreSQL connection configuration required");
+        }
+        let api_bind = env::var("AZUMS_API_BIND")
+            .unwrap_or_else(|_| "127.0.0.1:8080".to_owned())
+            .parse()
+            .map_err(|_| "invalid API bind address")?;
+        let faults_enabled = match env::var("AZUMS_FAULTS_ENABLED").as_deref() {
+            Ok("true") => true,
+            Ok("false") | Err(_) => false,
+            _ => return Err("AZUMS_FAULTS_ENABLED must be true or false"),
+        };
+        Ok(Self {
+            environment,
+            database_url,
+            sandbox_token,
+            api_bind,
+            faults_enabled,
+        })
+    }
+
+    pub fn authorized(&self, bearer: &str) -> bool {
+        Sha256::digest(bearer.as_bytes())
+            .ct_eq(&Sha256::digest(self.sandbox_token.as_bytes()))
+            .into()
+    }
+}
+
+pub fn telemetry(service: &'static str) {
+    // Do not enable SQL statement/connection or HTTP header/body logging through RUST_LOG.
+    let filter =
+        format!("warn,azums_api=info,azums_worker=info,azums_platform=info,{service}=info");
+    let _ = tracing_subscriber::fmt()
+        .json()
+        .with_env_filter(tracing_subscriber::EnvFilter::new(filter))
+        .with_target(true)
+        .try_init();
+}
+
+pub async fn connect(config: &Config) -> Result<PgPool, &'static str> {
+    let pool = PgPoolOptions::new()
+        .max_connections(8)
+        .acquire_timeout(Duration::from_secs(2))
+        .connect(&config.database_url)
+        .await
+        .map_err(|_| "database connection failed")?;
+    migrator()
+        .run(&pool)
+        .await
+        .map_err(|_| "database migration failed")?;
+    sqlx::query("INSERT INTO azums_environment (singleton, environment) VALUES (true, $1) ON CONFLICT DO NOTHING")
+        .bind(&config.environment).execute(&pool).await.map_err(|_| "environment binding failed")?;
+    let bound: String =
+        sqlx::query_scalar("SELECT environment FROM azums_environment WHERE singleton = true")
+            .fetch_one(&pool)
+            .await
+            .map_err(|_| "environment binding unavailable")?;
+    if bound != config.environment {
+        pool.close().await;
+        return Err("database belongs to a different environment");
+    }
+    Ok(pool)
+}
+
+#[derive(Debug, Serialize)]
+pub struct Job {
+    pub id: Uuid,
+    pub request_id: Uuid,
+    pub network: String,
+    pub asset: String,
+    pub scenario: String,
+    pub state: String,
+    pub attempts: i32,
+    pub result_code: Option<String>,
+}
+
+impl<'row> sqlx::FromRow<'row, sqlx::postgres::PgRow> for Job {
+    fn from_row(row: &'row sqlx::postgres::PgRow) -> Result<Self, sqlx::Error> {
+        use sqlx::Row;
+        Ok(Self {
+            id: row.try_get("id")?,
+            request_id: row.try_get("request_id")?,
+            network: row.try_get("network")?,
+            asset: row.try_get("asset")?,
+            scenario: row.try_get("scenario")?,
+            state: row.try_get("state")?,
+            attempts: row.try_get("attempts")?,
+            result_code: row.try_get("result_code")?,
+        })
+    }
+}
+
+pub enum EnqueueError {
+    Conflict,
+    Database,
+}
+
+pub async fn enqueue(
+    pool: &PgPool,
+    environment: &str,
+    key: &str,
+    request_id: Uuid,
+    request: &DiagnosticRequest,
+) -> Result<Job, EnqueueError> {
+    // Immutable diagnostic input. This queue never accepts signed transactions or keys.
+    let payload = serde_json::to_vec(request).map_err(|_| EnqueueError::Database)?;
+    let payload_hash = format!("{:x}", Sha256::digest(payload));
+    let mut tx = pool.begin().await.map_err(|_| EnqueueError::Database)?;
+    sqlx::query("INSERT INTO diagnostic_jobs (id, environment, idempotency_key, payload_hash, request_id, network, asset, scenario) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (environment,idempotency_key) DO NOTHING")
+        .bind(Uuid::new_v4()).bind(environment).bind(key).bind(&payload_hash).bind(request_id)
+        .bind(request.network_name()).bind(request.asset_name()).bind(request.scenario.as_str())
+        .execute(&mut *tx).await.map_err(|_| EnqueueError::Database)?;
+    let original: String = sqlx::query_scalar(
+        "SELECT payload_hash FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2",
+    )
+    .bind(environment)
+    .bind(key)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(|_| EnqueueError::Database)?;
+    if original != payload_hash {
+        return Err(EnqueueError::Conflict);
+    }
+    let job = sqlx::query_as::<_, Job>("SELECT id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND idempotency_key=$2")
+        .bind(environment).bind(key).fetch_one(&mut *tx).await.map_err(|_| EnqueueError::Database)?;
+    tx.commit().await.map_err(|_| EnqueueError::Database)?;
+    Ok(job)
+}
+
+pub async fn find_job(
+    pool: &PgPool,
+    environment: &str,
+    id: Uuid,
+) -> Result<Option<Job>, sqlx::Error> {
+    sqlx::query_as("SELECT id,request_id,network,asset,scenario,state,attempts,result_code FROM diagnostic_jobs WHERE environment=$1 AND id=$2")
+        .bind(environment).bind(id).fetch_optional(pool).await
+}
+
+pub async fn shutdown() {
+    #[cfg(unix)]
+    {
+        if let Ok(mut signal) =
+            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+        {
+            tokio::select! { _ = tokio::signal::ctrl_c() => {}, _ = signal.recv() => {} }
+        } else {
+            let _ = tokio::signal::ctrl_c().await;
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = tokio::signal::ctrl_c().await;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn production_is_not_an_available_environment() {
+        for environment in ["production", "staging", "mainnet", "", "LOCAL"] {
+            assert!(validate_environment(environment).is_err());
+        }
+        assert!(validate_environment("local").is_ok());
+        assert!(validate_environment("sandbox").is_ok());
+    }
+}

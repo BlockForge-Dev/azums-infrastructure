@@ -1,0 +1,89 @@
+{
+  "milestone": "M06",
+  "checked_at_utc": "2026-11-10T19:45:19.266454+00:00",
+  "scope": "local Docker/PostgreSQL diagnostic foundation",
+  "evidence_mode": "simulated",
+  "mainnet_enabled": false,
+  "checks": [
+    {
+      "name": "three scoped asset/network diagnostics complete",
+      "status": "PASS"
+    },
+    {
+      "name": "standalone Rust simulator completes all three scoped pairs",
+      "status": "PASS"
+    },
+    {
+      "name": "credential, wrong asset and malformed/unknown-field rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "100 concurrent retries yield one durable job and one completion; conflicting input rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "two competing workers complete 25 distinct queued jobs exactly once in diagnostic event history",
+      "status": "PASS"
+    },
+    {
+      "name": "simulated timeout stays unknown without blind requeue",
+      "status": "PASS"
+    },
+    {
+      "name": "diagnostic worker error is recorded",
+      "status": "PASS"
+    },
+    {
+      "name": "intentional 5xx has a request ID and bounded error body",
+      "status": "PASS"
+    },
+    {
+      "name": "worker crash after claim recovers expired lease with one completion",
+      "status": "PASS"
+    },
+    {
+      "name": "DB outage degrades readiness, preserves liveness and recovers durable data",
+      "status": "PASS"
+    },
+    {
+      "name": "production disabled and sandbox cannot reuse local environment database",
+      "status": "PASS"
+    },
+    {
+      "name": "correlated alert events and no credential/body-canary leakage",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "6ac42581eb645ac248e66626e4e6b72b690671842ad12d3f04bdd1a65dbbb2da",
+    "Cargo.lock": "8b468b4b0e60d153010aa78491a4f3298627252ecbb72ede0f932146a49be37e",
+    "Cargo.toml": "b429e267bf416c77eac3ca85b6734e0c9273fcd7c6502764eb407223e87edf97",
+    "apps/api/Cargo.toml": "ad1a923542b4d956efbf58b92e2747b0aaee2c0425d4bfbd086780d16efe5b58",
+    "apps/api/src/main.rs": "62963f11bdac8664f6d074d7f2fbd6e3427ec24f3029afc70178e0f0719a3525",
+    "apps/simulator/Cargo.toml": "f1459d33d1ab84fce1b73b8be3963a05ed57ce47858112a0ac33c207987f9327",
+    "apps/simulator/src/main.rs": "c62132c4c95c55604c5516614db62ebd5c80dd6076fcf0c613913a6e72bb7572",
+    "apps/worker/Cargo.toml": "11452bd8343cbcc6f65105859283ccdc73d1180157c8af5a3cd12f90737cc70b",
+    "apps/worker/src/main.rs": "0e0c978af9e04f460a8fe57b3f819a3c9f6c3d045d78264eb12a79c4a5d1e697",
+    "compose.yaml": "9b0826f72280975af17126096038e3255c48396bf0fb529ec920fcc3222791c7",
+    "crates/domain/Cargo.toml": "90261c4fd180b263878c9921bac7027592f1fa8a4b1ec9dce4e0d6d2015081c3",
+    "crates/domain/src/lib.rs": "9a03717a5604eb0ce26f3b5f244154791c6befb1e3a665aa852fadedd6cdcc7e",
+    "crates/platform/Cargo.toml": "8336d13c5599f3bdf52d8f0e9a5f2fb966495ecb45ab10ab5119b22e84ef76c3",
+    "crates/platform/src/lib.rs": "abad6f2ab282a2c745aec531cad39af1f8a3080ad330653f34dea5510022b9a4",
+    "docs/contracts/m06.openapi.json": "317cead6d165fc0be8ecdee3d8ceb9fc1d6bf8832176bf5dde0fe30a2a0ab15a",
+    "infra/compose.offline.yaml": "81469b40aa005cee618d9727bac318fa6546018f106a87e890967a1cb8b01767",
+    "migrations/0001_m06_foundation.sql": "8b0d28b3c49df39c1b1f4b58c184b32a9314957593010fa5b826e8bd107890a6",
+    "rust-toolchain.toml": "79232b66fc5f11105cb6d32dc4c0188ef47465304398fb3cd73e68417ccc2e51",
+    "tools/bootstrap_local.py": "7f7b5f89b9ef1042402d8a22861d3a359810b382b59018e4d1345577b2c65cb1",
+    "tools/build_m00_packet.py": "317d33acb33db1b2f0e2225428cd446b78e3199171c221e5ddb138ff49da89e5",
+    "tools/check_m06.py": "e87185996d72228bb1cefaf57df237797b6bd764f4e4e452602d4878079fdeea",
+    "tools/secret_scan.py": "278c5e59e1bce33bde7108c3fd478cd2e9d8f32b5a60407dc04b700cbb5362f8"
+  },
+  "open_gates": [
+    "M00-M05 company/product/legal/design signoffs deferred by user",
+    "hosted CI and remote repository not verified",
+    "fresh advisory database could not be fetched; cached result is not a freshness claim",
+    "independent security and live provider certification not performed",
+    "customer IAM/onboarding is M07",
+    "real token registry and payment paths are later milestones"
+  ]
+}

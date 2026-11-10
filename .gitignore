@@ -1,0 +1,12 @@
+/target/
+/.local/
+/.cargo-local/
+/node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/evidence/m06/raw/

@@ -1,0 +1,71 @@
+name: azums-m06
+services:
+  postgres:
+    image: postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675
+    environment:
+      POSTGRES_USER: azums_local
+      POSTGRES_DB: azums_local
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_local:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azums_local -d azums_local"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  api:
+    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    command: ["azums-api"]
+    environment: &app_environment
+      AZUMS_ENV: local
+      AZUMS_API_BIND: 0.0.0.0:8080
+      AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
+      AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
+      AZUMS_FAULTS_ENABLED: "true"
+    secrets: &app_secrets
+      - database_url
+      - sandbox_token
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  worker:
+    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    command: ["azums-worker"]
+    environment: *app_environment
+    secrets: *app_secrets
+    restart: on-failure:5
+    depends_on:
+      postgres:
+        condition: service_healthy
+  simulator:
+    image: azums-local:${AZUMS_IMAGE_TAG:-m06}
+    command: ["azums-simulator"]
+    profiles: ["tools"]
+    environment:
+      AZUMS_API_URL: http://api:8080
+      AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
+      NO_PROXY: api,localhost,127.0.0.1
+      no_proxy: api,localhost,127.0.0.1
+    secrets:
+      - sandbox_token
+    depends_on:
+      - api
+      - worker
+secrets:
+  postgres_password:
+    file: .local/secrets/postgres_password
+  database_url:
+    file: .local/secrets/database_url
+  sandbox_token:
+    file: .local/secrets/sandbox_token
+volumes:
+  postgres_local:

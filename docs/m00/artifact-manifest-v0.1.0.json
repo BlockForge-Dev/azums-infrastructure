@@ -1,0 +1,148 @@
+{
+  "milestone": "M00",
+  "version": "0.1.0",
+  "prepared_date": "2026-11-10",
+  "generated_at_utc": "2026-11-10T12:44:27.530744+00:00",
+  "scope_decisions": {
+    "solana": [
+      "USDC",
+      "USDT"
+    ],
+    "base": [
+      "USDC"
+    ],
+    "cctp": "USDC_ONLY_CONDITIONAL"
+  },
+  "sources": [
+    {
+      "path": "docs/source/01_Founder_Charter.pdf",
+      "sha256": "1f65a1aa170765cba3346fc0892936bd6377bca9a1cd471c6b03989ff0991248",
+      "pages": 8,
+      "original_filename": "01_Founder_Charter.pdf"
+    },
+    {
+      "path": "docs/source/02_Business_Requirements_Document.pdf",
+      "sha256": "c16c36ef156049c2f1ebc64d6bc219e6153924abdce2cd796c3def32ec9869fe",
+      "pages": 10,
+      "original_filename": "02_Business_Requirements_Document.pdf"
+    },
+    {
+      "path": "docs/source/03_Technical_Architecture_and_Integration.pdf",
+      "sha256": "b0a6623f7cc848e2f4f0bdd3fb6588f0520843f78d2d66910278d895e5b23471",
+      "pages": 14,
+      "original_filename": "03_Technical_Architecture_and_Integration.pdf"
+    },
+    {
+      "path": "docs/source/04_Greenfield_Milestone_Roadmap.pdf",
+      "sha256": "45b65658411897d88faedd0ac333befcc20aff9fea3567b07ea536bf3b93dda4",
+      "pages": 12,
+      "original_filename": "04_Greenfield_Milestone_Roadmap.pdf"
+    },
+    {
+      "path": "docs/source/AZUMS_Greenfield_Complete_Company_Blueprint_May_2027.pdf",
+      "sha256": "3fddf4e4df8670764a12ee79e5c94c642d3abb15afebc08b81f775713ba7adf9",
+      "pages": 44,
+      "original_filename": "AZUMS_Greenfield_Complete_Company_Blueprint_May_2027.pdf"
+    }
+  ],
+  "verification": {
+    "local_artifact_checks": "PASS",
+    "pdf_pages": 14,
+    "source_snapshots_verified": 5,
+    "document_links": "PASS",
+    "workbook_structure_and_formulas": "PASS",
+    "workbook_formula_execution": "NOT_RUN; spreadsheet application recalculates on open",
+    "founder_approval": "PENDING",
+    "named_role_assignments": "PENDING",
+    "legal_entity_and_counsel": "UNVERIFIED",
+    "funded_budget": "PENDING",
+    "milestone_status": "IN_PROGRESS"
+  },
+  "artifacts": [
+    {
+      "path": "docs/m00/azums-m00-budget-v0.1.0.xlsx",
+      "sha256": "81c64b344cd6acf4a39e13f207fb620effca6ae5b917acf9558e4ea361abcff9",
+      "bytes": 10336
+    },
+    {
+      "path": "docs/m00/azums-m00-review-v0.1.0.pdf",
+      "sha256": "249ff106284532bb9e9dc47471a34103832c00dab9077bcbcbce5af97912da23",
+      "bytes": 35775
+    },
+    {
+      "path": "docs/m00/budget-and-spend-policy.md",
+      "sha256": "b20f250cf762ab901ad8682fcebeb1620a07634e74ae67565f087a1d9b85e0d9",
+      "bytes": 5048
+    },
+    {
+      "path": "docs/m00/charter.md",
+      "sha256": "f326b5cd8dca2dfe0de17811f4fcf9be3fd65a16f5676125cf960552749479fe",
+      "bytes": 6926
+    },
+    {
+      "path": "docs/m00/decisions.md",
+      "sha256": "6a54f8e855bfe3cc52b843f3aea0559dfd7d380ee815023c4ef444187ee45046",
+      "bytes": 3138
+    },
+    {
+      "path": "docs/m00/incorporation-and-ip.md",
+      "sha256": "bb9bd29dfa65f7f72c23ca2a5ba6b617a28b2d84617b6480051c3e175e19694f",
+      "bytes": 4182
+    },
+    {
+      "path": "docs/m00/ownership-and-authority.md",
+      "sha256": "45b7cc0cc070b71a7d22a44d3a9b9944b315156f434e8a2bde76bd7cf6642653",
+      "bytes": 4674
+    },
+    {
+      "path": "docs/m00/README.md",
+      "sha256": "471dbf1bd8118f7f9b6413f47dedf5b259ac4cd0d946e01479a69eddb89f8331",
+      "bytes": 4412
+    },
+    {
+      "path": "docs/m00/scope-change-usdt-solana.md",
+      "sha256": "b4c767e95d1ceb725ada74fc029be09bea044deb20e9614d5551a46f437710e0",
+      "bytes": 3455
+    },
+    {
+      "path": "docs/source/01_Founder_Charter.pdf",
+      "sha256": "1f65a1aa170765cba3346fc0892936bd6377bca9a1cd471c6b03989ff0991248",
+      "bytes": 196360
+    },
+    {
+      "path": "docs/source/02_Business_Requirements_Document.pdf",
+      "sha256": "c16c36ef156049c2f1ebc64d6bc219e6153924abdce2cd796c3def32ec9869fe",
+      "bytes": 279584
+    },
+    {
+      "path": "docs/source/03_Technical_Architecture_and_Integration.pdf",
+      "sha256": "b0a6623f7cc848e2f4f0bdd3fb6588f0520843f78d2d66910278d895e5b23471",
+      "bytes": 543314
+    },
+    {
+      "path": "docs/source/04_Greenfield_Milestone_Roadmap.pdf",
+      "sha256": "45b65658411897d88faedd0ac333befcc20aff9fea3567b07ea536bf3b93dda4",
+      "bytes": 264898
+    },
+    {
+      "path": "docs/source/AZUMS_Greenfield_Complete_Company_Blueprint_May_2027.pdf",
+      "sha256": "3fddf4e4df8670764a12ee79e5c94c642d3abb15afebc08b81f775713ba7adf9",
+      "bytes": 761108
+    },
+    {
+      "path": "docs/source/README.md",
+      "sha256": "dda018e39bc87346e133ce5d20b72c07d71e505594aeef7ff3f8f7201b602ada",
+      "bytes": 1566
+    },
+    {
+      "path": "README.md",
+      "sha256": "1ce94ba51dd53adf68b4d26af8378ed961c78d538f3db5f6e44438c08e6206df",
+      "bytes": 1371
+    },
+    {
+      "path": "tools/build_m00_packet.py",
+      "sha256": "1b06d77ceb114defeefd0f1b67babe3264c71898b486ea0b5738fde2dedec24d",
+      "bytes": 18413
+    }
+  ]
+}

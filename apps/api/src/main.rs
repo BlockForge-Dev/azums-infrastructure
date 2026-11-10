@@ -1,0 +1,343 @@
+use axum::{
+    Extension, Json, Router,
+    body::Body,
+    extract::{DefaultBodyLimit, Path, Request, State, rejection::JsonRejection},
+    http::{HeaderValue, StatusCode},
+    middleware::{self, Next},
+    response::{IntoResponse, Response},
+    routing::{get, post},
+};
+use azums_domain::DiagnosticRequest;
+use azums_platform::db as sqlx;
+use azums_platform::{Config, EnqueueError};
+use serde_json::{Value, json};
+use sqlx::PgPool;
+use std::{sync::Arc, time::Instant};
+use uuid::Uuid;
+
+#[derive(Clone)]
+struct AppState {
+    config: Arc<Config>,
+    pool: PgPool,
+}
+
+#[derive(Clone, Copy)]
+struct RequestId(Uuid);
+
+fn problem(status: StatusCode, code: &'static str, message: &'static str, id: Uuid) -> Response {
+    (
+        status,
+        Json(json!({"code":code,"message":message,"request_id":id})),
+    )
+        .into_response()
+}
+
+async fn observe(mut request: Request<Body>, next: Next) -> Response {
+    let id = Uuid::new_v4();
+    let started = Instant::now();
+    // Generate server-owned IDs; never log raw URI, headers, body or query strings.
+    let method = request.method().clone();
+    request.extensions_mut().insert(RequestId(id));
+    let response = next.run(request).await;
+    let status = response.status();
+    if status.is_server_error() {
+        tracing::error!(event="http_server_error", request_id=%id, %method, status=status.as_u16(), alert=true);
+    } else {
+        tracing::info!(event="http_request", request_id=%id, %method, status=status.as_u16(), elapsed_ms=started.elapsed().as_millis() as u64);
+    }
+    let mut response = response;
+    if let Ok(value) = HeaderValue::from_str(&id.to_string()) {
+        response.headers_mut().insert("x-request-id", value);
+    }
+    response
+        .headers_mut()
+        .insert("cache-control", HeaderValue::from_static("no-store"));
+    response
+}
+
+async fn authorize(State(state): State<AppState>, request: Request, next: Next) -> Response {
+    let id = request
+        .extensions()
+        .get::<RequestId>()
+        .map_or(Uuid::nil(), |id| id.0);
+    let token = request
+        .headers()
+        .get("authorization")
+        .and_then(|h| h.to_str().ok())
+        .and_then(|value| value.strip_prefix("Bearer "));
+    if !token.is_some_and(|value| state.config.authorized(value)) {
+        return problem(
+            StatusCode::UNAUTHORIZED,
+            "unauthorized",
+            "sandbox credential required",
+            id,
+        );
+    }
+    next.run(request).await
+}
+
+async fn live(Extension(id): Extension<RequestId>) -> Json<Value> {
+    Json(json!({"status":"alive","service":"azums-api","request_id":id.0}))
+}
+
+async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Response {
+    let database = sqlx::query_scalar::<_, i32>("SELECT 1")
+        .fetch_one(&state.pool)
+        .await;
+    if database.is_err() {
+        tracing::error!(event="database_unavailable", request_id=%id.0, alert=true);
+        return problem(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "database_unavailable",
+            "database unavailable",
+            id.0,
+        );
+    }
+    let healthy: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM worker_heartbeats WHERE environment=$1 AND last_seen > now() - interval '15 seconds')")
+        .bind(&state.config.environment).fetch_one(&state.pool).await.unwrap_or(false);
+    if !healthy {
+        return problem(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "worker_unavailable",
+            "worker heartbeat unavailable",
+            id.0,
+        );
+    }
+    (StatusCode::OK, Json(json!({"status":"ready","database":"ready","worker":"ready","environment":state.config.environment,"mainnet_enabled":false,"request_id":id.0}))).into_response()
+}
+
+async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
+    Json(
+        json!({"name":"Azums","milestone":"M06","version":env!("CARGO_PKG_VERSION"),
+        "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
+        "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
+        "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
+    )
+}
+
+async fn submit(
+    State(state): State<AppState>,
+    Extension(id): Extension<RequestId>,
+    headers: axum::http::HeaderMap,
+    body: Result<Json<DiagnosticRequest>, JsonRejection>,
+) -> Response {
+    let Ok(Json(request)) = body else {
+        return problem(
+            StatusCode::BAD_REQUEST,
+            "invalid_json",
+            "valid diagnostic JSON required; unknown fields are rejected",
+            id.0,
+        );
+    };
+    if let Err(message) = request.validate(state.config.faults_enabled) {
+        return problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "unsupported_diagnostic",
+            message,
+            id.0,
+        );
+    }
+    let key = headers.get("idempotency-key").and_then(|v| v.to_str().ok());
+    let Some(key) = key.filter(|v| {
+        !v.is_empty()
+            && v.len() <= 128
+            && v.bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+    }) else {
+        return problem(
+            StatusCode::BAD_REQUEST,
+            "invalid_idempotency_key",
+            "provide a 1-128 character alphanumeric idempotency key using dash, underscore or dot",
+            id.0,
+        );
+    };
+    match azums_platform::enqueue(&state.pool, &state.config.environment, key, id.0, &request).await
+    {
+        Ok(job) => (
+            StatusCode::ACCEPTED,
+            Json(json!({"job":job,"evidence_mode":"simulated","request_id":id.0})),
+        )
+            .into_response(),
+        Err(EnqueueError::Conflict) => problem(
+            StatusCode::CONFLICT,
+            "idempotency_conflict",
+            "key already identifies different diagnostic input",
+            id.0,
+        ),
+        Err(EnqueueError::Database) => {
+            tracing::error!(event="database_unavailable", request_id=%id.0, alert=true);
+            problem(
+                StatusCode::SERVICE_UNAVAILABLE,
+                "database_unavailable",
+                "diagnostic persistence unavailable; retry with the same key",
+                id.0,
+            )
+        }
+    }
+}
+
+async fn job(
+    State(state): State<AppState>,
+    Extension(id): Extension<RequestId>,
+    Path(raw): Path<String>,
+) -> Response {
+    let Ok(job_id) = Uuid::parse_str(&raw) else {
+        return problem(
+            StatusCode::BAD_REQUEST,
+            "invalid_job_id",
+            "valid job ID required",
+            id.0,
+        );
+    };
+    match azums_platform::find_job(&state.pool, &state.config.environment, job_id).await {
+        Ok(Some(job)) => {
+            Json(json!({"job":job,"evidence_mode":"simulated","request_id":id.0})).into_response()
+        }
+        Ok(None) => problem(
+            StatusCode::NOT_FOUND,
+            "not_found",
+            "diagnostic job not found",
+            id.0,
+        ),
+        Err(_) => problem(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "database_unavailable",
+            "database unavailable",
+            id.0,
+        ),
+    }
+}
+
+async fn fault(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Response {
+    if !state.config.faults_enabled {
+        return problem(
+            StatusCode::NOT_FOUND,
+            "not_found",
+            "route unavailable",
+            id.0,
+        );
+    }
+    problem(
+        StatusCode::INTERNAL_SERVER_ERROR,
+        "simulated_error",
+        "intentional sandbox diagnostic error",
+        id.0,
+    )
+}
+
+async fn missing(Extension(id): Extension<RequestId>) -> Response {
+    problem(
+        StatusCode::NOT_FOUND,
+        "not_found",
+        "route unavailable",
+        id.0,
+    )
+}
+
+fn router(state: AppState) -> Router {
+    let diagnostics = Router::new()
+        .route("/jobs", post(submit))
+        .route("/jobs/{id}", get(job))
+        .route("/diagnostics/error", post(fault))
+        .route_layer(middleware::from_fn_with_state(state.clone(), authorize));
+    Router::new()
+        .route("/health/live", get(live))
+        .route("/health/ready", get(ready))
+        .route("/v1/system", get(system))
+        .nest("/v1/sandbox", diagnostics)
+        .fallback(missing)
+        .layer(DefaultBodyLimit::max(4096))
+        .layer(middleware::from_fn(observe))
+        .with_state(state)
+}
+
+#[tokio::main]
+async fn main() -> Result<(), &'static str> {
+    azums_platform::telemetry("azums_api");
+    let config = Config::load()
+        .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
+    let pool = azums_platform::connect(&config)
+        .await
+        .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    let listener = tokio::net::TcpListener::bind(config.api_bind)
+        .await
+        .map_err(|_| "API bind failed")?;
+    tracing::info!(event="api_started",environment=%config.environment,mainnet_enabled=false);
+    axum::serve(
+        listener,
+        router(AppState {
+            config: Arc::new(config),
+            pool,
+        }),
+    )
+    .with_graceful_shutdown(azums_platform::shutdown())
+    .await
+    .map_err(|_| "API server failed")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tower::ServiceExt;
+
+    fn app() -> Router {
+        let config = Config {
+            environment: "local".into(),
+            database_url: "postgres://unused".into(),
+            sandbox_token: "x".repeat(64),
+            api_bind: ([127, 0, 0, 1], 8080).into(),
+            faults_enabled: false,
+        };
+        let pool = sqlx::postgres::PgPoolOptions::new().connect_lazy("postgres://unused/azums");
+        let pool = match pool {
+            Ok(p) => p,
+            Err(_) => panic!("test connection syntax invalid"),
+        };
+        router(AppState {
+            config: Arc::new(config),
+            pool,
+        })
+    }
+
+    #[tokio::test]
+    async fn protected_routes_reject_missing_credentials_before_db_access() {
+        let request = Request::builder()
+            .method("POST")
+            .uri("/v1/sandbox/jobs")
+            .body(Body::empty());
+        let response = match request {
+            Ok(request) => app().oneshot(request).await,
+            Err(_) => panic!("invalid fixture"),
+        };
+        let response = match response {
+            Ok(r) => r,
+            Err(_) => panic!("router failed"),
+        };
+        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+        assert!(response.headers().contains_key("x-request-id"));
+    }
+
+    #[tokio::test]
+    async fn request_ids_are_server_generated_not_client_supplied() {
+        let request = Request::builder()
+            .uri("/health/live")
+            .header("x-request-id", "sensitive-client-input")
+            .body(Body::empty());
+        let response = match request {
+            Ok(request) => app().oneshot(request).await,
+            Err(_) => panic!("invalid fixture"),
+        };
+        let response = match response {
+            Ok(r) => r,
+            Err(_) => panic!("router failed"),
+        };
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_ne!(
+            response
+                .headers()
+                .get("x-request-id")
+                .and_then(|v| v.to_str().ok()),
+            Some("sensitive-client-input")
+        );
+    }
+}

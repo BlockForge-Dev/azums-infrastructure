@@ -1,0 +1,30 @@
+name: engineering
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup show
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: python3 tools/secret_scan.py
+      - name: Dependency vulnerabilities
+        run: |
+          cargo install cargo-audit --version 0.22.2 --locked
+          cargo audit
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/bootstrap_local.py
+      - run: docker compose up --build -d
+      - run: python3 tools/check_m06.py
+      - if: always()
+        run: docker compose down

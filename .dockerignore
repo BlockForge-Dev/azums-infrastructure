@@ -1,0 +1,12 @@
+.git
+target
+.local
+.cargo-local
+node_modules
+docs/source
+docs/m00
+evidence
+__pycache__
+.env*
+*.pem
+*.key
