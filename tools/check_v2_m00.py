@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -37,14 +38,46 @@ def digest(path: Path, mode: str = "exact") -> str:
 
 def verify() -> dict:
     manifest = json.loads((PACKET / "artifact-manifest.json").read_text(encoding="utf-8"))
-    if manifest["packet_version"] != "2.0.0" or manifest["founder_signed"]:
-        raise ValueError("prepared unsigned packet state changed; explicit versioned review required")
+    if manifest["packet_version"] != "2.0.1" or manifest["founder_signed"]:
+        raise ValueError("expected approval-recorded packet 2.0.1 with formal signature still pending")
     artifacts = manifest["artifacts"]
     if not artifacts:
         raise ValueError("empty artifact manifest")
     for name, record in artifacts.items():
         if digest(within_root(name), record["hash_mode"]) != record["sha256"]:
             raise ValueError(f"artifact digest mismatch: {name}")
+
+    approval = json.loads((PACKET / "approvals/2.0.0-planning.json").read_text(encoding="utf-8"))
+    if (
+        approval["founder_name"] != "Obinna Victor"
+        or approval["reviewed_packet_version"] != "2.0.0"
+        or approval["approval_answer"] != "Approve the planning packet"
+        or approval["formal_signature_provided"]
+    ):
+        raise ValueError("approval record differs from the explicit user reply")
+    commit = approval["reviewed_source_commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("invalid reviewed source commit")
+
+    def reviewed_blob(name: str) -> bytes:
+        within_root(name)
+        return subprocess.run(
+            ["git", "show", f"{commit}:{name}"], cwd=ROOT, capture_output=True, check=True
+        ).stdout
+
+    reviewed_manifest = reviewed_blob("docs/v2/m00/artifact-manifest.json")
+    if hashlib.sha256(reviewed_manifest.replace(b"\r\n", b"\n")).hexdigest() != approval["reviewed_manifest_sha256"]:
+        raise ValueError("approved packet digest does not match the reviewed Git snapshot")
+    original = json.loads(reviewed_manifest)
+    if original["packet_version"] != "2.0.0" or original["founder_signed"]:
+        raise ValueError("reviewed snapshot has an unexpected approval state")
+    for name in approval["approved_artifacts"]:
+        record = original["artifacts"][name]
+        blob = reviewed_blob(name)
+        if record["hash_mode"] == "crlf_to_lf":
+            blob = blob.replace(b"\r\n", b"\n")
+        if hashlib.sha256(blob).hexdigest() != record["sha256"]:
+            raise ValueError("reviewed artifact does not match the approved manifest")
 
     source = json.loads((ROOT / "docs/source/v2/source-manifest.json").read_text(encoding="utf-8"))
     records = source["source_files"]
@@ -91,7 +124,7 @@ def verify() -> dict:
 
     return {
         "milestone": "V2 M00",
-        "packet_version": "2.0.0",
+        "packet_version": manifest["packet_version"],
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "local document and source integrity; not external acceptance",
         "integrity_status": "PASS",
@@ -102,10 +135,14 @@ def verify() -> dict:
         "roadmap_milestones": len(milestones),
         "packet_manifest_sha256": digest(PACKET / "artifact-manifest.json", "crlf_to_lf"),
         "founder_signed": False,
+        "founder_name": approval["founder_name"],
+        "planning_approval_recorded": True,
+        "reviewed_packet_version": approval["reviewed_packet_version"],
+        "reviewed_source_commit": commit,
+        "reviewed_packet_digest_verified_against_git": True,
         "m00_acceptance": "OPEN",
         "open_items": [
-            "Founder named identity and version-bound signed charter",
-            "Explicit founder approval of scope, change control and authority/budget boundaries",
+            "Formal version-bound founder signature artifact; planning approval is recorded separately",
         ],
         "limitations": [
             "No signature, identity, incorporation, equity, budget or legal fact independently verified",
@@ -126,7 +163,7 @@ def main() -> None:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("PASS V2 M00 packet integrity: six PDFs, matching combined sections, 17 product lines and 36 milestones.")
-    print("M00 acceptance OPEN: founder identity, scope/protocol approval and signed charter pending.")
+    print("Planning approval recorded for Obinna Victor; M00 acceptance OPEN only for the formal signed-charter artifact.")
 
 
 if __name__ == "__main__":

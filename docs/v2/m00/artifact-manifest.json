@@ -1,13 +1,14 @@
 {
-  "packet_version": "2.0.0",
+  "packet_version": "2.0.1",
   "prepared_date": "2026-11-11",
   "source_version": "2.0",
-  "status": "PREPARED_FOR_FOUNDER_REVIEW_NOT_COMPLETE",
+  "status": "PLANNING_APPROVED_FORMAL_SIGNATURE_PENDING",
   "founder_signed": false,
   "notes": [
     "Source PDFs hashed as exact bytes; text normalized only from CRLF to LF for portable Git verification.",
     "Manifest integrity is not a signature, legal approval or engineering certification.",
-    "Original V1 source/code/evidence preserved; original milestone certification does not transfer to V2."
+    "Original V1 source/code/evidence preserved; original milestone certification does not transfer to V2.",
+    "Planning approval binds the reviewed 2.0.0 source commit and digest; 2.0.1 records administrative founder/approval metadata without changing product scope."
   ],
   "artifacts": {
     "docs/source/v2/01_Founder_Charter_and_Strategy.pdf": {
@@ -42,21 +43,25 @@
       "hash_mode": "crlf_to_lf",
       "sha256": "d7f18a4da94432d7c20e193173106111bf7b3180ff0ad34ff0a45705794c6e35"
     },
+    "docs/v2/m00/approvals/2.0.0-planning.json": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "91c23bfce4063587959b7025a54bb68965b73e02db45c1900cb0ee8c0ee4a4f2"
+    },
     "docs/v2/m00/change-control.md": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "abc4bd65514a18aa7fa2c2758e182869e902d9cccb25efe40f95619c87b931fd"
+      "sha256": "ea20bb832f6408b643e249fff889e6cc6ca60f3b2022701395854b8bc471d5ae"
     },
     "docs/v2/m00/charter.md": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "71773317c32177e4400460c5cb9c13674ec37a822463d28b2db84be65473051e"
+      "sha256": "e2fdbf933f95f9b42a6560e7663180f7e0eb6811c7ccc9f3603a30f376fba0cf"
     },
     "docs/v2/m00/decisions.md": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "89499bcea082a7a8f8336cd372660c49ef75139a81401b80d369910cac7ac561"
+      "sha256": "526d68897abbf6bac2785ef3f891dac5de731c4fb146df0fcd790ea03a968614"
     },
     "docs/v2/m00/ownership-and-authority.md": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "b573d228b1a9437bfb5ff63f5c7658eed77e12eab32bd40e0a0a0079d1090142"
+      "sha256": "23bed0ab249913b2393f0605e71ee986b33cad6039b8d2d3ef92bc80ea3b3805"
     },
     "docs/v2/m00/product-lines.csv": {
       "hash_mode": "crlf_to_lf",
@@ -64,11 +69,14 @@
     },
     "docs/v2/m00/README.md": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "d1eac857bd7e15afad35181a41341fe56c62ebb3672025236f4c65b68f3fd1b4"
+      "sha256": "68e95086dffcf3de6e924a45f083d4fe7d137b9990350b736f057dae667427af"
     },
     "tools/check_v2_m00.py": {
       "hash_mode": "crlf_to_lf",
-      "sha256": "009bb7eecd29b39713facec6a0d9b67114aa38f6d19bbcbd96b49648e6031543"
+      "sha256": "3a505a8f0113f1daba0cc9d261cf1c85e2190935d0318bbbd13b6ddaa9373b08"
     }
-  }
+  },
+  "updated_date": "2026-11-11",
+  "founder_name": "Obinna Victor",
+  "planning_approval_record": "docs/v2/m00/approvals/2.0.0-planning.json"
 }

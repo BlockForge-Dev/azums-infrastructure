@@ -1,0 +1,30 @@
+{
+  "record_type": "explicit_user_planning_approval",
+  "recorded_date": "2026-11-11",
+  "founder_name": "Obinna Victor",
+  "identity_basis": "Name supplied directly by the user; not independently verified",
+  "reviewed_packet_version": "2.0.0",
+  "reviewed_source_commit": "a68823f41e9af849482a152a508227d12664dd16",
+  "reviewed_manifest_sha256": "9a91473683e257995fa25267f2b6562a76fcac96c6cd7e29355511a99b12e8c3",
+  "name_answer": "Obinna Victor",
+  "approval_question": "After reviewing the V2 M00 packet at docs/v2/m00/README.md, do you approve charter 2.0.0, its product scope, the change-control protocol and the proposed solo-founder authority boundaries? The V2 roadmap requires founder approval; this records a planning decision, while the signed-charter requirement remains separate.",
+  "approval_answer": "Approve the planning packet",
+  "approved_artifacts": [
+    "docs/v2/m00/charter.md",
+    "docs/v2/m00/product-lines.csv",
+    "docs/v2/m00/change-control.md",
+    "docs/v2/m00/ownership-and-authority.md"
+  ],
+  "approval_scope": [
+    "Charter 2.0.0 and its product scope",
+    "Change-control protocol",
+    "Solo-founder roles and proposed authority/budget boundaries"
+  ],
+  "formal_signature_provided": false,
+  "remaining_m00_item": "Formal version-bound signed charter artifact",
+  "exclusions": [
+    "No independent identity verification",
+    "No share issuance, incorporation, provider commitment, monetary budget or live-release approval"
+  ],
+  "administrative_revision": "Packet 2.0.1 records the name and approval without changing product scope or the reviewed 2.0.0 snapshot"
+}

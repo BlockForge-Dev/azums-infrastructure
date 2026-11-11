@@ -1,6 +1,6 @@
 # Azums V2 founder charter
 
-Version: 2.0.0 | Prepared: 11 November 2026 | Status: DRAFT — SIGNATURE AND FORMAL ADOPTION PENDING
+Version: 2.0.1 | Updated: 11 November 2026 | Status: PLANNING APPROVED — FORMAL SIGNATURE PENDING
 
 Source: supplied V2 Founder Charter pp. 1–5; BRD pp. 1–3; PRD pp. 1, 5–6; Roadmap p. 2. The source PDFs define the target; this working charter records decisions without certifying delivery.
 
@@ -63,16 +63,16 @@ May 2027 is a conditional private-beta target. Complete P0 infrastructure claims
 
 ## Founder and approval record
 
-The user has confirmed solo-founder status and leadership from the ground up through launch. [Ownership and authority](ownership-and-authority.md) records responsibilities and unresolved identity/IP/equity matters. [Change control](change-control.md) governs revisions once approved.
+Obinna Victor is the user-named solo founder and leads the build through launch. On 11 November 2026, the founder approved charter/product scope 2.0.0, change control and the solo-founder authority boundaries. This 2.0.1 revision records those administrative facts; product scope is unchanged. The [approval record](approvals/2.0.0-planning.json) binds the exact reviewed 2.0.0 commit and manifest digest. [Ownership and authority](ownership-and-authority.md) records responsibilities, user-supplied identity and unresolved IP/equity matters. [Change control](change-control.md) is approved for planning revisions.
 
 | Approval field | Recorded value |
 | --- | --- |
-| Founder legal/name for signature | PENDING USER INPUT |
+| Founder name | Obinna Victor — user supplied; identity not independently verified |
 | Founder model | SOLO FOUNDER — USER CONFIRMED |
-| Charter / packet version | 2.0.0 — PREPARED, NOT SIGNED |
-| Scope adoption | V2 source direction confirmed; formal charter approval pending |
-| Change-control approval | PENDING |
-| Version-bound approval date / reference | PENDING |
+| Charter / packet version | 2.0.1 administrative record; reviewed scope 2.0.0 approved; not formally signed |
+| Scope adoption | PLANNING APPROVED — explicit user reply, 11 November 2026 |
+| Change-control approval | PLANNING APPROVED — same reply |
+| Version-bound approval date / reference | 11 November 2026; [reviewed 2.0.0 approval record](approvals/2.0.0-planning.json) |
 | Signature artifact | NOT PROVIDED |
 | Legal entity / shares / IP assignments | PENDING; M02 |
 

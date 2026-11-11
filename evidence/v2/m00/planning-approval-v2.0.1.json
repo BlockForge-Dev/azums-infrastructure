@@ -1,0 +1,27 @@
+{
+  "milestone": "V2 M00",
+  "packet_version": "2.0.1",
+  "checked_at_utc": "2026-11-11T16:50:03.518732+00:00",
+  "scope": "local document and source integrity; not external acceptance",
+  "integrity_status": "PASS",
+  "source_pdfs": 6,
+  "combined_blueprint_matches_individual_sections": true,
+  "artifacts_checked": 16,
+  "product_lines": 17,
+  "roadmap_milestones": 36,
+  "packet_manifest_sha256": "c82875850652a528fdc447c51e236f7a2ded550e1012378babc4dd1686cc9f1d",
+  "founder_signed": false,
+  "founder_name": "Obinna Victor",
+  "planning_approval_recorded": true,
+  "reviewed_packet_version": "2.0.0",
+  "reviewed_source_commit": "a68823f41e9af849482a152a508227d12664dd16",
+  "reviewed_packet_digest_verified_against_git": true,
+  "m00_acceptance": "OPEN",
+  "open_items": [
+    "Formal version-bound founder signature artifact; planning approval is recorded separately"
+  ],
+  "limitations": [
+    "No signature, identity, incorporation, equity, budget or legal fact independently verified",
+    "No V2 engineering, customer, provider or live-release certification"
+  ]
+}
