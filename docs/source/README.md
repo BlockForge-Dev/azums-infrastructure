@@ -1,3 +1,5 @@
+> SUPERSEDED FOR FUTURE WORK: this is the V1 source index. The user selected the [V2 source set](v2/README.md) on 11 November 2026. Original PDFs below remain unchanged as historical provenance.
+
 # Supplied source documents
 
 Snapshot date: 2026-11-10. Original PDFs are preserved unchanged.

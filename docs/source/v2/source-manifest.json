@@ -1,0 +1,43 @@
+{
+  "source_version": "2.0",
+  "snapshot_date": "2026-11-11",
+  "basis": "User explicitly replaced previous documents with these six PDFs",
+  "source_files": [
+    {
+      "original_filename": "01_Founder_Charter_and_Strategy.pdf",
+      "path": "docs/source/v2/01_Founder_Charter_and_Strategy.pdf",
+      "pages": 6,
+      "sha256": "9a06ec0c178ba19e5ee5ae1dec8504128f9ccd71403e4b78072c60af9972c94a"
+    },
+    {
+      "original_filename": "02_BRD_Complete_Stablecoin_Infrastructure.pdf",
+      "path": "docs/source/v2/02_BRD_Complete_Stablecoin_Infrastructure.pdf",
+      "pages": 9,
+      "sha256": "7c375df808eaff48b8df76f91a1cdd8e7aa7726570e710462be04607e981a06d"
+    },
+    {
+      "original_filename": "03_Product_Requirements_and_Developer_Experience.pdf",
+      "path": "docs/source/v2/03_Product_Requirements_and_Developer_Experience.pdf",
+      "pages": 6,
+      "sha256": "9618cd598ca75b5adb1d8a307cf4d5efb30ed2f663d50fccee82ccd71de7c521"
+    },
+    {
+      "original_filename": "04_Technical_Architecture_and_Integration (1).pdf",
+      "path": "docs/source/v2/04_Technical_Architecture_and_Integration.pdf",
+      "pages": 10,
+      "sha256": "13baf08489130cec6ac5ff5d58c5de022227c9408aa668118cb6213bd1adf04c"
+    },
+    {
+      "original_filename": "05_Milestone_Roadmap_and_Definitions_of_Done (1).pdf",
+      "path": "docs/source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf",
+      "pages": 13,
+      "sha256": "1d1e454f51f54c47abe09ef12a972ba811a3c28b02cff9ede72859700140edf0"
+    },
+    {
+      "original_filename": "AZUMS_V2_Complete_Founding_Engineering_Blueprint (1).pdf",
+      "path": "docs/source/v2/AZUMS_V2_Complete_Founding_Engineering_Blueprint.pdf",
+      "pages": 45,
+      "sha256": "65b5c27ff1f830ec919411214bb03e4e6e8d84e2dae3f3ade5a77ffd7d913d0d"
+    }
+  ]
+}

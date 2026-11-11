@@ -1,15 +1,54 @@
-# Roadmap status
+# Current roadmap — V2 M00–M35
 
-Updated: 10 November 2026.
+Updated: 11 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-| Milestones | State | Meaning |
+Active: [V2 M00 review packet](../v2/m00/README.md). The user replaced the previous source documents and requested starting from the beginning. The previous skip-ahead sequencing no longer defines the active roadmap. M00 is prepared for review, not signed or complete. The [V1 roadmap snapshot](roadmap-status-v1.md) is historical and superseded.
+
+| V2 milestone | Required result | Current state |
 | --- | --- | --- |
-| M00 | DEFERRED / PARTIAL | Founder packet prepared; solo founder confirmed. Incorporation, legal identity, budget, assignments and approval remain open. |
-| M01-M04 | DEFERRED / NOT COMPLETE | User requested moving directly to actual engineering. Discovery, requirements approvals, legal/compliance and commercial policy remain external/product work. |
-| M05 | REVIEW DEFERRED | Source architecture guides local implementation; formal threat-model/API freeze and reviewer approval are not claimed. M06 implementation decisions are recorded explicitly. |
-| M06 | LOCAL ENGINEERING VERIFIED; HOSTED ACCEPTANCE OPEN | Rust/PostgreSQL API, worker and simulator running; 5 Rust tests and 12 runtime check groups pass. Hosted CI, fresh advisory refresh and formal release acceptance remain open. |
-| M07 | LOCAL ENGINEERING VERIFIED; HOSTED ACCEPTANCE OPEN | Organization tenancy, seven roles, scoped keys, MFA and desktop/mobile sandbox onboarding; 10 Rust tests, 12 API groups, 6 browser groups and 12 M06 regression groups pass. Current dependency audit refreshed with zero findings. |
-| M08 | NEXT | Network/asset registry and provider adapters, including Solana USDT. |
-| M09-M24 | NOT STARTED | Follow the supplied roadmap, amended for Solana USDT. |
+| M00 | Founder charter, company category and ownership | PREPARED FOR FOUNDER REVIEW — NOT COMPLETE |
+| M01 | Buyer discovery and paid-pilot design | NOT STARTED UNDER V2 |
+| M02 | Incorporation, finance and legal entity formation | NOT STARTED UNDER V2 |
+| M03 | Jurisdiction, product compliance and non-custodial legal opinion | NOT STARTED UNDER V2 |
+| M04 | Competitive product scope and parity matrix | NOT STARTED UNDER V2 |
+| M05 | BRD, PRD, API contracts and financial threat model | NOT STARTED UNDER V2 |
+| M06 | Signing, RPC, gas, KYT and PSP provider selection | NOT STARTED UNDER V2 |
+| M07 | Revenue model, tariffs, subscription and unit economics | NOT STARTED UNDER V2 |
+| M08 | Greenfield repository, CI/CD and secure environments | NOT CERTIFIED UNDER V2 — historical local implementation overlaps; gap review required |
+| M09 | Multitenancy, team access, KYB and onboarding | NOT CERTIFIED UNDER V2 — historical local implementation overlaps; gap review required |
+| M10 | Asset and network registry + source connection | NOT STARTED UNDER V2 |
+| M11 | External non-custodial signer adapter and key-boundary proof | NOT STARTED UNDER V2 |
+| M12 | Programmable customer wallet provisioning (Solana + Base) | NOT STARTED UNDER V2 |
+| M13 | Dedicated deposit destinations and user attribution | NOT STARTED UNDER V2 |
+| M14 | Solana USDC and USDT indexer and finality | NOT STARTED UNDER V2 |
+| M15 | Base USDC indexer and finality | NOT STARTED UNDER V2 |
+| M16 | Collection API, deposit detection, webhooks and unmatched queue | NOT STARTED UNDER V2 |
+| M17 | Payment order and hosted stablecoin checkout | NOT STARTED UNDER V2 |
+| M18 | Payout transaction engine for Solana and Base | NOT STARTED UNDER V2 |
+| M19 | Batch payout orchestration and partial success | NOT STARTED UNDER V2 |
+| M20 | Financial authorization, policies and budgets | NOT STARTED UNDER V2 |
+| M21 | Solana gas fee payer sponsorship | NOT STARTED UNDER V2 |
+| M22 | Base sponsored gas on certified smart-account path | NOT STARTED UNDER V2 |
+| M23 | Customer treasury registration and auto-sweeping | NOT STARTED UNDER V2 |
+| M24 | KYT, sanctions, KYB and risk control integration | NOT STARTED UNDER V2 |
+| M25 | USDC CCTP transfer orchestration on Solana and Base | NOT STARTED UNDER V2 |
+| M26 | Verified Outcomes: orders, invoices, payout obligations | NOT STARTED UNDER V2 |
+| M27 | Proof receipts, reconciliation exports and evidence verifier | NOT STARTED UNDER V2 |
+| M28 | Recovery engine and Financial Failure Lab | NOT STARTED UNDER V2 |
+| M29 | Subscriptions, metering and full billing ledger | NOT STARTED UNDER V2 |
+| M30 | Dashboard, API docs, SDK, website and customer support | NOT STARTED UNDER V2 |
+| M31 | Independent signing, treasury, product and billing security assessment | NOT STARTED UNDER V2 |
+| M32 | Production SRE, provider redundancy, backup/restore and customer support | NOT STARTED UNDER V2 |
+| M33 | Pilot customers, comparator benchmark and pricing feedback | NOT STARTED UNDER V2 |
+| M34 | Full finance, legal and go-to-market launch readiness | NOT STARTED UNDER V2 |
+| M35 | Founder launch certificate and gated private beta | NOT STARTED UNDER V2 |
 
-User steering: "lets live this part and jumpo to actuall building milestpones". This authorizes local engineering progress without reopening deferred company questions. It does not mark prior milestones complete or authorize live payments. Formal M05 dependency acceptance remains deferred; this is an explicit local-only sequencing exception, not hidden satisfaction of the original gate.
+## Historical implementation mapping
+
+| Historical label | Overlapping V2 work | Boundary |
+| --- | --- | --- |
+| V1 M06 engineering foundation | V2 M08 | Existing Rust/API/worker/PostgreSQL/Compose and local tests; V2 fake signer/indexer, delivery/environment/hosted gates still need review. |
+| V1 M07 identity sandbox | V2 M09 | Existing organizations, roles, MFA, keys and UI; KYB, pricing-plan/legal eligibility and isolation of future financial objects remain open. |
+| V1 next M08 asset registry | V2 M10 | Not implemented; V2 M06 provider dependencies must be tracked. |
+
+The existing code, database, SQL migration bytes, tags and evidence are preserved. Old test counts certify only their recorded local scope. No V2 milestone becomes complete through renumbering. No deployment, provider contract, customer interview, legal approval or live payment is implied by this planning reset.

@@ -1,0 +1,18 @@
+id,product,launch_class,scope,delivery_milestones,acceptance_boundary
+P01,Wallets,P0,External non-custodial provisioning and connect-existing; ownership and capability disclosures,M11;M12,Provider key-boundary proof; no Azums unilateral asset control
+P02,Deposit destinations,P0,Customer destination mapping and attribution strategy,M13,Correct tenant/end-user/chain/asset mapping; no invented new-key claim
+P03,Collections,P0,"Solana USDC/USDT and Base USDC observation, finality, attribution, backfill and signed events",M14;M15;M16,"Lookalike tokens, duplicate events, reorgs and unmatched deposits tested"
+P04,Checkout,P0,"Orders, hosted checkout, links, expiry and partial/late/overpayment handling",M17,Exact asset/network/amount matching; receipt does not invent customer ledger credit
+P05,Payouts and batches,P0,Authorized same-chain transfers with independently tracked batch children,M18;M19,Immutable intent; no unauthorized duplicate economic transfer; partial failure visible
+P06,Financial policies,P0,"Role separation, approvals, budgets and beneficiary restrictions",M20,Certified signer enforces exact authorization; concurrency cannot bypass budget
+P07,Gas sponsorship,P0,Solana fee-payer and certified Base smart-account/paymaster paths,M21;M22,Budget and abuse limits; company fee funds segregated; sponsorship cannot authorize asset spend
+P08,Treasury,P0,Customer treasury registration and restricted authorized automatic sweep,M23,Destination/amount/expiry/revocation enforced; unsupported signer is manual-only and narrows release scope
+P09,Risk,P0,"KYB eligibility, sanctions/KYT integration and manual review",M03;M09;M24,No legal/risk clearance inferred from mocks or local verification
+P10,CCTP sandbox,P0,Native-USDC Solana/Base route and source/destination tracking,M25,Distinct burn/attestation/mint facts; unknown never triggers a duplicate burn
+P11,CCTP live,P1,Native-USDC Solana/Base live route only after separate certification,M25;M31;M35,Independent live enablement; no USDT route
+P12,Outcomes and recovery,P0,"Obligations, provenance, signed receipts, reconciliation, cases and failure lab",M26;M27;M28,Outcome requires declared evidence; missing evidence and customer assertions labeled
+P13,Developer platform,P0,"Identity, MFA, scoped keys, environments, sandbox, SDK, docs, signed webhooks, dashboard and support",M08;M09;M16;M30;M32,Full wallet-to-outcome developer journey; local fixtures are not hosted acceptance
+P14,Commercial billing,P0,"Plans, subscriptions, usage ledger, invoices, collection, credits and export",M07;M29,Unique authoritative events; replay-safe exact invoices; customer principal separate
+P15,Second signer and embedded widget,P1,Additional vetted signer and advanced checkout widget,M06;M11;M12;M17;M30,"Only if supported, enabled and independently tested"
+P16,Long-term expansion,P2,"Additional networks, approved fiat/conversion or cards via partners, broader routing and agent-money candidates",POST_MAY,Separate product/legal/provider decisions; no initial availability promise
+P17,Initial exclusions,EXCLUDED_INITIAL,"Azums customer-key custody, pooled customer principal, own stablecoin/chain, proprietary bridge, exchange, lending/yield and broad swaps",NONE,No implementation or marketing commitment for the initial release

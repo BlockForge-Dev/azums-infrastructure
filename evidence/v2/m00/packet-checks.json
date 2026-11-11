@@ -1,0 +1,23 @@
+{
+  "milestone": "V2 M00",
+  "packet_version": "2.0.0",
+  "checked_at_utc": "2026-11-11T11:26:49.307303+00:00",
+  "scope": "local document and source integrity; not external acceptance",
+  "integrity_status": "PASS",
+  "source_pdfs": 6,
+  "combined_blueprint_matches_individual_sections": true,
+  "artifacts_checked": 15,
+  "product_lines": 17,
+  "roadmap_milestones": 36,
+  "packet_manifest_sha256": "9a91473683e257995fa25267f2b6562a76fcac96c6cd7e29355511a99b12e8c3",
+  "founder_signed": false,
+  "m00_acceptance": "OPEN",
+  "open_items": [
+    "Founder named identity and version-bound signed charter",
+    "Explicit founder approval of scope, change control and authority/budget boundaries"
+  ],
+  "limitations": [
+    "No signature, identity, incorporation, equity, budget or legal fact independently verified",
+    "No V2 engineering, customer, provider or live-release certification"
+  ]
+}

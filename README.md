@@ -1,37 +1,31 @@
 # Azums
 
-Azums is a greenfield B2B stablecoin infrastructure product for controlled payments and verifiable business outcomes.
+Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
-| Network | MVP assets |
+**Active milestone: V2 M00 — founder charter, company category and ownership. Packet prepared for review; approval/signature pending.**
+
+The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
+
+| Network / route | Planned assets |
 | --- | --- |
-| Solana | Native USDC and issuer-issued USDT |
+| Solana | Native USDC and official Tether-issued USDT |
 | Base | Native USDC |
+| Solana ↔ Base | Native USDC via CCTP; sandbox baseline and separately gated live route |
 
-Customers retain wallet keys and signing authority. Azums coordinates authorization, payment tracking, reconciliation, evidence, exceptions, and separate subscription/usage billing. CCTP is conditional and USDC-only in this plan.
+Customer asset signing remains with the fintech, end user or verified external non-custodial signer. Azums does not hold customer keys or pooled payment principal. Initial target: a conditional May 2027 private beta; product descriptions are plans, not current live availability.
 
-Target: conditional private beta in May 2027. This is a target, not a release commitment or evidence of readiness.
+## Existing local work
 
-## Current milestone
+The repository already contains a Rust API/worker, PostgreSQL migrations, simulator and an organization/MFA/key-management dashboard from the superseded V1 plan. These remain locally verified historical work and candidates for V2 requirement review. V1 M06 overlaps V2 M08; V1 M07 overlaps V2 M09. Neither is automatically certified under the new definitions of done.
 
-**M07 - Organizations, access control and sandbox onboarding. Local engineering verified; hosted acceptance open.**
+Historical evidence: [V1 M06](docs/engineering/m06.md), [V1 M07](docs/engineering/m07.md) and [V1 roadmap snapshot](docs/engineering/roadmap-status-v1.md). Historical founding artifacts remain in [docs/m00](docs/m00/README.md) and are superseded by [docs/v2/m00](docs/v2/m00/README.md). Original source PDFs remain unchanged.
 
-At the user's request, company setup is deferred and work has moved to the first engineering milestone, M06. [Roadmap status](docs/engineering/roadmap-status.md) keeps the deferred M00-M05 acceptance visible. No earlier Azums implementation, test result, certification, or milestone status carries into this project.
+The existing [local runbook](docs/engineering/runbook.md) and [identity-sandbox quickstart](docs/engineering/m07-quickstart.md) describe the preserved V1 simulated application, not a V2 completion certificate. There are no live chain transfers or production activation.
 
-Start with the [M07 engineering scope](docs/engineering/m07.md), [sandbox quickstart](docs/engineering/m07-quickstart.md) and [local runbook](docs/engineering/runbook.md). The source PDFs are preserved under [docs/source](docs/source/README.md). The [Solana USDT scope change](docs/m00/scope-change-usdt-solana.md) records the user's amendment to those PDFs. The [M00 packet](docs/m00/README.md) remains available without blocking local simulated building.
-
-The workspace contains a Rust API, PostgreSQL-backed diagnostic worker, simulator, organization identity/access controls, a local dashboard, migrations, Compose setup and CI workflow. Current operations are simulated local diagnostics. No mainnet integration, production deployment or verified legal approval is claimed.
-
-## Run locally
+## Check the active founding packet
 
 ```text
-python tools/bootstrap_local.py
-docker compose build api
-docker compose up -d
-python tools/check_m07.py
+python tools/check_v2_m00.py
 ```
 
-Open `http://127.0.0.1:18080/` for sandbox onboarding. Email delivery uses the encrypted local mailbox fixture described in the [quickstart](docs/engineering/m07-quickstart.md). Inspect `/v1/system` and `/health/ready` for runtime scope and readiness. The [runbook](docs/engineering/runbook.md) covers prerequisites, native development, verification, stop and rollback.
-
-Founder model: the user is the solo founder and will lead the build from the ground up through launch. Product ownership and technical delivery sit with the founder. Legal name, incorporation, funding and specialist appointments remain pending.
-
-For remaining founder decisions, see the [country, team and budget choice guide](docs/m00/founder-options.md). The solo-founder model is confirmed; country and budget remain unselected.
+This verifies local source hashes, artifact integrity and document consistency. It does not sign the charter or validate external company facts. The founder is solo; legal identity, incorporation, equity/IP records, financial budget and specialist appointments remain explicitly pending where required by the V2 roadmap.
