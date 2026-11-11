@@ -29,25 +29,31 @@ jobs:
         run: python3 tools/dev_stack.py up --environment sandbox --no-build
       - name: V2 M08 fixture and isolation checks
         run: python3 tools/check_v2_m08.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m09/foundation-regression
+      - name: V2 M09 onboarding and eligibility checks
+        run: python3 tools/check_v2_m09.py
       - name: M06 regression
         run: python3 tools/check_m06.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/m06-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m09/m06-regression
       - run: python3 tools/check_m07.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/m07-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m09/m07-regression
       - name: Browser test dependencies
         run: |
           npm install --prefix .local/qa --no-save --no-package-lock playwright@1.58.2
           .local/qa/node_modules/.bin/playwright install --with-deps chromium
       - run: node tools/check_m07_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/browser-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m09/browser-regression
+      - name: V2 M09 browser onboarding and cookie isolation
+        run: node tools/check_v2_m09_browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: local-engineering-evidence
-          path: evidence/v2/m08
+          path: evidence/v2/m09
       - if: always()
         run: |
           python3 tools/dev_stack.py down --environment sandbox

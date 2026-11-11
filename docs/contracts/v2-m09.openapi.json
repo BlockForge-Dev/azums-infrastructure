@@ -1,0 +1,2974 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Azums V2 M09 sandbox identity and onboarding",
+    "version": "0.2.0",
+    "description": "Implemented local/sandbox IAM and onboarding protocol. Business declarations and KYB reviews are fixtures, selected profiles have no commercial tariff or production entitlement, and live activation is disabled. This is not formal M05 approval."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18080"
+    },
+    {
+      "url": "http://127.0.0.1:18090",
+      "description": "Independent sandbox; separate session cookie and data"
+    }
+  ],
+  "paths": {
+    "/v1/auth/register": {
+      "post": {
+        "summary": "Create local-fixture account and limited pre-MFA session",
+        "operationId": "post_v1_auth_register",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "summary": "Password authentication; MFA still required",
+        "operationId": "post_v1_auth_login",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "summary": "Immediately revoke current session",
+        "operationId": "post_v1_auth_logout",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/verify-email": {
+      "post": {
+        "summary": "Consume local verification token; does not certify real mail delivery",
+        "operationId": "post_v1_auth_verify-email",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Token"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/resend-verification": {
+      "post": {
+        "summary": "Replace local verification challenge",
+        "operationId": "post_v1_auth_resend-verification",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/mfa/enroll": {
+      "post": {
+        "summary": "Return a new pending authenticator seed once",
+        "operationId": "post_v1_auth_mfa_enroll",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/mfa/confirm": {
+      "post": {
+        "summary": "Confirm enrollment and return one-time recovery codes",
+        "operationId": "post_v1_auth_mfa_confirm",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollmentConfirm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/mfa/verify": {
+      "post": {
+        "summary": "Verify a fresh OTP or consume one recovery code and rotate the session",
+        "operationId": "post_v1_auth_mfa_verify",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaCode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "summary": "Own account state; organizations hidden until MFA",
+        "operationId": "get_v1_auth_me",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/v1/organizations": {
+      "get": {
+        "summary": "List only active memberships after verified email/MFA",
+        "operationId": "get_v1_organizations",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": []
+      },
+      "post": {
+        "summary": "Create sandbox organization with pending legal status",
+        "operationId": "post_v1_organizations",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/invitations/accept": {
+      "post": {
+        "summary": "Accept only the verified recipient?s unexpired invitation",
+        "operationId": "post_v1_invitations_accept",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Token"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}": {
+      "get": {
+        "summary": "Read authorized organization metadata",
+        "operationId": "get_v1_organizations_org",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/members": {
+      "get": {
+        "summary": "List own organization members",
+        "operationId": "get_v1_organizations_org_members",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/members/{member}": {
+      "patch": {
+        "summary": "Change a non-owner membership; owner/admin policy applies",
+        "operationId": "patch_v1_organizations_org_members_member",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "member",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/invitations": {
+      "post": {
+        "summary": "Create recipient-bound local-fixture invitation",
+        "operationId": "post_v1_organizations_org_invitations",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/keys": {
+      "get": {
+        "summary": "List permitted key metadata, never full secrets",
+        "operationId": "get_v1_organizations_org_keys",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Issue a sandbox key no broader than current role",
+        "operationId": "post_v1_organizations_org_keys",
+        "responses": {
+          "201": {
+            "description": "One-time credential",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTimeKey"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/keys/{key}": {
+      "delete": {
+        "summary": "Revoke immediately; repeated revocation is idempotent",
+        "operationId": "delete_v1_organizations_org_keys_key",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/keys/{key}/rotate": {
+      "post": {
+        "summary": "Atomically replace an unexpired key, preserving expiry",
+        "operationId": "post_v1_organizations_org_keys_key_rotate",
+        "responses": {
+          "201": {
+            "description": "One-time credential",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTimeKey"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/audit": {
+      "get": {
+        "summary": "Latest 100 tenant audit events",
+        "operationId": "get_v1_organizations_org_audit",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/sandbox/jobs": {
+      "get": {
+        "summary": "Latest 50 own-tenant diagnostic jobs",
+        "operationId": "get_v1_organizations_org_sandbox_jobs",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Durable tenant diagnostic; Base USDT and process crashes rejected",
+        "operationId": "post_v1_organizations_org_sandbox_jobs",
+        "responses": {
+          "202": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/sandbox/jobs/{job}": {
+      "get": {
+        "summary": "Read a job only within its authorized organization",
+        "operationId": "get_v1_organizations_org_sandbox_jobs_job",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/production/activate": {
+      "post": {
+        "summary": "Always deny live activation; authenticated authorized active members generate a committed denial audit event",
+        "operationId": "post_v1_organizations_org_production_activate",
+        "responses": {
+          "403": {
+            "description": "Production activation is disabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/onboarding": {
+      "get": {
+        "summary": "Read declared profile, current revision, fixture KYB, unpriced catalog, action permissions and always-blocked live eligibility",
+        "operationId": "get_v1_organizations_org_onboarding",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/onboarding/profile": {
+      "patch": {
+        "summary": "Save a declaration and invalidate current review; owner/admin MFA sessions only",
+        "operationId": "patch_v1_organizations_org_onboarding_profile",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessDeclaration"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/plan": {
+      "put": {
+        "summary": "Select an unpriced sandbox profile; owner/admin/finance MFA sessions only",
+        "operationId": "put_v1_organizations_org_onboarding_plan",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxPlanSelection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/kyb": {
+      "get": {
+        "summary": "List up to 20 organization-scoped immutable submission snapshots and fixture review statuses",
+        "operationId": "get_v1_organizations_org_onboarding_kyb",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Submit a current declaration to the sandbox fixture; owner/admin MFA sessions only",
+        "operationId": "post_v1_organizations_org_onboarding_kyb",
+        "responses": {
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KybSubmission"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/kyb/{submission}": {
+      "get": {
+        "summary": "Read one submission only within its authorized organization",
+        "operationId": "get_v1_organizations_org_onboarding_kyb_submission",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "submission",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Register": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 256,
+            "writeOnly": true,
+            "description": "Maximum 256 UTF-8 bytes."
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "display_name"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Token": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "MfaCode": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "writeOnly": true
+          },
+          "recovery_code": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "code"
+            ],
+            "not": {
+              "required": [
+                "recovery_code"
+              ]
+            }
+          },
+          {
+            "required": [
+              "recovery_code"
+            ],
+            "not": {
+              "required": [
+                "code"
+              ]
+            }
+          }
+        ]
+      },
+      "OrganizationCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "InvitationCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "developer",
+              "operator",
+              "finance",
+              "approver",
+              "auditor"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ]
+      },
+      "MemberChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "developer",
+              "operator",
+              "finance",
+              "approver",
+              "auditor"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "role",
+          "active"
+        ]
+      },
+      "KeyCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "enum": [
+                "organization:read",
+                "members:read",
+                "jobs:read",
+                "jobs:write",
+                "audit:read"
+              ]
+            }
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 7776000
+          }
+        },
+        "required": [
+          "name",
+          "scopes",
+          "environment",
+          "expires_in_seconds"
+        ]
+      },
+      "DiagnosticRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "solana",
+              "base"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "enum": [
+              "USDC",
+              "USDT"
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "success",
+              "provider_timeout",
+              "worker_error"
+            ]
+          }
+        },
+        "required": [
+          "network",
+          "asset",
+          "scenario"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Envelope": {
+        "type": "object",
+        "required": [
+          "request_id"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": true
+      },
+      "OneTimeKey": {
+        "type": "object",
+        "required": [
+          "id",
+          "secret",
+          "shown_once",
+          "environment",
+          "request_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "secret": {
+            "type": "string",
+            "readOnly": true,
+            "description": "Returned exactly at issuance/rotation; never available from list/audit."
+          },
+          "shown_once": {
+            "const": true
+          },
+          "environment": {
+            "const": "sandbox"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": true
+      },
+      "EnrollmentConfirm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "BusinessDeclaration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "country_code": {
+            "type": "string",
+            "description": "Two-letter declared code format, normalized to uppercase; not a jurisdiction approval."
+          },
+          "business_model": {
+            "type": "string",
+            "enum": [
+              "payment_fintech",
+              "merchant_platform",
+              "business_payouts",
+              "other"
+            ]
+          },
+          "sandbox_notice_version": {
+            "type": "string",
+            "const": "sandbox-onboarding-v1"
+          },
+          "sandbox_notice_accepted": {
+            "type": "boolean",
+            "const": true
+          },
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "business_name",
+          "country_code",
+          "business_model",
+          "sandbox_notice_version",
+          "sandbox_notice_accepted",
+          "expected_revision"
+        ]
+      },
+      "SandboxPlanSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "enum": [
+              "sandbox_free",
+              "evaluation"
+            ]
+          },
+          "catalog_version": {
+            "type": "string",
+            "const": "sandbox-catalog-v1"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "plan_id",
+          "catalog_version",
+          "expected_revision"
+        ]
+      },
+      "KybSubmission": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "expected_revision"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "azums_session",
+        "description": "HttpOnly session; verified email and MFA required for tenant actions."
+      },
+      "sandboxKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "azums_test_ credential bound to one organization and current issuer permissions; 60 requests/minute."
+      },
+      "SandboxSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "azums_sandbox_session"
+      }
+    }
+  }
+}

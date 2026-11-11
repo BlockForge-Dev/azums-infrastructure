@@ -50,6 +50,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0003_v2_m08_fixtures.sql")),
                 false,
             ),
+            Migration::new(
+                4,
+                Cow::Borrowed("v2 m09 onboarding"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0004_v2_m09_onboarding.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

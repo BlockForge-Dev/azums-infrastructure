@@ -88,7 +88,7 @@ def run():
             assert health['environment'] == env['AZUMS_ENVIRONMENT'] and health['mainnet_enabled'] is False and health['asset_signing'] is False
         assert sql(LOCAL, 'SELECT environment FROM azums_environment') == 'local'
         assert sql(SANDBOX, 'SELECT environment FROM azums_environment') == 'sandbox'
-        user = subprocess.run(['docker', 'image', 'inspect', 'azums-local:v2-m08', '--format', '{{.Config.User}}'], capture_output=True, check=True).stdout.decode().strip()
+        user = subprocess.run(['docker', 'image', 'inspect', 'azums-local:'+LOCAL['AZUMS_IMAGE_TAG'], '--format', '{{.Config.User}}'], capture_output=True, check=True).stdout.decode().strip()
         assert user == '10001'
     check('local and sandbox API/worker/lab/indexer ready; non-root image and explicit simulation mode', runtime)
 
@@ -224,18 +224,18 @@ def run():
 
     def migrations():
         applied = sql(LOCAL, "SELECT version||'|'||success||'|'||encode(checksum,'hex') FROM _sqlx_migrations ORDER BY version").splitlines()
-        assert len(applied) == 3
+        assert len(applied) == len(list((ROOT/'migrations').glob('*.sql')))
         for line in applied:
             version, success, checksum = line.split('|')
             path = next((ROOT/'migrations').glob(f'{int(version):04d}_*.sql'))
             assert success == 'true' and checksum == hashlib.sha384(path.read_bytes()).hexdigest()
-        backups = list((ROOT/'.local/backups').glob('local-before-v2-m08-*.dump'))
+        backups = list((ROOT/'.local/backups').glob('local-before-v2-m*.dump'))
         assert backups and all(p.stat().st_size > 0 for p in backups)
-    check('three applied migration checksums match immutable source; pre-activation backup retained', migrations)
+    check('applied migration checksums match immutable source; pre-activation backup retained', migrations)
 
     def rollback():
         tag = 'v2-m08-rollback-'+uuid.uuid4().hex[:8]
-        subprocess.run(['docker', 'tag', 'azums-local:v2-m08', 'azums-local:'+tag], check=True, capture_output=True)
+        subprocess.run(['docker', 'tag', 'azums-local:'+LOCAL['AZUMS_IMAGE_TAG'], 'azums-local:'+tag], check=True, capture_output=True)
         alternate = environment('local', tag)
         try:
             compose(alternate, 'up', '-d', '--no-build', '--pull', 'never', '--scale', 'worker=2', capture=True)
@@ -256,7 +256,7 @@ def run():
                 assert secret(env, name) not in logs, 'credential present in logs (value omitted)'
     check('malformed inputs have correlated telemetry; bodies and credentials absent from logs', telemetry)
 
-    output = ROOT/'evidence/v2/m08'; output.mkdir(parents=True, exist_ok=True)
+    output = (ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m08')).resolve(); assert output.is_relative_to(ROOT); output.mkdir(parents=True, exist_ok=True)
     image = subprocess.run(['docker', 'inspect', 'azums-m06-api-1', '--format', '{{.Image}}'], capture_output=True, check=True).stdout.decode().strip()
     report = {'milestone': 'V2 M08', 'checked_at_utc': datetime.now(timezone.utc).isoformat(), 'scope': 'local/sandbox fixture engineering foundation', 'checks': CHECKS, 'runtime_image': image,
               'evidence_mode': 'simulated', 'asset_signing': False, 'mainnet_enabled': False,

@@ -30,18 +30,19 @@ def sql(statement,ok=True):
     return docker("exec","-T","postgres","psql","-U","azums_local","-d","azums_local","-Atc",statement,ok=ok)
 
 class Client:
-    def __init__(self,key=None):
+    def __init__(self,key=None,base=None):
         self.jar=http.cookiejar.CookieJar()
         self.opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(self.jar))
         self.key=key
+        self.base=base or BASE
         self.last_headers=None
     def cookie(self):
-        return next((c.value for c in self.jar if c.name=="azums_session"),"")
+        return next((c.value for c in self.jar if c.name in {"azums_session","azums_sandbox_session"}),"")
     def call(self,path,body=None,method=None,expected=200,headers=None):
         h={"Content-Type":"application/json","X-Azums-CSRF":"1"}
         if self.key:h["Authorization"]="Bearer "+self.key
         h.update(headers or {})
-        req=urllib.request.Request(BASE+path,data=None if body is None else json.dumps(body).encode(),headers=h,method=method or ("GET" if body is None else "POST"))
+        req=urllib.request.Request(self.base+path,data=None if body is None else json.dumps(body).encode(),headers=h,method=method or ("GET" if body is None else "POST"))
         try:r=self.opener.open(req,timeout=20)
         except urllib.error.HTTPError as error:r=error
         with r:
@@ -111,7 +112,7 @@ def main():
     while True:
         try:
             value=Client().call('/v1/system')
-            assert value['milestone'] in {'M07','V2 M08'}
+            assert value['milestone'] in {'M07','V2 M08','V2 M09'}
             assert value['name']=='Azums' and value['environment']=='local' and value['mainnet_enabled'] is False
             break
         except (OSError,AssertionError):
@@ -135,7 +136,7 @@ def main():
                 client.call(prefix(foreign)+suffix,expected=404)
             client.call(prefix(foreign)+'/keys',{'name':'not allowed','scopes':['organization:read'],'environment':'sandbox','expires_in_seconds':60},expected=404)
             assert all(o['id']!=foreign for o in client.call('/v1/organizations')['organizations'])
-    check('two organizations cannot read or mutate each other’s IAM data or job lists',isolation)
+    check('two organizations cannot read or mutate each otherâ€™s IAM data or job lists',isolation)
     def job_isolation():
         shared='same-key-'+SUFFIX
         one=job(a['client'],org_a,shared);two=job(b['client'],org_b,shared)

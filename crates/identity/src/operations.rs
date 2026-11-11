@@ -76,6 +76,7 @@ async fn authenticate_org(
     conn: &mut PgConnection,
     headers: &HeaderMap,
     org: Uuid,
+    environment: &str,
 ) -> Result<Principal> {
     if let Some(bearer) = headers.get("authorization").and_then(|h| h.to_str().ok()) {
         let token = bearer
@@ -98,7 +99,7 @@ async fn authenticate_org(
         };
         Ok(result)
     } else {
-        let user = session(conn, headers, true).await?;
+        let user = session(conn, headers, true, environment).await?;
         let role: Option<String> = db::query_scalar(
             "SELECT role FROM iam_memberships WHERE organization_id=$1 AND user_id=$2 AND active",
         )
@@ -130,14 +131,16 @@ pub(super) async fn execute(
         "/v1/auth/logout" => {
             let _: Empty = parse(body)?;
             let mut conn = state.pool.acquire().await?;
-            let s = session(&mut conn, headers, false).await?;
+            let s = session(&mut conn, headers, false, &state.config.environment).await?;
             db::query("DELETE FROM iam_sessions WHERE id=$1")
                 .bind(s.id)
                 .execute(&mut *conn)
                 .await?;
             let mut reply = ok(json!({"signed_out":true}));
-            reply.cookie =
-                Some("azums_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0".into());
+            reply.cookie = Some(format!(
+                "{}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0",
+                session_cookie_name(&state.config.environment)
+            ));
             Ok(reply)
         }
         "/v1/auth/verify-email" => verify_email(state, headers, body, request).await,
@@ -155,7 +158,7 @@ pub(super) async fn execute(
         "/v1/organizations" => {
             if method == Method::GET {
                 let mut conn = state.pool.acquire().await?;
-                let s = session(&mut conn, headers, true).await?;
+                let s = session(&mut conn, headers, true, &state.config.environment).await?;
                 Ok(ok(
                     json!({"organizations":organizations(&mut conn,s.user_id).await?}),
                 ))
@@ -222,6 +225,7 @@ async fn register(state: &IdentityState, body: Value, request: Uuid) -> Result<R
             json!({"user_id":user,"email_verification_required":true,"delivery_mode":"local_fixture","mfa_required":true}),
         ),
         &cookie,
+        &state.config.environment,
     ))
 }
 async fn login(state: &IdentityState, body: Value) -> Result<Reply> {
@@ -254,7 +258,11 @@ async fn login(state: &IdentityState, body: Value) -> Result<Reply> {
     }
     let mut conn = state.pool.acquire().await?;
     let cookie = new_session(&mut conn, user.ok_or_else(unauthorized)?, false).await?;
-    Ok(with_cookie(ok(json!({"mfa_required":true})), &cookie))
+    Ok(with_cookie(
+        ok(json!({"mfa_required":true})),
+        &cookie,
+        &state.config.environment,
+    ))
 }
 async fn organizations(conn: &mut PgConnection, user: Uuid) -> Result<Vec<Value>> {
     let rows=db::query("SELECT o.id,o.name,o.status,o.production_enabled,m.role FROM organizations o JOIN iam_memberships m ON m.organization_id=o.id WHERE m.user_id=$1 AND m.active ORDER BY o.created_at,o.id").bind(user).fetch_all(conn).await?;
@@ -262,7 +270,7 @@ async fn organizations(conn: &mut PgConnection, user: Uuid) -> Result<Vec<Value>
 }
 async fn me(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     let mut conn = state.pool.acquire().await?;
-    let s = session(&mut conn, headers, false).await?;
+    let s = session(&mut conn, headers, false, &state.config.environment).await?;
     let orgs = if s.email_verified && s.mfa_verified {
         organizations(&mut conn, s.user_id).await?
     } else {
@@ -280,7 +288,7 @@ async fn verify_email(
 ) -> Result<Reply> {
     let input: Token = parse(body)?;
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, false).await?;
+    let s = session(&mut tx, headers, false, &state.config.environment).await?;
     let changed=db::query("UPDATE iam_email_challenges SET consumed_at=now() WHERE user_id=$1 AND token_hash=$2 AND consumed_at IS NULL AND expires_at>now()").bind(s.user_id).bind(crypto::hash(&input.token)).execute(&mut *tx).await?;
     if changed.rows_affected() != 1 {
         return Err(bad(
@@ -308,7 +316,7 @@ async fn verify_email(
 }
 async fn resend(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, false).await?;
+    let s = session(&mut tx, headers, false, &state.config.environment).await?;
     if s.email_verified {
         return Err(conflict("email already verified"));
     }
@@ -320,7 +328,7 @@ async fn resend(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
 }
 async fn enroll(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, false).await?;
+    let s = session(&mut tx, headers, false, &state.config.environment).await?;
     if !s.email_verified {
         return Err(denied("verify your email before MFA enrollment"));
     }
@@ -357,7 +365,7 @@ async fn confirm(
         return Err(bad("authenticator code required for enrollment"));
     }
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, false).await?;
+    let s = session(&mut tx, headers, false, &state.config.environment).await?;
     let row=db::query("SELECT mfa_pending_cipher,mfa_pending_until>now() AS valid FROM iam_users WHERE id=$1 AND mfa_cipher IS NULL FOR UPDATE").bind(s.user_id).fetch_optional(&mut *tx).await?.ok_or_else(||conflict("MFA is already enrolled"))?;
     if !row.try_get::<Option<bool>, _>("valid")?.unwrap_or(false) {
         return Err(bad("MFA enrollment expired; start again"));
@@ -402,6 +410,7 @@ async fn confirm(
     Ok(with_cookie(
         ok(json!({"mfa_verified":true,"recovery_codes":recovery,"shown_once":true})),
         &cookie,
+        &state.config.environment,
     ))
 }
 async fn verify_mfa(
@@ -415,7 +424,7 @@ async fn verify_mfa(
         return Err(bad("provide exactly one authenticator or recovery code"));
     }
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, false).await?;
+    let s = session(&mut tx, headers, false, &state.config.environment).await?;
     if !s.email_verified || !s.mfa_enabled {
         return Err(denied("verified email and enrolled MFA required"));
     }
@@ -464,7 +473,11 @@ async fn verify_mfa(
     )
     .await?;
     tx.commit().await?;
-    Ok(with_cookie(ok(json!({"mfa_verified":true})), &cookie))
+    Ok(with_cookie(
+        ok(json!({"mfa_verified":true})),
+        &cookie,
+        &state.config.environment,
+    ))
 }
 async fn create_org(
     state: &IdentityState,
@@ -475,7 +488,7 @@ async fn create_org(
     let input: OrgInput = parse(body)?;
     let name = name(&input.name)?;
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, true).await?;
+    let s = session(&mut tx, headers, true, &state.config.environment).await?;
     db::query("SELECT id FROM iam_users WHERE id=$1 FOR UPDATE")
         .bind(s.user_id)
         .fetch_one(&mut *tx)
@@ -522,7 +535,7 @@ async fn accept_invite(
 ) -> Result<Reply> {
     let input: Token = parse(body)?;
     let mut tx = state.pool.begin().await?;
-    let s = session(&mut tx, headers, true).await?;
+    let s = session(&mut tx, headers, true, &state.config.environment).await?;
     // Lock organization before invitation so membership changes share the same lock order.
     let org:Option<Uuid>=db::query_scalar("SELECT organization_id FROM iam_invitations WHERE token_hash=$1 AND email=$2 AND accepted_at IS NULL AND expires_at>now()").bind(crypto::hash(&input.token)).bind(&s.email).fetch_optional(&mut *tx).await?;
     let org = org.ok_or_else(missing)?;
@@ -591,15 +604,15 @@ async fn org_route(
         }
     } else {
         let mut conn = state.pool.acquire().await?;
-        let user = session(&mut conn, headers, true).await?;
+        let user = session(&mut conn, headers, true, &state.config.environment).await?;
         rate(&mut conn, &format!("user:{}", user.user_id), 300).await?;
     }
     let mut tx = state.pool.begin().await?;
     // Authenticate before object lookup, then refresh authorization after acquiring
     // the organization lock. Revocation and membership changes use this same lock.
-    authenticate_org(&mut tx, headers, org).await?;
+    authenticate_org(&mut tx, headers, org, &state.config.environment).await?;
     let organization=db::query("SELECT id,name,status,legal_status,production_enabled FROM organizations WHERE id=$1 FOR UPDATE").bind(org).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
-    let principal = authenticate_org(&mut tx, headers, org).await?;
+    let principal = authenticate_org(&mut tx, headers, org, &state.config.environment).await?;
     let status: String = organization.try_get("status")?;
     if method != Method::GET && status != "active" {
         return Err(denied(
@@ -608,6 +621,23 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["onboarding", ..] => {
+            require(&principal, "organization:read", false)?;
+            onboarding::route(
+                &mut tx,
+                onboarding::Actor {
+                    org,
+                    user: principal.user,
+                    role: &principal.role,
+                    service_key: principal.key.is_some(),
+                    request,
+                },
+                method,
+                rest,
+                body,
+            )
+            .await?
+        }
         [] => {
             require(&principal, "organization:read", false)?;
             ok(
@@ -616,6 +646,18 @@ async fn org_route(
         }
         ["production", "activate"] => {
             let _: Empty = parse(body)?;
+            require(&principal, "organization:read", false)?;
+            audit(
+                &mut tx,
+                Some(org),
+                principal.user,
+                "production.activation_denied",
+                org,
+                request,
+                json!({"production_enabled":false,"blockers":onboarding::blockers()}),
+            )
+            .await?;
+            tx.commit().await?;
             return Err(denied(
                 "production activation requires future legal, security and release approvals",
             ));

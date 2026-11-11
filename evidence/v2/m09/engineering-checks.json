@@ -1,0 +1,80 @@
+{
+  "milestone": "V2 M09",
+  "recorded_at_utc": "2026-11-11T23:20:49.727406+00:00",
+  "rust": {
+    "unit_tests": 16,
+    "format": "PASS",
+    "clippy_workspace_all_targets_warnings_denied": "PASS",
+    "toolchain": "1.94.1",
+    "dependency_mode": "locked offline",
+    "rechecked_after_last_Rust_change": true
+  },
+  "dependency_audit": {
+    "status": "PASS",
+    "advisory_database": {
+      "advisory-count": 1458,
+      "last-commit": "fd6f39814c4d3c359fdbe223d0280dec4933f78f",
+      "last-updated": "2026-11-11T13:22:32+01:00"
+    },
+    "dependency_count": 248,
+    "vulnerabilities": 0,
+    "warnings": 0,
+    "ignored_advisories": []
+  },
+  "syntax": "PASS: dashboard/browser JavaScript and five modified Python tools",
+  "contract_parity": {
+    "paths": 27,
+    "operations": 31,
+    "status": "PASS",
+    "formal_m05_acceptance": false
+  },
+  "workflow_lint": {
+    "tool": "actionlint 1.7.7",
+    "status": "PASS",
+    "hosted_run_performed": false
+  },
+  "credential_scans": {
+    "pattern_gate": "PASS; limited recognizable text patterns only",
+    "literal_fixture_and_environment_values": "PASS; checked non-ignored binary/text artifacts without printing credentials",
+    "non_ignored_artifacts_considered": 170,
+    "independent_security_review": false
+  },
+  "served_dashboard_source_sha256": {
+    "http://127.0.0.1:18080": "2f3a8d6c02f109009b2c820ddd01dcde65357301ea536e90743e0830f6de48f7",
+    "http://127.0.0.1:18090": "2f3a8d6c02f109009b2c820ddd01dcde65357301ea536e90743e0830f6de48f7"
+  },
+  "runtime_source_raw_sha256": {
+    "crates/identity/src/operations.rs": "d68408c1ad5f6a11eabd756d30f8d77f18b15528115d725d4625be6ce71e8ee6",
+    "apps/lab/src/main.rs": "e93e90d06f8b52491fe53d95db25b750f7a5bdbe948be28e51a0b47b8308212e",
+    "apps/dashboard/index.html": "cf52b1dd3cbc353b93ae391be8fe459355a9b7a1d84d277db238200e8cb4d9fd",
+    "migrations/0001_m06_foundation.sql": "8b0d28b3c49df39c1b1f4b58c184b32a9314957593010fa5b826e8bd107890a6",
+    "apps/api/Cargo.toml": "62bda67d32fed3e95c3c747436b89a1d529ef56f1ccd7a6474c9f89bf64a7706",
+    "crates/identity/src/crypto.rs": "315a7d4096b53c3b3e6a32ffdf25634c7430d2bc8965842358bdb10e8646de35",
+    "apps/indexer/src/main.rs": "552317058dc8f5a804ba30402205b42da4ff9f427dcefb38dc38afba3a97de2f",
+    "apps/dashboard/app.js": "2f3a8d6c02f109009b2c820ddd01dcde65357301ea536e90743e0830f6de48f7",
+    "crates/fixtures/src/lib.rs": "36110622a2585e6eefd60a62e6a08cf9ee86e83d106363d7e74e0f187f70fdd0",
+    "migrations/0003_v2_m08_fixtures.sql": "4e5437a7510c61d4a62016d976642234df0d129ee57f509332fa2dda329f8e37",
+    "apps/dashboard/README.md": "f4ecfe35512f23691f5f39481577d303c61d415f44b74e27f4f1eb32b1246d26",
+    "migrations/0002_m07_identity.sql": "f500e1551bd891f6f733bb94181359ed46582b95f26af50784fa6be45051f734",
+    "crates/domain/src/lib.rs": "9a03717a5604eb0ce26f3b5f244154791c6befb1e3a665aa852fadedd6cdcc7e",
+    "apps/api/src/main.rs": "8fad2f5de7f7aaa17dbadaa8c53ae9de9da5e244d75d21ae7e85153ce9d95b17",
+    "crates/platform/src/lib.rs": "5aa80670993cff40b5d12d731e152f7c6ba0c0cdecd86c426f61135ac389abc9",
+    "apps/lab/Cargo.toml": "2e735409a7b24cc1cce1370e76ed84fef85b630c2e6827fe25b59b537d2d27bf",
+    "Cargo.toml": "9c1117ee2b8e35a75937592ac856ef251ddd0f20b8e550cb233e4bfcf0b75bbf",
+    "migrations/0004_v2_m09_onboarding.sql": "0234c3c4ebd86f03f8b3293da363908fe66393864694e98b93875360f4aae8c5",
+    "apps/simulator/Cargo.toml": "f1459d33d1ab84fce1b73b8be3963a05ed57ce47858112a0ac33c207987f9327",
+    "crates/platform/Cargo.toml": "8336d13c5599f3bdf52d8f0e9a5f2fb966495ecb45ab10ab5119b22e84ef76c3",
+    "crates/identity/src/lib.rs": "23a608675eba94f0af59852414e1b119be4b2fd669dda971a0882c6fb8c90f8e",
+    "crates/identity/src/onboarding.rs": "4c681daaf90ffb7da3c945b95d735b889f7087063ec41572acfbeb99fc5edb4c",
+    "apps/worker/src/main.rs": "dc9acc238205e0522db20b09e127e0c15e9f03e07455b7f5ecfc2001aeae84db",
+    "apps/dashboard/app.css": "5d92ac8514e5ba7733c0b0b2fe53aebf1451cd6db0774580c6f859964ec69541",
+    "crates/fixtures/Cargo.toml": "33054587db65dbeb6eeaff6aaf8dd88c4a42e3fd0626eaa7c3672aa1d0956b01",
+    "apps/indexer/Cargo.toml": "5662396c473d73eaab03afbb2e3149cc810e71ffd695a41442e17605cc563abc",
+    "crates/identity/Cargo.toml": "691a3214a23c88135f6bfa76c31e4ba2ae311cc10e65a6ba7e7383b729f04f74",
+    "Cargo.lock": "cb848b109b868966523ac59addbd1865095d74e0ac87f9dd34fc98b1810348ab",
+    "apps/simulator/src/main.rs": "c62132c4c95c55604c5516614db62ebd5c80dd6076fcf0c613913a6e72bb7572",
+    "apps/worker/Cargo.toml": "11452bd8343cbcc6f65105859283ccdc73d1180157c8af5a3cd12f90737cc70b",
+    "crates/domain/Cargo.toml": "90261c4fd180b263878c9921bac7027592f1fa8a4b1ec9dce4e0d6d2015081c3"
+  },
+  "production_enabled": false
+}

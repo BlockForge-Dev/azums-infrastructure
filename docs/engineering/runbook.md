@@ -1,4 +1,4 @@
-# Local build, run and rollback — V2 M08 foundation
+# Local build, run and rollback — V2 M09 onboarding / M08 foundation
 
 Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and Compose. Commands below run from the repository root. This is a local/simulated deployment runbook, not a production deployment authorization.
 
@@ -8,11 +8,12 @@ Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and
 python tools/dev_stack.py up
 python tools/dev_stack.py up --environment sandbox --no-build
 python tools/check_v2_m08.py
+python tools/check_v2_m09.py
 ```
 
 Local API/lab/PostgreSQL bind loopback ports 18080/18081/55432. The independent sandbox uses 18090/18091/55442 and project `azums-v2-sandbox`. The local project remains `azums-m06` to preserve its existing volume. API/worker, fake signer/chain lab and the fixture indexer run from one non-root image. See [M08 scope and limitations](../v2/m08/README.md).
 
-Open `http://127.0.0.1:18080/` for the M07 dashboard; follow the [sandbox quickstart](m07-quickstart.md) for email-fixture verification and MFA. `/v1/system` reports scope and `/health/ready` reports database/worker readiness. Readiness requires both PostgreSQL and a worker heartbeat no older than 15 seconds; liveness only checks the API process.
+Open `http://127.0.0.1:18080/` for the dashboard or `http://127.0.0.1:18090/` for the separate sandbox. Follow the [identity quickstart](m07-quickstart.md) for MFA/key basics and [M09 onboarding guide](../v2/m09/README.md) for the business declaration, simulated review and sandbox-profile selection. `python tools/dev_fixture.py --environment sandbox mailbox your-address@example.test` retrieves a one-use sandbox fixture token privately. `/v1/system` reports scope and `/health/ready` reports database/worker readiness. Readiness requires PostgreSQL and a recent worker heartbeat; liveness only checks the API process.
 
 Bootstrap generates independent random database/operator/lab credentials and identity encryption keys under ignored `.local/secrets` for local, or `.local/environments/sandbox/secrets` for sandbox. Existing files are preserved and values are never printed. Local files are a development convenience, not a hosted secret manager. Staging/production are not provisioned and fail closed at startup.
 
@@ -66,7 +67,7 @@ cargo audit
 
 Stop the local stack with `docker compose down`. This preserves the PostgreSQL volume and secrets. Do not use `down -v` unless data deletion is explicitly intended.
 
-For an application-only candidate, build a unique tag with `python tools/dev_stack.py up --image <candidate-tag>`. Retain the previous compatible image. To return to it, use `python tools/dev_stack.py up --no-build --image <previous-compatible-tag>`. M08 adds migration 3: V1 M06/M07 binaries do not understand this database. Use an image supporting every applied migration, or restore a pre-upgrade archive into a separate database and explicitly select that isolated environment. The stack helper saves an archive and validates its catalog before activation; actual restoration is not certified. Never reset the current volume or rewrite migration checksums as a rollback shortcut.
+For an application-only candidate, build a unique tag with `python tools/dev_stack.py up --image <candidate-tag>`. Retain the previous compatible image. To return to it, use `python tools/dev_stack.py up --no-build --image <previous-compatible-tag>`. M09 adds migration 4: older M08/V1 binaries do not understand this database. Use an image supporting every applied migration, or restore a pre-upgrade archive into a separate database and explicitly select that isolated environment. The stack helper saves an archive and validates its catalog before activation; actual restoration is not certified. Never reset the current volume or rewrite migration checksums as a rollback shortcut.
 
 The local smoke suite checks database restart persistence. It is not a backup restore, measured RPO/RTO or production DR exercise. Those remain M22 acceptance.
 

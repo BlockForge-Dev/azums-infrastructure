@@ -113,7 +113,7 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"V2 M08","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"V2 M09","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
         "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
@@ -291,6 +291,21 @@ async fn main() -> Result<(), &'static str> {
     if std::env::args().nth(1).as_deref() == Some("local-mailbox") {
         let recipient = std::env::args().nth(2).ok_or("recipient required")?;
         let value = azums_identity::local_mailbox(&pool, &config, &recipient).await?;
+        println!("{value}");
+        return Ok(());
+    }
+    if std::env::args().nth(1).as_deref() == Some("local-kyb-review") {
+        let args: Vec<String> = std::env::args().skip(2).collect();
+        if args.len() != 4 {
+            return Err(
+                "usage: local-kyb-review <organization-uuid> <submission-uuid> <in_review|fixture_approved|fixture_rejected> <fixture_case_reference>",
+            );
+        }
+        let org = Uuid::parse_str(&args[0]).map_err(|_| "valid organization UUID required")?;
+        let submission = Uuid::parse_str(&args[1]).map_err(|_| "valid submission UUID required")?;
+        let value =
+            azums_identity::review_fixture(&pool, &config, org, submission, &args[2], &args[3])
+                .await?;
         println!("{value}");
         return Ok(());
     }

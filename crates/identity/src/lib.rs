@@ -1,4 +1,5 @@
 pub mod crypto;
+mod onboarding;
 mod operations;
 use axum::{
     Extension, Router,
@@ -6,12 +7,13 @@ use axum::{
     extract::{ConnectInfo, Request, State},
     http::{HeaderMap, HeaderValue, Method, StatusCode},
     response::{IntoResponse, Response},
-    routing::{delete, get, patch, post},
+    routing::{delete, get, patch, post, put},
 };
 use azums_platform::{
     Config, RequestId,
     db::{self, PgPool, Row, postgres::PgConnection},
 };
+pub use onboarding::review_fixture;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use std::{
@@ -153,9 +155,17 @@ fn created(body: Value) -> Reply {
         cookie: None,
     }
 }
-fn with_cookie(mut reply: Reply, token: &str) -> Reply {
+fn session_cookie_name(environment: &str) -> &'static str {
+    match environment {
+        "local" => "azums_session",
+        "sandbox" => "azums_sandbox_session",
+        _ => "azums_disabled_session",
+    }
+}
+fn with_cookie(mut reply: Reply, token: &str, environment: &str) -> Reply {
+    let name = session_cookie_name(environment);
     reply.cookie = Some(format!(
-        "azums_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+        "{name}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
     ));
     reply
 }
@@ -168,14 +178,15 @@ struct Session {
     mfa_enabled: bool,
     mfa_verified: bool,
 }
-fn cookie_token(headers: &HeaderMap) -> Result<&str> {
+fn cookie_token<'a>(headers: &'a HeaderMap, environment: &str) -> Result<&'a str> {
+    let prefix = format!("{}=", session_cookie_name(environment));
     headers
         .get("cookie")
         .and_then(|v| v.to_str().ok())
         .and_then(|v| {
             v.split(';')
                 .map(str::trim)
-                .find_map(|p| p.strip_prefix("azums_session="))
+                .find_map(|p| p.strip_prefix(prefix.as_str()))
         })
         .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
         .ok_or_else(unauthorized)
@@ -184,8 +195,9 @@ async fn session(
     conn: &mut PgConnection,
     headers: &HeaderMap,
     require_mfa: bool,
+    environment: &str,
 ) -> Result<Session> {
-    let hash = crypto::hash(cookie_token(headers)?);
+    let hash = crypto::hash(cookie_token(headers, environment)?);
     let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,u.email_verified,u.mfa_cipher IS NOT NULL AS mfa_enabled FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now()")
         .bind(hash).fetch_optional(conn).await?.ok_or_else(unauthorized)?;
     let result = Session {
@@ -263,7 +275,7 @@ pub async fn local_mailbox(
     config: &Config,
     recipient: &str,
 ) -> std::result::Result<Value, &'static str> {
-    if config.environment != "local" || !config.faults_enabled {
+    if !matches!(config.environment.as_str(), "local" | "sandbox") || !config.faults_enabled {
         return Err("local delivery fixture is disabled");
     }
     let recipient = email(recipient).map_err(|_| "valid recipient required")?;
@@ -331,6 +343,17 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/sandbox/jobs/{job}", get(handle))
         .route("/v1/organizations/{org}/production/activate", post(handle))
+        .route("/v1/organizations/{org}/onboarding", get(handle))
+        .route("/v1/organizations/{org}/onboarding/profile", patch(handle))
+        .route("/v1/organizations/{org}/onboarding/plan", put(handle))
+        .route(
+            "/v1/organizations/{org}/onboarding/kyb",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/onboarding/kyb/{submission}",
+            get(handle),
+        )
         .with_state(state)
 }
 
@@ -434,6 +457,26 @@ async fn handle(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn physical_environments_select_different_browser_cookies() {
+        let local = "a".repeat(64);
+        let sandbox = "b".repeat(64);
+        let mut headers = HeaderMap::new();
+        let value = HeaderValue::from_str(&format!(
+            "azums_session={local}; azums_sandbox_session={sandbox}"
+        ));
+        if let Ok(value) = value {
+            headers.insert("cookie", value);
+        } else {
+            panic!("invalid cookie test header");
+        }
+        assert_eq!(cookie_token(&headers, "local").ok(), Some(local.as_str()));
+        assert_eq!(
+            cookie_token(&headers, "sandbox").ok(),
+            Some(sandbox.as_str())
+        );
+        assert!(cookie_token(&headers, "production").is_err());
+    }
     #[test]
     fn all_roles_have_explicit_restricted_permissions() {
         assert!(permissions("unknown").is_empty());
