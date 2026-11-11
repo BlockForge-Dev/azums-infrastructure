@@ -262,7 +262,9 @@ def main():
         fixtures[label]={k:v for k,v in account.items() if k not in ['client','key']}
     fixtures['org_a']=org_a;fixtures['org_b']=org_b
     local=ROOT/'.local/m07-fixtures.json';local.write_text(json.dumps(fixtures,indent=2));local.chmod(0o600)
-    out=ROOT/'evidence/m07';out.mkdir(parents=True,exist_ok=True)
+    out=(ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/m07')).resolve()
+    assert out.is_relative_to(ROOT),'evidence must remain inside workspace'
+    out.mkdir(parents=True,exist_ok=True)
     report={'milestone':'M07','checked_at_utc':datetime.now(timezone.utc).isoformat(),'scope':'local PostgreSQL-backed identity and tenancy','delivery_mode':'local_fixture','mainnet_enabled':False,'checks':CHECKS,'fixture_secrets':'ignored .local directory; not included in this report','limitations':['Real SMTP delivery not configured','Future signer/billing/webhook resource isolation requires testing when those modules exist','Hosted CI, independent assessment and live activation remain open']}
     (out/'api-checks.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f'M07 API: {len(CHECKS)} check groups PASS. Fixture credentials not printed.',flush=True)

@@ -1,0 +1,290 @@
+{"timestamp": "2026-11-11T22:28:56.011164Z", "level": "INFO", "event": "worker_started"}
+{"timestamp": "2026-11-11T22:29:52.769396Z", "level": "INFO", "event": "job_claimed", "job_id": "81b050ec-3b36-4d47-ba01-8dd5a2720da6", "request_id": "836763c4-0896-4d0c-ba1f-cdd04f5332f6", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:52.776469Z", "level": "INFO", "event": "job_completed", "job_id": "81b050ec-3b36-4d47-ba01-8dd5a2720da6", "request_id": "836763c4-0896-4d0c-ba1f-cdd04f5332f6"}
+{"timestamp": "2026-11-11T22:29:53.001971Z", "level": "INFO", "event": "job_claimed", "job_id": "66f6f48e-4084-46ac-a0eb-a724beb3af4b", "request_id": "74784df2-0685-4fbd-add2-13d1993a6988", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:53.006590Z", "level": "INFO", "event": "job_completed", "job_id": "66f6f48e-4084-46ac-a0eb-a724beb3af4b", "request_id": "74784df2-0685-4fbd-add2-13d1993a6988"}
+{"timestamp": "2026-11-11T22:29:57.753658Z", "level": "INFO", "event": "job_claimed", "job_id": "f26836f6-a4de-45a6-a842-4da398f0ceb3", "request_id": "d361cfac-3cf7-4709-be14-5ee888809344", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:57.760710Z", "level": "INFO", "event": "job_completed", "job_id": "f26836f6-a4de-45a6-a842-4da398f0ceb3", "request_id": "d361cfac-3cf7-4709-be14-5ee888809344"}
+{"timestamp": "2026-11-11T22:29:58.002775Z", "level": "INFO", "event": "job_claimed", "job_id": "a04769bf-49ec-48ba-b0a4-c2dea1457c1c", "request_id": "63186928-84b1-4f9b-a8fd-6f8b8cb375f2", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:58.005946Z", "level": "INFO", "event": "job_completed", "job_id": "a04769bf-49ec-48ba-b0a4-c2dea1457c1c", "request_id": "63186928-84b1-4f9b-a8fd-6f8b8cb375f2"}
+{"timestamp": "2026-11-11T22:29:58.252745Z", "level": "INFO", "event": "job_claimed", "job_id": "e1445630-b8c3-46b0-a26d-4bf39aa2c64c", "request_id": "a227d29a-c110-4867-a7e1-b1958103e896", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:58.256626Z", "level": "INFO", "event": "job_completed", "job_id": "e1445630-b8c3-46b0-a26d-4bf39aa2c64c", "request_id": "a227d29a-c110-4867-a7e1-b1958103e896"}
+{"timestamp": "2026-11-11T22:29:59.522554Z", "level": "INFO", "event": "job_claimed", "job_id": "151f115a-1127-47c7-9d1a-aea60e254373", "request_id": "1f602441-98d2-4c0a-a0fc-ddbfadacdeff", "attempt": 1}
+{"timestamp": "2026-11-11T22:29:59.530188Z", "level": "INFO", "event": "job_completed", "job_id": "151f115a-1127-47c7-9d1a-aea60e254373", "request_id": "1f602441-98d2-4c0a-a0fc-ddbfadacdeff"}
+{"timestamp": "2026-11-11T22:30:08.512438Z", "level": "INFO", "event": "job_claimed", "job_id": "72ca9b36-2f3d-44ce-89e9-6ee13b391def", "request_id": "0683488e-867b-4ebe-abbd-dff0812fa3eb", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:08.518073Z", "level": "INFO", "event": "job_completed", "job_id": "72ca9b36-2f3d-44ce-89e9-6ee13b391def", "request_id": "0683488e-867b-4ebe-abbd-dff0812fa3eb"}
+{"timestamp": "2026-11-11T22:30:08.901245Z", "level": "INFO", "event": "job_claimed", "job_id": "d0317400-617a-4c8f-a36b-0fe351ab1c63", "request_id": "d5eba1f8-c9fb-4b47-bd37-213de8f9154f", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:08.988386Z", "level": "INFO", "event": "job_completed", "job_id": "d0317400-617a-4c8f-a36b-0fe351ab1c63", "request_id": "d5eba1f8-c9fb-4b47-bd37-213de8f9154f"}
+{"timestamp": "2026-11-11T22:30:09.026820Z", "level": "INFO", "event": "job_claimed", "job_id": "a07ff1b3-a19b-4492-8c30-62fd13f536f2", "request_id": "499d0bee-b246-4b09-9ff2-130e339d3c40", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.045945Z", "level": "INFO", "event": "job_completed", "job_id": "a07ff1b3-a19b-4492-8c30-62fd13f536f2", "request_id": "499d0bee-b246-4b09-9ff2-130e339d3c40"}
+{"timestamp": "2026-11-11T22:30:09.252907Z", "level": "INFO", "event": "job_claimed", "job_id": "7129ae64-595b-4e43-b5a0-f7f504d3821c", "request_id": "d0c2b82d-6c47-44fe-9e7e-d3f98e9be77a", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.257226Z", "level": "INFO", "event": "job_completed", "job_id": "7129ae64-595b-4e43-b5a0-f7f504d3821c", "request_id": "d0c2b82d-6c47-44fe-9e7e-d3f98e9be77a"}
+{"timestamp": "2026-11-11T22:30:09.729342Z", "level": "INFO", "event": "job_claimed", "job_id": "69251c1f-5d99-478c-9410-77cac408a00c", "request_id": "f4aaf831-b016-4b1e-8a89-6a1b552a9f40", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.824239Z", "level": "INFO", "event": "job_completed", "job_id": "69251c1f-5d99-478c-9410-77cac408a00c", "request_id": "f4aaf831-b016-4b1e-8a89-6a1b552a9f40"}
+{"timestamp": "2026-11-11T22:30:09.882112Z", "level": "INFO", "event": "job_claimed", "job_id": "22403ced-ec3e-4d5b-9390-fdb4dd294508", "request_id": "082babb5-93ae-47c6-a51d-014a7bbad830", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.889430Z", "level": "INFO", "event": "job_completed", "job_id": "22403ced-ec3e-4d5b-9390-fdb4dd294508", "request_id": "082babb5-93ae-47c6-a51d-014a7bbad830"}
+{"timestamp": "2026-11-11T22:30:10.028260Z", "level": "INFO", "event": "job_claimed", "job_id": "250c07b7-59a5-46b4-886b-09e228ba84e1", "request_id": "8aa548c0-0429-4050-b691-6e8ea42964da", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.052430Z", "level": "INFO", "event": "job_completed", "job_id": "250c07b7-59a5-46b4-886b-09e228ba84e1", "request_id": "8aa548c0-0429-4050-b691-6e8ea42964da"}
+{"timestamp": "2026-11-11T22:30:10.470571Z", "level": "INFO", "event": "job_claimed", "job_id": "9ed1c1f6-1708-4a34-bac5-5b23b4ff9f6f", "request_id": "6527a6aa-556a-4d30-8174-12f828da1de6", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.512308Z", "level": "INFO", "event": "job_completed", "job_id": "9ed1c1f6-1708-4a34-bac5-5b23b4ff9f6f", "request_id": "6527a6aa-556a-4d30-8174-12f828da1de6"}
+{"timestamp": "2026-11-11T22:30:10.620993Z", "level": "INFO", "event": "job_claimed", "job_id": "5b7d1906-d8c9-49c0-8774-6eaf902b145f", "request_id": "747631a3-ee99-40fd-9315-5fb45c18bacd", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.685875Z", "level": "INFO", "event": "job_completed", "job_id": "5b7d1906-d8c9-49c0-8774-6eaf902b145f", "request_id": "747631a3-ee99-40fd-9315-5fb45c18bacd"}
+{"timestamp": "2026-11-11T22:30:10.964615Z", "level": "INFO", "event": "job_claimed", "job_id": "6379f579-2bfe-4639-b193-0d349dfe5338", "request_id": "c793ed95-de39-4377-8a5d-57e368c89598", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.972645Z", "level": "INFO", "event": "job_completed", "job_id": "6379f579-2bfe-4639-b193-0d349dfe5338", "request_id": "c793ed95-de39-4377-8a5d-57e368c89598"}
+{"timestamp": "2026-11-11T22:30:11.114978Z", "level": "INFO", "event": "job_claimed", "job_id": "750e2e87-d266-47bb-8330-0cd64fa78201", "request_id": "23cd182f-d14a-4910-af1f-44cf20fed4e8", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:11.189125Z", "level": "INFO", "event": "job_completed", "job_id": "750e2e87-d266-47bb-8330-0cd64fa78201", "request_id": "23cd182f-d14a-4910-af1f-44cf20fed4e8"}
+{"timestamp": "2026-11-11T22:30:11.302113Z", "level": "INFO", "event": "job_claimed", "job_id": "d633eab9-6801-4fd6-ae89-75af7e064788", "request_id": "51bb312a-f0f5-46c9-8e20-5733d0622219", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:11.319281Z", "level": "INFO", "event": "job_completed", "job_id": "d633eab9-6801-4fd6-ae89-75af7e064788", "request_id": "51bb312a-f0f5-46c9-8e20-5733d0622219"}
+{"timestamp": "2026-11-11T22:31:02.301996Z", "level": "INFO", "event": "job_claimed", "job_id": "8b32e344-5a87-4c1d-9310-c671e5051085", "request_id": "12ec0f76-4118-49f4-bae1-a376f0549e05", "attempt": 1}
+{"timestamp": "2026-11-11T22:31:02.314791Z", "level": "ERROR", "event": "diagnostic_attention_required", "job_id": "8b32e344-5a87-4c1d-9310-c671e5051085", "request_id": "12ec0f76-4118-49f4-bae1-a376f0549e05", "result_code": "simulated_provider_timeout", "alert": true}
+{"timestamp": "2026-11-11T22:31:04.748190Z", "level": "INFO", "event": "job_claimed", "job_id": "58b3963c-46f6-4cf7-b82d-8600978772cc", "request_id": "4c45f854-1860-4131-9f96-2cc9cdce8c8e", "attempt": 1}
+{"timestamp": "2026-11-11T22:31:04.748268Z", "level": "ERROR", "event": "simulated_worker_crash", "job_id": "58b3963c-46f6-4cf7-b82d-8600978772cc", "request_id": "4c45f854-1860-4131-9f96-2cc9cdce8c8e", "alert": true}
+{"timestamp": "2026-11-11T22:31:06.391339Z", "level": "INFO", "event": "worker_started"}
+{"timestamp": "2026-11-11T22:31:09.901396Z", "level": "INFO", "event": "job_claimed", "job_id": "58b3963c-46f6-4cf7-b82d-8600978772cc", "request_id": "4c45f854-1860-4131-9f96-2cc9cdce8c8e", "attempt": 2}
+{"timestamp": "2026-11-11T22:31:09.908692Z", "level": "INFO", "event": "job_completed", "job_id": "58b3963c-46f6-4cf7-b82d-8600978772cc", "request_id": "4c45f854-1860-4131-9f96-2cc9cdce8c8e"}
+{"timestamp": "2026-11-11T22:31:15.401881Z", "level": "ERROR", "event": "worker_database_failure", "alert": true}
+{"timestamp": "2026-11-11T22:31:18.397105Z", "level": "ERROR", "event": "worker_database_failure", "alert": true}
+{"timestamp": "2026-11-11T22:28:56.277080Z", "level": "INFO", "event": "api_started"}
+{"timestamp": "2026-11-11T22:28:57.769477Z", "level": "INFO", "event": "http_request", "request_id": "7da62879-4a24-433b-b139-e270d437b843"}
+{"timestamp": "2026-11-11T22:29:52.212520Z", "level": "INFO", "event": "http_request", "request_id": "893e669f-341b-4e26-aa30-78c08558dcb6"}
+{"timestamp": "2026-11-11T22:29:52.231715Z", "level": "INFO", "event": "http_request", "request_id": "75a25f01-006b-4b3b-b573-701e7b8a7967"}
+{"timestamp": "2026-11-11T22:29:52.311599Z", "level": "INFO", "event": "http_request", "request_id": "5084c635-0ab3-4334-b6e1-951f32fb2b29"}
+{"timestamp": "2026-11-11T22:29:52.322540Z", "level": "INFO", "event": "http_request", "request_id": "c57ae567-7031-4d01-9f40-a226068fc1cb"}
+{"timestamp": "2026-11-11T22:29:52.584145Z", "level": "INFO", "event": "http_request", "request_id": "7ee9d911-14c5-47b1-a334-a30dd7a03100"}
+{"timestamp": "2026-11-11T22:29:52.632858Z", "level": "INFO", "event": "http_request", "request_id": "836763c4-0896-4d0c-ba1f-cdd04f5332f6"}
+{"timestamp": "2026-11-11T22:29:52.670033Z", "level": "INFO", "event": "http_request", "request_id": "6490c0db-c911-4c1a-91b2-82225da7b14b"}
+{"timestamp": "2026-11-11T22:29:52.932897Z", "level": "INFO", "event": "http_request", "request_id": "d24141e4-a722-4263-aad9-f7035a9645a1"}
+{"timestamp": "2026-11-11T22:29:52.943721Z", "level": "INFO", "event": "http_request", "request_id": "74784df2-0685-4fbd-add2-13d1993a6988"}
+{"timestamp": "2026-11-11T22:29:52.949523Z", "level": "INFO", "event": "http_request", "request_id": "03ab86e1-77d3-4f48-a181-7ede7212921d"}
+{"timestamp": "2026-11-11T22:29:53.206746Z", "level": "INFO", "event": "http_request", "request_id": "6d8089f0-86f2-4291-a32b-e19ca3416b90"}
+{"timestamp": "2026-11-11T22:29:57.633604Z", "level": "INFO", "event": "http_request", "request_id": "d361cfac-3cf7-4709-be14-5ee888809344"}
+{"timestamp": "2026-11-11T22:29:57.635907Z", "level": "INFO", "event": "http_request", "request_id": "078333be-932a-4784-be66-40ef6f0dfb41"}
+{"timestamp": "2026-11-11T22:29:57.888604Z", "level": "INFO", "event": "http_request", "request_id": "3a4b41d4-c863-46e1-813a-a626439e32f2"}
+{"timestamp": "2026-11-11T22:29:57.894274Z", "level": "INFO", "event": "http_request", "request_id": "63186928-84b1-4f9b-a8fd-6f8b8cb375f2"}
+{"timestamp": "2026-11-11T22:29:57.896149Z", "level": "INFO", "event": "http_request", "request_id": "28ee6a94-d5af-4eca-ac0f-3084bd6c3956"}
+{"timestamp": "2026-11-11T22:29:58.148605Z", "level": "INFO", "event": "http_request", "request_id": "b48ec1c5-078c-4e82-9bf0-ec16524b36a3"}
+{"timestamp": "2026-11-11T22:29:58.153085Z", "level": "INFO", "event": "http_request", "request_id": "a227d29a-c110-4867-a7e1-b1958103e896"}
+{"timestamp": "2026-11-11T22:29:58.154832Z", "level": "INFO", "event": "http_request", "request_id": "232c5058-1c12-4759-b834-3199cc515129"}
+{"timestamp": "2026-11-11T22:29:58.408088Z", "level": "INFO", "event": "http_request", "request_id": "b66efca5-46a4-4940-98df-5119530583e3"}
+{"timestamp": "2026-11-11T22:29:59.350167Z", "level": "INFO", "event": "http_request", "request_id": "87283ed4-f1c1-4086-9b4c-025fe96d84d0"}
+{"timestamp": "2026-11-11T22:29:59.369557Z", "level": "INFO", "event": "http_request", "request_id": "12b3df15-1280-4146-b588-5db900aa3abd"}
+{"timestamp": "2026-11-11T22:29:59.382319Z", "level": "INFO", "event": "http_request", "request_id": "26ebf1e2-44c9-4b25-a0ed-70eade3b88ad"}
+{"timestamp": "2026-11-11T22:29:59.402115Z", "level": "INFO", "event": "http_request", "request_id": "837fb856-fe6b-4f81-ae24-433cf7ccaae9"}
+{"timestamp": "2026-11-11T22:29:59.455292Z", "level": "INFO", "event": "http_request", "request_id": "1f602441-98d2-4c0a-a0fc-ddbfadacdeff"}
+{"timestamp": "2026-11-11T22:29:59.470519Z", "level": "INFO", "event": "http_request", "request_id": "fa2f6a88-7641-4d76-bf33-f98e3440433d"}
+{"timestamp": "2026-11-11T22:29:59.485816Z", "level": "INFO", "event": "http_request", "request_id": "953bad08-b1b8-4f84-9c58-ee7e3c3e4c35"}
+{"timestamp": "2026-11-11T22:29:59.525269Z", "level": "INFO", "event": "http_request", "request_id": "193c7252-1347-4b82-8e2c-56a3797b5b44"}
+{"timestamp": "2026-11-11T22:29:59.539019Z", "level": "INFO", "event": "http_request", "request_id": "1b182eec-e6a1-4223-b10e-223f83067295"}
+{"timestamp": "2026-11-11T22:29:59.543642Z", "level": "INFO", "event": "http_request", "request_id": "c734f1d1-f07f-4e1c-9002-0495667f5bdb"}
+{"timestamp": "2026-11-11T22:29:59.544818Z", "level": "INFO", "event": "http_request", "request_id": "ac934d98-59e3-4d7f-b142-8ca877236bdd"}
+{"timestamp": "2026-11-11T22:29:59.545125Z", "level": "INFO", "event": "http_request", "request_id": "d935260f-44bb-46c4-94fa-1b45c55be996"}
+{"timestamp": "2026-11-11T22:29:59.545580Z", "level": "INFO", "event": "http_request", "request_id": "4eca561c-bf91-4651-a568-03a233715095"}
+{"timestamp": "2026-11-11T22:29:59.553751Z", "level": "INFO", "event": "http_request", "request_id": "e1490c96-7a94-415a-adc3-bfec32ed8081"}
+{"timestamp": "2026-11-11T22:29:59.555543Z", "level": "INFO", "event": "http_request", "request_id": "7090e9ec-79d9-40ca-8d2f-c3c1f3ed9bce"}
+{"timestamp": "2026-11-11T22:29:59.556500Z", "level": "INFO", "event": "http_request", "request_id": "7508c23c-7938-41f3-b8f7-e669f1629549"}
+{"timestamp": "2026-11-11T22:29:59.566298Z", "level": "INFO", "event": "http_request", "request_id": "b63033b3-60d4-40c7-acbe-117b1813ee39"}
+{"timestamp": "2026-11-11T22:29:59.573001Z", "level": "INFO", "event": "http_request", "request_id": "45e698e6-912b-4463-93bf-d85098f506ef"}
+{"timestamp": "2026-11-11T22:29:59.578575Z", "level": "INFO", "event": "http_request", "request_id": "782c7c2e-cbb9-46d1-9fd8-1417d1bc850f"}
+{"timestamp": "2026-11-11T22:29:59.579681Z", "level": "INFO", "event": "http_request", "request_id": "38524aa5-7b86-4138-8519-a8c6a6800999"}
+{"timestamp": "2026-11-11T22:29:59.580089Z", "level": "INFO", "event": "http_request", "request_id": "a1d92217-1e70-4a6c-88b8-dae995165740"}
+{"timestamp": "2026-11-11T22:29:59.580615Z", "level": "INFO", "event": "http_request", "request_id": "003f4c11-1401-4ec6-8d4c-28a91ca47723"}
+{"timestamp": "2026-11-11T22:29:59.582990Z", "level": "INFO", "event": "http_request", "request_id": "e06a38cd-8c93-4a06-b3a1-85ea809857c7"}
+{"timestamp": "2026-11-11T22:29:59.597132Z", "level": "INFO", "event": "http_request", "request_id": "fdafa5cb-470d-47f7-be55-581308f054b9"}
+{"timestamp": "2026-11-11T22:29:59.597474Z", "level": "INFO", "event": "http_request", "request_id": "57133ba3-e1bf-47ca-859b-4bb196965246"}
+{"timestamp": "2026-11-11T22:29:59.598154Z", "level": "INFO", "event": "http_request", "request_id": "715854fe-cd1d-454d-a39b-6b2cabd7fa02"}
+{"timestamp": "2026-11-11T22:29:59.598698Z", "level": "INFO", "event": "http_request", "request_id": "d66ae7bd-6535-4257-9495-8a76994370f9"}
+{"timestamp": "2026-11-11T22:29:59.600129Z", "level": "INFO", "event": "http_request", "request_id": "c38e1a9e-f5ea-4185-97cc-45528928e2e1"}
+{"timestamp": "2026-11-11T22:29:59.600753Z", "level": "INFO", "event": "http_request", "request_id": "af9aff2c-bcfd-43eb-b74e-3d4792de4359"}
+{"timestamp": "2026-11-11T22:29:59.601439Z", "level": "INFO", "event": "http_request", "request_id": "7992ff0f-8086-4cb5-ae0b-cfc629c6ee33"}
+{"timestamp": "2026-11-11T22:29:59.602050Z", "level": "INFO", "event": "http_request", "request_id": "84d15a96-29bc-4ad9-bbba-4f4817cef958"}
+{"timestamp": "2026-11-11T22:29:59.603326Z", "level": "INFO", "event": "http_request", "request_id": "4180e789-5905-429a-bfad-ce6195ba46ea"}
+{"timestamp": "2026-11-11T22:29:59.603867Z", "level": "INFO", "event": "http_request", "request_id": "941a934d-952c-4d1c-a2be-6781e964ad66"}
+{"timestamp": "2026-11-11T22:29:59.611397Z", "level": "INFO", "event": "http_request", "request_id": "cbbecb57-74c1-4f97-85e3-d0581649f68e"}
+{"timestamp": "2026-11-11T22:29:59.617501Z", "level": "INFO", "event": "http_request", "request_id": "f4a65a7f-2344-4cf4-8715-0e736b784e64"}
+{"timestamp": "2026-11-11T22:29:59.617790Z", "level": "INFO", "event": "http_request", "request_id": "23509066-ec63-4f16-aa79-d316751757cc"}
+{"timestamp": "2026-11-11T22:29:59.619093Z", "level": "INFO", "event": "http_request", "request_id": "aa82ad73-c227-4c6d-b741-c632df7bd622"}
+{"timestamp": "2026-11-11T22:29:59.623960Z", "level": "INFO", "event": "http_request", "request_id": "f1254fa0-fd64-4756-b069-edc4185b66e1"}
+{"timestamp": "2026-11-11T22:29:59.635325Z", "level": "INFO", "event": "http_request", "request_id": "2bc341a1-b4d5-4f92-938c-e8f4a7c8027e"}
+{"timestamp": "2026-11-11T22:29:59.636965Z", "level": "INFO", "event": "http_request", "request_id": "26868a9b-bf86-4673-a7c5-5cdf085981a4"}
+{"timestamp": "2026-11-11T22:29:59.646811Z", "level": "INFO", "event": "http_request", "request_id": "e9192430-cc88-4b9d-8dc2-24b672eea14a"}
+{"timestamp": "2026-11-11T22:29:59.647569Z", "level": "INFO", "event": "http_request", "request_id": "eb4fe332-0c9a-47b2-9b3f-555ddb9fce14"}
+{"timestamp": "2026-11-11T22:29:59.654028Z", "level": "INFO", "event": "http_request", "request_id": "268cf22a-b745-45a7-b177-eef066f34948"}
+{"timestamp": "2026-11-11T22:29:59.655158Z", "level": "INFO", "event": "http_request", "request_id": "74ac7475-c5a7-4662-9c73-da2f00466c9b"}
+{"timestamp": "2026-11-11T22:29:59.655808Z", "level": "INFO", "event": "http_request", "request_id": "95cafa4e-914a-4d9c-b0be-ac060b0ff242"}
+{"timestamp": "2026-11-11T22:29:59.656183Z", "level": "INFO", "event": "http_request", "request_id": "953fd15c-0216-4dd4-a813-96fbb1982cb1"}
+{"timestamp": "2026-11-11T22:29:59.656961Z", "level": "INFO", "event": "http_request", "request_id": "0d1f9d70-1680-477b-9ffb-8a32d6eb89f2"}
+{"timestamp": "2026-11-11T22:29:59.657395Z", "level": "INFO", "event": "http_request", "request_id": "89554a59-0ed5-418c-aa54-18da16162b17"}
+{"timestamp": "2026-11-11T22:29:59.659792Z", "level": "INFO", "event": "http_request", "request_id": "27e7a65c-b547-48d7-bf61-1c196e456e5f"}
+{"timestamp": "2026-11-11T22:29:59.669518Z", "level": "INFO", "event": "http_request", "request_id": "a28ca3bb-2ef9-451c-8741-d4f29da7be3b"}
+{"timestamp": "2026-11-11T22:29:59.671907Z", "level": "INFO", "event": "http_request", "request_id": "02eec4e9-aa61-4cca-ad1a-9dac0ee8e7c6"}
+{"timestamp": "2026-11-11T22:29:59.671968Z", "level": "INFO", "event": "http_request", "request_id": "c3205f7b-f13c-4a4e-849f-bc0aa5467336"}
+{"timestamp": "2026-11-11T22:29:59.671993Z", "level": "INFO", "event": "http_request", "request_id": "80e762f0-223b-4978-9089-ff0bef806435"}
+{"timestamp": "2026-11-11T22:29:59.672521Z", "level": "INFO", "event": "http_request", "request_id": "3201626d-089f-408f-a509-9c26dd396a85"}
+{"timestamp": "2026-11-11T22:29:59.674005Z", "level": "INFO", "event": "http_request", "request_id": "5bd774a6-1f66-4b1c-9117-e18e0b05ed70"}
+{"timestamp": "2026-11-11T22:29:59.683307Z", "level": "INFO", "event": "http_request", "request_id": "3a5d7639-cdb9-42f8-b7e8-71e08984fb55"}
+{"timestamp": "2026-11-11T22:29:59.686004Z", "level": "INFO", "event": "http_request", "request_id": "a9beb928-c781-4458-b59b-533a02ce4a3d"}
+{"timestamp": "2026-11-11T22:29:59.686704Z", "level": "INFO", "event": "http_request", "request_id": "f42b18bb-42c4-4068-b1fb-3fd9978ab18d"}
+{"timestamp": "2026-11-11T22:29:59.687663Z", "level": "INFO", "event": "http_request", "request_id": "c1e70958-3d5f-4bcb-a414-a0c9a9dcc5a2"}
+{"timestamp": "2026-11-11T22:29:59.688578Z", "level": "INFO", "event": "http_request", "request_id": "410ae4be-9691-4b9d-a8d2-c50294b87a29"}
+{"timestamp": "2026-11-11T22:29:59.698491Z", "level": "INFO", "event": "http_request", "request_id": "aceca4ec-9d5b-4103-acc0-394c6d788d0d"}
+{"timestamp": "2026-11-11T22:29:59.704461Z", "level": "INFO", "event": "http_request", "request_id": "75d75dc1-7cf7-4b01-94e3-fa73320892d2"}
+{"timestamp": "2026-11-11T22:29:59.704809Z", "level": "INFO", "event": "http_request", "request_id": "7dc15b73-13eb-4329-85ee-d809745593c8"}
+{"timestamp": "2026-11-11T22:29:59.705195Z", "level": "INFO", "event": "http_request", "request_id": "2c37b05e-ba84-4fb4-8e1d-6d32cc7c7b02"}
+{"timestamp": "2026-11-11T22:29:59.706381Z", "level": "INFO", "event": "http_request", "request_id": "4be97376-b8d1-42e3-8aee-82d4904c1ed7"}
+{"timestamp": "2026-11-11T22:29:59.718524Z", "level": "INFO", "event": "http_request", "request_id": "69a1d05f-ddfb-4a61-8fa0-5204a8a0c381"}
+{"timestamp": "2026-11-11T22:29:59.729813Z", "level": "INFO", "event": "http_request", "request_id": "fc69decc-197f-4842-aa28-5322fa2ced48"}
+{"timestamp": "2026-11-11T22:29:59.730958Z", "level": "INFO", "event": "http_request", "request_id": "5236c6df-e67f-4ecd-a4fc-4050234a0b20"}
+{"timestamp": "2026-11-11T22:29:59.740649Z", "level": "INFO", "event": "http_request", "request_id": "be23e87b-63c7-4e53-8a73-a44d1ecbd752"}
+{"timestamp": "2026-11-11T22:29:59.741903Z", "level": "INFO", "event": "http_request", "request_id": "8df3de60-5436-4ad3-a759-8fd5eeb38216"}
+{"timestamp": "2026-11-11T22:29:59.742348Z", "level": "INFO", "event": "http_request", "request_id": "0c7000fc-d636-40ab-9d59-8efedc32af0d"}
+{"timestamp": "2026-11-11T22:29:59.742634Z", "level": "INFO", "event": "http_request", "request_id": "1a9290a8-3e94-481d-bcad-5e011252ff6f"}
+{"timestamp": "2026-11-11T22:29:59.742755Z", "level": "INFO", "event": "http_request", "request_id": "4d987e2d-12d7-4610-ada7-11060283ab42"}
+{"timestamp": "2026-11-11T22:29:59.744701Z", "level": "INFO", "event": "http_request", "request_id": "e42a7c75-b1bc-474f-a286-53da270e4646"}
+{"timestamp": "2026-11-11T22:29:59.749586Z", "level": "INFO", "event": "http_request", "request_id": "e676bc27-95c4-4aa4-b301-368854009f61"}
+{"timestamp": "2026-11-11T22:29:59.750151Z", "level": "INFO", "event": "http_request", "request_id": "7206e6ab-8ebe-4d17-a44e-a9548397f58c"}
+{"timestamp": "2026-11-11T22:29:59.758206Z", "level": "INFO", "event": "http_request", "request_id": "e9e378d1-be45-4998-9feb-a1fcc522cbe3"}
+{"timestamp": "2026-11-11T22:29:59.758445Z", "level": "INFO", "event": "http_request", "request_id": "3445b769-6005-48ce-942b-25301a8f860d"}
+{"timestamp": "2026-11-11T22:29:59.759785Z", "level": "INFO", "event": "http_request", "request_id": "8a8fa2d1-f0e7-48a2-ab5f-f5dc23132eaf"}
+{"timestamp": "2026-11-11T22:29:59.760485Z", "level": "INFO", "event": "http_request", "request_id": "d0f2364c-cf72-442b-9747-284b9b3d4a44"}
+{"timestamp": "2026-11-11T22:29:59.801101Z", "level": "INFO", "event": "http_request", "request_id": "cdbc5edd-aa8b-4d74-b2fe-afc023d0c348"}
+{"timestamp": "2026-11-11T22:29:59.801800Z", "level": "INFO", "event": "http_request", "request_id": "69f051ae-bb49-4809-94b6-b2edfbd2aecc"}
+{"timestamp": "2026-11-11T22:29:59.803780Z", "level": "INFO", "event": "http_request", "request_id": "1fa6b667-8d83-44ab-8ccc-6c512fd6bcd7"}
+{"timestamp": "2026-11-11T22:29:59.815038Z", "level": "INFO", "event": "http_request", "request_id": "5923ea20-02f8-43bb-998d-57da50a306b5"}
+{"timestamp": "2026-11-11T22:29:59.816101Z", "level": "INFO", "event": "http_request", "request_id": "ade614d5-4d1f-4973-bcdf-c2586ee72211"}
+{"timestamp": "2026-11-11T22:29:59.820327Z", "level": "INFO", "event": "http_request", "request_id": "aa8b72f3-2c0b-4f63-8092-3b2cd2ead23f"}
+{"timestamp": "2026-11-11T22:29:59.820986Z", "level": "INFO", "event": "http_request", "request_id": "7ad1d30d-c2c6-4c78-89a0-84a33ccdf717"}
+{"timestamp": "2026-11-11T22:29:59.825733Z", "level": "INFO", "event": "http_request", "request_id": "3f622a9d-7139-4367-8b20-c5bd9947f5d4"}
+{"timestamp": "2026-11-11T22:29:59.828505Z", "level": "INFO", "event": "http_request", "request_id": "7c7982fd-9c80-4b78-a65e-5361baccb753"}
+{"timestamp": "2026-11-11T22:29:59.831528Z", "level": "INFO", "event": "http_request", "request_id": "085ab623-368f-4054-9f9b-988e6ddc94ab"}
+{"timestamp": "2026-11-11T22:29:59.849910Z", "level": "INFO", "event": "http_request", "request_id": "9c21727c-45c2-41b7-99a7-03992e9cf09c"}
+{"timestamp": "2026-11-11T22:29:59.859948Z", "level": "INFO", "event": "http_request", "request_id": "f7e18ace-8299-4b97-8cbf-93e6b1207a16"}
+{"timestamp": "2026-11-11T22:29:59.862843Z", "level": "INFO", "event": "http_request", "request_id": "fcbb67a3-4ed6-483d-8259-b25e31b661f2"}
+{"timestamp": "2026-11-11T22:29:59.864627Z", "level": "INFO", "event": "http_request", "request_id": "6f1afe1c-980f-4c5c-88e9-5e5003199468"}
+{"timestamp": "2026-11-11T22:29:59.868878Z", "level": "INFO", "event": "http_request", "request_id": "dac84da1-9645-47f2-83b0-a6758b05205f"}
+{"timestamp": "2026-11-11T22:29:59.870857Z", "level": "INFO", "event": "http_request", "request_id": "591f3c7d-b172-491b-bfc9-37c2751e411c"}
+{"timestamp": "2026-11-11T22:29:59.871869Z", "level": "INFO", "event": "http_request", "request_id": "43ed9ed6-b14e-42d4-b448-ea9af0c051f4"}
+{"timestamp": "2026-11-11T22:29:59.876423Z", "level": "INFO", "event": "http_request", "request_id": "978ef7be-95fc-4066-a830-7513c3104dad"}
+{"timestamp": "2026-11-11T22:29:59.877581Z", "level": "INFO", "event": "http_request", "request_id": "f25870db-6f20-4d4c-8406-ffe98225f067"}
+{"timestamp": "2026-11-11T22:29:59.878209Z", "level": "INFO", "event": "http_request", "request_id": "91b6e730-aa56-4e58-9feb-cb2ca6be185a"}
+{"timestamp": "2026-11-11T22:29:59.879126Z", "level": "INFO", "event": "http_request", "request_id": "2f6f2ea1-5def-4305-9b36-14097715b0ee"}
+{"timestamp": "2026-11-11T22:29:59.880909Z", "level": "INFO", "event": "http_request", "request_id": "76d34b39-68a7-467b-a605-88d9e3367a43"}
+{"timestamp": "2026-11-11T22:29:59.881430Z", "level": "INFO", "event": "http_request", "request_id": "6f2521dc-3632-49bf-8a64-8baf18e6808a"}
+{"timestamp": "2026-11-11T22:29:59.900823Z", "level": "INFO", "event": "http_request", "request_id": "702d863f-2d99-4bef-a9c8-4d6661066f86"}
+{"timestamp": "2026-11-11T22:29:59.941191Z", "level": "INFO", "event": "http_request", "request_id": "260910cd-d902-4291-9aba-5bcfad60a531"}
+{"timestamp": "2026-11-11T22:30:02.192314Z", "level": "INFO", "event": "http_request", "request_id": "99cd21cf-69b8-4f19-aecf-952391d39d1a"}
+{"timestamp": "2026-11-11T22:30:08.312696Z", "level": "INFO", "event": "http_request", "request_id": "d9bd6fc5-a260-4e52-9509-eb66354c99f7"}
+{"timestamp": "2026-11-11T22:30:08.321299Z", "level": "INFO", "event": "http_request", "request_id": "0683488e-867b-4ebe-abbd-dff0812fa3eb"}
+{"timestamp": "2026-11-11T22:30:08.323170Z", "level": "INFO", "event": "http_request", "request_id": "b96a3592-d2eb-40f8-9e25-9a0030dd6f6c"}
+{"timestamp": "2026-11-11T22:30:08.328942Z", "level": "INFO", "event": "http_request", "request_id": "d5eba1f8-c9fb-4b47-bd37-213de8f9154f"}
+{"timestamp": "2026-11-11T22:30:08.330921Z", "level": "INFO", "event": "http_request", "request_id": "c468dc9e-5680-4ab5-8468-47a3ffbfd1f4"}
+{"timestamp": "2026-11-11T22:30:08.339547Z", "level": "INFO", "event": "http_request", "request_id": "499d0bee-b246-4b09-9ff2-130e339d3c40"}
+{"timestamp": "2026-11-11T22:30:08.354851Z", "level": "INFO", "event": "http_request", "request_id": "43c5dc6c-a853-4289-b4c3-08618ce2674b"}
+{"timestamp": "2026-11-11T22:30:08.363528Z", "level": "INFO", "event": "http_request", "request_id": "d0c2b82d-6c47-44fe-9e7e-d3f98e9be77a"}
+{"timestamp": "2026-11-11T22:30:08.373247Z", "level": "INFO", "event": "http_request", "request_id": "1b14ada1-014b-4bf9-b060-ef1be7bd4e97"}
+{"timestamp": "2026-11-11T22:30:08.373375Z", "level": "INFO", "event": "http_request", "request_id": "f4aaf831-b016-4b1e-8a89-6a1b552a9f40"}
+{"timestamp": "2026-11-11T22:30:08.373254Z", "level": "INFO", "event": "http_request", "request_id": "8fe1d684-dfb8-45ee-ab35-514ccc563bb6"}
+{"timestamp": "2026-11-11T22:30:08.373451Z", "level": "INFO", "event": "http_request", "request_id": "082babb5-93ae-47c6-a51d-014a7bbad830"}
+{"timestamp": "2026-11-11T22:30:08.403389Z", "level": "INFO", "event": "http_request", "request_id": "74578041-343f-4ba1-9c6a-612419e114bd"}
+{"timestamp": "2026-11-11T22:30:08.413217Z", "level": "INFO", "event": "http_request", "request_id": "17573890-0c88-429f-a484-d1d024c5715a"}
+{"timestamp": "2026-11-11T22:30:08.413240Z", "level": "INFO", "event": "http_request", "request_id": "8aa548c0-0429-4050-b691-6e8ea42964da"}
+{"timestamp": "2026-11-11T22:30:08.431991Z", "level": "INFO", "event": "http_request", "request_id": "0e8c4e35-43d8-4d76-b438-61b7b1cc0251"}
+{"timestamp": "2026-11-11T22:30:08.432035Z", "level": "INFO", "event": "http_request", "request_id": "6527a6aa-556a-4d30-8174-12f828da1de6"}
+{"timestamp": "2026-11-11T22:30:08.451821Z", "level": "INFO", "event": "http_request", "request_id": "747631a3-ee99-40fd-9315-5fb45c18bacd"}
+{"timestamp": "2026-11-11T22:30:08.462158Z", "level": "INFO", "event": "http_request", "request_id": "1e3beea0-a187-4695-bdcd-98ad8a04275c"}
+{"timestamp": "2026-11-11T22:30:08.462253Z", "level": "INFO", "event": "http_request", "request_id": "c793ed95-de39-4377-8a5d-57e368c89598"}
+{"timestamp": "2026-11-11T22:30:08.469533Z", "level": "INFO", "event": "http_request", "request_id": "091055b9-13e1-47b3-bafa-79a99065fccf"}
+{"timestamp": "2026-11-11T22:30:08.469654Z", "level": "INFO", "event": "http_request", "request_id": "1b848437-8ff8-4c86-95aa-ac61775a9fc6"}
+{"timestamp": "2026-11-11T22:30:08.469736Z", "level": "INFO", "event": "http_request", "request_id": "23cd182f-d14a-4910-af1f-44cf20fed4e8"}
+{"timestamp": "2026-11-11T22:30:08.476766Z", "level": "INFO", "event": "http_request", "request_id": "51bb312a-f0f5-46c9-8e20-5733d0622219"}
+{"timestamp": "2026-11-11T22:30:08.485213Z", "level": "INFO", "event": "http_request", "request_id": "ebfa61d4-4374-49c5-863c-f0610e0a298c"}
+{"timestamp": "2026-11-11T22:30:08.494280Z", "level": "INFO", "event": "http_request", "request_id": "23cf4936-803a-4549-85eb-cfb2248e705a"}
+{"timestamp": "2026-11-11T22:30:08.775151Z", "level": "INFO", "event": "http_request", "request_id": "70d15b4e-6ca2-48d5-8f1b-e39d8e9bfa29"}
+{"timestamp": "2026-11-11T22:30:12.358600Z", "level": "INFO", "event": "http_request", "request_id": "c1f223cd-4123-4857-b92a-ea0d6afc2463"}
+{"timestamp": "2026-11-11T22:30:14.051247Z", "level": "INFO", "event": "http_request", "request_id": "1529673c-465b-409b-90ed-03c089952b4e"}
+{"timestamp": "2026-11-11T22:30:15.491362Z", "level": "INFO", "event": "http_request", "request_id": "ed246a6f-c689-4599-9ea9-82b1764917ee"}
+{"timestamp": "2026-11-11T22:30:17.770839Z", "level": "INFO", "event": "http_request", "request_id": "57eac97c-7aed-4d13-8aa5-15a9c213abe5"}
+{"timestamp": "2026-11-11T22:30:21.380530Z", "level": "INFO", "event": "http_request", "request_id": "70b427ff-582a-4d05-a566-6fd2a7f6551d"}
+{"timestamp": "2026-11-11T22:30:22.768126Z", "level": "INFO", "event": "http_request", "request_id": "f63482de-c358-4ae6-a36f-2ec0ddfa26de"}
+{"timestamp": "2026-11-11T22:30:24.256975Z", "level": "INFO", "event": "http_request", "request_id": "7555febb-c82d-4a3e-8eb9-8115642d91e4"}
+{"timestamp": "2026-11-11T22:30:26.089994Z", "level": "INFO", "event": "http_request", "request_id": "0c61bbc5-b3e0-4661-87c1-4610a1b9c3ec"}
+{"timestamp": "2026-11-11T22:30:27.384857Z", "level": "INFO", "event": "http_request", "request_id": "8aaa7757-e084-4091-90ad-39bb6ca73e99"}
+{"timestamp": "2026-11-11T22:30:28.886620Z", "level": "INFO", "event": "http_request", "request_id": "c85ae324-c97c-4a92-874d-3553a76d53e9"}
+{"timestamp": "2026-11-11T22:30:30.250352Z", "level": "INFO", "event": "http_request", "request_id": "e703de6f-94b1-4b74-8306-0bf88dea0b24"}
+{"timestamp": "2026-11-11T22:30:33.755008Z", "level": "INFO", "event": "http_request", "request_id": "bddfc931-cf03-4447-9e28-1ca391aa20b3"}
+{"timestamp": "2026-11-11T22:30:38.092085Z", "level": "INFO", "event": "http_request", "request_id": "4cda5bde-482d-401a-bea1-971a93418410"}
+{"timestamp": "2026-11-11T22:30:40.238847Z", "level": "INFO", "event": "http_request", "request_id": "c2cd3264-0e74-447a-b439-82f17325c128"}
+{"timestamp": "2026-11-11T22:30:41.733922Z", "level": "INFO", "event": "http_request", "request_id": "35222a9f-49a8-4677-98e1-75345f7dc24e"}
+{"timestamp": "2026-11-11T22:30:43.093928Z", "level": "INFO", "event": "http_request", "request_id": "f79fa661-1330-4c4a-babe-8c2d5c3dc69c"}
+{"timestamp": "2026-11-11T22:30:45.344128Z", "level": "INFO", "event": "http_request", "request_id": "c7fc860f-2afd-4e2d-85bc-9ce5637a9776"}
+{"timestamp": "2026-11-11T22:30:48.180766Z", "level": "INFO", "event": "http_request", "request_id": "db055db5-47e0-4a07-9bab-0081546e2acb"}
+{"timestamp": "2026-11-11T22:30:51.316291Z", "level": "INFO", "event": "http_request", "request_id": "036bf112-5255-4f35-ac34-435485dc899f"}
+{"timestamp": "2026-11-11T22:30:53.083424Z", "level": "INFO", "event": "http_request", "request_id": "ae8713b1-ba6e-465f-8a6b-914c4e1a3f75"}
+{"timestamp": "2026-11-11T22:30:54.326136Z", "level": "INFO", "event": "http_request", "request_id": "66931aab-328a-46b5-a4ad-591956f94d6f"}
+{"timestamp": "2026-11-11T22:30:55.495052Z", "level": "INFO", "event": "http_request", "request_id": "626e50e4-e512-45ac-96b5-d4fb8769cf6f"}
+{"timestamp": "2026-11-11T22:30:58.049467Z", "level": "INFO", "event": "http_request", "request_id": "cafde6d7-cd35-40ba-89a6-aad122b0c0bc"}
+{"timestamp": "2026-11-11T22:31:00.063942Z", "level": "INFO", "event": "http_request", "request_id": "637ef8a9-0c5c-4418-921a-24ab9e868fa2"}
+{"timestamp": "2026-11-11T22:31:02.013382Z", "level": "INFO", "event": "http_request", "request_id": "12ec0f76-4118-49f4-bae1-a376f0549e05"}
+{"timestamp": "2026-11-11T22:31:02.039551Z", "level": "INFO", "event": "http_request", "request_id": "70b83bb2-c5c0-481c-9385-8d996314e1c5"}
+{"timestamp": "2026-11-11T22:31:02.324599Z", "level": "INFO", "event": "http_request", "request_id": "c5964724-69ac-4da1-8d0b-e577a9a46840"}
+{"timestamp": "2026-11-11T22:31:03.345768Z", "level": "INFO", "event": "http_request", "request_id": "14708bf2-36a5-4eb7-a696-ed176f724acb"}
+{"timestamp": "2026-11-11T22:31:04.373221Z", "level": "INFO", "event": "http_request", "request_id": "8329957a-a614-4828-8353-412b5650ede9"}
+{"timestamp": "2026-11-11T22:31:04.399889Z", "level": "INFO", "event": "http_request", "request_id": "18da1026-fe84-4566-8df0-0bbf39052d6c"}
+{"timestamp": "2026-11-11T22:31:04.659351Z", "level": "INFO", "event": "http_request", "request_id": "22f70d07-d18a-4d4c-bd94-1190c3e1a0e7"}
+{"timestamp": "2026-11-11T22:31:04.669589Z", "level": "ERROR", "event": "http_server_error", "request_id": "4c4e29db-aa7e-4968-8c2f-c91577a8c06e", "alert": true}
+{"timestamp": "2026-11-11T22:31:04.711018Z", "level": "INFO", "event": "http_request", "request_id": "4c45f854-1860-4131-9f96-2cc9cdce8c8e"}
+{"timestamp": "2026-11-11T22:31:04.733172Z", "level": "INFO", "event": "http_request", "request_id": "c41bf1de-bce6-454c-a1f4-caf4dbdae550"}
+{"timestamp": "2026-11-11T22:31:04.999328Z", "level": "INFO", "event": "http_request", "request_id": "cf4328fc-40a9-46c8-b7da-f8a27ea326c8"}
+{"timestamp": "2026-11-11T22:31:05.279754Z", "level": "INFO", "event": "http_request", "request_id": "4144ccc0-ae4c-468b-92c0-d0fb6950afbf"}
+{"timestamp": "2026-11-11T22:31:05.541073Z", "level": "INFO", "event": "http_request", "request_id": "1695e43d-97ab-4901-9b18-9cb8dd1c3f54"}
+{"timestamp": "2026-11-11T22:31:05.809251Z", "level": "INFO", "event": "http_request", "request_id": "4e6a6279-fa65-4d35-b04a-17b693483ddf"}
+{"timestamp": "2026-11-11T22:31:06.115822Z", "level": "INFO", "event": "http_request", "request_id": "2b5e76a7-fee8-4411-b1ee-649765e2e79a"}
+{"timestamp": "2026-11-11T22:31:06.402635Z", "level": "INFO", "event": "http_request", "request_id": "fab09f70-72a7-45d1-b4a3-4a47fa30e08d"}
+{"timestamp": "2026-11-11T22:31:06.701658Z", "level": "INFO", "event": "http_request", "request_id": "695ad623-6df3-4cc4-adbd-ab2d75af846d"}
+{"timestamp": "2026-11-11T22:31:06.981532Z", "level": "INFO", "event": "http_request", "request_id": "92874770-dec2-40e2-9b02-2d9e8d7ccbd1"}
+{"timestamp": "2026-11-11T22:31:07.255900Z", "level": "INFO", "event": "http_request", "request_id": "419f46cc-2799-4f77-94c4-3f93e8565c8d"}
+{"timestamp": "2026-11-11T22:31:07.533111Z", "level": "INFO", "event": "http_request", "request_id": "157fdafe-5d77-4bf9-bf8c-e938da3063e8"}
+{"timestamp": "2026-11-11T22:31:07.809544Z", "level": "INFO", "event": "http_request", "request_id": "9d5e8153-98ce-47f6-93f1-bdc3dc8983df"}
+{"timestamp": "2026-11-11T22:31:08.080643Z", "level": "INFO", "event": "http_request", "request_id": "5302b0c6-384b-47be-b9cb-65ed1b240cc4"}
+{"timestamp": "2026-11-11T22:31:08.349796Z", "level": "INFO", "event": "http_request", "request_id": "7c74367e-8c60-472d-b5f1-c8e111ed47f5"}
+{"timestamp": "2026-11-11T22:31:08.634280Z", "level": "INFO", "event": "http_request", "request_id": "2f7c9d04-a22d-4063-b1de-c06b673d4c0e"}
+{"timestamp": "2026-11-11T22:31:08.932215Z", "level": "INFO", "event": "http_request", "request_id": "c0177a7a-c16c-4912-94e6-7a6a78b47252"}
+{"timestamp": "2026-11-11T22:31:09.198035Z", "level": "INFO", "event": "http_request", "request_id": "bdf27667-3103-42df-a22c-5689deaf6b2c"}
+{"timestamp": "2026-11-11T22:31:09.456974Z", "level": "INFO", "event": "http_request", "request_id": "5425d2cd-8d0e-41d5-bb4c-cc97aed36cce"}
+{"timestamp": "2026-11-11T22:31:09.733381Z", "level": "INFO", "event": "http_request", "request_id": "9fc7d139-7d3a-414b-bf73-c929acb6f95d"}
+{"timestamp": "2026-11-11T22:31:09.991349Z", "level": "INFO", "event": "http_request", "request_id": "a8fbd318-cdb9-4330-845c-76b39bef1f43"}
+{"timestamp": "2026-11-11T22:31:16.045832Z", "level": "ERROR", "event": "database_unavailable", "request_id": "ea0839c1-0bb2-424f-b42c-18c50008d234", "alert": true}
+{"timestamp": "2026-11-11T22:31:16.045932Z", "level": "ERROR", "event": "http_server_error", "request_id": "ea0839c1-0bb2-424f-b42c-18c50008d234", "alert": true}
+{"timestamp": "2026-11-11T22:31:16.063063Z", "level": "INFO", "event": "http_request", "request_id": "daf1c72b-4480-446a-ac6c-fa1b7218bba2"}
+{"timestamp": "2026-11-11T22:31:18.893152Z", "level": "INFO", "event": "http_request", "request_id": "f6f97aba-c039-4b1e-bcca-dc315fa68b2c"}
+{"timestamp": "2026-11-11T22:31:18.917368Z", "level": "INFO", "event": "http_request", "request_id": "e1cbd9f9-000a-4908-ba35-be0cd8b07bff"}
+{"timestamp": "2026-11-11T22:30:08.211406Z", "level": "INFO", "event": "worker_started"}
+{"timestamp": "2026-11-11T22:30:08.491743Z", "level": "INFO", "event": "job_claimed", "job_id": "95ce6127-420b-466a-a9b2-fa2ec9107880", "request_id": "d9bd6fc5-a260-4e52-9509-eb66354c99f7", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:08.506438Z", "level": "INFO", "event": "job_completed", "job_id": "95ce6127-420b-466a-a9b2-fa2ec9107880", "request_id": "d9bd6fc5-a260-4e52-9509-eb66354c99f7"}
+{"timestamp": "2026-11-11T22:30:08.863835Z", "level": "INFO", "event": "job_claimed", "job_id": "2b6b8aba-fc3b-4f9e-ad0f-d68834543a6f", "request_id": "b96a3592-d2eb-40f8-9e25-9a0030dd6f6c", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:08.937959Z", "level": "INFO", "event": "job_completed", "job_id": "2b6b8aba-fc3b-4f9e-ad0f-d68834543a6f", "request_id": "b96a3592-d2eb-40f8-9e25-9a0030dd6f6c"}
+{"timestamp": "2026-11-11T22:30:09.016061Z", "level": "INFO", "event": "job_claimed", "job_id": "802fa06b-fe20-4a56-8871-ad776a556100", "request_id": "c468dc9e-5680-4ab5-8468-47a3ffbfd1f4", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.029903Z", "level": "INFO", "event": "job_completed", "job_id": "802fa06b-fe20-4a56-8871-ad776a556100", "request_id": "c468dc9e-5680-4ab5-8468-47a3ffbfd1f4"}
+{"timestamp": "2026-11-11T22:30:09.231498Z", "level": "INFO", "event": "job_claimed", "job_id": "35feb62f-07fb-40af-9a50-8afc149bb60d", "request_id": "43c5dc6c-a853-4289-b4c3-08618ce2674b", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.241574Z", "level": "INFO", "event": "job_completed", "job_id": "35feb62f-07fb-40af-9a50-8afc149bb60d", "request_id": "43c5dc6c-a853-4289-b4c3-08618ce2674b"}
+{"timestamp": "2026-11-11T22:30:09.800874Z", "level": "INFO", "event": "job_claimed", "job_id": "824a917b-189c-4792-b3eb-ec8323d51ed5", "request_id": "8fe1d684-dfb8-45ee-ab35-514ccc563bb6", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.848594Z", "level": "INFO", "event": "job_completed", "job_id": "824a917b-189c-4792-b3eb-ec8323d51ed5", "request_id": "8fe1d684-dfb8-45ee-ab35-514ccc563bb6"}
+{"timestamp": "2026-11-11T22:30:09.887715Z", "level": "INFO", "event": "job_claimed", "job_id": "1f2b872a-4ff8-42b4-b770-79f85af44680", "request_id": "1b14ada1-014b-4bf9-b060-ef1be7bd4e97", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:09.897929Z", "level": "INFO", "event": "job_completed", "job_id": "1f2b872a-4ff8-42b4-b770-79f85af44680", "request_id": "1b14ada1-014b-4bf9-b060-ef1be7bd4e97"}
+{"timestamp": "2026-11-11T22:30:09.982315Z", "level": "INFO", "event": "job_claimed", "job_id": "d6cf4c66-cb0c-4359-9031-632a5813fac2", "request_id": "74578041-343f-4ba1-9c6a-612419e114bd", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.004783Z", "level": "INFO", "event": "job_completed", "job_id": "d6cf4c66-cb0c-4359-9031-632a5813fac2", "request_id": "74578041-343f-4ba1-9c6a-612419e114bd"}
+{"timestamp": "2026-11-11T22:30:10.307284Z", "level": "INFO", "event": "job_claimed", "job_id": "a5359bc6-8c57-4d5f-b344-9838b5e18b46", "request_id": "17573890-0c88-429f-a484-d1d024c5715a", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.445588Z", "level": "INFO", "event": "job_completed", "job_id": "a5359bc6-8c57-4d5f-b344-9838b5e18b46", "request_id": "17573890-0c88-429f-a484-d1d024c5715a"}
+{"timestamp": "2026-11-11T22:30:10.538335Z", "level": "INFO", "event": "job_claimed", "job_id": "2a9a6b4d-5e1e-45a1-9d3b-83e6428a0dfb", "request_id": "0e8c4e35-43d8-4d76-b438-61b7b1cc0251", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.580708Z", "level": "INFO", "event": "job_completed", "job_id": "2a9a6b4d-5e1e-45a1-9d3b-83e6428a0dfb", "request_id": "0e8c4e35-43d8-4d76-b438-61b7b1cc0251"}
+{"timestamp": "2026-11-11T22:30:10.964552Z", "level": "INFO", "event": "job_claimed", "job_id": "a527f7cd-2299-4ff2-8b16-da059cb7a4c7", "request_id": "1e3beea0-a187-4695-bdcd-98ad8a04275c", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:10.977904Z", "level": "INFO", "event": "job_completed", "job_id": "a527f7cd-2299-4ff2-8b16-da059cb7a4c7", "request_id": "1e3beea0-a187-4695-bdcd-98ad8a04275c"}
+{"timestamp": "2026-11-11T22:30:11.064954Z", "level": "INFO", "event": "job_claimed", "job_id": "f24fe975-bd02-485e-9517-c3e49ef1eb55", "request_id": "091055b9-13e1-47b3-bafa-79a99065fccf", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:11.169003Z", "level": "INFO", "event": "job_completed", "job_id": "f24fe975-bd02-485e-9517-c3e49ef1eb55", "request_id": "091055b9-13e1-47b3-bafa-79a99065fccf"}
+{"timestamp": "2026-11-11T22:30:11.258825Z", "level": "INFO", "event": "job_claimed", "job_id": "c9d6cb33-83a1-4bbd-a8cc-4a3b21dfe423", "request_id": "1b848437-8ff8-4c86-95aa-ac61775a9fc6", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:11.291948Z", "level": "INFO", "event": "job_completed", "job_id": "c9d6cb33-83a1-4bbd-a8cc-4a3b21dfe423", "request_id": "1b848437-8ff8-4c86-95aa-ac61775a9fc6"}
+{"timestamp": "2026-11-11T22:30:11.488175Z", "level": "INFO", "event": "job_claimed", "job_id": "99d52a54-d33e-4f93-9590-2d6d7f07503f", "request_id": "ebfa61d4-4374-49c5-863c-f0610e0a298c", "attempt": 1}
+{"timestamp": "2026-11-11T22:30:11.495330Z", "level": "INFO", "event": "job_completed", "job_id": "99d52a54-d33e-4f93-9590-2d6d7f07503f", "request_id": "ebfa61d4-4374-49c5-863c-f0610e0a298c"}
+{"timestamp": "2026-11-11T22:31:04.473347Z", "level": "INFO", "event": "job_claimed", "job_id": "a2a6d865-3ff6-4528-b678-b538afe53510", "request_id": "8329957a-a614-4828-8353-412b5650ede9", "attempt": 1}
+{"timestamp": "2026-11-11T22:31:04.480844Z", "level": "ERROR", "event": "diagnostic_attention_required", "job_id": "a2a6d865-3ff6-4528-b678-b538afe53510", "request_id": "8329957a-a614-4828-8353-412b5650ede9", "result_code": "simulated_worker_error", "alert": true}
+{"timestamp": "2026-11-11T22:31:15.450541Z", "level": "ERROR", "event": "worker_database_failure", "alert": true}
+{"timestamp": "2026-11-11T22:31:18.447035Z", "level": "ERROR", "event": "worker_database_failure", "alert": true}

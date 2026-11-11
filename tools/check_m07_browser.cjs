@@ -117,7 +117,7 @@ async function check(name,work){await work();CHECKS.push({name,status:'PASS'});c
    await page.waitForFunction(()=>document.querySelector('td .status.completed'),null,{timeout:20000});
    assert.ok((await page.locator('tbody').textContent()).includes('USDT'));
   });
-  const out=path.join(ROOT,'evidence/m07');fs.mkdirSync(out,{recursive:true});
+  const out=path.resolve(ROOT,process.env.AZUMS_EVIDENCE_DIRECTORY||'evidence/m07');assert.ok(!path.relative(ROOT,out).startsWith('..')&&!path.isAbsolute(path.relative(ROOT,out)),'evidence must remain inside workspace');fs.mkdirSync(out,{recursive:true});
   await check('responsive desktop and mobile layouts, CSP and zero unhandled application errors',async()=>{
    await page.locator('nav').getByRole('button',{name:'Overview',exact:true}).click();
    await visible(page.getByRole('heading',{name:'Workspace overview'}));await page.screenshot({path:path.join(out,'dashboard-desktop.png'),fullPage:true});

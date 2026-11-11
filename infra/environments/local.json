@@ -1,0 +1,11 @@
+{
+  "environment": "local",
+  "runtime_enabled": true,
+  "database_namespace": "azums-m06_postgres_local",
+  "secret_namespace": ".local/secrets",
+  "customer_signing_keys_accepted": false,
+  "mainnet_enabled": false,
+  "fixtures_enabled": true,
+  "status": "DEVELOPMENT_ONLY",
+  "notes": "Local and sandbox run in distinct Compose projects, credentials, databases and host ports."
+}

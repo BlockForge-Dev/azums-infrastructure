@@ -113,7 +113,7 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"M07","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"V2 M08","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
         "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
@@ -324,6 +324,7 @@ mod tests {
             api_bind: ([127, 0, 0, 1], 8080).into(),
             faults_enabled: false,
             identity_key: [0; 32],
+            browser_origin: "http://127.0.0.1:18080".into(),
         };
         let pool = sqlx::postgres::PgPoolOptions::new().connect_lazy("postgres://unused/azums");
         let pool = match pool {

@@ -1,0 +1,30 @@
+{
+  "milestone": "V2 M08",
+  "recorded_at_utc": "2026-11-11T22:30:49.998886+00:00",
+  "evidence_mode": "simulated",
+  "asset_signing": false,
+  "mainnet_enabled": false,
+  "observed_demos": [
+    {
+      "environment": "local",
+      "network": "solana",
+      "asset": "USDT",
+      "fixture_tx_id": "fixture_tx_e3dc9767b13e86952e3702d1533d56d993569e812160ed53816519991af5c544",
+      "indexed_phases": [
+        "observed",
+        "confirmed",
+        "finalized"
+      ]
+    },
+    {
+      "environment": "sandbox",
+      "network": "base",
+      "asset": "USDC",
+      "fixture_tx_id": "fixture_tx_a6fa586c9c5b32a5b4b4a4406ba1e50bcace49f131c0be5b7e2faf6b7675e8e0",
+      "indexed_phases": [
+        "observed",
+        "unknown"
+      ]
+    }
+  ]
+}

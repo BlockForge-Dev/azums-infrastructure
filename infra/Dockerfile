@@ -7,6 +7,8 @@ COPY apps/api ./apps/api
 COPY apps/dashboard ./apps/dashboard
 COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
+COPY apps/lab ./apps/lab
+COPY apps/indexer ./apps/indexer
 COPY migrations ./migrations
 RUN cargo build --locked --release --workspace
 
@@ -15,6 +17,8 @@ RUN useradd --uid 10001 --create-home azums
 COPY --from=build /build/target/release/azums-api /usr/local/bin/azums-api
 COPY --from=build /build/target/release/azums-worker /usr/local/bin/azums-worker
 COPY --from=build /build/target/release/azums-simulator /usr/local/bin/azums-simulator
+COPY --from=build /build/target/release/azums-lab /usr/local/bin/azums-lab
+COPY --from=build /build/target/release/azums-indexer /usr/local/bin/azums-indexer
 USER 10001
 EXPOSE 8080
 CMD ["azums-api"]

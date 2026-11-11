@@ -43,6 +43,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0002_m07_identity.sql")),
                 false,
             ),
+            Migration::new(
+                3,
+                Cow::Borrowed("v2 m08 fixtures"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0003_v2_m08_fixtures.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -61,6 +68,7 @@ pub struct Config {
     pub api_bind: SocketAddr,
     pub faults_enabled: bool,
     pub identity_key: [u8; 32],
+    pub browser_origin: String,
 }
 
 fn secret(name: &str) -> Result<String, &'static str> {
@@ -113,7 +121,18 @@ impl Config {
             *byte = u8::from_str_radix(&encoded[index * 2..index * 2 + 2], 16)
                 .map_err(|_| "invalid identity encryption key")?;
         }
+        let browser_origin =
+            env::var("AZUMS_BROWSER_ORIGIN").unwrap_or_else(|_| "http://127.0.0.1:18080".into());
+        let port = browser_origin
+            .strip_prefix("http://127.0.0.1:")
+            .or_else(|| browser_origin.strip_prefix("http://localhost:"))
+            .and_then(|p| p.parse::<u16>().ok())
+            .filter(|p| *p > 0);
+        if port.is_none() {
+            return Err("local browser origin must be an explicit loopback HTTP port");
+        }
         Ok(Self {
+            browser_origin,
             identity_key,
             environment,
             database_url,

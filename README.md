@@ -2,9 +2,9 @@
 
 Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
-**Active milestone: V2 M01 — buyer discovery and paid-pilot design. Preparation ready; real customer validation open. M00 planning is approved by Obinna Victor; its formal charter signature remains pending.**
+**Active milestone: V2 M08 - engineering foundation. Business/discovery work is deferred at the user's request; local implementation and validation are in progress.**
 
-The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M01 discovery packet](docs/v2/m01/README.md). Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
+The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M08 engineering scope](docs/v2/m08/README.md) and [sequencing decision](docs/v2/m08/sequence-decision.md). The [M01 preparation packet](docs/v2/m01/README.md) remains deferred, with no invented customer evidence. Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
 
 | Network / route | Planned assets |
 | --- | --- |

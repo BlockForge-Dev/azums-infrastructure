@@ -1,0 +1,11 @@
+{
+  "environment": "production",
+  "runtime_enabled": false,
+  "database_namespace": "azums-production-database-NOT_PROVISIONED",
+  "secret_namespace": "REQUIRES_SEPARATE_PRODUCTION_SECRET_STORE",
+  "customer_signing_keys_accepted": false,
+  "mainnet_enabled": false,
+  "fixtures_enabled": false,
+  "status": "BLOCKED_NOT_PROVISIONED",
+  "notes": "No database/keys/deployment exists for this profile. Runtime rejects this environment before secret access. Manifest is a required boundary, not proof of hosted isolation."
+}

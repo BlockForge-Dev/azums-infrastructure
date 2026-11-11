@@ -358,7 +358,13 @@ async fn handle(
             if headers
                 .get("origin")
                 .and_then(|h| h.to_str().ok())
-                .is_some_and(|v| !matches!(v, "http://127.0.0.1:18080" | "http://localhost:18080"))
+                .is_some_and(|v| {
+                    v != state.config.browser_origin
+                        && v != state
+                            .config
+                            .browser_origin
+                            .replace("127.0.0.1", "localhost")
+                })
             {
                 return Err(denied("origin not allowed"));
             }

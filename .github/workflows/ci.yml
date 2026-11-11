@@ -23,17 +23,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/bootstrap_local.py
-      - run: docker compose up --build -d
+      - name: Local engineering stack
+        run: python3 tools/dev_stack.py up
+      - name: Isolated sandbox stack
+        run: python3 tools/dev_stack.py up --environment sandbox --no-build
+      - name: V2 M08 fixture and isolation checks
+        run: python3 tools/check_v2_m08.py
       - name: M06 regression
         run: python3 tools/check_m06.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/m07/m06-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/m06-regression
       - run: python3 tools/check_m07.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/m07-regression
       - name: Browser test dependencies
         run: |
           npm install --prefix .local/qa --no-save --no-package-lock playwright@1.58.2
           .local/qa/node_modules/.bin/playwright install --with-deps chromium
       - run: node tools/check_m07_browser.cjs
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m08/browser-regression
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-engineering-evidence
+          path: evidence/v2/m08
       - if: always()
-        run: docker compose down
+        run: |
+          python3 tools/dev_stack.py down --environment sandbox
+          python3 tools/dev_stack.py down

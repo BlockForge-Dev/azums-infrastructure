@@ -2,19 +2,19 @@
 
 Updated: 11 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M01 discovery and pilot-design packet](../v2/m01/README.md). The user requested advancing after M00 planning approval. M01 preparation proceeds with the unsigned M00 charter still explicitly open. The user replaced the previous source documents and requested starting from the beginning. The previous skip-ahead sequencing no longer defines the active roadmap. Obinna Victor approved M00 planning scope, change control and authority boundaries on 11 November 2026. The formal charter signature is still pending, so M00 is not complete. The [V1 roadmap snapshot](roadmap-status-v1.md) is historical and superseded.
+Active: [V2 M08 engineering foundation](../v2/m08/README.md). The user explicitly deferred business/discovery work and requested engineering; see the [sequencing decision](../v2/m08/sequence-decision.md). M00 planning approval remains recorded and its signature is open; M01 preparation and zero actual-evidence counts remain historical facts. The V1 roadmap is superseded.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
 | M00 | Founder charter, company category and ownership | PLANNING APPROVED — FORMAL SIGNATURE PENDING |
-| M01 | Buyer discovery and paid-pilot design | ACTIVE — preparation ready; 0/12 buyer interviews, 0/3 customer-grounded scenarios, 0/2 agreed sandbox partners; actual measurements/WTP open |
-| M02 | Incorporation, finance and legal entity formation | NOT STARTED UNDER V2 |
-| M03 | Jurisdiction, product compliance and non-custodial legal opinion | NOT STARTED UNDER V2 |
-| M04 | Competitive product scope and parity matrix | NOT STARTED UNDER V2 |
-| M05 | BRD, PRD, API contracts and financial threat model | NOT STARTED UNDER V2 |
-| M06 | Signing, RPC, gas, KYT and PSP provider selection | NOT STARTED UNDER V2 |
-| M07 | Revenue model, tariffs, subscription and unit economics | NOT STARTED UNDER V2 |
-| M08 | Greenfield repository, CI/CD and secure environments | NOT CERTIFIED UNDER V2 — historical local implementation overlaps; gap review required |
+| M01 | Buyer discovery and paid-pilot design | DEFERRED BY USER - preparation retained; real customer evidence open |
+| M02 | Incorporation, finance and legal entity formation | DEFERRED BY USER - acceptance open |
+| M03 | Jurisdiction, product compliance and non-custodial legal opinion | DEFERRED BY USER - acceptance open |
+| M04 | Competitive product scope and parity matrix | DEFERRED BY USER - acceptance open |
+| M05 | BRD, PRD, API contracts and financial threat model | DEFERRED BY USER - formal review/acceptance open |
+| M06 | Signing, RPC, gas, KYT and PSP provider selection | DEFERRED BY USER - real provider selection/acceptance open |
+| M07 | Revenue model, tariffs, subscription and unit economics | DEFERRED BY USER - acceptance open |
+| M08 | Greenfield repository, CI/CD and secure environments | ACTIVE - local foundation implementation/validation in progress; hosted and formal acceptance open |
 | M09 | Multitenancy, team access, KYB and onboarding | NOT CERTIFIED UNDER V2 — historical local implementation overlaps; gap review required |
 | M10 | Asset and network registry + source connection | NOT STARTED UNDER V2 |
 | M11 | External non-custodial signer adapter and key-boundary proof | NOT STARTED UNDER V2 |

@@ -1,4 +1,4 @@
-name: azums-m06
+name: ${AZUMS_PROJECT_NAME:-azums-m06}
 services:
   postgres:
     image: postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675
@@ -9,7 +9,7 @@ services:
     secrets:
       - postgres_password
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${AZUMS_DATABASE_PORT:-55432}:5432"
     volumes:
       - postgres_local:/var/lib/postgresql/data
     healthcheck:
@@ -18,29 +18,30 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m08}
     build:
       context: .
       dockerfile: infra/Dockerfile
     command: ["azums-api"]
     environment: &app_environment
-      AZUMS_ENV: local
+      AZUMS_ENV: ${AZUMS_ENVIRONMENT:-local}
       AZUMS_API_BIND: 0.0.0.0:8080
       AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
       AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
       AZUMS_FAULTS_ENABLED: "true"
       AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
+      AZUMS_BROWSER_ORIGIN: ${AZUMS_BROWSER_ORIGIN:-http://127.0.0.1:18080}
     secrets: &app_secrets
       - database_url
       - sandbox_token
       - identity_key
     ports:
-      - "127.0.0.1:18080:8080"
+      - "127.0.0.1:${AZUMS_API_PORT:-18080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m08}
     command: ["azums-worker"]
     environment: *app_environment
     secrets: *app_secrets
@@ -49,7 +50,7 @@ services:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-m07}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m08}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -62,14 +63,50 @@ services:
     depends_on:
       - api
       - worker
+  lab:
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m08}
+    command: ["azums-lab"]
+    environment:
+      <<: *app_environment
+      AZUMS_LAB_ENABLED: "true"
+      AZUMS_LAB_BIND: 0.0.0.0:8081
+      AZUMS_LAB_TOKEN_FILE: /run/secrets/lab_token
+    secrets:
+      - database_url
+      - sandbox_token
+      - identity_key
+      - lab_token
+    ports:
+      - "127.0.0.1:${AZUMS_LAB_PORT:-18081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  indexer:
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m08}
+    command: ["azums-indexer"]
+    environment:
+      <<: *app_environment
+      AZUMS_LAB_ENABLED: "true"
+      AZUMS_LAB_URL: http://lab:8081/
+      AZUMS_LAB_TOKEN_FILE: /run/secrets/lab_token
+    secrets:
+      - database_url
+      - sandbox_token
+      - identity_key
+      - lab_token
+    restart: on-failure:5
+    depends_on:
+      - lab
 secrets:
   postgres_password:
-    file: .local/secrets/postgres_password
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/postgres_password
   identity_key:
-    file: .local/secrets/identity_key
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/identity_key
   database_url:
-    file: .local/secrets/database_url
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/database_url
   sandbox_token:
-    file: .local/secrets/sandbox_token
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/sandbox_token
+  lab_token:
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/lab_token
 volumes:
   postgres_local:

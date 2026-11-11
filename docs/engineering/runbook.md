@@ -1,22 +1,20 @@
-# Local build, run and rollback (M06 foundation / M07 identity)
+# Local build, run and rollback — V2 M08 foundation
 
 Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and Compose. Commands below run from the repository root. This is a local/simulated deployment runbook, not a production deployment authorization.
 
 ## Clean setup
 
 ```text
-python tools/bootstrap_local.py
-docker compose build api
-docker compose up -d
-python tools/check_m06.py
-docker compose run --rm simulator
+python tools/dev_stack.py up
+python tools/dev_stack.py up --environment sandbox --no-build
+python tools/check_v2_m08.py
 ```
 
-The API listens only on host loopback at `http://127.0.0.1:18080`. PostgreSQL listens on host loopback port 55432. Docker-network services use the internal ports 8080 and 5432. Existing development services on other projects are not touched.
+Local API/lab/PostgreSQL bind loopback ports 18080/18081/55432. The independent sandbox uses 18090/18091/55442 and project `azums-v2-sandbox`. The local project remains `azums-m06` to preserve its existing volume. API/worker, fake signer/chain lab and the fixture indexer run from one non-root image. See [M08 scope and limitations](../v2/m08/README.md).
 
 Open `http://127.0.0.1:18080/` for the M07 dashboard; follow the [sandbox quickstart](m07-quickstart.md) for email-fixture verification and MFA. `/v1/system` reports scope and `/health/ready` reports database/worker readiness. Readiness requires both PostgreSQL and a worker heartbeat no older than 15 seconds; liveness only checks the API process.
 
-Bootstrap generates independent random local database and operator API credentials, plus the M07 identity encryption key, under ignored `.local/secrets`. It preserves existing files and never prints values. Local files are a development convenience, not a hosted secret manager. Do not add production credentials to this directory or to the repository.
+Bootstrap generates independent random database/operator/lab credentials and identity encryption keys under ignored `.local/secrets` for local, or `.local/environments/sandbox/secrets` for sandbox. Existing files are preserved and values are never printed. Local files are a development convenience, not a hosted secret manager. Staging/production are not provisioned and fail closed at startup.
 
 On Unix, the host secret directory is private (0700), while its individual files are read-only and readable by the non-root container through Compose's file bind mounts. Windows host access follows the workstation's directory ACLs; POSIX mode bits alone do not establish Windows ACL isolation.
 
@@ -27,10 +25,8 @@ The black-box checker deliberately restarts this project's worker via a simulate
 If dependencies are already cached locally, prepare an ignored vendor snapshot and build with the offline override:
 
 ```text
-cargo vendor --offline --locked .local/vendor
-docker compose -f compose.yaml -f infra/compose.offline.yaml build api
-docker compose up -d --pull never --no-build
-python tools/check_m06.py
+cargo vendor --offline --locked .local/vendor-m08
+python tools/dev_stack.py up --offline --vendor-directory .local/vendor-m08
 ```
 
 This requires the pinned base images to be present. The offline override changes only dependency acquisition, using the same source, lockfile and compiler; its vendor directory is excluded from Git. No global Cargo or Docker network configuration is modified. The local verification environment used a digest-pinned cached PostgreSQL 17.11 image.
@@ -70,7 +66,7 @@ cargo audit
 
 Stop the local stack with `docker compose down`. This preserves the PostgreSQL volume and secrets. Do not use `down -v` unless data deletion is explicitly intended.
 
-For an application-only candidate, choose a unique local tag using `AZUMS_IMAGE_TAG`, build `api`, and start `api worker`. Keep the previous image tag. Restore an earlier image only if it supports every already-applied migration. M07 adds migration 2: the M06 binary must not be restarted against this upgraded database. Use a compatible image, or restore the pre-M07 backup into a separate database and explicitly select that isolated environment. Never reset the current volume as a rollback shortcut. See [M07 migration boundaries](m07.md#migration-and-local-operations).
+For an application-only candidate, build a unique tag with `python tools/dev_stack.py up --image <candidate-tag>`. Retain the previous compatible image. To return to it, use `python tools/dev_stack.py up --no-build --image <previous-compatible-tag>`. M08 adds migration 3: V1 M06/M07 binaries do not understand this database. Use an image supporting every applied migration, or restore a pre-upgrade archive into a separate database and explicitly select that isolated environment. The stack helper saves an archive and validates its catalog before activation; actual restoration is not certified. Never reset the current volume or rewrite migration checksums as a rollback shortcut.
 
 The local smoke suite checks database restart persistence. It is not a backup restore, measured RPO/RTO or production DR exercise. Those remain M22 acceptance.
 

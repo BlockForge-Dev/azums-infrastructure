@@ -1,0 +1,67 @@
+{
+  "milestone": "V2 M08",
+  "recorded_at_utc": "2026-11-11T22:30:49.996567+00:00",
+  "scope": "local engineering checks; hosted CI and independent acceptance separate",
+  "checks": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "status": "PASS"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked --offline -- -D warnings",
+      "status": "PASS"
+    },
+    {
+      "command": "cargo test --workspace --locked --offline",
+      "status": "PASS",
+      "rust_tests": 13
+    },
+    {
+      "command": "python -m py_compile tools/dev_stack.py tools/check_v2_m08.py tools/bootstrap_local.py tools/check_m07.py",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check tools/check_m07_browser.cjs",
+      "status": "PASS"
+    },
+    {
+      "command": "rhysd/actionlint:1.7.7 -color .github/workflows/ci.yml",
+      "status": "PASS",
+      "execution": "cached container, no network, workflows mounted read-only"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "dependency_audit": {
+    "refresh_succeeded": true,
+    "command": "cargo audit --json",
+    "database": {
+      "advisory-count": 1458,
+      "last-commit": "fd6f39814c4d3c359fdbe223d0280dec4933f78f",
+      "last-updated": "2026-11-11T13:22:32+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 248
+    },
+    "vulnerabilities": {
+      "found": false,
+      "count": 0,
+      "list": []
+    },
+    "warnings": {},
+    "ignored_advisories": [],
+    "lockfile_sha256": "cb848b109b868966523ac59addbd1865095d74e0ac87f9dd34fc98b1810348ab"
+  },
+  "credential_pattern_gate": {
+    "command": "python tools/secret_scan.py",
+    "status": "PASS",
+    "limitation": "Limited recognizable patterns; binary artifacts not inspected",
+    "non_ignored_files_considered": 139
+  },
+  "notes": [
+    "M06 regression reports retain historical open-gate template language; current M08 evidence determines the current audit and identity status.",
+    "Fixture proofs are development MACs, not chain signatures or independent signer certifications."
+  ]
+}

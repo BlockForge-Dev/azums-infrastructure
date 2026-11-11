@@ -160,6 +160,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "azums-fixtures"
+version = "0.1.0"
+dependencies = [
+ "azums-domain",
+ "hmac",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "subtle",
+ "uuid",
+]
+
+[[package]]
 name = "azums-identity"
 version = "0.1.0"
 dependencies = [
@@ -173,6 +187,34 @@ dependencies = [
  "serde",
  "serde_json",
  "sha1",
+ "sha2",
+ "subtle",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "azums-indexer"
+version = "0.1.0"
+dependencies = [
+ "azums-fixtures",
+ "azums-platform",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "azums-lab"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "azums-fixtures",
+ "azums-platform",
+ "serde",
+ "serde_json",
  "sha2",
  "subtle",
  "tokio",

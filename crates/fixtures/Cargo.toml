@@ -1,0 +1,19 @@
+[package]
+name = "azums-fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+azums-domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+reqwest.workspace = true
+subtle.workspace = true
+
+[lints]
+workspace = true
