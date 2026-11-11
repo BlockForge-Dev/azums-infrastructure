@@ -1,6 +1,6 @@
 # V2 M08 — Engineering foundation
 
-Status: IMPLEMENTED; LOCAL VALIDATION IN PROGRESS. Hosted/formal acceptance remains open.
+Status: LOCAL ENGINEERING VERIFIED. Hosted/formal acceptance remains open.
 
 The founder requested deferring business/discovery work and starting engineering. [Sequencing decision](sequence-decision.md) records the exception without declaring M00–M07 complete. M08 is the first engineering milestone in the supplied [V2 roadmap](../../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), p. 5.
 
@@ -16,6 +16,8 @@ The existing Rust API, PostgreSQL worker, identity sandbox and diagnostic simula
 | `apps/api`, `apps/worker`, `apps/simulator` | Existing identity/API and durable diagnostic execution; V2 M08 system scope label |
 | `tools/dev_stack.py` | One-command build/start with a pre-activation DB archive, readiness checks, sandbox isolation and non-destructive stop |
 | `infra/environments/*.json` | Explicit database/secret namespaces and runtime availability; staging/production are blocked and not provisioned |
+
+Implemented fixture wire contract: [v1 development protocol](../../contracts/v2-m08-fixtures.md). It is not the real signer/payment API or a formal M05 freeze.
 
 ## Fixture trust boundary
 
@@ -65,8 +67,18 @@ The local suite checks switching/rolling back between same-build tags to validat
 
 | Roadmap item | Current implementation / local validation scope | Remaining gate |
 | --- | --- | --- |
-| 26 — fresh-clone stack | API/worker/DB plus fake signer/chain lab and resumable indexer; documented one-command bootstrap | Clean source-snapshot run and final runtime checks must be recorded; hosted acceptance separate |
+| 26 — fresh-clone stack | API/worker/DB plus fake signer/chain lab and resumable indexer; documented one-command bootstrap; clean committed-source snapshot started with fresh secrets and an empty isolated database | Snapshot reused the exact validated image; a clean network dependency fetch/rebuild and hosted run are not claimed |
 | 27 — environments / keys | Actual independent local/sandbox stacks; strict fixture schemas; inactive staging/production namespaces and startup denial | Real staging/prod secret stores, separate deployments, least-privilege DB roles and hosted isolation review not provisioned |
 | 28 — CI/security/deploy/rollback/telemetry | Rust gates, fixture/adversarial tests, credential scan, CI workflow, local compatible-image rollback and malformed-input telemetry | Actual hosted CI, independent review, real deployment/rollback acceptance and deployment video not claimed |
 
 Current inventory: [environment and cost boundaries](../../engineering/inventory.md). Engineering evidence belongs under `evidence/v2/m08/`; previous milestone evidence is retained separately. A local PASS is scoped evidence, not a full release certificate.
+
+## Recorded local evidence
+
+- 13 Rust unit tests, formatting and Clippy with warnings denied passed; [engineering checks](../../../evidence/v2/m08/engineering-checks.json) include the refreshed RustSec database (248 locked packages, zero findings, no ignored advisories), JavaScript/Python syntax checks, limited credential-pattern scan and actionlint workflow validation.
+- [15 foundation check groups](../../../evidence/v2/m08/runtime-checks.json) passed: immutable fixture binding, concurrent replay, 25 distinct concurrent broadcasts, atomic cursor recovery, two consumers, malformed-source rejection, failure/unknown/reorg cases, environment isolation, disabled live profiles, compatible-image rollback and correlated sanitized telemetry.
+- Historical [worker/database regressions](../../../evidence/v2/m08/m06-regression/runtime-checks.json): 12 groups passed, including worker crash and database outage recovery. Historical [IAM regression](../../../evidence/v2/m08/m07-regression/api-checks.json): 12 groups passed. [Browser regression](../../../evidence/v2/m08/browser-regression/browser-checks.json): 6 groups passed, including MFA, invitations, key rotation, tenant isolation and mobile layout. These tests do not certify absent V2 financial modules.
+- [Clean source-snapshot startup](../../../evidence/v2/m08/clean-snapshot.json) passed with independently generated credentials, an empty new project database, exact migration checksums and an indexed Solana USDT fixture. The validation project was stopped; its volume and snapshot were retained. It reused the source-matched compiled image, not a fresh network build.
+- [Demo observations](../../../evidence/v2/m08/fixture-demo.json) record a local Solana USDT success and sandbox Base USDC timeout remaining unknown. [Release attestation](../../../evidence/v2/m08/release.json) binds committed source, running image, applied migrations and evidence; it is self-recorded, not an independently signed certificate.
+
+The old IAM regression runner's readiness check now explicitly accepts the V2 M08 system label as well as its historical M07 label, while still requiring Azums/local/mainnet-disabled scope. No IAM security assertion was removed. Regression evidence is written into this milestone's separate directories; historical reports/screenshots remain unchanged.

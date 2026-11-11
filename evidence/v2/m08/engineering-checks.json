@@ -62,6 +62,14 @@
   },
   "notes": [
     "M06 regression reports retain historical open-gate template language; current M08 evidence determines the current audit and identity status.",
-    "Fixture proofs are development MACs, not chain signatures or independent signer certifications."
-  ]
+    "Fixture proofs are development MACs, not chain signatures or independent signer certifications.",
+    "IAM runner readiness accepts explicit M07 or V2 M08 labels and retains local/mainnet-disabled validation; no IAM assertions removed."
+  ],
+  "regressions": {
+    "m06_worker_check_groups": 12,
+    "m07_iam_check_groups": 12,
+    "browser_check_groups": 6
+  },
+  "foundation_check_groups": 15,
+  "clean_source_snapshot": "PASS; reused source-matched tested image, fresh generated secrets and empty isolated DB"
 }

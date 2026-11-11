@@ -1,0 +1,26 @@
+{
+  "milestone": "V2 M08",
+  "checked_at_utc": "2026-11-11T22:34:49.236154+00:00",
+  "status": "PASS",
+  "source_commit": "51d001020a032f2c720c52ee4e6c758f5fb39a25",
+  "source_snapshot": "git archive of committed source; no inherited .local data",
+  "snapshot_path": ".local/v2-m08-clean-860510bd",
+  "project": "azums-v2-clean-860510bd",
+  "credential_generation": "fresh independent DB/operator/identity/lab values; none printed",
+  "database": "new isolated project volume; initially empty fixture tables; all three applied migration hashes match checkout bytes",
+  "startup": "committed bootstrap + Compose/readiness helper; unique validation project/ports",
+  "image": "azums-local:v2-m08",
+  "build_scope": "Reused the already built and tested image from this exact source; clean network dependency fetch/rebuild not performed",
+  "fixture_tx_id": "fixture_tx_95fd534515f8ce4c8b957b094de17d10a047aa56893279d631b8267317d0f7b3",
+  "indexed_phases": [
+    "observed",
+    "confirmed",
+    "finalized"
+  ],
+  "mainnet_enabled": false,
+  "stopped_after_check": true,
+  "volume_and_snapshot_retained": true,
+  "limitations": [
+    "This is a clean committed-source startup check, not a hosted CI or clean network build result"
+  ]
+}

@@ -14,7 +14,7 @@ Active: [V2 M08 engineering foundation](../v2/m08/README.md). The user explicitl
 | M05 | BRD, PRD, API contracts and financial threat model | DEFERRED BY USER - formal review/acceptance open |
 | M06 | Signing, RPC, gas, KYT and PSP provider selection | DEFERRED BY USER - real provider selection/acceptance open |
 | M07 | Revenue model, tariffs, subscription and unit economics | DEFERRED BY USER - acceptance open |
-| M08 | Greenfield repository, CI/CD and secure environments | ACTIVE - local foundation implementation/validation in progress; hosted and formal acceptance open |
+| M08 | Greenfield repository, CI/CD and secure environments | LOCAL ENGINEERING VERIFIED - 13 Rust tests; 15 foundation, 12 worker, 12 IAM and 6 browser check groups pass. Hosted/formal acceptance open. |
 | M09 | Multitenancy, team access, KYB and onboarding | NOT CERTIFIED UNDER V2 — historical local implementation overlaps; gap review required |
 | M10 | Asset and network registry + source connection | NOT STARTED UNDER V2 |
 | M11 | External non-custodial signer adapter and key-boundary proof | NOT STARTED UNDER V2 |

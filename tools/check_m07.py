@@ -111,7 +111,8 @@ def main():
     while True:
         try:
             value=Client().call('/v1/system')
-            assert value['milestone']=='M07'
+            assert value['milestone'] in {'M07','V2 M08'}
+            assert value['name']=='Azums' and value['environment']=='local' and value['mainnet_enabled'] is False
             break
         except (OSError,AssertionError):
             if time.monotonic()>deadline:raise AssertionError('M07 API unavailable')
