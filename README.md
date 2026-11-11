@@ -2,9 +2,9 @@
 
 Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
-**Active milestone: V2 M00 — founder charter, company category and ownership. Planning packet approved by Obinna Victor; formal charter signature pending.**
+**Active milestone: V2 M01 — buyer discovery and paid-pilot design. Preparation ready; real customer validation open. M00 planning is approved by Obinna Victor; its formal charter signature remains pending.**
 
-The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
+The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M01 discovery packet](docs/v2/m01/README.md). Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
 
 | Network / route | Planned assets |
 | --- | --- |
@@ -22,7 +22,7 @@ Historical evidence: [V1 M06](docs/engineering/m06.md), [V1 M07](docs/engineerin
 
 The existing [local runbook](docs/engineering/runbook.md) and [identity-sandbox quickstart](docs/engineering/m07-quickstart.md) describe the preserved V1 simulated application, not a V2 completion certificate. There are no live chain transfers or production activation.
 
-## Check the active founding packet
+## Check the founding packet
 
 ```text
 python tools/check_v2_m00.py

@@ -1,0 +1,33 @@
+{
+  "milestone": "V2 M01",
+  "checked_at_utc": "2026-11-11T22:00:53.037836+00:00",
+  "scope": "Local preparation and record consistency only",
+  "integrity_status": "PASS",
+  "checks": [
+    "All packet/root/current-roadmap local links resolve",
+    "Six public-source candidates have source attribution, unknown buyer facts and uncontacted status",
+    "Twelve slots are planned and unassigned, not counted as interviews",
+    "Three draft scenarios are labeled hypothetical, not customer validated",
+    "Actual evidence counts match empty CSV registers and progress status",
+    "M00 signature remains open and current roadmap advances only M01 preparation",
+    "No existing founding packet, code, migration, source PDF or historical evidence modified"
+  ],
+  "recorded_counts": {
+    "completed_buyer_stakeholder_interviews": 0,
+    "customer_grounded_scenarios": 0,
+    "distinct_agreed_sandbox_partners": 0
+  },
+  "prepared_counts": {
+    "planned_interview_slots": 12,
+    "hypothetical_scenarios": 3,
+    "public_research_candidates": 6,
+    "outreach_sent": 0
+  },
+  "packet_manifest_sha256": "8f611c4d9e9d5c0698509c35acdd4f0def9570620dc2a5889cc4243892785d47",
+  "m01_acceptance": "OPEN_REAL_CUSTOMER_EVIDENCE_REQUIRED",
+  "independent_review": false,
+  "limitations": [
+    "Public sources are vendor descriptions, not product verification or buyer evidence",
+    "No interviews, contact consent, customer review, trial agreement, price, contract or payment verified"
+  ]
+}

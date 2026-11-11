@@ -2,12 +2,12 @@
 
 Updated: 11 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M00 review packet](../v2/m00/README.md). The user replaced the previous source documents and requested starting from the beginning. The previous skip-ahead sequencing no longer defines the active roadmap. Obinna Victor approved M00 planning scope, change control and authority boundaries on 11 November 2026. The formal charter signature is still pending, so M00 is not complete. The [V1 roadmap snapshot](roadmap-status-v1.md) is historical and superseded.
+Active: [V2 M01 discovery and pilot-design packet](../v2/m01/README.md). The user requested advancing after M00 planning approval. M01 preparation proceeds with the unsigned M00 charter still explicitly open. The user replaced the previous source documents and requested starting from the beginning. The previous skip-ahead sequencing no longer defines the active roadmap. Obinna Victor approved M00 planning scope, change control and authority boundaries on 11 November 2026. The formal charter signature is still pending, so M00 is not complete. The [V1 roadmap snapshot](roadmap-status-v1.md) is historical and superseded.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
 | M00 | Founder charter, company category and ownership | PLANNING APPROVED — FORMAL SIGNATURE PENDING |
-| M01 | Buyer discovery and paid-pilot design | NOT STARTED UNDER V2 |
+| M01 | Buyer discovery and paid-pilot design | ACTIVE — preparation ready; 0/12 buyer interviews, 0/3 customer-grounded scenarios, 0/2 agreed sandbox partners; actual measurements/WTP open |
 | M02 | Incorporation, finance and legal entity formation | NOT STARTED UNDER V2 |
 | M03 | Jurisdiction, product compliance and non-custodial legal opinion | NOT STARTED UNDER V2 |
 | M04 | Competitive product scope and parity matrix | NOT STARTED UNDER V2 |

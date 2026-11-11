@@ -1,0 +1,61 @@
+{
+  "milestone": "V2 M01",
+  "packet_version": "2.0.0",
+  "prepared_date": "2026-11-11",
+  "status": "PREPARATION_READY_CUSTOMER_VALIDATION_OPEN",
+  "claims": "Local preparation integrity only; no customer or commercial acceptance",
+  "artifacts": {
+    "docs/v2/m01/buyer-and-recruitment.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "46073d8658de4028f20faf7e98fc252dcd227955e801fbc4d039c7617c98b0a7"
+    },
+    "docs/v2/m01/customer-scenarios.csv": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "d0481183ee7ddcac0585aef35199eb4d0db30d9cfe267ed984073814623ed2b9"
+    },
+    "docs/v2/m01/design-partners.csv": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "98e4b8b51cfe89bc6a8c97aa3db6b0abf578f9024f07198e98e06e4a4d062efb"
+    },
+    "docs/v2/m01/interview-guide.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "a1440d5da5a768d08c71cce41c9bfc38f11c43f3a92d51d03be1107874911cda"
+    },
+    "docs/v2/m01/interviews.csv": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "b6fe94b971d9b8a66b698f09654682a98bcc09e40aca4a5f685189513711b08d"
+    },
+    "docs/v2/m01/outreach-drafts.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "7067e9c1e7684935a0445ca6200bda581ddf2902feda4105f91ad14ff89eca1c"
+    },
+    "docs/v2/m01/pilot-acceptance-template.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "9d324dc5cb76f58d089c0200b5ed0dcff062c2f6f311afaff4ecbacd4fb3aefa"
+    },
+    "docs/v2/m01/pilot-design.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "bd4db3351e6b5369ca967e4f836f8c8dae8f53b91bd1e8c9027992618c79d2fc"
+    },
+    "docs/v2/m01/progress.json": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "2f90acb0eb3901e4f86a14e1e1fb20376dfb9a33af05a21664810eccce8c2639"
+    },
+    "docs/v2/m01/README.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "fb3ecd815cf65ff36d21ec3095ba171560b19bbe1d08480a4b86892a18a89db4"
+    },
+    "docs/v2/m01/recruitment-shortlist.csv": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "d4601c4b60d9930207e5a8b70bb85eb1cde9932d9fa19cf50b957e77bbdcbce6"
+    },
+    "docs/v2/m01/recruitment-slots.csv": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "c2bc635880a9f507e2977083514f48721ef3aaf161529429c05c039b36f69e3f"
+    },
+    "docs/v2/m01/workflow-scenarios.md": {
+      "hash_mode": "crlf_to_lf",
+      "sha256": "d9aeff8c99e59624b8984ef862012e1552e507a511a1ca91706d8b4a5a25b391"
+    }
+  }
+}
