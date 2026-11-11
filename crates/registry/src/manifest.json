@@ -1,0 +1,103 @@
+{
+  "manifest_version": "registry-2026-11-12.1",
+  "issuer_checked_on": "2026-11-12",
+  "approval_status": "unsigned_engineering_candidate",
+  "signed": false,
+  "networks": [
+    {
+      "network_id": "solana-mainnet",
+      "family": "svm",
+      "chain_identity": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "native_fee_asset": "SOL"
+    },
+    {
+      "network_id": "base-mainnet",
+      "family": "evm",
+      "chain_identity": "0x2105",
+      "native_fee_asset": "ETH"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "USDC_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "symbol": "USDC",
+      "issuer": "Circle",
+      "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "max_raw_units": "18446744073709551615",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "issuer_source": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "operations": {
+        "wallet_creation": false,
+        "deposits": false,
+        "checkout": false,
+        "payout": false,
+        "gas": false,
+        "sweep": false,
+        "cross_chain": false,
+        "mainnet_live": false
+      }
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "symbol": "USDT",
+      "issuer": "Tether",
+      "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "decimals": 6,
+      "max_raw_units": "18446744073709551615",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "issuer_source": "https://tether.to/en/supported-protocols/",
+      "operations": {
+        "wallet_creation": false,
+        "deposits": false,
+        "checkout": false,
+        "payout": false,
+        "gas": false,
+        "sweep": false,
+        "cross_chain": false,
+        "mainnet_live": false
+      }
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "asset_version": "2026-11-12.1",
+      "network_id": "base-mainnet",
+      "symbol": "USDC",
+      "issuer": "Circle",
+      "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6,
+      "max_raw_units": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "token_program": null,
+      "issuer_source": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "operations": {
+        "wallet_creation": false,
+        "deposits": false,
+        "checkout": false,
+        "payout": false,
+        "gas": false,
+        "sweep": false,
+        "cross_chain": false,
+        "mainnet_live": false
+      }
+    }
+  ],
+  "source_policy": {
+    "default_mode": "local_fixture",
+    "primary": "fixture_primary",
+    "secondary": "fixture_secondary",
+    "independent_operators": false,
+    "live_providers_configured": false
+  },
+  "cctp": {
+    "assets": [
+      "USDC_SOL",
+      "USDC_BASE"
+    ],
+    "enabled": false,
+    "implementation_milestone": "M25"
+  }
+}

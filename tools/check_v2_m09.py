@@ -60,7 +60,7 @@ def main():
     wait_ready(LOCAL);wait_ready(SANDBOX)
     for env in [LOCAL,SANDBOX]:
         system=iam.Client(base='http://127.0.0.1:'+env['AZUMS_API_PORT']).call('/v1/system')
-        assert system['milestone']=='V2 M09' and system['environment']==env['AZUMS_ENVIRONMENT'] and not system['mainnet_enabled']
+        assert system['milestone'] in ['V2 M09','V2 M10'] and system['environment']==env['AZUMS_ENVIRONMENT'] and not system['mainnet_enabled']
     a=signup('m09-owner-a');b=signup('m09-owner-b');ca=a['client'];cb=b['client']
     orga=ca.call('/v1/organizations',{'name':'M09 Cedar Payments'},expected=201)['organization']['id']
     orgb=cb.call('/v1/organizations',{'name':'M09 Other Payments'},expected=201)['organization']['id']
@@ -70,7 +70,9 @@ def main():
             o=state(client,org);assert o['revision']==0 and not o['sandbox_setup']['ready'] and o['kyb']['status']=='not_submitted'
             assert not o['live_mode_available'] and not o['production_eligibility']['allowed'] and len(o['production_eligibility']['blockers'])==5
             assert all(p['price'] is None and not p['production_eligible'] for p in o['catalog']['plans'])
-        assert sql('SELECT count(*) FROM organizations o LEFT JOIN organization_onboarding b ON b.organization_id=o.id WHERE b.organization_id IS NULL')=='0'
+        # New organizations initialize lazily on onboarding GET. Unrelated registry-only
+        # organizations need not have requested their onboarding record yet.
+        assert sql(f"SELECT count(*) FROM organizations o LEFT JOIN organization_onboarding b ON b.organization_id=o.id WHERE b.organization_id IS NULL AND o.id IN ('{uuid.UUID(orga)}','{uuid.UUID(orgb)}')")=='0'
     check('new and existing organizations have sandbox-only defaults, explicit blockers and unpriced non-production plans',defaults)
 
     def validation():
@@ -205,7 +207,7 @@ def main():
     fixtures={'owner_a':a,'owner_b':b,'finance':roles['finance'],'auditor':roles['auditor'],'sandbox_owner':sandbox,'organization_a':orga,'organization_b':orgb}
     serial={name:{k:v for k,v in value.items() if k!='client'} if isinstance(value,dict) else value for name,value in fixtures.items()}
     target=ROOT/'.local/m09-fixtures.json';target.write_text(json.dumps(serial,indent=2));target.chmod(0o600)
-    output=ROOT/'evidence/v2/m09';output.mkdir(parents=True,exist_ok=True)
+    output=ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m09');output.mkdir(parents=True,exist_ok=True)
     report={'milestone':'V2 M09','checked_at_utc':datetime.now(timezone.utc).isoformat(),'checks':CHECKS,'scope':'actual IAM/onboarding/diagnostic resources in local and isolated sandbox','kyb_mode':'local_fixture','real_business_verification':False,'production_enabled':False,'limitations':['External mail delivery, real KYB and legal/security/commercial activation are not certified','Wallet/order/financial-ledger/invoice/webhook objects are absent; their isolation must be tested when those modules are delivered','Fixture reviews use a named development-operator actor type with nil actor UUID, not a real compliance reviewer']}
     (output/'api-checks.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(f'V2 M09: {len(CHECKS)} check groups PASS. Test credentials not printed.',flush=True)

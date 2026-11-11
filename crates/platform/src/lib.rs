@@ -59,6 +59,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                5,
+                Cow::Borrowed("v2 m10 registry"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0005_v2_m10_registry.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

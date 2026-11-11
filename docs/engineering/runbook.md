@@ -1,4 +1,4 @@
-# Local build, run and rollback — V2 M09 onboarding / M08 foundation
+# Local build, run and rollback — V2 M10 registry / M09 onboarding / M08 foundation
 
 Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and Compose. Commands below run from the repository root. This is a local/simulated deployment runbook, not a production deployment authorization.
 
@@ -78,3 +78,5 @@ The local smoke suite checks database restart persistence. It is not a backup re
 - `http_server_error`: correlate its request ID with the caller's response header. Do not request full authorization headers or private keys for debugging.
 - `simulated_worker_crash`: expected only during enabled local fault scenarios. The diagnostic suite verifies subsequent recovery.
 - Structured `alert=true` events are available to a future log/alert backend. No external pager is provisioned by M06.
+
+M10 registry/source checks: `python tools/check_v2_m10.py` and `node tools/check_v2_m10_browser.cjs`; see [M10 guide](../v2/m10/README.md). Public issuer/metadata recheck is optional: `python tools/check_v2_m10_public_sources.py`. Migration 5 adds immutable local registry versions and tenant source reports. M09 images are incompatible with the migrated database. Use a compatible image or separately restored database; never rewrite applied checksums or delete the volume.

@@ -1,6 +1,7 @@
 pub mod crypto;
 mod onboarding;
 mod operations;
+mod registry;
 use axum::{
     Extension, Router,
     body::to_bytes,
@@ -352,6 +353,17 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route(
             "/v1/organizations/{org}/onboarding/kyb/{submission}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/registry", get(handle))
+        .route("/v1/organizations/{org}/registry/resolve", post(handle))
+        .route("/v1/organizations/{org}/registry/convert", post(handle))
+        .route(
+            "/v1/organizations/{org}/registry/source-checks",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/registry/source-checks/{check}",
             get(handle),
         )
         .with_state(state)

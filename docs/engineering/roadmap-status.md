@@ -2,7 +2,7 @@
 
 Updated: 12 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M09 tenancy and onboarding](../v2/m09/README.md). The user requested the next engineering milestone; M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
+Active: [V2 M10 asset registry and source connection](../v2/m10/README.md). The user requested the next engineering milestone; M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Active: [V2 M09 tenancy and onboarding](../v2/m09/README.md). The user requested
 | M07 | Revenue model, tariffs, subscription and unit economics | DEFERRED BY USER - acceptance open |
 | M08 | Greenfield repository, CI/CD and secure environments | LOCAL ENGINEERING VERIFIED - 13 Rust tests; 15 foundation, 12 worker, 12 IAM and 6 browser check groups pass. Hosted/formal acceptance open. |
 | M09 | Multitenancy, team access, KYB and onboarding | LOCAL ENGINEERING VERIFIED - 16 Rust tests; 11 onboarding API, 9 final onboarding browser, 15 foundation, 12 worker, 12 IAM and 6 final legacy browser check groups pass. Real KYB, future financial-object isolation and hosted/formal acceptance open. |
-| M10 | Asset and network registry + source connection | NOT STARTED UNDER V2 |
+| M10 | Asset and network registry + source connection | LOCAL ENGINEERING VERIFIED - 20 Rust tests; 83 API/runtime/browser groups, 39 HTTP source cases and four public metadata observations pass. Manifest approval signature, real dual-provider and hosted/formal acceptance open. |
 | M11 | External non-custodial signer adapter and key-boundary proof | NOT STARTED UNDER V2 |
 | M12 | Programmable customer wallet provisioning (Solana + Base) | NOT STARTED UNDER V2 |
 | M13 | Dedicated deposit destinations and user attribution | NOT STARTED UNDER V2 |

@@ -621,6 +621,36 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["registry", ..] => {
+            require(&principal, "organization:read", false)?;
+            if rest.get(1) == Some(&"source-checks") {
+                require(
+                    &principal,
+                    if method == Method::POST {
+                        "jobs:write"
+                    } else {
+                        "jobs:read"
+                    },
+                    false,
+                )?;
+            }
+            registry::route(
+                &mut tx,
+                onboarding::Actor {
+                    org,
+                    user: principal.user,
+                    role: &principal.role,
+                    service_key: principal.key.is_some(),
+                    request,
+                },
+                principal.key,
+                method,
+                rest,
+                body,
+                &state.config.environment,
+            )
+            .await?
+        }
         ["onboarding", ..] => {
             require(&principal, "organization:read", false)?;
             onboarding::route(

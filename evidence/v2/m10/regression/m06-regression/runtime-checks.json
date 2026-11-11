@@ -1,0 +1,129 @@
+{
+  "milestone": "M06",
+  "checked_at_utc": "2026-11-11T23:52:28.594276+00:00",
+  "scope": "local Docker/PostgreSQL diagnostic foundation",
+  "evidence_mode": "simulated",
+  "mainnet_enabled": false,
+  "checks": [
+    {
+      "name": "three scoped asset/network diagnostics complete",
+      "status": "PASS"
+    },
+    {
+      "name": "standalone Rust simulator completes all three scoped pairs",
+      "status": "PASS"
+    },
+    {
+      "name": "credential, wrong asset and malformed/unknown-field rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "100 concurrent retries yield one durable job and one completion; conflicting input rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "two competing workers complete 25 distinct queued jobs exactly once in diagnostic event history",
+      "status": "PASS"
+    },
+    {
+      "name": "simulated timeout stays unknown without blind requeue",
+      "status": "PASS"
+    },
+    {
+      "name": "diagnostic worker error is recorded",
+      "status": "PASS"
+    },
+    {
+      "name": "intentional 5xx has a request ID and bounded error body",
+      "status": "PASS"
+    },
+    {
+      "name": "worker crash after claim recovers expired lease with one completion",
+      "status": "PASS"
+    },
+    {
+      "name": "DB outage degrades readiness, preserves liveness and recovers durable data",
+      "status": "PASS"
+    },
+    {
+      "name": "production disabled and sandbox cannot reuse local environment database",
+      "status": "PASS"
+    },
+    {
+      "name": "correlated alert events and no credential/body-canary leakage",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "af29993af72e5881ac3c61febe88db11202605715b810edec94450cd4e6b4392",
+    "Cargo.lock": "3e1d921e5d7f59cc76a826ede928a90bf117b02e6038beb71df509c0eb59bd48",
+    "Cargo.toml": "cbf047289307c5f4f7b561f7587b7aaa88a3428a85ba3bb7862ec36e550baff8",
+    "apps/api/Cargo.toml": "ca243fb7ea76610f99bb327d6a11611d9bef4e2a9cf3ac89e1670f3c07b8ab42",
+    "apps/api/src/main.rs": "bfe65a03f547972173142463b2aa1ba08c4e6a2a59a9c5ea9387ebbbe7b71e87",
+    "apps/indexer/Cargo.toml": "5662396c473d73eaab03afbb2e3149cc810e71ffd695a41442e17605cc563abc",
+    "apps/indexer/src/main.rs": "552317058dc8f5a804ba30402205b42da4ff9f427dcefb38dc38afba3a97de2f",
+    "apps/lab/Cargo.toml": "1c8dd903ffe7a9f47d843f11de92caf0ac322964862dd19570f793e89a4b546f",
+    "apps/lab/src/main.rs": "4bf54448f119fd608b0d95e03fd097158bd80844bd03d915e5c2e79d52c1bc4d",
+    "apps/simulator/Cargo.toml": "f1459d33d1ab84fce1b73b8be3963a05ed57ce47858112a0ac33c207987f9327",
+    "apps/simulator/src/main.rs": "c62132c4c95c55604c5516614db62ebd5c80dd6076fcf0c613913a6e72bb7572",
+    "apps/worker/Cargo.toml": "11452bd8343cbcc6f65105859283ccdc73d1180157c8af5a3cd12f90737cc70b",
+    "apps/worker/src/main.rs": "dc9acc238205e0522db20b09e127e0c15e9f03e07455b7f5ecfc2001aeae84db",
+    "compose.yaml": "b40d7b4986bbc645f12ccd2339d1304a8e4ba7f4987713de58683c0d0d54d10f",
+    "crates/domain/Cargo.toml": "90261c4fd180b263878c9921bac7027592f1fa8a4b1ec9dce4e0d6d2015081c3",
+    "crates/domain/src/lib.rs": "9a03717a5604eb0ce26f3b5f244154791c6befb1e3a665aa852fadedd6cdcc7e",
+    "crates/fixtures/Cargo.toml": "33054587db65dbeb6eeaff6aaf8dd88c4a42e3fd0626eaa7c3672aa1d0956b01",
+    "crates/fixtures/src/lib.rs": "36110622a2585e6eefd60a62e6a08cf9ee86e83d106363d7e74e0f187f70fdd0",
+    "crates/identity/Cargo.toml": "2180d1409deb9543430884168a04d96873c49c013b9a7a0abe6b7c98ab97cce8",
+    "crates/identity/src/crypto.rs": "315a7d4096b53c3b3e6a32ffdf25634c7430d2bc8965842358bdb10e8646de35",
+    "crates/identity/src/lib.rs": "100e449314b0450439aff5b140c767a5c0fb5f738c33005438a9f7e7cf177182",
+    "crates/identity/src/onboarding.rs": "4c681daaf90ffb7da3c945b95d735b889f7087063ec41572acfbeb99fc5edb4c",
+    "crates/identity/src/operations.rs": "33443e15d89afb0e9db30d50e9309e5ea3961da51fd04c8cff7017021b4bb25c",
+    "crates/identity/src/registry.rs": "70da2bd140897ecec1965bd6267fde5785ab41a438b289ba71e2c576a61a9a95",
+    "crates/platform/Cargo.toml": "8336d13c5599f3bdf52d8f0e9a5f2fb966495ecb45ab10ab5119b22e84ef76c3",
+    "crates/platform/src/lib.rs": "bd7ea486d9d84c1516e08a0d38be3df10c6afbc674ee81b7750d5ce107884155",
+    "crates/registry/Cargo.toml": "db922d2845081b2b97b4924d7a2f3312a05d52b3a8356012de6fd0c37968d5ce",
+    "crates/registry/src/lib.rs": "7e530f8b3be0591ca82e592fa6dc5072833d3dacad0592f61a317c1525462f38",
+    "crates/registry/src/manifest.json": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+    "crates/registry/src/sources.rs": "be7b4d8f084f717cc9939e09791d8be499c2f44547a3686bf4d59016226226a4",
+    "docs/contracts/m06.openapi.json": "317cead6d165fc0be8ecdee3d8ceb9fc1d6bf8832176bf5dde0fe30a2a0ab15a",
+    "docs/contracts/m07.openapi.json": "4012939d704cdbbef65a1f0af428613585a89eac499db592f3439531205cc349",
+    "docs/contracts/v2-m09.openapi.json": "652268cf4a8ba56e401b998d13d06ceadebd887824ef81e62eca792e618be1eb",
+    "docs/contracts/v2-m10.openapi.json": "c590995ea8327dd51171d39958224663cc4eebc1975b4de325ab6e98610d6747",
+    "docs/v2/m00/approvals/2.0.0-planning.json": "24a074857778f22838b6b0c1486a07ef080a515e2478ba4ae8f64f1a974552ef",
+    "docs/v2/m00/artifact-manifest.json": "42f0a196ba99f2f5f380696292bab73503fb157faf59412d52087f61d3ba9672",
+    "docs/v2/m01/artifact-manifest.json": "e40636942638d2ef218f18903db3fe376f807a33e14897891edeb985e91fe7eb",
+    "docs/v2/m01/progress.json": "fbe95f8516809141d1c66193efdebe58c22bc07879e34826f5426861e830f2bb",
+    "infra/compose.offline.yaml": "9c6da353f7bff6d52bb389d0ee219aad4374e1d26f0a3be69b8c2356331048e8",
+    "infra/environments/local.json": "114d34645093439d7568fdf28463e0858b24a3edcabfecb3461643f0158fc32c",
+    "infra/environments/production.json": "6423d185e4f58ad1674b4b3dd04ba40fde200a94aedd767f50310690cdc52c0e",
+    "infra/environments/sandbox.json": "a59834e5ab19b79b2fee169e9a19e6b6c8f28372ac039b33d6e5132a8ce4d46f",
+    "infra/environments/staging.json": "363f27021d8fcbd6a257f826b879bac3811a72d024139fdf202270193cf531db",
+    "migrations/0001_m06_foundation.sql": "8b0d28b3c49df39c1b1f4b58c184b32a9314957593010fa5b826e8bd107890a6",
+    "migrations/0002_m07_identity.sql": "f500e1551bd891f6f733bb94181359ed46582b95f26af50784fa6be45051f734",
+    "migrations/0003_v2_m08_fixtures.sql": "4e5437a7510c61d4a62016d976642234df0d129ee57f509332fa2dda329f8e37",
+    "migrations/0004_v2_m09_onboarding.sql": "0234c3c4ebd86f03f8b3293da363908fe66393864694e98b93875360f4aae8c5",
+    "migrations/0005_v2_m10_registry.sql": "1eba80e592e383241a40fdfe2d9baf0151a7bf7fc4b30e2593f26716d64300bf",
+    "rust-toolchain.toml": "79232b66fc5f11105cb6d32dc4c0188ef47465304398fb3cd73e68417ccc2e51",
+    "tools/bootstrap_local.py": "301143a422702d27ebd484e22738c9a44b13caaa2abac2c936604e7f8109afb2",
+    "tools/build_m00_packet.py": "317d33acb33db1b2f0e2225428cd446b78e3199171c221e5ddb138ff49da89e5",
+    "tools/check_m06.py": "afad5c6b6ecadb87c5e00321d7b765a8a5cc02b00234e7da979fc238af905915",
+    "tools/check_m07.py": "697b70001fe0aafbfb364d5e48eb008ae69962628037c20fcac04c23c73d16b8",
+    "tools/check_v2_m00.py": "3a505a8f0113f1daba0cc9d261cf1c85e2190935d0318bbbd13b6ddaa9373b08",
+    "tools/check_v2_m08.py": "4002ac876d40eea8815675141366d6969cc99eb14bb2d49db7cf5598ca3ad7f0",
+    "tools/check_v2_m09.py": "40a26a7ed4aa53e5a0f46ea7099db08c4e9b8c872c0ed9a22be67cf5b3a98b63",
+    "tools/check_v2_m10.py": "5ad9ca85a9631a415f76de0d6adfefc4def8b901603047672c4e667632fa3457",
+    "tools/check_v2_m10_public_sources.py": "13a2bdeb8e0d628711dd5b41bd867e0b8a92988717a2d291af1a2d63929c1a0d",
+    "tools/dev_fixture.py": "41224d45d9ab646f779b41c688f69f1b0ca419bfb6be221fc6bcbb499941e45a",
+    "tools/dev_stack.py": "d609dcdade41d7d7f9571053c8b1934705ea586614c219f32301c08def7554db",
+    "tools/fixture_demo.py": "0d658253dcf24012681e4e2e3fdb9cba86c029b90e311f8f43d02b02c1b9577c",
+    "tools/secret_scan.py": "7996f55358bb86db118f337a6deba89b4a9a259ade482e9de3964cd6c751f0fc"
+  },
+  "open_gates": [
+    "M00-M05 company/product/legal/design signoffs deferred by user",
+    "hosted CI and remote repository not verified",
+    "fresh advisory database could not be fetched; cached result is not a freshness claim",
+    "independent security and live provider certification not performed",
+    "customer IAM/onboarding is M07",
+    "real token registry and payment paths are later milestones"
+  ]
+}

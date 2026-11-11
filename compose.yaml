@@ -18,7 +18,7 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m09}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m10}
     build:
       context: .
       dockerfile: infra/Dockerfile
@@ -31,26 +31,33 @@ services:
       AZUMS_FAULTS_ENABLED: "true"
       AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
       AZUMS_BROWSER_ORIGIN: ${AZUMS_BROWSER_ORIGIN:-http://127.0.0.1:18080}
+      AZUMS_LAB_ENABLED: "true"
+      AZUMS_LAB_URL: http://lab:8081/
+      AZUMS_LAB_TOKEN_FILE: /run/secrets/lab_token
     secrets: &app_secrets
       - database_url
       - sandbox_token
       - identity_key
+      - lab_token
     ports:
       - "127.0.0.1:${AZUMS_API_PORT:-18080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m09}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m10}
     command: ["azums-worker"]
     environment: *app_environment
-    secrets: *app_secrets
+    secrets:
+      - database_url
+      - sandbox_token
+      - identity_key
     restart: on-failure:5
     depends_on:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m09}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m10}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -64,7 +71,7 @@ services:
       - api
       - worker
   lab:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m09}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m10}
     command: ["azums-lab"]
     environment:
       <<: *app_environment
@@ -82,7 +89,7 @@ services:
       postgres:
         condition: service_healthy
   indexer:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m09}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m10}
     command: ["azums-indexer"]
     environment:
       <<: *app_environment

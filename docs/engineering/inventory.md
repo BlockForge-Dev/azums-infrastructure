@@ -1,4 +1,4 @@
-# V2 M09 onboarding / M08 environment and credential inventory
+# V2 M10 registry / M09 onboarding / M08 environment inventory
 
 No hosting provider, paid plan, production account or third-party chain provider is selected by this milestone. No cost or service availability is inferred from an older Azums project.
 
@@ -29,6 +29,8 @@ The custom credential-pattern scanner checks text files for a limited set of rec
 
 The identity encryption key is required to decrypt MFA seeds and local mailbox messages. Keep it with database backups under a separately controlled policy. Hosted key rotation, account recovery and backup restoration remain deployment work; copying only the database is insufficient for identity recovery. The retained Compose project name `azums-m06` intentionally preserves the original local database volume during the M07 upgrade.
 
-M08 adds `lab_token` separately in each environment. API and worker do not mount it; only the lab and fixture indexer use it. It protects a trusted development test domain and must never be represented as customer-key custody or an independently certified signing provider. No numerical monthly cost, production sizing, provider SLA, licence or commercial tariff has been validated. Detailed budget/provider discovery remains deferred by user instruction.
+M08 adds `lab_token` separately in each environment. M10 also mounts it in the API for read-only RPC fixture checks; the worker does not mount it. The lab and fixture indexer retain their existing uses. It protects a trusted development test domain and must never be represented as customer-key custody or an independently certified signing provider. No numerical monthly cost, production sizing, provider SLA, licence or commercial tariff has been validated. Detailed budget/provider discovery remains deferred by user instruction.
 
 M09 gives the physical environments separate HttpOnly cookie names (`azums_session` locally and `azums_sandbox_session` in sandbox). Cookies are shared across host ports; distinct names prevent session overwrite, but do not isolate credentials from an untrusted server on another loopback port. Production session isolation requires a separately reviewed HTTPS/host configuration. No cookie value is stored in Git or browser web storage. Review decisions use an explicitly labeled development operator actor, not a real compliance approval identity.
+
+M10 adds a compiled exact-asset manifest and immutable tenant source-check records. No paid or credentialed RPC provider is configured. Two source roles share the local lab; independent operator diversity is not certified. The optional public metadata checker reads issuer pages and one public RPC endpoint per network, with no keys or transaction calls. The manifest approval signature is pending.

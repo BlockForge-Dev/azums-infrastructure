@@ -145,6 +145,7 @@ dependencies = [
  "azums-domain",
  "azums-identity",
  "azums-platform",
+ "azums-registry",
  "serde_json",
  "tokio",
  "tower",
@@ -182,6 +183,7 @@ dependencies = [
  "axum",
  "azums-domain",
  "azums-platform",
+ "azums-registry",
  "data-encoding",
  "hmac",
  "serde",
@@ -213,6 +215,7 @@ dependencies = [
  "axum",
  "azums-fixtures",
  "azums-platform",
+ "azums-registry",
  "serde",
  "serde_json",
  "sha2",
@@ -236,6 +239,20 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
+name = "azums-registry"
+version = "0.1.0"
+dependencies = [
+ "azums-fixtures",
+ "azums-platform",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
  "uuid",
 ]
 

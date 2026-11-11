@@ -6,6 +6,7 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
+azums-registry.workspace = true
 azums-platform.workspace = true
 azums-domain.workspace = true
 axum.workspace = true

@@ -1,7 +1,7 @@
 use axum::{
     Json, Router,
     body::Body,
-    extract::{DefaultBodyLimit, Query, Request, State, rejection::JsonRejection},
+    extract::{DefaultBodyLimit, Path, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -198,6 +198,61 @@ async fn events(
         events,
     }))
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RpcInput {
+    jsonrpc: String,
+    id: u64,
+    method: String,
+    params: Value,
+}
+async fn registry_rpc(
+    State(state): State<Lab>,
+    Path((provider, asset_id, scenario)): Path<(String, String, String)>,
+    body: std::result::Result<Json<RpcInput>, JsonRejection>,
+) -> Result<Response> {
+    let Json(input) = body.map_err(|_| invalid("strict fixture RPC required"))?;
+    if input.jsonrpc != "2.0"
+        || !matches!(provider.as_str(), "primary" | "secondary")
+        || !azums_registry::sources::SCENARIOS.contains(&scenario.as_str())
+    {
+        return Err(invalid("invalid fixture source"));
+    }
+    let secondary = provider == "secondary";
+    let a = azums_registry::asset(&asset_id, "2026-11-12.1").map_err(invalid)?;
+    if scenario == "both_timeout"
+        || scenario == "primary_timeout" && !secondary
+        || scenario == "secondary_timeout" && secondary
+    {
+        tokio::time::sleep(std::time::Duration::from_millis(1000)).await;
+    }
+    let result = azums_registry::sources::fixture_result(
+        &a,
+        &input.method,
+        &input.params,
+        &scenario,
+        secondary,
+    )
+    .map_err(invalid)?;
+    let body = if secondary && scenario == "rpc_error" {
+        json!({"jsonrpc":"2.0","id":input.id,"error":{"code":-32000,"message":"fixture error"}})
+    } else if secondary && scenario == "malformed" {
+        json!({"invalid":true})
+    } else {
+        json!({"jsonrpc":"2.0","id":if secondary && scenario=="wrong_id" {input.id+1} else {input.id},"result":result})
+    };
+    let mut response = Json(body).into_response();
+    response.headers_mut().insert(
+        "x-azums-fixture-environment",
+        HeaderValue::from_str(if secondary && scenario == "wrong_environment" {
+            "other"
+        } else {
+            &state.environment
+        })
+        .map_err(|_| invalid("invalid environment"))?,
+    );
+    Ok(response)
+}
 #[tokio::main]
 async fn main() -> std::result::Result<(), &'static str> {
     azums_platform::telemetry("azums_lab");
@@ -218,6 +273,10 @@ async fn main() -> std::result::Result<(), &'static str> {
         token,
     };
     let protected = Router::new()
+        .route(
+            "/v1/fixture/rpc/{provider}/{asset}/{scenario}",
+            post(registry_rpc),
+        )
         .route("/v1/fixture/authorize", post(sign))
         .route("/v1/fixture/broadcast", post(broadcast))
         .route("/v1/fixture/events", get(events))
