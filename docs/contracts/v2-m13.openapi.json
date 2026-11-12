@@ -1,0 +1,6171 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Azums V2 M13 fixture deposit destinations and attribution API",
+    "version": "0.6.0",
+    "description": "Immutable local fixture wallet/token mappings and synthetic observation attribution. No receiving address, real deposit, token account creation, rent quote or financial credit. Real M11/M12/M13 provider/custody/chain gates remain open. Not formal M05 acceptance."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18080"
+    },
+    {
+      "url": "http://127.0.0.1:18090",
+      "description": "Independent sandbox; separate session cookie and data"
+    }
+  ],
+  "paths": {
+    "/v1/auth/register": {
+      "post": {
+        "summary": "Create local-fixture account and limited pre-MFA session",
+        "operationId": "post_v1_auth_register",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "summary": "Password authentication; MFA still required",
+        "operationId": "post_v1_auth_login",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "summary": "Immediately revoke current session",
+        "operationId": "post_v1_auth_logout",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/verify-email": {
+      "post": {
+        "summary": "Consume local verification token; does not certify real mail delivery",
+        "operationId": "post_v1_auth_verify-email",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Token"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/resend-verification": {
+      "post": {
+        "summary": "Replace local verification challenge",
+        "operationId": "post_v1_auth_resend-verification",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/mfa/enroll": {
+      "post": {
+        "summary": "Return a new pending authenticator seed once",
+        "operationId": "post_v1_auth_mfa_enroll",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/auth/mfa/confirm": {
+      "post": {
+        "summary": "Confirm enrollment and return one-time recovery codes",
+        "operationId": "post_v1_auth_mfa_confirm",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollmentConfirm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/mfa/verify": {
+      "post": {
+        "summary": "Verify a fresh OTP or consume one recovery code and rotate the session",
+        "operationId": "post_v1_auth_mfa_verify",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaCode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "summary": "Own account state; organizations hidden until MFA",
+        "operationId": "get_v1_auth_me",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/v1/organizations": {
+      "get": {
+        "summary": "List only active memberships after verified email/MFA",
+        "operationId": "get_v1_organizations",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": []
+      },
+      "post": {
+        "summary": "Create sandbox organization with pending legal status",
+        "operationId": "post_v1_organizations",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/invitations/accept": {
+      "post": {
+        "summary": "Accept only the verified recipient?s unexpired invitation",
+        "operationId": "post_v1_invitations_accept",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Token"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}": {
+      "get": {
+        "summary": "Read authorized organization metadata",
+        "operationId": "get_v1_organizations_org",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/members": {
+      "get": {
+        "summary": "List own organization members",
+        "operationId": "get_v1_organizations_org_members",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/members/{member}": {
+      "patch": {
+        "summary": "Change a non-owner membership; owner/admin policy applies",
+        "operationId": "patch_v1_organizations_org_members_member",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "member",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/invitations": {
+      "post": {
+        "summary": "Create recipient-bound local-fixture invitation",
+        "operationId": "post_v1_organizations_org_invitations",
+        "responses": {
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/keys": {
+      "get": {
+        "summary": "List permitted key metadata, never full secrets",
+        "operationId": "get_v1_organizations_org_keys",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Issue a sandbox key no broader than current role",
+        "operationId": "post_v1_organizations_org_keys",
+        "responses": {
+          "201": {
+            "description": "One-time credential",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTimeKey"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/keys/{key}": {
+      "delete": {
+        "summary": "Revoke immediately; repeated revocation is idempotent",
+        "operationId": "delete_v1_organizations_org_keys_key",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/keys/{key}/rotate": {
+      "post": {
+        "summary": "Atomically replace an unexpired key, preserving expiry",
+        "operationId": "post_v1_organizations_org_keys_key_rotate",
+        "responses": {
+          "201": {
+            "description": "One-time credential",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OneTimeKey"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/audit": {
+      "get": {
+        "summary": "Latest 100 tenant audit events",
+        "operationId": "get_v1_organizations_org_audit",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/sandbox/jobs": {
+      "get": {
+        "summary": "Latest 50 own-tenant diagnostic jobs",
+        "operationId": "get_v1_organizations_org_sandbox_jobs",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Durable tenant diagnostic; Base USDT and process crashes rejected",
+        "operationId": "post_v1_organizations_org_sandbox_jobs",
+        "responses": {
+          "202": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/sandbox/jobs/{job}": {
+      "get": {
+        "summary": "Read a job only within its authorized organization",
+        "operationId": "get_v1_organizations_org_sandbox_jobs_job",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/production/activate": {
+      "post": {
+        "summary": "Always deny live activation; authenticated authorized active members generate a committed denial audit event",
+        "operationId": "post_v1_organizations_org_production_activate",
+        "responses": {
+          "403": {
+            "description": "Production activation is disabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/onboarding": {
+      "get": {
+        "summary": "Read declared profile, current revision, fixture KYB, unpriced catalog, action permissions and always-blocked live eligibility",
+        "operationId": "get_v1_organizations_org_onboarding",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/onboarding/profile": {
+      "patch": {
+        "summary": "Save a declaration and invalidate current review; owner/admin MFA sessions only",
+        "operationId": "patch_v1_organizations_org_onboarding_profile",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessDeclaration"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/plan": {
+      "put": {
+        "summary": "Select an unpriced sandbox profile; owner/admin/finance MFA sessions only",
+        "operationId": "put_v1_organizations_org_onboarding_plan",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxPlanSelection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/kyb": {
+      "get": {
+        "summary": "List up to 20 organization-scoped immutable submission snapshots and fixture review statuses",
+        "operationId": "get_v1_organizations_org_onboarding_kyb",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Submit a current declaration to the sandbox fixture; owner/admin MFA sessions only",
+        "operationId": "post_v1_organizations_org_onboarding_kyb",
+        "responses": {
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Onboarding writes require a verified MFA user session. Service API keys cannot perform them."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KybSubmission"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/onboarding/kyb/{submission}": {
+      "get": {
+        "summary": "Read one submission only within its authorized organization",
+        "operationId": "get_v1_organizations_org_onboarding_kyb_submission",
+        "responses": {
+          "200": {
+            "description": "Successful sandbox operation",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "submission",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/organizations/{org}/registry": {
+      "get": {
+        "summary": "GET exact registry",
+        "operationId": "get__v1_organizations_org_registry",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/registry/resolve": {
+      "post": {
+        "summary": "POST exact registry/resolve",
+        "operationId": "post__v1_organizations_org_registry_resolve",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "schema": {
+              "const": "1"
+            },
+            "description": "Required for cookie-authenticated writes; scoped Bearer credentials use their existing flow."
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistryIdentity"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/registry/convert": {
+      "post": {
+        "summary": "POST exact registry/convert",
+        "operationId": "post__v1_organizations_org_registry_convert",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "schema": {
+              "const": "1"
+            },
+            "description": "Required for cookie-authenticated writes; scoped Bearer credentials use their existing flow."
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistryConversion"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/registry/source-checks": {
+      "get": {
+        "summary": "GET exact registry/source-checks",
+        "operationId": "get__v1_organizations_org_registry_source_checks",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST exact registry/source-checks",
+        "operationId": "post__v1_organizations_org_registry_source_checks",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Azums-CSRF",
+            "in": "header",
+            "schema": {
+              "const": "1"
+            },
+            "description": "Required for cookie-authenticated writes; scoped Bearer credentials use their existing flow."
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrySourceCheck"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/registry/source-checks/{check}": {
+      "get": {
+        "summary": "GET exact registry/source-checks/{check}",
+        "operationId": "get__v1_organizations_org_registry_source_checks_check",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local registry response with server-owned request_id; source report is fixture metadata, never payment verification"
+          },
+          "400": {
+            "description": "Strict identity, version, amount or fixture scenario validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Insufficient scope/current role or MFA"
+          },
+          "404": {
+            "description": "Tenant or source-check object inaccessible"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/catalog": {
+      "get": {
+        "summary": "GET fixture signer/catalog",
+        "operationId": "get__v1_organizations_org_signers_catalog",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/bindings": {
+      "get": {
+        "summary": "GET fixture signer/bindings",
+        "operationId": "get__v1_organizations_org_signers_bindings",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST fixture signer/bindings",
+        "operationId": "post__v1_organizations_org_signers_bindings",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "201": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignerConnection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/bindings/{binding}": {
+      "get": {
+        "summary": "GET fixture signer/bindings/{binding}",
+        "operationId": "get__v1_organizations_org_signers_bindings_binding",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "binding",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/bindings/{binding}/requests": {
+      "post": {
+        "summary": "POST fixture signer/bindings/{binding}/requests",
+        "operationId": "post__v1_organizations_org_signers_bindings_binding_requests",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "binding",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "201": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignerRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/bindings/{binding}/disable": {
+      "post": {
+        "summary": "POST fixture signer/bindings/{binding}/disable",
+        "operationId": "post__v1_organizations_org_signers_bindings_binding_disable",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "binding",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignerRevision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/bindings/{binding}/revoke-challenge": {
+      "post": {
+        "summary": "POST fixture signer/bindings/{binding}/revoke-challenge",
+        "operationId": "post__v1_organizations_org_signers_bindings_binding_revoke_challenge",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "binding",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "201": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignerRevision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/operations": {
+      "get": {
+        "summary": "GET fixture signer/operations",
+        "operationId": "get__v1_organizations_org_signers_operations",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/signers/operations/{operation}": {
+      "get": {
+        "summary": "GET fixture signer/operations/{operation}",
+        "operationId": "get__v1_organizations_org_signers_operations_operation",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST fixture signer/operations/{operation}",
+        "operationId": "post__v1_organizations_org_signers_operations_operation",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and signers:read; mutations additionally signers:write. Connection management/receipt, local disable and revocation require an owner/admin human MFA session. Customer external proof is separate from IAM.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignerReceipt"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallets/capabilities": {
+      "get": {
+        "summary": "Inspect fixture provisioning boundaries and supported metadata networks",
+        "operationId": "get_v1_organizations_org_wallets_capabilities",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and wallets:read. Mutations additionally require wallets:write. Current membership, role, key expiry and revocation enforced. Fixture evidence never enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility"
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallets": {
+      "get": {
+        "summary": "List latest 200 simulated provisioning records",
+        "operationId": "get_v1_organizations_org_wallets",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and wallets:read. Mutations additionally require wallets:write. Current membership, role, key expiry and revocation enforced. Fixture evidence never enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureWalletList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Queue durable simulated provisioning with customer/network mapping",
+        "operationId": "post_v1_organizations_org_wallets",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and wallets:read. Mutations additionally require wallets:write. Current membership, role, key expiry and revocation enforced. Fixture evidence never enables live deposits. One mapping per organization/network/customer. Changed key reuse or duplicate mapping conflicts. API returns before external dispatch.",
+        "responses": {
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          },
+          "202": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "wallet_id",
+                        "state",
+                        "fixture_only",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "state": {
+                          "const": "queued"
+                        },
+                        "fixture_only": {
+                          "const": true
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Exact replay returns original wallet_id; no additional create dispatch.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "wallet_id",
+                        "replayed",
+                        "fixture_only"
+                      ],
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "replayed": {
+                          "const": true
+                        },
+                        "fixture_only": {
+                          "const": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customer_reference",
+                  "network_id",
+                  "binding_id"
+                ],
+                "properties": {
+                  "customer_reference": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{2,80}$",
+                    "description": "Opaque fintech customer identifier; no email or personal name."
+                  },
+                  "network_id": {
+                    "type": "string",
+                    "enum": [
+                      "solana-mainnet",
+                      "base-mainnet"
+                    ]
+                  },
+                  "binding_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "fixture_scenario": {
+                    "type": "string",
+                    "default": "success",
+                    "enum": [
+                      "success",
+                      "commit_then_timeout",
+                      "unavailable_before_create",
+                      "crash_after_dispatch"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallets/{wallet}": {
+      "get": {
+        "summary": "Inspect tenant-scoped wallet state and signed fixture receipt; address is null",
+        "operationId": "get_v1_organizations_org_wallets_wallet",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and wallets:read. Mutations additionally require wallets:write. Current membership, role, key expiry and revocation enforced. Fixture evidence never enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureWalletList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallets/{wallet}/reconcile": {
+      "post": {
+        "summary": "Read provider result by original wallet ID; never create again",
+        "operationId": "post_v1_organizations_org_wallets_wallet_reconcile",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "wallet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and wallets:read. Mutations additionally require wallets:write. Current membership, role, key expiry and revocation enforced. Fixture evidence never enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Fixture protocol metadata/result only, never customer asset signing or live eligibility",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "wallet_id",
+                            "state",
+                            "provider_receipt_verified",
+                            "external_create_retried"
+                          ],
+                          "properties": {
+                            "wallet_id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "state": {
+                              "enum": [
+                                "unknown_outcome",
+                                "provisioned_fixture"
+                              ]
+                            },
+                            "provider_receipt_verified": {
+                              "type": "boolean"
+                            },
+                            "external_create_retried": {
+                              "const": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "wallet_id",
+                            "state",
+                            "replayed"
+                          ],
+                          "properties": {
+                            "wallet_id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "state": {
+                              "const": "provisioned_fixture"
+                            },
+                            "replayed": {
+                              "const": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/deposit-destinations/capabilities": {
+      "get": {
+        "summary": "Inspect fixture model and explicit address/account/rent blockers",
+        "operationId": "get_v1_organizations_org_deposit-destinations_capabilities",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Inspect fixture model and explicit address/account/rent blockers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "supported_models",
+                        "address_derivation",
+                        "receiving_address",
+                        "token_accounts_created",
+                        "rent_lamports",
+                        "base_account_model",
+                        "live_deposits_enabled",
+                        "key_control_certified",
+                        "source_mode",
+                        "ledger_credits"
+                      ],
+                      "properties": {
+                        "supported_models": {
+                          "const": [
+                            "fixture_wallet_asset"
+                          ]
+                        },
+                        "address_derivation": {
+                          "const": false
+                        },
+                        "receiving_address": {
+                          "type": "null"
+                        },
+                        "token_accounts_created": {
+                          "const": false
+                        },
+                        "rent_lamports": {
+                          "type": "null"
+                        },
+                        "base_account_model": {
+                          "const": "unverified"
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        },
+                        "key_control_certified": {
+                          "const": false
+                        },
+                        "source_mode": {
+                          "const": "synthetic_fixture"
+                        },
+                        "ledger_credits": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/deposit-destinations": {
+      "get": {
+        "summary": "List latest 200 tenant fixture destination mappings",
+        "operationId": "get_v1_organizations_org_deposit-destinations",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "List latest 200 tenant fixture destination mappings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "destinations",
+                        "limit",
+                        "source_mode",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "destinations": {
+                          "type": "array",
+                          "maxItems": 200,
+                          "items": {
+                            "$ref": "#/components/schemas/FixtureDepositDestination"
+                          }
+                        },
+                        "limit": {
+                          "const": 200
+                        },
+                        "source_mode": {
+                          "const": "synthetic_fixture"
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Assign immutable customer wallet/token mapping; no address is generated",
+        "operationId": "post_v1_organizations_org_deposit-destinations",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Exact immutable assignment replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "destination_id",
+                        "replayed",
+                        "receiving_address",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "destination_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "replayed": {
+                          "const": true
+                        },
+                        "receiving_address": {
+                          "type": "null"
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          },
+          "201": {
+            "description": "Assign immutable customer wallet/token mapping; no address is generated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "destination_id",
+                        "provider_wallet_reference",
+                        "receiving_address",
+                        "token_accounts_created",
+                        "rent_lamports",
+                        "live_deposits_enabled",
+                        "mode"
+                      ],
+                      "properties": {
+                        "destination_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "provider_wallet_reference": {
+                          "type": "string"
+                        },
+                        "receiving_address": {
+                          "type": "null"
+                        },
+                        "token_accounts_created": {
+                          "const": false
+                        },
+                        "rent_lamports": {
+                          "type": "null"
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        },
+                        "mode": {
+                          "const": "fixture_wallet_asset"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "wallet_id",
+                  "asset_id",
+                  "asset_version",
+                  "model"
+                ],
+                "properties": {
+                  "wallet_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "asset_id": {
+                    "enum": [
+                      "USDC_SOL",
+                      "USDT_SOL",
+                      "USDC_BASE"
+                    ]
+                  },
+                  "asset_version": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "const": "fixture_wallet_asset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/deposit-destinations/{destination}": {
+      "get": {
+        "summary": "Read one tenant-scoped immutable fixture mapping",
+        "operationId": "get_v1_organizations_org_deposit-destinations_destination",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "destination",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Read one tenant-scoped immutable fixture mapping",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "destinations",
+                        "limit",
+                        "source_mode",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "destinations": {
+                          "type": "array",
+                          "maxItems": 200,
+                          "items": {
+                            "$ref": "#/components/schemas/FixtureDepositDestination"
+                          }
+                        },
+                        "limit": {
+                          "const": 200
+                        },
+                        "source_mode": {
+                          "const": "synthetic_fixture"
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/deposit-destinations/observations": {
+      "get": {
+        "summary": "List latest 200 synthetic tenant attribution records",
+        "operationId": "get_v1_organizations_org_deposit-destinations_observations",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "List latest 200 synthetic tenant attribution records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "observations",
+                        "limit",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "observations": {
+                          "type": "array",
+                          "maxItems": 200,
+                          "items": {
+                            "$ref": "#/components/schemas/FixtureDepositObservation"
+                          }
+                        },
+                        "limit": {
+                          "const": 200
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Record synthetic observation; exact duplicate replay has no additional attribution",
+        "operationId": "post_v1_organizations_org_deposit-destinations_observations",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Exact event identity/input replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "observation_id",
+                        "replayed",
+                        "credited",
+                        "source_mode"
+                      ],
+                      "properties": {
+                        "observation_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "replayed": {
+                          "const": true
+                        },
+                        "credited": {
+                          "const": false
+                        },
+                        "source_mode": {
+                          "const": "synthetic_fixture"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          },
+          "201": {
+            "description": "Record synthetic observation; exact duplicate replay has no additional attribution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "observation_id",
+                        "destination_id",
+                        "customer_reference",
+                        "status",
+                        "credited",
+                        "source_mode",
+                        "rent_lamports"
+                      ],
+                      "properties": {
+                        "observation_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "destination_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "customer_reference": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "enum": [
+                            "attributed_fixture",
+                            "blocked_fixture_unfunded",
+                            "blocked_fixture_rent_required"
+                          ]
+                        },
+                        "credited": {
+                          "const": false
+                        },
+                        "source_mode": {
+                          "const": "synthetic_fixture"
+                        },
+                        "rent_lamports": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "provider_wallet_reference": {
+                    "type": "string",
+                    "pattern": "^fixture_provisioned_[0-9a-f]{32}$"
+                  },
+                  "network_id": {
+                    "enum": [
+                      "solana-mainnet",
+                      "base-mainnet"
+                    ]
+                  },
+                  "asset_id": {
+                    "enum": [
+                      "USDC_SOL",
+                      "USDT_SOL",
+                      "USDC_BASE"
+                    ]
+                  },
+                  "asset_version": {
+                    "type": "string"
+                  },
+                  "token_identifier": {
+                    "type": "string"
+                  },
+                  "amount_raw": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*$",
+                    "description": "Bounded by the exact asset registry u64/u256 limit."
+                  },
+                  "account_status": {
+                    "enum": [
+                      "fixture_funded",
+                      "fixture_unfunded",
+                      "fixture_rent_required"
+                    ],
+                    "description": "Synthetic account condition only; Solana rent state rejected on Base."
+                  }
+                },
+                "required": [
+                  "event_id",
+                  "provider_wallet_reference",
+                  "network_id",
+                  "asset_id",
+                  "asset_version",
+                  "token_identifier",
+                  "amount_raw",
+                  "account_status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/deposit-destinations/observations/{observation}": {
+      "get": {
+        "summary": "Inspect one tenant-scoped synthetic attribution record",
+        "operationId": "get_v1_organizations_org_deposit-destinations_observations_observation",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "observation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "sandboxKey": []
+          },
+          {
+            "SandboxSession": []
+          }
+        ],
+        "description": "Requires organization:read and destinations:read. Mutations additionally require destinations:write and current writer role. Fixture evidence never credits funds or enables live deposits.",
+        "responses": {
+          "200": {
+            "description": "Inspect one tenant-scoped synthetic attribution record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "observations",
+                        "limit",
+                        "live_deposits_enabled"
+                      ],
+                      "properties": {
+                        "observations": {
+                          "type": "array",
+                          "maxItems": 200,
+                          "items": {
+                            "$ref": "#/components/schemas/FixtureDepositObservation"
+                          }
+                        },
+                        "limit": {
+                          "const": 200
+                        },
+                        "live_deposits_enabled": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid package, strict schema, expiry or proof"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role/scope/MFA or observe-only restriction"
+          },
+          "404": {
+            "description": "Foreign or missing tenant object"
+          },
+          "409": {
+            "description": "Revision change, voided package or immutable evidence conflict"
+          },
+          "429": {
+            "description": "Rate limit"
+          },
+          "503": {
+            "description": "Configuration, capability negotiation or persistence unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Register": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 256,
+            "writeOnly": true,
+            "description": "Maximum 256 UTF-8 bytes."
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "display_name"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Token": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "MfaCode": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "writeOnly": true
+          },
+          "recovery_code": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [],
+        "oneOf": [
+          {
+            "required": [
+              "code"
+            ],
+            "not": {
+              "required": [
+                "recovery_code"
+              ]
+            }
+          },
+          {
+            "required": [
+              "recovery_code"
+            ],
+            "not": {
+              "required": [
+                "code"
+              ]
+            }
+          }
+        ]
+      },
+      "OrganizationCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "InvitationCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "developer",
+              "operator",
+              "finance",
+              "approver",
+              "auditor"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ]
+      },
+      "MemberChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "developer",
+              "operator",
+              "finance",
+              "approver",
+              "auditor"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "role",
+          "active"
+        ]
+      },
+      "KeyCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "enum": [
+                "organization:read",
+                "members:read",
+                "jobs:read",
+                "jobs:write",
+                "audit:read",
+                "signers:read",
+                "signers:write",
+                "wallets:read",
+                "wallets:write",
+                "destinations:read",
+                "destinations:write"
+              ]
+            }
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 7776000
+          }
+        },
+        "required": [
+          "name",
+          "scopes",
+          "environment",
+          "expires_in_seconds"
+        ]
+      },
+      "DiagnosticRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "solana",
+              "base"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "enum": [
+              "USDC",
+              "USDT"
+            ]
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "success",
+              "provider_timeout",
+              "worker_error"
+            ]
+          }
+        },
+        "required": [
+          "network",
+          "asset",
+          "scenario"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Envelope": {
+        "type": "object",
+        "required": [
+          "request_id"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": true
+      },
+      "OneTimeKey": {
+        "type": "object",
+        "required": [
+          "id",
+          "secret",
+          "shown_once",
+          "environment",
+          "request_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "secret": {
+            "type": "string",
+            "readOnly": true,
+            "description": "Returned exactly at issuance/rotation; never available from list/audit."
+          },
+          "shown_once": {
+            "const": true
+          },
+          "environment": {
+            "const": "sandbox"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": true
+      },
+      "EnrollmentConfirm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "BusinessDeclaration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "business_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "country_code": {
+            "type": "string",
+            "description": "Two-letter declared code format, normalized to uppercase; not a jurisdiction approval."
+          },
+          "business_model": {
+            "type": "string",
+            "enum": [
+              "payment_fintech",
+              "merchant_platform",
+              "business_payouts",
+              "other"
+            ]
+          },
+          "sandbox_notice_version": {
+            "type": "string",
+            "const": "sandbox-onboarding-v1"
+          },
+          "sandbox_notice_accepted": {
+            "type": "boolean",
+            "const": true
+          },
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "business_name",
+          "country_code",
+          "business_model",
+          "sandbox_notice_version",
+          "sandbox_notice_accepted",
+          "expected_revision"
+        ]
+      },
+      "SandboxPlanSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "enum": [
+              "sandbox_free",
+              "evaluation"
+            ]
+          },
+          "catalog_version": {
+            "type": "string",
+            "const": "sandbox-catalog-v1"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "plan_id",
+          "catalog_version",
+          "expected_revision"
+        ]
+      },
+      "KybSubmission": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "expected_revision"
+        ]
+      },
+      "RegistryIdentity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_version",
+          "network_id",
+          "token_identifier",
+          "decimals"
+        ],
+        "properties": {
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "const": "2026-11-12.1"
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "token_identifier": {
+            "type": "string"
+          },
+          "decimals": {
+            "const": 6
+          }
+        }
+      },
+      "RegistryConversion": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_version",
+          "direction",
+          "value"
+        ],
+        "properties": {
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "const": "2026-11-12.1"
+          },
+          "direction": {
+            "enum": [
+              "to_raw",
+              "to_decimal"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 90
+          }
+        }
+      },
+      "RegistrySourceCheck": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_version",
+          "scenario"
+        ],
+        "properties": {
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "const": "2026-11-12.1"
+          },
+          "scenario": {
+            "enum": [
+              "success",
+              "primary_timeout",
+              "secondary_timeout",
+              "both_timeout",
+              "wrong_chain",
+              "wrong_decimals",
+              "wrong_program",
+              "missing_token",
+              "malformed",
+              "rpc_error",
+              "lagging",
+              "wrong_id",
+              "wrong_environment"
+            ]
+          }
+        }
+      },
+      "SignerConnection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "network_id",
+          "wallet_reference",
+          "customer_public_key"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "fixture_strict",
+              "fixture_observe_only"
+            ]
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "wallet_reference": {
+            "type": "string",
+            "pattern": "^fixture_wallet_[A-Za-z0-9_]{1,40}$"
+          },
+          "customer_public_key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "SignerRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_version",
+          "recipient",
+          "amount_raw",
+          "ttl_seconds"
+        ],
+        "properties": {
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "const": "2026-11-12.1"
+          },
+          "recipient": {
+            "type": "string",
+            "pattern": "^fixture_wallet_[A-Za-z0-9_]{1,40}$"
+          },
+          "amount_raw": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$",
+            "maxLength": 78
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          }
+        }
+      },
+      "SignerRevision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_revision"
+        ],
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "SignerIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_version",
+          "token_identifier",
+          "recipient",
+          "amount_raw",
+          "policy_reference"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "asset_version": {
+            "type": "string"
+          },
+          "token_identifier": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "amount_raw": {
+            "type": "string"
+          },
+          "policy_reference": {
+            "type": "string"
+          }
+        }
+      },
+      "SignerApproval": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "protocol",
+          "environment",
+          "organization_id",
+          "binding_id",
+          "operation_id",
+          "nonce",
+          "expires_at",
+          "profile",
+          "network_id",
+          "wallet_reference",
+          "customer_public_key",
+          "kind",
+          "intent"
+        ],
+        "properties": {
+          "protocol": {
+            "const": "azums-fixture-signer-v1"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "sandbox"
+            ]
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "binding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nonce": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expires_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "profile": {
+            "enum": [
+              "fixture_strict",
+              "fixture_observe_only"
+            ]
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "wallet_reference": {
+            "type": "string"
+          },
+          "customer_public_key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "connect",
+              "sign",
+              "revoke"
+            ]
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SignerIntent"
+              }
+            ]
+          }
+        }
+      },
+      "SignerCustomerProof": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "approval",
+          "customer_signature"
+        ],
+        "properties": {
+          "approval": {
+            "$ref": "#/components/schemas/SignerApproval"
+          },
+          "customer_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{128}$"
+          }
+        }
+      },
+      "SignerReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proof",
+          "approval_digest",
+          "outcome",
+          "provider_signature"
+        ],
+        "properties": {
+          "proof": {
+            "$ref": "#/components/schemas/SignerCustomerProof"
+          },
+          "approval_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "outcome": {
+            "enum": [
+              "connected_fixture",
+              "signed_fixture_protocol",
+              "revoked_fixture"
+            ]
+          },
+          "provider_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{128}$"
+          }
+        }
+      },
+      "FixtureWalletProviderRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "protocol": {
+            "const": "azums-fixture-wallet-v1"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "sandbox"
+            ]
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "wallet_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{2,80}$"
+          },
+          "binding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "binding_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "customer_public_key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "fixture_scenario": {
+            "enum": [
+              "success",
+              "commit_then_timeout",
+              "unavailable_before_create",
+              "crash_after_dispatch"
+            ]
+          }
+        },
+        "required": [
+          "protocol",
+          "environment",
+          "organization_id",
+          "wallet_id",
+          "customer_reference",
+          "binding_id",
+          "binding_revision",
+          "network_id",
+          "customer_public_key",
+          "fixture_scenario"
+        ]
+      },
+      "FixtureWalletReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request",
+          "provider_wallet_reference",
+          "provider_signature"
+        ],
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/FixtureWalletProviderRequest"
+          },
+          "provider_wallet_reference": {
+            "type": "string",
+            "pattern": "^fixture_provisioned_[0-9a-f]{32}$",
+            "description": "Non-address simulated journal reference."
+          },
+          "provider_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{128}$",
+            "description": "Domain-separated provider protocol signature; not an asset signature or custody certificate."
+          }
+        }
+      },
+      "FixtureWallet": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{2,80}$"
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "binding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "dispatching",
+              "unknown_outcome",
+              "provisioned_fixture",
+              "cancelled_authorization"
+            ]
+          },
+          "dispatch_attempts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "result_code": {
+            "type": "string"
+          },
+          "fixture_binding_current": {
+            "type": "boolean",
+            "description": "Current local protocol binding only; cannot enable live deposits."
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FixtureWalletReceipt"
+              }
+            ]
+          },
+          "address": {
+            "type": "null"
+          },
+          "token_accounts_created": {
+            "const": false
+          },
+          "live_deposits_enabled": {
+            "const": false
+          },
+          "key_control_certified": {
+            "const": false
+          },
+          "fixture_only": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "customer_reference",
+          "network_id",
+          "binding_id",
+          "state",
+          "dispatch_attempts",
+          "result_code",
+          "fixture_binding_current",
+          "receipt",
+          "address",
+          "token_accounts_created",
+          "live_deposits_enabled",
+          "key_control_certified",
+          "fixture_only"
+        ]
+      },
+      "FixtureWalletList": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "wallets",
+              "limit",
+              "fixture_only"
+            ],
+            "properties": {
+              "wallets": {
+                "type": "array",
+                "maxItems": 200,
+                "items": {
+                  "$ref": "#/components/schemas/FixtureWallet"
+                }
+              },
+              "limit": {
+                "const": 200
+              },
+              "fixture_only": {
+                "const": true
+              }
+            }
+          }
+        ]
+      },
+      "FixtureDestinationAssignment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "wallet_id",
+          "asset_id",
+          "asset_version",
+          "model"
+        ],
+        "properties": {
+          "wallet_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "type": "string"
+          },
+          "model": {
+            "const": "fixture_wallet_asset"
+          }
+        }
+      },
+      "FixtureDepositObservationInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_wallet_reference": {
+            "type": "string",
+            "pattern": "^fixture_provisioned_[0-9a-f]{32}$"
+          },
+          "network_id": {
+            "enum": [
+              "solana-mainnet",
+              "base-mainnet"
+            ]
+          },
+          "asset_id": {
+            "enum": [
+              "USDC_SOL",
+              "USDT_SOL",
+              "USDC_BASE"
+            ]
+          },
+          "asset_version": {
+            "type": "string"
+          },
+          "token_identifier": {
+            "type": "string"
+          },
+          "amount_raw": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$",
+            "description": "Bounded by the exact asset registry u64/u256 limit."
+          },
+          "account_status": {
+            "enum": [
+              "fixture_funded",
+              "fixture_unfunded",
+              "fixture_rent_required"
+            ],
+            "description": "Synthetic account condition only; Solana rent state rejected on Base."
+          }
+        },
+        "required": [
+          "event_id",
+          "provider_wallet_reference",
+          "network_id",
+          "asset_id",
+          "asset_version",
+          "token_identifier",
+          "amount_raw",
+          "account_status"
+        ]
+      },
+      "FixtureDepositDestination": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "wallet_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string"
+          },
+          "network_id": {
+            "type": "string"
+          },
+          "asset_id": {
+            "type": "string"
+          },
+          "asset_version": {
+            "type": "string"
+          },
+          "token_identifier": {
+            "type": "string"
+          },
+          "provider_wallet_reference": {
+            "type": "string"
+          },
+          "fixture_binding_current": {
+            "type": "boolean"
+          },
+          "model": {
+            "const": "fixture_wallet_asset"
+          },
+          "receiving_address": {
+            "type": "null"
+          },
+          "token_accounts_created": {
+            "const": false
+          },
+          "rent_lamports": {
+            "type": "null"
+          },
+          "live_deposits_enabled": {
+            "const": false
+          },
+          "key_control_certified": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "wallet_id",
+          "customer_reference",
+          "network_id",
+          "asset_id",
+          "asset_version",
+          "token_identifier",
+          "provider_wallet_reference",
+          "fixture_binding_current",
+          "model",
+          "receiving_address",
+          "token_accounts_created",
+          "rent_lamports",
+          "live_deposits_enabled",
+          "key_control_certified"
+        ]
+      },
+      "FixtureDepositObservation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "destination_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string"
+          },
+          "network_id": {
+            "type": "string"
+          },
+          "asset_id": {
+            "type": "string"
+          },
+          "asset_version": {
+            "type": "string"
+          },
+          "provider_wallet_reference": {
+            "type": "string"
+          },
+          "amount_raw": {
+            "type": "string"
+          },
+          "account_status": {
+            "enum": [
+              "fixture_funded",
+              "fixture_unfunded",
+              "fixture_rent_required"
+            ],
+            "description": "Synthetic account condition only; Solana rent state rejected on Base."
+          },
+          "status": {
+            "enum": [
+              "attributed_fixture",
+              "blocked_fixture_unfunded",
+              "blocked_fixture_rent_required"
+            ]
+          },
+          "credited": {
+            "const": false
+          },
+          "source_mode": {
+            "const": "synthetic_fixture"
+          },
+          "rent_lamports": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "destination_id",
+          "customer_reference",
+          "network_id",
+          "asset_id",
+          "asset_version",
+          "provider_wallet_reference",
+          "amount_raw",
+          "account_status",
+          "status",
+          "credited",
+          "source_mode",
+          "rent_lamports"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "azums_session",
+        "description": "HttpOnly session; verified email and MFA required for tenant actions."
+      },
+      "sandboxKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "azums_test_ credential bound to one organization and current issuer permissions; 60 requests/minute."
+      },
+      "SandboxSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "azums_sandbox_session"
+      }
+    }
+  }
+}

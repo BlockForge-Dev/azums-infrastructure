@@ -1,0 +1,22 @@
+{
+  "milestone": "V2 M13",
+  "recorded_at_utc": "2026-11-12T07:28:06.067689+00:00",
+  "scope": "local diagnostic worker regression; no financial action",
+  "initial_verification_failure": "Docker Compose subprocess for a read-only completion count timed out after 120 seconds; the earlier API wait had already observed completed state and two attempts",
+  "diagnostic_job_id": "2dcc2170-deee-4578-88d3-dd4bfe66ab4b",
+  "independent_direct_database_read": {
+    "command": "docker exec azums-m06-postgres-1 psql SELECT state, attempts, completion event count for the diagnostic job",
+    "state": "completed",
+    "attempts": 2,
+    "completion_events": 1,
+    "both_environment_readiness_endpoints": "ready"
+  },
+  "unchanged_full_recovery_rerun": {
+    "report": "regression/m06-regression/runtime-checks.json",
+    "passing_groups": 12
+  },
+  "application_changes_for_this_timeout": false,
+  "assertions_or_timeouts_relaxed": false,
+  "duplicate_completion": false,
+  "production_enabled": false
+}

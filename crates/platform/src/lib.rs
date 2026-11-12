@@ -80,6 +80,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0007_v2_m12_wallets.sql")),
                 false,
             ),
+            Migration::new(
+                8,
+                Cow::Borrowed("v2 m13 destinations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0008_v2_m13_destinations.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

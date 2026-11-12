@@ -2,7 +2,7 @@
 
 Updated: 12 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M12 customer wallet provisioning](../v2/m12/README.md), local fixture slice. M11 real signer/key-control certification remains open. The user requested the next engineering milestone; M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
+Active: [V2 M13 deposit destinations and attribution](../v2/m13/README.md), local fixture slice. M11 signer/key-control and M12 real provider-wallet certification remain open. M12's local release is preserved before this work. M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Active: [V2 M12 customer wallet provisioning](../v2/m12/README.md), local fixtur
 | M10 | Asset and network registry + source connection | LOCAL ENGINEERING VERIFIED - 20 Rust tests; 83 API/runtime/browser groups, 39 HTTP source cases and four public metadata observations pass. Manifest approval signature, real dual-provider and hosted/formal acceptance open. |
 | M11 | External non-custodial signer adapter and key-boundary proof | LOCAL ADAPTER VERIFIED - 24 Rust tests and 103 runtime/browser groups pass. Real signer/key-control certification required; full milestone not done. |
 | M12 | Programmable customer wallet provisioning (Solana + Base) | LOCAL FIXTURE VERIFIED - 26 Rust tests and 124 runtime/browser groups pass; 100 simulated customer wallets map without collision. M11 certification and real provider-backed paths on both chains remain open; full milestone not done. |
-| M13 | Dedicated deposit destinations and user attribution | NOT STARTED UNDER V2 |
+| M13 | Dedicated deposit destinations and user attribution | LOCAL FIXTURE VERIFIED - 28 Rust tests, 144 runtime/browser groups and 100 synthetic customer deposits across three assets. Real receiving addresses, ATA/rent verification, Base allocation and deposits remain open; full milestone not done. |
 | M14 | Solana USDC and USDT indexer and finality | NOT STARTED UNDER V2 |
 | M15 | Base USDC indexer and finality | NOT STARTED UNDER V2 |
 | M16 | Collection API, deposit detection, webhooks and unmatched queue | NOT STARTED UNDER V2 |

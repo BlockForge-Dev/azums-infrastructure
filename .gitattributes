@@ -2,5 +2,6 @@
 *.pdf binary
 *.xlsx binary
 *.png binary
+*.webm binary
 # SQLx checksums bind exact applied bytes. Never normalize migration line endings.
 migrations/*.sql -text

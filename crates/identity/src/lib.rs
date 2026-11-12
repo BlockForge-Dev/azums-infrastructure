@@ -1,4 +1,5 @@
 pub mod crypto;
+mod destinations;
 mod onboarding;
 mod operations;
 mod registry;
@@ -112,12 +113,14 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "jobs:read",
         "signers:read",
         "wallets:read",
+        "destinations:read",
     ];
     match role {
         "owner" | "admin" => result.extend([
             "members:write",
             "signers:write",
             "wallets:write",
+            "destinations:write",
             "keys:read",
             "keys:write",
             "jobs:write",
@@ -129,15 +132,21 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "jobs:write",
             "signers:write",
             "wallets:write",
+            "destinations:write",
         ]),
-        "operator" => result.extend(["jobs:write", "signers:write", "wallets:write"]),
+        "operator" => result.extend([
+            "jobs:write",
+            "signers:write",
+            "wallets:write",
+            "destinations:write",
+        ]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
         _ => return vec![],
     }
     result
 }
-const KEY_SCOPES: [&str; 9] = [
+const KEY_SCOPES: [&str; 11] = [
     "organization:read",
     "members:read",
     "jobs:read",
@@ -145,8 +154,10 @@ const KEY_SCOPES: [&str; 9] = [
     "audit:read",
     "signers:read",
     "wallets:read",
+    "destinations:read",
     "signers:write",
     "wallets:write",
+    "destinations:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -385,6 +396,26 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route(
             "/v1/organizations/{org}/registry/source-checks/{check}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/deposit-destinations/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/deposit-destinations",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/deposit-destinations/{destination}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/deposit-destinations/observations",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/deposit-destinations/observations/{observation}",
             get(handle),
         )
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
