@@ -1,0 +1,11 @@
+{
+  "milestone": "V2 M15",
+  "status": "PASS",
+  "fixture_pages": 16,
+  "persisted_transfer_and_transaction_records": 248,
+  "actual_stream_records": 29,
+  "actual_page_records": 12,
+  "page_detail_capabilities_and_transaction_envelopes": "PASS",
+  "validator": "Python jsonschema Draft 2020-12; local tooling only",
+  "live_certification": false
+}

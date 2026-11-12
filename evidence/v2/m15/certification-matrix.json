@@ -1,0 +1,267 @@
+{
+  "milestone": "V2 M15",
+  "checked_at_utc": "2026-11-12T09:17:43.760289+00:00",
+  "source_mode": "rpc_shaped_fixture",
+  "actual_deposits_verified": 0,
+  "transaction_signatures_verified": 0,
+  "independent_rpc_providers": false,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "fixture_pack_sha256": "e659d5a7baa4e1fcf3b568ed6cafe6f0e0f5f836da46a476a1cc5efd403df00c",
+  "case_results": [
+    {
+      "case": "router_sender_is_not_token_owner",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 2,
+      "outcome": {
+        "phase": "replay",
+        "state": "applied",
+        "page_id": "33ddfc44-1bac-42b6-ba10-849dc82ba9a6",
+        "error_code": null
+      }
+    },
+    {
+      "case": "failed_receipt_no_events",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "applied",
+        "page_id": "c646cccc-9e5a-4c20-bd3d-841e08a4afac",
+        "error_code": null
+      }
+    },
+    {
+      "case": "zero_transfers_are_valid_not_deposits",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "applied",
+        "page_id": "309e9ead-3f09-4dfd-b795-fcacd60d363f",
+        "error_code": null
+      }
+    },
+    {
+      "case": "wrong_chain_id",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "23bd580f-1f14-4fb0-9b50-1a0dc1afe882",
+        "error_code": "wrong_chain_id"
+      }
+    },
+    {
+      "case": "peer_blockhash_disagreement",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "bada5b56-a512-4598-89d3-575db7b22830",
+        "error_code": "fixture_peer_disagreement"
+      }
+    },
+    {
+      "case": "positive_receipt_required",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "a24ae5ce-8093-49cc-9cb1-83e52de20277",
+        "error_code": "failed_receipt_has_logs_or_log_limit"
+      }
+    },
+    {
+      "case": "missing_receipt",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "f3fe1fdb-d79c-471e-bd7a-a698d79a5934",
+        "error_code": "missing_rpc_result"
+      }
+    },
+    {
+      "case": "wrong_receipt_transaction",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "54522157-9dcc-4ca1-a3d1-f268168704fe",
+        "error_code": "receipt_inclusion_mismatch"
+      }
+    },
+    {
+      "case": "wrong_receipt_block",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "8aab1a2c-4ff7-4753-96f9-9a1f212fe728",
+        "error_code": "receipt_inclusion_mismatch"
+      }
+    },
+    {
+      "case": "wrong_recipient_vs_filtered_logs",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "963e1286-d015-44bf-b08f-1977c7a25367",
+        "error_code": "receipt_filtered_log_disagreement"
+      }
+    },
+    {
+      "case": "wrong_amount_vs_filtered_logs",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "0364ddd1-6ad8-463a-a132-c71c8e3ca7c0",
+        "error_code": "receipt_filtered_log_disagreement"
+      }
+    },
+    {
+      "case": "lookalike_contract_in_filtered_logs",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "63e2552c-ec03-494c-997f-83f2bbe76cda",
+        "error_code": "receipt_filtered_log_disagreement"
+      }
+    },
+    {
+      "case": "removed_log",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "d744cd9f-b549-432c-8302-6b51ab70bea0",
+        "error_code": "log_inclusion_mismatch"
+      }
+    },
+    {
+      "case": "wrong_topic_count",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "5011d780-2d09-4fa1-a631-21df295b6f33",
+        "error_code": "invalid_transfer_topics"
+      }
+    },
+    {
+      "case": "noncanonical_address_padding",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "f357c4fe-eb53-45b4-af28-5463c3fb71a1",
+        "error_code": "noncanonical_address_topic"
+      }
+    },
+    {
+      "case": "uint256_overflow_data",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "ffc1bf82-46c8-4c99-8b86-c3049af0e463",
+        "error_code": "invalid_hex_data"
+      }
+    },
+    {
+      "case": "short_data",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "9a521b19-85eb-43c0-bbc3-47df99de2868",
+        "error_code": "invalid_hex_data"
+      }
+    },
+    {
+      "case": "noncanonical_quantity",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "0c510c2f-dc1f-4112-90d5-f25b0c26df46",
+        "error_code": "invalid_hex_quantity"
+      }
+    },
+    {
+      "case": "unsafe_claimed_safe",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "replay",
+        "state": "rejected",
+        "page_id": "8bae80da-6d1f-43e1-a2ba-7f61bb88acba",
+        "error_code": "wrong_finality_tag"
+      }
+    },
+    {
+      "case": "private_material_field",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0,
+      "outcome": {
+        "phase": "admission",
+        "http_status": 400,
+        "page_id": null,
+        "error_code": null
+      }
+    }
+  ],
+  "oracle": "Independent Python construction; no live chain certification",
+  "all_100_fields_exact": [
+    "event_key",
+    "transaction_hash",
+    "receipt_log_index",
+    "log_index",
+    "sender",
+    "recipient",
+    "contract",
+    "asset_id",
+    "asset_version",
+    "amount_raw",
+    "decimals"
+  ]
+}

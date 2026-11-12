@@ -18,7 +18,9 @@ COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
 RUN mkdir -p .cargo
 RUN printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "/opt/vendor"\n' > .cargo/config.toml
-RUN cargo build --locked --offline --release --workspace
+# Cached stages can contain newer Cargo fingerprints than copied source mtimes.
+# Refresh every workspace input so changed content cannot reuse stale artifacts.
+RUN find crates apps migrations -type f -exec touch {} + && touch Cargo.toml Cargo.lock && cargo build --locked --offline --release --workspace
 
 FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
 RUN useradd --uid 10001 --create-home azums

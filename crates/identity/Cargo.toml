@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 azums-signer.workspace = true
 azums-solana.workspace = true
+azums-base.workspace = true
 azums-registry.workspace = true
 azums-platform.workspace = true
 azums-domain.workspace = true

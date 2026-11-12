@@ -1,6 +1,6 @@
 """Supplementary state-sensitive RPC-fixture guard assertions; no live certification."""
 from pathlib import Path
-import copy,json
+import copy,json,os
 import check_v2_m14 as qa
 root=Path(__file__).resolve().parents[1];fixtures=json.loads((root/'.local/m14-fixtures.json').read_text());a=fixtures['owner'];c=qa.iam.Client();c.call('/v1/auth/login',{'email':a['email'],'password':a['password']});c.call('/v1/auth/mfa/verify',{'code':qa.iam.otp(a['seed'])});org=fixtures['organization_id'];s=qa.create(c,org,'Adversarial fork identity retention');qa.apply(c,org,s,qa.PACK['stream_pages'][0]);results=[]
 changed=copy.deepcopy(qa.PACK['cases'][0]['page']);changed.update(mode='reorg',expected_revision=1)
@@ -19,5 +19,6 @@ cases.append(('instruction_already_in_canonical_branch',changed))
 for expected,page in cases:
  result=qa.apply(c,org,s,page,'rejected');assert result['error_code']==expected,(expected,result['error_code']);state=qa.stream(c,org,s);assert state['revision']==1 and state['current_slot']==101 and state['canonical_events']==13 and len(qa.events(c,org,s))==13
  results.append({'scenario':expected,'status':'PASS','cursor_unchanged':True,'partial_inclusions':0})
-(root/'evidence/v2/m14/fork-guard-checks.json').write_text(json.dumps({'milestone':'V2 M14','source_mode':'rpc_shaped_fixture','supplementary_assertions':results,'counted_as_additional_runtime_groups':False,'financial_credits':0,'live_certification':False},indent=2)+'\n')
+out=(root/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m14')).resolve();assert out.is_relative_to(root);out.mkdir(parents=True,exist_ok=True)
+(out/'fork-guard-checks.json').write_text(json.dumps({'milestone':'V2 M14','source_mode':'rpc_shaped_fixture','supplementary_assertions':results,'counted_as_additional_runtime_groups':False,'financial_credits':0,'live_certification':False},indent=2)+'\n')
 print('PASS three supplementary fork/hash/instruction guard assertions; each rollback preserves all 13 canonical events and the original checkpoint.')

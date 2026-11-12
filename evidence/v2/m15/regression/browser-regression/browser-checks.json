@@ -1,0 +1,36 @@
+{
+  "milestone": "M07",
+  "checked_at_utc": "2026-11-12T09:24:15.428Z",
+  "browser": "Chromium via Playwright 1.58.2",
+  "scope": "local desktop/mobile onboarding and cross-tenant UI",
+  "checks": [
+    {
+      "name": "browser registration, email verification and authenticator enrollment",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped key creation, one-time display, clipboard-independent dismissal and rotation",
+      "status": "PASS"
+    },
+    {
+      "name": "second browser account login with MFA and cross-organization UI/API isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "team invitation, explicit recipient acceptance and read-only auditor controls",
+      "status": "PASS"
+    },
+    {
+      "name": "USDT sandbox diagnostic completes through the dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive desktop and mobile layouts, CSP and zero unhandled application errors",
+      "status": "PASS"
+    }
+  ],
+  "unhandled_application_errors": 0,
+  "csp_errors": 0,
+  "credentials_recorded": false,
+  "mainnet_enabled": false
+}

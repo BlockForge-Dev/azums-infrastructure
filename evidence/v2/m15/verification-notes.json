@@ -1,0 +1,21 @@
+{
+  "milestone": "V2 M15",
+  "notes": [
+    {
+      "kind": "cached_workspace_freshness",
+      "observation": "An earlier warmed test stage replayed a stale workspace compiler diagnostic after COPY.",
+      "resolution": "Final offline runtime/test recipes refresh all copied workspace input timestamps before Cargo. Every workspace package was recompiled; external dependency artifacts remain cached. Only the final fresh run is release evidence."
+    },
+    {
+      "kind": "browser_request_quota",
+      "observation": "Rapid multi-page QA refreshes exceeded the existing 300-request/minute actor quota. Numeric fixture-owner counters reached 319 and 314; persisted safe/finalized page outcomes were correct.",
+      "resolution": "The browser harness paces request batches and begins in a fresh window. Server limits and all finality, replacement, isolation and layout assertions remain unchanged."
+    },
+    {
+      "kind": "m12_fixture_initialization_timeout",
+      "observation": "Docker init-customer helper exceeded its existing 90-second timeout during the sandbox portion of M12 regression.",
+      "resolution": "Both environments were independently ready and no temporary fixture-init container remained. The full M12 suite is rerun unchanged before release acceptance; no timeout or assertion is relaxed."
+    }
+  ],
+  "live_certification": false
+}

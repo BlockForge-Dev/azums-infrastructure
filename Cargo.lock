@@ -154,6 +154,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "azums-base"
+version = "0.1.0"
+dependencies = [
+ "azums-registry",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "azums-domain"
 version = "0.1.0"
 dependencies = [
@@ -181,6 +191,7 @@ dependencies = [
  "aes-gcm",
  "argon2",
  "axum",
+ "azums-base",
  "azums-domain",
  "azums-platform",
  "azums-registry",

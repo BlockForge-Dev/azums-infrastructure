@@ -2,7 +2,7 @@
 
 Updated: 12 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M14 Solana USDC/USDT indexer and finality](../v2/m14/README.md), local RPC-shaped fixture slice. M11 signer/key-control and M12 real provider-wallet certification remain open. M13's local release is preserved before this work. M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
+Active: [V2 M15 Base USDC indexer and finality](../v2/m15/README.md), local RPC-shaped fixture slice. M11 signer/key-control and M12 real provider-wallet certification remain open. M14's local release is preserved before this work. M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Active: [V2 M14 Solana USDC/USDT indexer and finality](../v2/m14/README.md), loc
 | M12 | Programmable customer wallet provisioning (Solana + Base) | LOCAL FIXTURE VERIFIED - 26 Rust tests and 124 runtime/browser groups pass; 100 simulated customer wallets map without collision. M11 certification and real provider-backed paths on both chains remain open; full milestone not done. |
 | M13 | Dedicated deposit destinations and user attribution | LOCAL FIXTURE VERIFIED - 28 Rust tests, 144 runtime/browser groups and 100 synthetic customer deposits across three assets. Real receiving addresses, ATA/rent verification, Base allocation and deposits remain open; full milestone not done. |
 | M14 | Solana USDC and USDT indexer and finality | LOCAL RPC-FIXTURE VERIFIED - 33 Rust tests, 167 runtime/browser groups and 100 exact USDC/USDT observations; disconnect/backfill, retained forks and fixture finality tested. Live transport, independent RPCs, actual signatures/finality and customer deposit binding remain open; full milestone not done. |
-| M15 | Base USDC indexer and finality | NOT STARTED UNDER V2 |
+| M15 | Base USDC indexer and finality | LOCAL RPC-FIXTURE VERIFIED - 38 Rust tests, 191 runtime/browser groups and 100 exact Base USDC log observations; distinct unsafe/safe/finalized states, replacement history and replay recovery tested. Live provider transport, ordinary/system transaction compatibility, actual receipt/signature/L1 finality and customer deposit binding remain open; full milestone not done. |
 | M16 | Collection API, deposit detection, webhooks and unmatched queue | NOT STARTED UNDER V2 |
 | M17 | Payment order and hosted stablecoin checkout | NOT STARTED UNDER V2 |
 | M18 | Payout transaction engine for Solana and Base | NOT STARTED UNDER V2 |

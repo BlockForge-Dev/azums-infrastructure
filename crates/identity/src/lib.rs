@@ -1,3 +1,4 @@
+mod base;
 pub mod crypto;
 mod destinations;
 mod onboarding;
@@ -5,6 +6,7 @@ mod operations;
 mod registry;
 mod signers;
 mod solana;
+pub use base::tick as base_tick;
 pub use solana::tick as solana_tick;
 mod wallets;
 use axum::{
@@ -117,6 +119,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "wallets:read",
         "destinations:read",
         "solana:read",
+        "base:read",
     ];
     match role {
         "owner" | "admin" => result.extend([
@@ -125,6 +128,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "wallets:write",
             "destinations:write",
             "solana:write",
+            "base:write",
             "keys:read",
             "keys:write",
             "jobs:write",
@@ -138,6 +142,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "wallets:write",
             "destinations:write",
             "solana:write",
+            "base:write",
         ]),
         "operator" => result.extend([
             "jobs:write",
@@ -145,6 +150,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "wallets:write",
             "destinations:write",
             "solana:write",
+            "base:write",
         ]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
@@ -152,7 +158,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
     }
     result
 }
-const KEY_SCOPES: [&str; 13] = [
+const KEY_SCOPES: [&str; 15] = [
     "organization:read",
     "members:read",
     "jobs:read",
@@ -162,10 +168,12 @@ const KEY_SCOPES: [&str; 13] = [
     "wallets:read",
     "destinations:read",
     "solana:read",
+    "base:read",
     "signers:write",
     "wallets:write",
     "destinations:write",
     "solana:write",
+    "base:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -458,6 +466,39 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/solana-indexer/pages/{page}",
             get(handle),
         )
+        .route(
+            "/v1/organizations/{org}/base-indexer/capabilities",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/base-indexer/examples", get(handle))
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams/{stream}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams/{stream}/control",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams/{stream}/pages",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams/{stream}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/pages/{page}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-indexer/streams/{stream}/transactions",
+            get(handle),
+        )
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
         .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
         .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))
@@ -546,7 +587,9 @@ async fn handle(
             let bytes = to_bytes(
                 request.into_body(),
                 if path.ends_with("/solana-indexer/streams")
-                    || path.ends_with("/pages") && path.contains("/solana-indexer/")
+                    || path.ends_with("/base-indexer/streams")
+                    || path.ends_with("/pages")
+                        && (path.contains("/solana-indexer/") || path.contains("/base-indexer/"))
                 {
                     1048576
                 } else {

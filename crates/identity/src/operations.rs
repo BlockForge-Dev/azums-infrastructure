@@ -644,6 +644,29 @@ async fn org_route(
             )
             .await?
         }
+        ["base-indexer", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "base:read", false)?;
+            if method != Method::GET {
+                require(&principal, "base:write", false)?;
+            }
+            base::route(
+                &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
+        }
         ["deposit-destinations", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "destinations:read", false)?;

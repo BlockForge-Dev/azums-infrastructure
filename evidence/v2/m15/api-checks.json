@@ -1,0 +1,77 @@
+{
+  "milestone": "V2 M15",
+  "checked_at_utc": "2026-11-12T09:17:43.760289+00:00",
+  "source_mode": "rpc_shaped_fixture",
+  "actual_deposits_verified": 0,
+  "transaction_signatures_verified": 0,
+  "independent_rpc_providers": false,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "checks": [
+    {
+      "name": "Base USDC receipt/log decoding and nonce-history formats expose no signature, provider, ownership, credit or live certification",
+      "status": "PASS"
+    },
+    {
+      "name": "eight streamed blocks decode all 100 transfers exactly against the independent Python sender/recipient/contract/uint256 oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "backfill converges to identical 100 canonical events; exact retry, changed idempotency reuse and stale revision cannot duplicate observations",
+      "status": "PASS"
+    },
+    {
+      "name": "queued page survives an indexer disconnect and two competing indexers commit one checkpoint with no missing or duplicate events",
+      "status": "PASS"
+    },
+    {
+      "name": "pause retains durable queued work; independent control revisions preserve data revisions and resume applies the page once",
+      "status": "PASS"
+    },
+    {
+      "name": "20-case API matrix rejects wrong chain, spoofed contracts, mismatched receipt/log recipient or amount, malformed topics and provider disagreement; failed and zero transfers emit no deposits",
+      "status": "PASS"
+    },
+    {
+      "name": "missing parents, noncanonical block quantities and a later invalid block reject the entire page without partial events or cursor advancement",
+      "status": "PASS"
+    },
+    {
+      "name": "replacement by the same sender/nonce retains 32 branch inclusions, 16 canonical transfers and explicit orphan-to-canonical transaction history",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe, safe and finalized stay distinct; matching promotions advance watermarks while finalized rewind and downgrade attempts preserve all 100 events",
+      "status": "PASS"
+    },
+    {
+      "name": "actual stream/page/event identifiers and mutation routes remain tenant-scoped under a foreign organization",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles enforce reader/writer boundaries; scoped API keys and revoked queued authority are rechecked before replay",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain stream configuration, page input/outcomes, immutable transfer facts and finalized canonical ancestry",
+      "status": "PASS"
+    },
+    {
+      "name": "a second canonical transaction for an already included sender/nonce rolls back its entire block; transaction evidence is immutable",
+      "status": "PASS"
+    },
+    {
+      "name": "the separate sandbox independently replays 100 exact observations and isolates real stream identifiers from local storage",
+      "status": "PASS"
+    },
+    {
+      "name": "16 concurrent exact submissions return one durable page and one set of 16 canonical inclusions",
+      "status": "PASS"
+    },
+    {
+      "name": "page outcomes remain auditable with no live activation, customer financial credit or credentials in API/indexer logs",
+      "status": "PASS"
+    }
+  ],
+  "fixture_transfers_exact": 100
+}

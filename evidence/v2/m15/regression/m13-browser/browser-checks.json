@@ -1,0 +1,47 @@
+{
+  "milestone": "V2 M13",
+  "checked_at_utc": "2026-11-12T13:49:54.174Z",
+  "checks": [
+    {
+      "name": "MFA console exposes fixture-only mappings and starts public-flow recording after credentials are dismissed",
+      "status": "PASS"
+    },
+    {
+      "name": "Solana USDC assignment binds its fixture customer and returns no address, token account or rent quote",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate assignment and unsupported address derivation cannot invent or reassign customer destinations",
+      "status": "PASS"
+    },
+    {
+      "name": "Solana USDT and Base USDC keep explicit per-token and per-network customer mappings",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic deposit preserves large raw units and exact duplicate replay without any balance credit",
+      "status": "PASS"
+    },
+    {
+      "name": "unfunded and rent-required Solana observations stay blocked; Base cannot select Solana rent state",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace switching clears destination/observation data and auditor controls are read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile fixture console has no page overflow, credential screens, CSP errors or unhandled application failures",
+      "status": "PASS"
+    }
+  ],
+  "browser": "Chromium / Playwright 1.58.2",
+  "unhandled_application_errors": 0,
+  "csp_errors": 0,
+  "credentials_recorded": false,
+  "video": "fixture-attribution-flow.webm; recording starts in authenticated context after MFA",
+  "actual_receiving_addresses": 0,
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "live_deposits_enabled": false
+}
