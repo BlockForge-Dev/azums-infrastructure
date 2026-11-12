@@ -79,6 +79,9 @@ async fn main() -> Result<(), &'static str> {
         tokio::select! {
             _ = &mut signal => break,
             _ = interval.tick() => {
+                if azums_identity::wallet_tick(&pool,&config.environment,owner).await.is_err() {
+                    tracing::error!(event="wallet_fixture_worker_failure",worker_id=%owner,alert=true);
+                }
                 if tick(&pool,&config,owner).await.is_err() {
                     tracing::error!(event="worker_database_failure",worker_id=%owner,alert=true);
                     tokio::time::sleep(Duration::from_secs(1)).await;

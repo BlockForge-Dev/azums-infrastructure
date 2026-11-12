@@ -47,6 +47,15 @@ class Client:
         except urllib.error.HTTPError as error:r=error
         with r:
             status=r.status;value=json.load(r);self.last_headers=r.headers
+        # Several milestone suites share the same development peer's auth quota.
+        # Wait only during synthetic account setup. Explicit quota tests and all
+        # ordinary application requests retain their original response handling.
+        waits=getattr(self,'bootstrap_quota_waits',None)
+        if status==429 and expected!=429 and path.startswith('/v1/auth/') and waits is not None and waits<2:
+            self.bootstrap_quota_waits=waits+1
+            print('Fixture bootstrap reached auth quota; waiting for the next minute without changing server limits.',flush=True)
+            time.sleep(60-time.time()%60+.2)
+            return self.call(path,body,method,expected,headers)
         assert status==expected,f"{req.method} {path}: {status}, expected {expected} (body omitted)"
         rid=self.last_headers.get("x-request-id")
         assert rid and value.get("request_id")==rid
@@ -68,6 +77,7 @@ def mailbox(address):
 
 def signup(label):
     client=Client();address=f"{label}-{SUFFIX}@example.test";password="Fixture-"+uuid.uuid4().hex
+    client.bootstrap_quota_waits=0
     SECRETS.append(password)
     data=client.call('/v1/auth/register',{'email':address,'password':password,'display_name':label.title()+' Builder'},expected=201)
     user=data['user_id'];before=client.cookie();SECRETS.append(before)
@@ -86,6 +96,7 @@ def signup(label):
     Client().call('/v1/auth/me',expected=401,headers={'Cookie':'azums_session='+before})
     client.call('/v1/auth/mfa/enroll',{},expected=409)
     assert client.call('/v1/auth/me')['user']['mfa_verified']
+    client.bootstrap_quota_waits=None
     return {'client':client,'email':address,'password':password,'user_id':user,'seed':seed,'last_code':code,'recovery':recovery}
 
 def relogin(account):
@@ -112,7 +123,7 @@ def main():
     while True:
         try:
             value=Client().call('/v1/system')
-            assert value['milestone'] in {'M07','V2 M08','V2 M09','V2 M10','V2 M11'}
+            assert value['milestone'] in {'M07','V2 M08','V2 M09','V2 M10','V2 M11','V2 M12'}
             assert value['name']=='Azums' and value['environment']=='local' and value['mainnet_enabled'] is False
             break
         except (OSError,AssertionError):

@@ -2,7 +2,7 @@
 
 Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
-**Active milestone: V2 M11 - external signer adapter. Local adapter verified; real signer/key-control certification remains a hard gate. Full M11 is not done.**
+**Active milestone: V2 M12 - customer wallet provisioning. Local fixture verified with 26 Rust tests and 124 runtime/browser groups. M11 signer certification and real provider-backed wallet paths remain hard gates. Full M11/M12 are not done.**
 
 The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M11 signer adapter](docs/v2/m11/README.md), [M10 registry](docs/v2/m10/README.md), [M09 onboarding scope](docs/v2/m09/README.md) and [M08 foundation](docs/v2/m08/README.md) and [sequencing decision](docs/v2/m08/sequence-decision.md). The [M01 preparation packet](docs/v2/m01/README.md) remains deferred, with no invented customer evidence. Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
 

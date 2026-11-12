@@ -73,6 +73,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0006_v2_m11_signers.sql")),
                 false,
             ),
+            Migration::new(
+                7,
+                Cow::Borrowed("v2 m12 wallets"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0007_v2_m12_wallets.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

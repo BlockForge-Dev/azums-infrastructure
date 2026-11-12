@@ -3,6 +3,7 @@ mod onboarding;
 mod operations;
 mod registry;
 mod signers;
+mod wallets;
 use axum::{
     Extension, Router,
     body::to_bytes,
@@ -24,6 +25,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 use uuid::Uuid;
+pub use wallets::tick as wallet_tick;
 
 #[derive(Clone)]
 pub struct IdentityState {
@@ -109,32 +111,42 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "members:read",
         "jobs:read",
         "signers:read",
+        "wallets:read",
     ];
     match role {
         "owner" | "admin" => result.extend([
             "members:write",
             "signers:write",
+            "wallets:write",
             "keys:read",
             "keys:write",
             "jobs:write",
             "audit:read",
         ]),
-        "developer" => result.extend(["keys:read", "keys:write", "jobs:write", "signers:write"]),
-        "operator" => result.extend(["jobs:write", "signers:write"]),
+        "developer" => result.extend([
+            "keys:read",
+            "keys:write",
+            "jobs:write",
+            "signers:write",
+            "wallets:write",
+        ]),
+        "operator" => result.extend(["jobs:write", "signers:write", "wallets:write"]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
         _ => return vec![],
     }
     result
 }
-const KEY_SCOPES: [&str; 7] = [
+const KEY_SCOPES: [&str; 9] = [
     "organization:read",
     "members:read",
     "jobs:read",
     "jobs:write",
     "audit:read",
     "signers:read",
+    "wallets:read",
     "signers:write",
+    "wallets:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -374,6 +386,13 @@ pub fn router(state: IdentityState) -> Router {
         .route(
             "/v1/organizations/{org}/registry/source-checks/{check}",
             get(handle),
+        )
+        .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
+        .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
+        .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))
+        .route(
+            "/v1/organizations/{org}/wallets/{wallet}/reconcile",
+            post(handle),
         )
         .route("/v1/organizations/{org}/signers/catalog", get(handle))
         .route(

@@ -26,6 +26,34 @@ pub fn origin(value: &str) -> Result<Url, &'static str> {
     Ok(u)
 }
 impl Adapter {
+    pub async fn provision_wallet(
+        &self,
+        request: &crate::wallet::Provision,
+    ) -> Result<crate::wallet::WalletReceipt, &'static str> {
+        request.validate(&self.environment)?;
+        let receipt: crate::wallet::WalletReceipt = self
+            .response(
+                self.client
+                    .post(format!("{}v1/wallets/provision", self.origin))
+                    .json(request),
+            )
+            .await?;
+        receipt.verify(request, &self.public_key, &self.environment)?;
+        Ok(receipt)
+    }
+    pub async fn lookup_wallet(
+        &self,
+        expected: &crate::wallet::Provision,
+    ) -> Result<crate::wallet::WalletReceipt, &'static str> {
+        let receipt: crate::wallet::WalletReceipt = self
+            .response(
+                self.client
+                    .get(format!("{}v1/wallets/{}", self.origin, expected.wallet_id)),
+            )
+            .await?;
+        receipt.verify(expected, &self.public_key, &self.environment)?;
+        Ok(receipt)
+    }
     pub fn load(environment: &str) -> Result<Self, &'static str> {
         if !matches!(environment, "local" | "sandbox")
             || env::var("AZUMS_SIGNER_FIXTURE_ENABLED").as_deref() != Ok("true")

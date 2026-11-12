@@ -1,0 +1,49 @@
+{
+  "milestone": "V2 M09",
+  "checked_at_utc": "2026-11-12T05:50:17.417Z",
+  "browser": "Chromium via Playwright 1.58.2",
+  "checks": [
+    {
+      "name": "browser signup, MFA, business declaration, notice and sandbox profile selection",
+      "status": "PASS"
+    },
+    {
+      "name": "simulated review transitions visible in UI without enabling live access",
+      "status": "PASS"
+    },
+    {
+      "name": "editing declaration invalidates review while retaining original submission snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "delayed onboarding response cannot replace the newly selected workspace data",
+      "status": "PASS"
+    },
+    {
+      "name": "finance MFA enforced before UI access; finance can select plan but cannot edit declaration",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor UI is read-only and foreign tenant profile is inaccessible",
+      "status": "PASS"
+    },
+    {
+      "name": "same browser maintains separate local and sandbox identities through full sandbox signup",
+      "status": "PASS"
+    },
+    {
+      "name": "sandbox logout clears its own cookie and preserves local authenticated workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile onboarding layouts, disabled live mode, CSP and zero application errors",
+      "status": "PASS"
+    }
+  ],
+  "unhandled_application_errors": 0,
+  "csp_errors": 0,
+  "kyb_mode": "local_fixture",
+  "real_business_verification": false,
+  "production_enabled": false,
+  "credentials_recorded": false
+}

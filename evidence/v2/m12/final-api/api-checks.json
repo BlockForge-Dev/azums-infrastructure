@@ -1,0 +1,67 @@
+{
+  "milestone": "V2 M12",
+  "checked_at_utc": "2026-11-12T01:50:49.885375+00:00",
+  "checks": [
+    {
+      "name": "Solana/Base fixture capabilities are explicit; provisioning uses independently customer-approved M11 bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "100 simulated customer wallets map without collisions: 50 Solana and 50 Base; no generated deposit addresses",
+      "status": "PASS"
+    },
+    {
+      "name": "independent Node/OpenSSL implementation verifies both-chain Rust receipts and rejects changed customer mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent admission retries bind one operation; changed idempotency payload and duplicate customer mapping conflict",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP timeout after provider commit stays unknown until signed lookup, with exactly one create dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "absent provider record never becomes definite failure or success and reconciliation never retries wallet creation",
+      "status": "PASS"
+    },
+    {
+      "name": "real worker crash after durable dispatch is fenced; provider restart retains wallet identities and unresolved absence",
+      "status": "PASS"
+    },
+    {
+      "name": "strict inputs reject secrets, real addresses, unsupported networks and observe-only; actual wallet IDs are tenant-isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles and explicit wallet read/write API scopes enforced, including recovery actions",
+      "status": "PASS"
+    },
+    {
+      "name": "key revocation and signer disable cancel queued authority; historical provider result remains truthful and unusable",
+      "status": "PASS"
+    },
+    {
+      "name": "standard-library customer SDK sample creates, inspects and replays the original operation without key generation",
+      "status": "PASS"
+    },
+    {
+      "name": "independent sandbox provisions Base fixture without sharing local wallet journal, credentials or tenant objects",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable wallet context/final evidence, credential-free telemetry and production denial survive the full provisioning suite",
+      "status": "PASS"
+    }
+  ],
+  "simulated_wallets_without_collision": 100,
+  "network_distribution": {
+    "solana-mainnet": 50,
+    "base-mainnet": 50
+  },
+  "real_provider_backed_chain_paths": 0,
+  "real_wallet_creation": false,
+  "live_deposits_enabled": false,
+  "m11_key_control_certification": false
+}

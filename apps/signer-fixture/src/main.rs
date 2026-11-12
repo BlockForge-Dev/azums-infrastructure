@@ -32,6 +32,8 @@ struct Journal {
     environment: String,
     bindings: BTreeMap<Uuid, Binding>,
     operations: BTreeMap<Uuid, Receipt>,
+    #[serde(default)]
+    wallets: BTreeMap<Uuid, protocol::wallet::WalletReceipt>,
 }
 struct Signer {
     environment: String,
@@ -222,6 +224,79 @@ async fn health(State(s): State<Arc<Signer>>) -> Json<Value> {
         json!({"status":"ready","environment":s.environment,"service":"azums-signer-fixture","live_signing":false,"independent_custody_certified":false}),
     )
 }
+async fn provision_wallet(
+    State(s): State<Arc<Signer>>,
+    body: Result<Json<protocol::wallet::Provision>, JsonRejection>,
+) -> Result<Json<protocol::wallet::WalletReceipt>, Error> {
+    let Json(request) = body.map_err(|_| invalid("strict fixture wallet request required"))?;
+    request.validate(&s.environment).map_err(invalid)?;
+    let mut current = s.journal.lock().await;
+    if let Some(prior) = current.wallets.get(&request.wallet_id) {
+        if prior.request != request {
+            return Err(Error(
+                StatusCode::CONFLICT,
+                "wallet identity binds different request",
+            ));
+        }
+        return Ok(Json(prior.clone()));
+    }
+    let binding = current
+        .bindings
+        .get(&request.binding_id)
+        .ok_or_else(|| reject("customer control binding required"))?;
+    if binding.revoked || !request.matches_control(&binding.control) {
+        return Err(reject("binding revoked, observe-only or context mismatch"));
+    }
+    if current.wallets.values().any(|w| {
+        w.request.organization_id == request.organization_id
+            && w.request.network_id == request.network_id
+            && w.request.customer_reference == request.customer_reference
+    }) {
+        return Err(Error(
+            StatusCode::CONFLICT,
+            "customer already mapped on this network",
+        ));
+    }
+    if request.fixture_scenario == "unavailable_before_create" {
+        return Err(Error(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "simulated unavailable result; outcome not asserted",
+        ));
+    }
+    let receipt = protocol::wallet::WalletReceipt::issue(request, &s.key).map_err(invalid)?;
+    let mut next = current.clone();
+    next.wallets
+        .insert(receipt.request.wallet_id, receipt.clone());
+    persist(&s.path, &next)?;
+    *current = next;
+    if receipt.request.fixture_scenario == "commit_then_timeout" {
+        // Persist first, release the journal, then exceed the adapter's actual
+        // three-second HTTP timeout. Lookup remains available during the delay.
+        drop(current);
+        tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+        return Err(Error(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "simulated response lost after persistence",
+        ));
+    }
+    Ok(Json(receipt))
+}
+async fn lookup_wallet(
+    State(s): State<Arc<Signer>>,
+    Path(id): Path<Uuid>,
+) -> Result<Json<protocol::wallet::WalletReceipt>, Error> {
+    s.journal
+        .lock()
+        .await
+        .wallets
+        .get(&id)
+        .cloned()
+        .map(Json)
+        .ok_or(Error(
+            StatusCode::NOT_FOUND,
+            "fixture wallet record not observed",
+        ))
+}
 fn read_key(path: &FsPath) -> Result<Ed25519KeyPair, &'static str> {
     let raw = std::fs::read(path).map_err(|_| "fixture protocol key unavailable")?;
     Ed25519KeyPair::from_pkcs8(&raw).map_err(|_| "invalid fixture protocol key")
@@ -355,6 +430,7 @@ async fn main() -> Result<(), &'static str> {
             environment: environment.clone(),
             bindings: BTreeMap::new(),
             operations: BTreeMap::new(),
+            wallets: BTreeMap::new(),
         }
     };
     if journal.environment != environment {
@@ -371,6 +447,8 @@ async fn main() -> Result<(), &'static str> {
         .route("/v1/capabilities/{profile}", get(capabilities))
         .route("/v1/execute", post(execute))
         .route("/v1/operations/{id}", get(lookup))
+        .route("/v1/wallets/provision", post(provision_wallet))
+        .route("/v1/wallets/{id}", get(lookup_wallet))
         .route_layer(middleware::from_fn_with_state(state.clone(), guard));
     let app = Router::new()
         .route("/health/ready", get(health))

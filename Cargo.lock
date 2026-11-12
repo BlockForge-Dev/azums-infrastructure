@@ -302,6 +302,7 @@ dependencies = [
 name = "azums-worker"
 version = "0.1.0"
 dependencies = [
+ "azums-identity",
  "azums-platform",
  "tokio",
  "tracing",

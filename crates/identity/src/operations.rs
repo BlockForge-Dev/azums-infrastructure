@@ -621,6 +621,29 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["wallets", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "wallets:read", false)?;
+            if method != Method::GET {
+                require(&principal, "wallets:write", false)?;
+            }
+            wallets::route(
+                &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
+        }
         ["signers", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "signers:read", false)?;

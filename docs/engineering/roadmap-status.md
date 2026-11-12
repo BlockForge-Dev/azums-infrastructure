@@ -2,7 +2,7 @@
 
 Updated: 12 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M11 external signer adapter](../v2/m11/README.md). The user requested the next engineering milestone; M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
+Active: [V2 M12 customer wallet provisioning](../v2/m12/README.md), local fixture slice. M11 real signer/key-control certification remains open. The user requested the next engineering milestone; M00-M07 business/formal acceptance remains deferred as recorded in the [sequencing decision](../v2/m08/sequence-decision.md). No company/discovery questions are reopened.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Active: [V2 M11 external signer adapter](../v2/m11/README.md). The user requeste
 | M09 | Multitenancy, team access, KYB and onboarding | LOCAL ENGINEERING VERIFIED - 16 Rust tests; 11 onboarding API, 9 final onboarding browser, 15 foundation, 12 worker, 12 IAM and 6 final legacy browser check groups pass. Real KYB, future financial-object isolation and hosted/formal acceptance open. |
 | M10 | Asset and network registry + source connection | LOCAL ENGINEERING VERIFIED - 20 Rust tests; 83 API/runtime/browser groups, 39 HTTP source cases and four public metadata observations pass. Manifest approval signature, real dual-provider and hosted/formal acceptance open. |
 | M11 | External non-custodial signer adapter and key-boundary proof | LOCAL ADAPTER VERIFIED - 24 Rust tests and 103 runtime/browser groups pass. Real signer/key-control certification required; full milestone not done. |
-| M12 | Programmable customer wallet provisioning (Solana + Base) | NOT STARTED UNDER V2 |
+| M12 | Programmable customer wallet provisioning (Solana + Base) | LOCAL FIXTURE VERIFIED - 26 Rust tests and 124 runtime/browser groups pass; 100 simulated customer wallets map without collision. M11 certification and real provider-backed paths on both chains remain open; full milestone not done. |
 | M13 | Dedicated deposit destinations and user attribution | NOT STARTED UNDER V2 |
 | M14 | Solana USDC and USDT indexer and finality | NOT STARTED UNDER V2 |
 | M15 | Base USDC indexer and finality | NOT STARTED UNDER V2 |

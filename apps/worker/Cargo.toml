@@ -7,6 +7,7 @@ publish.workspace = true
 
 [dependencies]
 azums-platform.workspace = true
+azums-identity.workspace = true
 tokio.workspace = true
 uuid.workspace = true
 tracing.workspace = true
