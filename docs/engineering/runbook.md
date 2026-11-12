@@ -1,4 +1,4 @@
-# Local build, run and rollback — V2 M10 registry / M09 onboarding / M08 foundation
+# Local build, run and rollback — V2 M11 signer adapter / M10 registry / M09 onboarding
 
 Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and Compose. Commands below run from the repository root. This is a local/simulated deployment runbook, not a production deployment authorization.
 
@@ -80,3 +80,8 @@ The local smoke suite checks database restart persistence. It is not a backup re
 - Structured `alert=true` events are available to a future log/alert backend. No external pager is provisioned by M06.
 
 M10 registry/source checks: `python tools/check_v2_m10.py` and `node tools/check_v2_m10_browser.cjs`; see [M10 guide](../v2/m10/README.md). Public issuer/metadata recheck is optional: `python tools/check_v2_m10_public_sources.py`. Migration 5 adds immutable local registry versions and tenant source reports. M09 images are incompatible with the migrated database. Use a compatible image or separately restored database; never rewrite applied checksums or delete the volume.
+
+
+M11 local adapter: `python tools/check_v2_m11.py`, then `node tools/check_v2_m11_browser.cjs`. The stack now has seven services per physical environment, including an isolated signer fixture and its retained journal volume. Customer fixture approvals use `tools/signer_customer_fixture.py`; only its temporary CLI container mounts the customer protocol key. Do not publish this development Compose stack to the paid VPS. Hosted origin/TLS/secrets, mail/DNS, backups and real signer certification remain separate deployment work. Never commit or paste protocol private keys, provider tokens, root passwords or SSH private keys.
+
+Migration 6 retains public signer bindings, immutable approval packages and protocol receipts. Images supporting only migration 5 cannot start against this database. Keep all earlier evidence and SQL bytes unchanged. The provider fixture journal is retained across restart; its recovery test does not certify complete backup restoration or independent customer custody.

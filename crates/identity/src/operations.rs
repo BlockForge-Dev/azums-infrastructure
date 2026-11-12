@@ -621,6 +621,28 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["signers", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "signers:read", false)?;
+            if method != Method::GET {
+                require(&principal, "signers:write", false)?;
+            }
+            signers::route(
+                &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                body,
+            )
+            .await?
+        }
         ["registry", ..] => {
             require(&principal, "organization:read", false)?;
             if rest.get(1) == Some(&"source-checks") {

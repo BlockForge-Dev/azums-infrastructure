@@ -2,6 +2,7 @@ pub mod crypto;
 mod onboarding;
 mod operations;
 mod registry;
+mod signers;
 use axum::{
     Extension, Router,
     body::to_bytes,
@@ -103,29 +104,37 @@ fn email(value: &str) -> Result<String> {
     Ok(value)
 }
 fn permissions(role: &str) -> Vec<&'static str> {
-    let mut result = vec!["organization:read", "members:read", "jobs:read"];
+    let mut result = vec![
+        "organization:read",
+        "members:read",
+        "jobs:read",
+        "signers:read",
+    ];
     match role {
         "owner" | "admin" => result.extend([
             "members:write",
+            "signers:write",
             "keys:read",
             "keys:write",
             "jobs:write",
             "audit:read",
         ]),
-        "developer" => result.extend(["keys:read", "keys:write", "jobs:write"]),
-        "operator" => result.push("jobs:write"),
+        "developer" => result.extend(["keys:read", "keys:write", "jobs:write", "signers:write"]),
+        "operator" => result.extend(["jobs:write", "signers:write"]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
         _ => return vec![],
     }
     result
 }
-const KEY_SCOPES: [&str; 5] = [
+const KEY_SCOPES: [&str; 7] = [
     "organization:read",
     "members:read",
     "jobs:read",
     "jobs:write",
     "audit:read",
+    "signers:read",
+    "signers:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -365,6 +374,32 @@ pub fn router(state: IdentityState) -> Router {
         .route(
             "/v1/organizations/{org}/registry/source-checks/{check}",
             get(handle),
+        )
+        .route("/v1/organizations/{org}/signers/catalog", get(handle))
+        .route(
+            "/v1/organizations/{org}/signers/bindings",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/signers/bindings/{binding}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/signers/bindings/{binding}/requests",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/signers/bindings/{binding}/disable",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/signers/bindings/{binding}/revoke-challenge",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/signers/operations", get(handle))
+        .route(
+            "/v1/organizations/{org}/signers/operations/{operation}",
+            get(handle).post(handle),
         )
         .with_state(state)
 }

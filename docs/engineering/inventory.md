@@ -1,6 +1,6 @@
 # V2 M10 registry / M09 onboarding / M08 environment inventory
 
-No hosting provider, paid plan, production account or third-party chain provider is selected by this milestone. No cost or service availability is inferred from an older Azums project.
+The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
 | Resource | Local implementation | Credential / data boundary | Cost status |
 | --- | --- | --- | --- |
@@ -34,3 +34,5 @@ M08 adds `lab_token` separately in each environment. M10 also mounts it in the A
 M09 gives the physical environments separate HttpOnly cookie names (`azums_session` locally and `azums_sandbox_session` in sandbox). Cookies are shared across host ports; distinct names prevent session overwrite, but do not isolate credentials from an untrusted server on another loopback port. Production session isolation requires a separately reviewed HTTPS/host configuration. No cookie value is stored in Git or browser web storage. Review decisions use an explicitly labeled development operator actor, not a real compliance approval identity.
 
 M10 adds a compiled exact-asset manifest and immutable tenant source-check records. No paid or credentialed RPC provider is configured. Two source roles share the local lab; independent operator diversity is not certified. The optional public metadata checker reads issuer pages and one public RPC endpoint per network, with no keys or transaction calls. The manifest approval signature is pending.
+
+M11 adds a separate development signer container, its provider protocol key and persistent fixture journal, plus customer-operated temporary approval containers. The API mounts only the signer public key and separate transport token; no customer protocol private key or provider private key is mounted in API/worker/lab. Fixture keys/journals share the local host trust root and do not certify real asset custody. See [M11 scope and threat model](../v2/m11/README.md).

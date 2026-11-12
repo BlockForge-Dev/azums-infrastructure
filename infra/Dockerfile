@@ -9,6 +9,7 @@ COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
 COPY apps/lab ./apps/lab
 COPY apps/indexer ./apps/indexer
+COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
 RUN cargo build --locked --release --workspace
 
@@ -19,6 +20,8 @@ COPY --from=build /build/target/release/azums-worker /usr/local/bin/azums-worker
 COPY --from=build /build/target/release/azums-simulator /usr/local/bin/azums-simulator
 COPY --from=build /build/target/release/azums-lab /usr/local/bin/azums-lab
 COPY --from=build /build/target/release/azums-indexer /usr/local/bin/azums-indexer
+COPY --from=build /build/target/release/azums-signer-fixture /usr/local/bin/azums-signer-fixture
+RUN mkdir -p /var/lib/azums-signer && chown 10001:10001 /var/lib/azums-signer
 USER 10001
 EXPOSE 8080
 CMD ["azums-api"]

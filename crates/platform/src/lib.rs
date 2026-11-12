@@ -66,6 +66,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0005_v2_m10_registry.sql")),
                 false,
             ),
+            Migration::new(
+                6,
+                Cow::Borrowed("v2 m11 signers"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0006_v2_m11_signers.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

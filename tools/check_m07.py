@@ -112,7 +112,7 @@ def main():
     while True:
         try:
             value=Client().call('/v1/system')
-            assert value['milestone'] in {'M07','V2 M08','V2 M09','V2 M10'}
+            assert value['milestone'] in {'M07','V2 M08','V2 M09','V2 M10','V2 M11'}
             assert value['name']=='Azums' and value['environment']=='local' and value['mainnet_enabled'] is False
             break
         except (OSError,AssertionError):

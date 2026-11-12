@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def environment(name, image='v2-m10'):
+def environment(name, image='v2-m11'):
     if name not in {'local', 'sandbox'} or not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,100}', image):
         raise ValueError('unsupported development environment or image tag')
     sandbox = name == 'sandbox'
@@ -31,6 +31,8 @@ def environment(name, image='v2-m10'):
         'AZUMS_DATABASE_PORT': '55442' if sandbox else '55432',
         'AZUMS_BROWSER_ORIGIN': 'http://127.0.0.1:18090' if sandbox else 'http://127.0.0.1:18080',
         'AZUMS_IMAGE_TAG': image,
+        'AZUMS_SIGNER_PORT': '18092' if sandbox else '18082',
+        'AZUMS_SIGNER_KEY_DIRECTORY': '.local/signer-fixture/sandbox' if sandbox else '.local/signer-fixture/local',
     })
     return values
 
@@ -46,7 +48,7 @@ def backup(env):
     folder.mkdir(parents=True, exist_ok=True)
     folder.chmod(0o700)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    target = folder / f"{env['AZUMS_ENVIRONMENT']}-before-v2-m10-{stamp}.dump"
+    target = folder / f"{env['AZUMS_ENVIRONMENT']}-before-v2-m11-{stamp}.dump"
     with target.open('xb') as output:
         result = subprocess.run(['docker', 'compose', 'exec', '-T', 'postgres', 'pg_dump', '-U', 'azums_local', '-d', 'azums_local', '-Fc'], cwd=ROOT, env=env, stdout=output, stderr=subprocess.PIPE)
     if result.returncode != 0:
@@ -64,7 +66,7 @@ def wait_ready(env):
     deadline = time.monotonic()+90
     while time.monotonic() < deadline:
         try:
-            for port in [env['AZUMS_API_PORT'], env['AZUMS_LAB_PORT']]:
+            for port in [env['AZUMS_API_PORT'], env['AZUMS_LAB_PORT'],env['AZUMS_SIGNER_PORT']]:
                 with opener.open(f'http://127.0.0.1:{port}/health/ready', timeout=3) as response:
                     if response.status != 200:
                         raise RuntimeError('development readiness pending')
@@ -82,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['up', 'down'])
     parser.add_argument('--environment', choices=['local', 'sandbox'], default='local')
-    parser.add_argument('--image', default='v2-m10')
+    parser.add_argument('--image', default='v2-m11')
     parser.add_argument('--no-build', action='store_true')
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--vendor-directory', default='.local/vendor-m07')
@@ -106,6 +108,11 @@ def main():
         if args.build_base:
             options += ['--build-arg', f'BUILD_BASE={args.build_base}']
         compose(env, *files, *options, 'api')
+    key_folder=(ROOT/env['AZUMS_SIGNER_KEY_DIRECTORY']).resolve()
+    if not key_folder.is_relative_to(ROOT):raise ValueError('signer fixture key path must stay in workspace')
+    key_folder.mkdir(parents=True,exist_ok=True);key_folder.chmod(0o700)
+    result=subprocess.run(['docker','run','--rm','--network','none','--user','0','--mount',f'type=bind,source={key_folder},target=/setup',f"azums-local:{env['AZUMS_IMAGE_TAG']}",'azums-signer-fixture','init-provider','/setup'],cwd=ROOT,capture_output=True)
+    if result.returncode:raise RuntimeError('isolated signer fixture initialization failed (private output omitted)')
     compose(env, 'up', '-d', '--no-build', '--pull', 'never', 'postgres')
     for _ in range(40):
         try:

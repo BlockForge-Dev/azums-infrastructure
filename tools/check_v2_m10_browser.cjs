@@ -1,9 +1,9 @@
-﻿/* M10 Chromium checks. Credential screens are never captured. */
+/* M10 Chromium checks. Credential screens are never captured. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const ROOT=path.resolve(__dirname,'..'),{chromium}=require(path.join(ROOT,'.local/qa/node_modules/playwright'));
 const PRIVATE=path.join(ROOT,'.local/m10-fixtures.json'),fixtures=JSON.parse(fs.readFileSync(PRIVATE,'utf8'));
 const LOCAL='http://127.0.0.1:18080',SANDBOX='http://127.0.0.1:18090',checks=[];
-const out=path.join(ROOT,'evidence/v2/m10/browser');fs.mkdirSync(out,{recursive:true});
+const out=path.resolve(ROOT,process.env.AZUMS_EVIDENCE_DIRECTORY||'evidence/v2/m10/browser');fs.mkdirSync(out,{recursive:true});
 const visible=l=>l.waitFor({state:'visible',timeout:30000});
 async function check(name,fn){await fn();checks.push({name,status:'PASS'});console.log('PASS '+name);}
 async function login(page,account,base=LOCAL){

@@ -184,6 +184,7 @@ dependencies = [
  "azums-domain",
  "azums-platform",
  "azums-registry",
+ "azums-signer",
  "data-encoding",
  "hmac",
  "serde",
@@ -252,6 +253,36 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "azums-signer"
+version = "0.1.0"
+dependencies = [
+ "azums-registry",
+ "data-encoding",
+ "reqwest",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2",
+ "uuid",
+]
+
+[[package]]
+name = "azums-signer-fixture"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "azums-signer",
+ "data-encoding",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2",
+ "subtle",
  "tokio",
  "uuid",
 ]

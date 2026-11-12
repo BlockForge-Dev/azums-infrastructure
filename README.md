@@ -2,9 +2,9 @@
 
 Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
-**Active milestone: V2 M10 - exact asset registry and source connection. Local engineering verified; manifest signing, real dual-provider and hosted/formal acceptance remains open.**
+**Active milestone: V2 M11 - external signer adapter. Local adapter verified; real signer/key-control certification remains a hard gate. Full M11 is not done.**
 
-The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M10 registry](docs/v2/m10/README.md), [M09 onboarding scope](docs/v2/m09/README.md) and [M08 foundation](docs/v2/m08/README.md) and [sequencing decision](docs/v2/m08/sequence-decision.md). The [M01 preparation packet](docs/v2/m01/README.md) remains deferred, with no invented customer evidence. Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
+The user replaced the previous blueprint with the six V2 PDFs on 11 November 2026 and requested starting from the beginning. Start with the [M11 signer adapter](docs/v2/m11/README.md), [M10 registry](docs/v2/m10/README.md), [M09 onboarding scope](docs/v2/m09/README.md) and [M08 foundation](docs/v2/m08/README.md) and [sequencing decision](docs/v2/m08/sequence-decision.md). The [M01 preparation packet](docs/v2/m01/README.md) remains deferred, with no invented customer evidence. Founding references: the [M00 review packet](docs/v2/m00/README.md), [founder charter](docs/v2/m00/charter.md), [current M00–M35 roadmap](docs/engineering/roadmap-status.md) and [V2 source index](docs/source/v2/README.md).
 
 | Network / route | Planned assets |
 | --- | --- |
@@ -21,7 +21,7 @@ python tools/dev_stack.py up
 python tools/fixture_demo.py --network solana --asset USDT
 ```
 
-The stack runs the API, worker, database, fixture-only fake signer/chain service and resumable indexer. The demo waits for persisted synthetic phases; it is not a payment. Local dashboard: `http://127.0.0.1:18080/`. To start the independent sandbox, run `python tools/dev_stack.py up --environment sandbox --no-build`. See the [M08 guide](docs/v2/m08/README.md) for offline builds, validation and safe stop/rollback.
+The stack runs the API, workers, database, fixture-only chain lab, resumable indexer and isolated protocol signer fixture. The demo waits for persisted synthetic phases; it is not a payment. Local dashboard: `http://127.0.0.1:18080/`. Open **Signer connections** for customer-approved fixture packages and receipts; see the [M11 guide](docs/v2/m11/README.md) for the external customer helper. To start the independent sandbox, run `python tools/dev_stack.py up --environment sandbox --no-build`. See the [M08 guide](docs/v2/m08/README.md) for offline builds, validation and safe stop/rollback.
 
 ## Preserved and reassessed local work
 
@@ -38,3 +38,5 @@ python tools/check_v2_m00.py
 ```
 
 This verifies local source hashes, artifact integrity and document consistency. It does not sign the charter or validate external company facts. The user-named founder is Obinna Victor, working solo; independent identity verification, incorporation, equity/IP records, financial budget and specialist appointments remain explicitly pending where required by the V2 roadmap.
+
+Hosting update: the founder reports Hostinger VPS payment completed and existing Zoho/Cloudflare accounts. These services still require configuration; local releases do not imply a VPS deployment or live signing provider.

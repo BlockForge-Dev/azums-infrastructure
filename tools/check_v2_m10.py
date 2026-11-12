@@ -1,4 +1,4 @@
-﻿"""M10 local exact-asset, amount, RPC failover and tenant-isolation checks."""
+"""M10 local exact-asset, amount, RPC failover and tenant-isolation checks."""
 from pathlib import Path
 from datetime import datetime,timezone
 from concurrent.futures import ThreadPoolExecutor
@@ -53,8 +53,8 @@ def main():
     assert not report['mainnet_enabled'] and not report['live_source_certified'] and not report['payment_or_finality_verified']
     assert report['metadata_agreement']==(scenario=='success') and not report['independent_operators']
     if scenario=='primary_timeout':assert report['reason']=='secondary_fallback'
-  Path('evidence/v2/m10').mkdir(parents=True,exist_ok=True)
-  (ROOT/'evidence/v2/m10/provider-fixtures.json').write_text(json.dumps({'source_mode':'local_fixture','independent_providers':False,'checks':results},indent=2)+'\n')
+  Path(__import__('os').environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m10')).mkdir(parents=True,exist_ok=True)
+  (ROOT/__import__('os').environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m10')/'provider-fixtures.json').write_text(json.dumps({'source_mode':'local_fixture','independent_providers':False,'checks':results},indent=2)+'\n')
  check('39 real HTTP fixture reads classify agreement, timeout/fallback, dual outage, invalid identity/metadata/envelope and lag',providers)
  roles={'owner':a}
  def permissions():
@@ -105,6 +105,6 @@ def main():
   logs=base.compose(env,'logs','--no-color','--no-log-prefix','api','lab',capture=True).stdout.decode()
   assert all(s not in logs for s in iam.SECRETS if s),'fixture credential appeared in logs (value omitted)'
  check('credential-free API/lab logs and generated browser fixtures remain outside Git',lambda:None)
- (ROOT/'evidence/v2/m10/api-checks.json').write_text(json.dumps({'milestone':'V2 M10','checked_at_utc':datetime.now(timezone.utc).isoformat(),'checks':CHECKS,'source_mode':'local_fixture','mainnet_enabled':False,'signed_manifest':False,'real_provider_acceptance':False},indent=2)+'\n')
+ (ROOT/__import__('os').environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m10')/'api-checks.json').write_text(json.dumps({'milestone':'V2 M10','checked_at_utc':datetime.now(timezone.utc).isoformat(),'checks':CHECKS,'source_mode':'local_fixture','mainnet_enabled':False,'signed_manifest':False,'real_provider_acceptance':False},indent=2)+'\n')
  print(f'V2 M10: {len(CHECKS)} local API groups PASS; no credential values printed.')
 if __name__=='__main__':main()
