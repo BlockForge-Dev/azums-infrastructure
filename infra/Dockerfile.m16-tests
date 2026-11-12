@@ -1,0 +1,8 @@
+FROM azums-m16-builder-cache:local
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+# Recompile workspace inputs even when cache fingerprints have newer mtimes.
+RUN find crates apps migrations -type f -exec touch {} + && touch Cargo.toml Cargo.lock && cargo test --release --workspace --locked --offline -j 1

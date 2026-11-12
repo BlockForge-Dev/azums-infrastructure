@@ -103,6 +103,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0010_v2_m15_base.sql")),
                 false,
             ),
+            Migration::new(
+                11,
+                Cow::Borrowed("v2 m16 collections"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0011_v2_m16_collections.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

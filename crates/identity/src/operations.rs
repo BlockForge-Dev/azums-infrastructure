@@ -621,6 +621,46 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        [resource @ ("collections" | "webhooks"), ..] => {
+            require(&principal, "organization:read", false)?;
+            require(
+                &principal,
+                if *resource == "collections" {
+                    "collections:read"
+                } else {
+                    "webhooks:read"
+                },
+                false,
+            )?;
+            if method != Method::GET {
+                require(
+                    &principal,
+                    if *resource == "collections" {
+                        "collections:write"
+                    } else {
+                        "webhooks:write"
+                    },
+                    false,
+                )?;
+            }
+            collections::route(
+                &mut tx,
+                &state.config,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
+        }
         ["solana-indexer", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "solana:read", false)?;

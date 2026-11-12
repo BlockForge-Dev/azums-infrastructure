@@ -1,0 +1,62 @@
+{
+  "milestone": "V2 M13",
+  "checked_at_utc": "2026-11-12T22:27:46.405976+00:00",
+  "checks": [
+    {
+      "name": "capabilities expose fixture-only destinations with no derivation, address, token account, rent quote, credit or live mode",
+      "status": "PASS"
+    },
+    {
+      "name": "100 independently mapped fixture wallets provision through M12 before destination assignment",
+      "status": "PASS"
+    },
+    {
+      "name": "100 immutable wallet/token assignments preserve exact customer and three-asset identity without fake receiving addresses",
+      "status": "PASS"
+    },
+    {
+      "name": "100 synthetic deposits map to correct customers across Solana USDC/USDT and Base USDC with exact above-JavaScript-safe raw units",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent duplicate events retain one attribution; changed event/key reuse and wallet/customer reassignment fail",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported address/ATA derivation, raw addresses, chain/signature claims, spoofed mint/version, wrong network and malformed amounts are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unfunded and Solana rent-required fixtures stay blocked with unknown rent; Base cannot claim Solana account rent",
+      "status": "PASS"
+    },
+    {
+      "name": "actual wallet, destination and observation IDs cannot be read, assigned or attributed under a foreign tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles enforce destination permissions; explicit key scopes and immediate revocation apply to attribution",
+      "status": "PASS"
+    },
+    {
+      "name": "destination/event evidence cannot be edited or deleted; binding disable preserves historical customer attribution without live authority",
+      "status": "PASS"
+    },
+    {
+      "name": "separate sandbox completes Base mapping and attribution while isolating actual destination/event records from local",
+      "status": "PASS"
+    },
+    {
+      "name": "fixture attribution never enables production or credits funds; audit attribution and credential-free logs remain intact",
+      "status": "PASS"
+    }
+  ],
+  "fixture_customer_deposits": 100,
+  "source_mode": "synthetic_fixture",
+  "actual_receiving_addresses": 0,
+  "token_accounts_created": 0,
+  "rent_verification": false,
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "live_deposits_enabled": false
+}

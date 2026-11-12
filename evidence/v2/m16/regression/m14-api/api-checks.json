@@ -1,0 +1,73 @@
+{
+  "milestone": "V2 M14",
+  "checked_at_utc": "2026-11-12T22:29:01.569773+00:00",
+  "source_mode": "rpc_shaped_fixture",
+  "actual_deposits_verified": 0,
+  "transaction_signatures_verified": 0,
+  "independent_rpc_providers": false,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "checks": [
+    {
+      "name": "six supported SPL fixture formats and both exact assets expose no signature, provider, ownership, credit or live certification",
+      "status": "PASS"
+    },
+    {
+      "name": "eight streamed blocks decode all 100 transfers exactly against the independent Python sender/recipient/mint/raw-unit oracle",
+      "status": "PASS"
+    },
+    {
+      "name": "backfill converges to identical 100 canonical events; exact retry, changed idempotency reuse and stale revision cannot duplicate observations",
+      "status": "PASS"
+    },
+    {
+      "name": "queued page survives an indexer disconnect and two competing indexers commit one checkpoint with no missing or duplicate events",
+      "status": "PASS"
+    },
+    {
+      "name": "pause retains durable queued work; independent control revisions preserve data revisions and resume applies the page once",
+      "status": "PASS"
+    },
+    {
+      "name": "20-case API matrix rejects spoofed mints, programs, amounts and inconsistent peers; failed/stale-unlanded transactions emit zero while historical landed transfers remain valid",
+      "status": "PASS"
+    },
+    {
+      "name": "missing parents, false skipped-slot coverage and a later invalid block reject the entire page without partial events or cursor advancement",
+      "status": "PASS"
+    },
+    {
+      "name": "fork replacement retains orphaned facts, keeps one canonical instruction identity and reactivates old history without inserting duplicate inclusions",
+      "status": "PASS"
+    },
+    {
+      "name": "matching finalized fixture roots upgrade canonical ancestry; finalized rewinds and changed finality content leave revision, head and 100 events unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "actual stream/page/event identifiers and mutation routes remain tenant-scoped under a foreign organization",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles enforce reader/writer boundaries; scoped API keys and revoked queued authority are rechecked before replay",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain stream configuration, page input/outcomes, immutable transfer facts and finalized canonical ancestry",
+      "status": "PASS"
+    },
+    {
+      "name": "the separate sandbox independently replays 100 exact observations and isolates real stream identifiers from local storage",
+      "status": "PASS"
+    },
+    {
+      "name": "16 concurrent exact submissions return one durable page and one set of 13 canonical inclusions",
+      "status": "PASS"
+    },
+    {
+      "name": "page outcomes remain auditable with no live activation, customer financial credit or credentials in API/indexer logs",
+      "status": "PASS"
+    }
+  ],
+  "fixture_transfers_exact": 100
+}

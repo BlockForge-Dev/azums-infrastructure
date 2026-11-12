@@ -1,0 +1,40 @@
+{
+  "milestone": "V2 M16",
+  "checked_at_utc": "2026-11-12T22:49:22.519708+00:00",
+  "status": "PASS_FINAL_SOURCE_AND_IMAGE_VALIDATED",
+  "harness_corrections": [
+    {
+      "area": "M16 fixture promotion inputs",
+      "reason": "One-page backfill needs revisions 1/2 rather than streamed revisions 8/9; Solana finalization requires both peer confirmation statuses and rooted confirmations to agree.",
+      "application_rules_changed": false
+    },
+    {
+      "area": "M16 browser replay",
+      "reason": "Await durable completion under a nonempty retained outbox; fixed 1.8-second assumption removed.",
+      "application_rules_changed": false
+    },
+    {
+      "area": "historical M12 and M14 browser fixtures",
+      "reason": "Exact hashed owner buckets reached 318 and 320 requests/minute and triggered the unchanged 300 actor limit. Harnesses now pace within reserved 200 browser-request windows and assert no 429 responses.",
+      "server_limit_changed": false,
+      "original_assertions_preserved": true,
+      "final_rate_limited_responses": 0
+    }
+  ],
+  "advisory_database": {
+    "network_refresh": "Failed HTTP fetch",
+    "audit_command": "cargo audit --no-fetch --json",
+    "verified_cached_git_commit": "e57e387b7eb75130ba53e800737107f46344bf2d",
+    "commit_date": "2026-11-12T08:53:20+01:00",
+    "advisories": 1471,
+    "locked_packages": 253,
+    "reported_vulnerabilities": 0,
+    "reported_warnings": 0,
+    "ignored_advisories": []
+  },
+  "fixture_only": true,
+  "actual_hour_gap_elapsed": false,
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "hosted_execution": false
+}

@@ -1,4 +1,7 @@
 mod base;
+mod collections;
+mod webhooks;
+pub use collections::{receive as collection_fixture_receive, tick as collection_tick};
 pub mod crypto;
 mod destinations;
 mod onboarding;
@@ -120,6 +123,8 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "destinations:read",
         "solana:read",
         "base:read",
+        "collections:read",
+        "webhooks:read",
     ];
     match role {
         "owner" | "admin" => result.extend([
@@ -129,6 +134,8 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "destinations:write",
             "solana:write",
             "base:write",
+            "collections:write",
+            "webhooks:write",
             "keys:read",
             "keys:write",
             "jobs:write",
@@ -143,6 +150,8 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "destinations:write",
             "solana:write",
             "base:write",
+            "collections:write",
+            "webhooks:write",
         ]),
         "operator" => result.extend([
             "jobs:write",
@@ -151,6 +160,8 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "destinations:write",
             "solana:write",
             "base:write",
+            "collections:write",
+            "webhooks:write",
         ]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
@@ -158,7 +169,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
     }
     result
 }
-const KEY_SCOPES: [&str; 15] = [
+const KEY_SCOPES: [&str; 19] = [
     "organization:read",
     "members:read",
     "jobs:read",
@@ -169,11 +180,15 @@ const KEY_SCOPES: [&str; 15] = [
     "destinations:read",
     "solana:read",
     "base:read",
+    "collections:read",
+    "webhooks:read",
     "signers:write",
     "wallets:write",
     "destinations:write",
     "solana:write",
     "base:write",
+    "collections:write",
+    "webhooks:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -499,6 +514,44 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/base-indexer/streams/{stream}/transactions",
             get(handle),
         )
+        .route(
+            "/v1/organizations/{org}/collections/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/collections",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/collections/control",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/collections/reconcile",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/collections/movements", get(handle))
+        .route("/v1/organizations/{org}/collections/unmatched", get(handle))
+        .route("/v1/organizations/{org}/collections/events", get(handle))
+        .route(
+            "/v1/organizations/{org}/collections/events/{event}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/webhooks", get(handle).post(handle))
+        .route(
+            "/v1/organizations/{org}/webhooks/{endpoint}/control",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/webhooks/deliveries", get(handle))
+        .route(
+            "/v1/organizations/{org}/webhooks/deliveries/{delivery}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/webhooks/deliveries/{delivery}/replay",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/webhooks/receipts", get(handle))
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
         .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
         .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))

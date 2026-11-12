@@ -24,6 +24,7 @@ struct Lab {
     pool: db::PgPool,
     environment: String,
     token: Arc<String>,
+    config: Arc<Config>,
 }
 struct Error(StatusCode, &'static str);
 impl IntoResponse for Error {
@@ -253,6 +254,33 @@ async fn registry_rpc(
     );
     Ok(response)
 }
+async fn collection_webhook(
+    State(state): State<Lab>,
+    Path(endpoint): Path<Uuid>,
+    headers: axum::http::HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    match azums_identity::collection_fixture_receive(
+        &state.pool,
+        &state.config,
+        endpoint,
+        &headers,
+        &body,
+    )
+    .await
+    {
+        Ok(v) => Json(v).into_response(),
+        Err(message) => Error(
+            if message == "fixture_receiver_unavailable" {
+                StatusCode::SERVICE_UNAVAILABLE
+            } else {
+                StatusCode::BAD_REQUEST
+            },
+            message,
+        )
+        .into_response(),
+    }
+}
 #[tokio::main]
 async fn main() -> std::result::Result<(), &'static str> {
     azums_platform::telemetry("azums_lab");
@@ -269,10 +297,15 @@ async fn main() -> std::result::Result<(), &'static str> {
         .map_err(|_| "fixture bind failed")?;
     let state = Lab {
         pool,
-        environment: config.environment,
+        environment: config.environment.clone(),
+        config: Arc::new(config),
         token,
     };
     let protected = Router::new()
+        .route(
+            "/v1/fixture/webhooks/{endpoint}",
+            post(collection_webhook).layer(DefaultBodyLimit::max(16384)),
+        )
         .route(
             "/v1/fixture/rpc/{provider}/{asset}/{scenario}",
             post(registry_rpc),
