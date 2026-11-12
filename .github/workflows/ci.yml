@@ -30,66 +30,78 @@ jobs:
       - name: V2 M08 fixture and isolation checks
         run: python3 tools/check_v2_m08.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/foundation-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/foundation-regression
       - name: V2 M09 onboarding and eligibility checks
         run: python3 tools/check_v2_m09.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/onboarding-api
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/onboarding-api
       - name: M06 regression
         run: python3 tools/check_m06.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m06-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m06-regression
       - run: python3 tools/check_m07.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m07-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m07-regression
       - name: Browser test dependencies
         run: |
           npm install --prefix .local/qa --no-save --no-package-lock playwright@1.58.2
           .local/qa/node_modules/.bin/playwright install --with-deps chromium
       - run: node tools/check_m07_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/browser-regression
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/browser-regression
       - name: V2 M09 browser onboarding and cookie isolation
         run: node tools/check_v2_m09_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/onboarding-browser
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/onboarding-browser
       - name: V2 M10 registry and dual fixture source checks
         run: python3 tools/check_v2_m10.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m10-api
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m10-api
       - name: V2 M10 registry browser
         run: node tools/check_v2_m10_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m10-browser
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m10-browser
       - name: V2 M11 signer adapter and key-boundary checks
         run: python3 tools/check_v2_m11.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m11-api
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m11-api
       - name: V2 M11 signer console browser
         run: node tools/check_v2_m11_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m11-browser
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m11-browser
       - name: V2 M12 customer provisioning API and recovery
         run: python3 tools/check_v2_m12.py
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m12-api
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m12-api
       - name: V2 M12 customer wallet browser
         run: node tools/check_v2_m12_browser.cjs
         env:
-          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m13/regression/m12-browser
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m12-browser
       - name: V2 M13 destinations and fixture attribution
         run: python3 tools/check_v2_m13.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m13-api
       - name: Export canonical synthetic attribution pack
         run: python3 tools/export_v2_m13_fixtures.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m13-api
       - name: V2 M13 destination console
         run: node tools/check_v2_m13_browser.cjs
-      - name: V2 M13 API contract parity
-        run: python3 tools/check_v2_m13_contract.py
+        env:
+          AZUMS_EVIDENCE_DIRECTORY: evidence/v2/m14/regression/m13-browser
+      - name: V2 M14 Solana fixture replay and recovery
+        run: python3 tools/check_v2_m14.py
+      - name: V2 M14 state-sensitive replay guards
+        run: python3 tools/check_v2_m14_fork_guards.py
+      - name: V2 M14 Solana console
+        run: node tools/check_v2_m14_browser.cjs
+      - name: V2 M14 API contract parity
+        run: python3 tools/check_v2_m14_contract.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: local-engineering-evidence
-          path: evidence/v2/m13
+          path: evidence/v2/m14
       - if: always()
         run: |
           python3 tools/dev_stack.py down --environment sandbox

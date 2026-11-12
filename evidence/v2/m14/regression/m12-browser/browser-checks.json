@@ -1,0 +1,44 @@
+{
+  "milestone": "V2 M12",
+  "checked_at_utc": "2026-11-12T08:19:27.841Z",
+  "checks": [
+    {
+      "name": "MFA console labels simulated provisioning and exposes only connected strict customer bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "Solana request reaches verified fixture state with customer mapping and no deposit address",
+      "status": "PASS"
+    },
+    {
+      "name": "same customer conflicts and exact idempotency replay returns original wallet",
+      "status": "PASS"
+    },
+    {
+      "name": "Base selection persists the correct customer, network and signer binding",
+      "status": "PASS"
+    },
+    {
+      "name": "lost response displays unknown and reconciles using signed lookup without another create",
+      "status": "PASS"
+    },
+    {
+      "name": "missing provider record remains unknown and clearly reports that no create retry was sent",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace switching clears wallet data and auditor cannot provision or access foreign wallet objects",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile wallet console has no overflow, CSP errors or credential fields",
+      "status": "PASS"
+    }
+  ],
+  "browser": "Chromium / Playwright 1.58.2",
+  "unhandled_application_errors": 0,
+  "csp_errors": 0,
+  "credentials_recorded": false,
+  "real_wallet_creation": false,
+  "live_deposits_enabled": false
+}

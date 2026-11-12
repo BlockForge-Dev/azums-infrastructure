@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/domain", "crates/platform", "crates/identity", "crates/fixtures", "crates/registry", "crates/signer", "apps/api", "apps/worker", "apps/simulator", "apps/lab", "apps/indexer", "apps/signer-fixture"]
+members = ["crates/domain", "crates/platform", "crates/identity", "crates/fixtures", "crates/registry", "crates/signer", "crates/solana", "apps/api", "apps/worker", "apps/simulator", "apps/lab", "apps/indexer", "apps/signer-fixture"]
 resolver = "2"
 
 [workspace.package]
@@ -15,6 +15,7 @@ azums-identity = { path = "crates/identity" }
 azums-fixtures = { path = "crates/fixtures" }
 azums-registry = { path = "crates/registry" }
 azums-signer = { path = "crates/signer" }
+azums-solana = { path = "crates/solana" }
 ring = "=0.17.14"
 data-encoding = "=2.11.1"
 hmac = "=0.12.1"

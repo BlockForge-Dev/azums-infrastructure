@@ -1,0 +1,7 @@
+FROM azums-m14-builder-cache:local
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+RUN cargo test --release --workspace --locked --offline -j 1

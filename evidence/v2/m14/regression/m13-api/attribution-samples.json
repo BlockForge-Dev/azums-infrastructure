@@ -1,0 +1,123 @@
+{
+  "source_mode": "synthetic_fixture",
+  "live_deposits_enabled": false,
+  "samples": [
+    {
+      "destination": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "customer_reference": "attribution_099",
+        "fixture_binding_current": true,
+        "id": "a1e3547f-306a-4d34-9e9c-901bace97bff",
+        "key_control_certified": false,
+        "live_deposits_enabled": false,
+        "model": "fixture_wallet_asset",
+        "network_id": "base-mainnet",
+        "provider_wallet_reference": "fixture_provisioned_6c153238b5e34e958d76ed55634b09cd",
+        "receiving_address": null,
+        "rent_lamports": null,
+        "token_accounts_created": false,
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "wallet_id": "6c153238-b5e3-4e95-8d76-ed55634b09cd"
+      },
+      "input": {
+        "event_id": "32f9840c-fe49-4c14-8fe7-6c5c59abaf6b",
+        "provider_wallet_reference": "fixture_provisioned_6c153238b5e34e958d76ed55634b09cd",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "attribution": {
+        "credited": false,
+        "customer_reference": "attribution_099",
+        "destination_id": "a1e3547f-306a-4d34-9e9c-901bace97bff",
+        "observation_id": "986629e2-d7dc-4128-9a9a-fa99ba3e7688",
+        "rent_lamports": null,
+        "request_id": "7d5a7674-d8a2-4fcf-b29c-e4588fec9e3b",
+        "source_mode": "synthetic_fixture",
+        "status": "attributed_fixture"
+      }
+    },
+    {
+      "destination": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "customer_reference": "attribution_098",
+        "fixture_binding_current": true,
+        "id": "cfacb344-1b1a-4322-b851-f0ef46320790",
+        "key_control_certified": false,
+        "live_deposits_enabled": false,
+        "model": "fixture_wallet_asset",
+        "network_id": "base-mainnet",
+        "provider_wallet_reference": "fixture_provisioned_b6a7968f17fd4522ade9d0748afc2a16",
+        "receiving_address": null,
+        "rent_lamports": null,
+        "token_accounts_created": false,
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "wallet_id": "b6a7968f-17fd-4522-ade9-d0748afc2a16"
+      },
+      "input": {
+        "event_id": "4aed2b2e-797c-44d0-bdd2-c46aa58aebe9",
+        "provider_wallet_reference": "fixture_provisioned_b6a7968f17fd4522ade9d0748afc2a16",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "attribution": {
+        "credited": false,
+        "customer_reference": "attribution_098",
+        "destination_id": "cfacb344-1b1a-4322-b851-f0ef46320790",
+        "observation_id": "77103542-5436-4a7b-af20-bbf8c1196233",
+        "rent_lamports": null,
+        "request_id": "7a56c6a3-6452-4614-a391-8d057d488fb1",
+        "source_mode": "synthetic_fixture",
+        "status": "attributed_fixture"
+      }
+    },
+    {
+      "destination": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "customer_reference": "attribution_097",
+        "fixture_binding_current": true,
+        "id": "3a31e2dd-657d-4a27-ac30-a2da9389a82b",
+        "key_control_certified": false,
+        "live_deposits_enabled": false,
+        "model": "fixture_wallet_asset",
+        "network_id": "base-mainnet",
+        "provider_wallet_reference": "fixture_provisioned_bbf25ba0e441414e86b95cc03c48c4bb",
+        "receiving_address": null,
+        "rent_lamports": null,
+        "token_accounts_created": false,
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "wallet_id": "bbf25ba0-e441-414e-86b9-5cc03c48c4bb"
+      },
+      "input": {
+        "event_id": "399753c3-3b21-43b1-8d63-c200c7f155c2",
+        "provider_wallet_reference": "fixture_provisioned_bbf25ba0e441414e86b95cc03c48c4bb",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "attribution": {
+        "credited": false,
+        "customer_reference": "attribution_097",
+        "destination_id": "3a31e2dd-657d-4a27-ac30-a2da9389a82b",
+        "observation_id": "02fc774c-1539-4018-93b9-a3dd910416aa",
+        "rent_lamports": null,
+        "request_id": "ea4183f8-c0f3-4cfd-a183-62e0a718b762",
+        "source_mode": "synthetic_fixture",
+        "status": "attributed_fixture"
+      }
+    }
+  ]
+}

@@ -89,6 +89,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                9,
+                Cow::Borrowed("v2 m14 solana"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0009_v2_m14_solana.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

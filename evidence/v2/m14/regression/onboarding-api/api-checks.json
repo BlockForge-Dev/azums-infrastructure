@@ -1,0 +1,59 @@
+{
+  "milestone": "V2 M09",
+  "checked_at_utc": "2026-11-12T08:09:40.793253+00:00",
+  "checks": [
+    {
+      "name": "new and existing organizations have sandbox-only defaults, explicit blockers and unpriced non-production plans",
+      "status": "PASS"
+    },
+    {
+      "name": "strict declarations and current sandbox notice required; invalid inputs cannot change state",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles enforce onboarding permissions; finance selects a sandbox plan without KYB write authority",
+      "status": "PASS"
+    },
+    {
+      "name": "two tenants isolate actual profiles, submissions, IAM, audit and jobs; service keys cannot manage onboarding",
+      "status": "PASS"
+    },
+    {
+      "name": "operator-only simulated KYB follows exact review transitions and remains distinct from real approval",
+      "status": "PASS"
+    },
+    {
+      "name": "editing declarations invalidates current review; old snapshots persist and stale decisions cannot apply",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent profile changes use revision fencing instead of silently overwriting declarations",
+      "status": "PASS"
+    },
+    {
+      "name": "fixture approvals, plan selections and direct DB edits cannot enable production; denials and changes audited",
+      "status": "PASS"
+    },
+    {
+      "name": "role changes, disabled membership and key revocation immediately affect onboarding access",
+      "status": "PASS"
+    },
+    {
+      "name": "complete onboarding works in isolated sandbox; physical environments select distinct browser session cookies",
+      "status": "PASS"
+    },
+    {
+      "name": "onboarding and fixture operations retain credential-free application logs",
+      "status": "PASS"
+    }
+  ],
+  "scope": "actual IAM/onboarding/diagnostic resources in local and isolated sandbox",
+  "kyb_mode": "local_fixture",
+  "real_business_verification": false,
+  "production_enabled": false,
+  "limitations": [
+    "External mail delivery, real KYB and legal/security/commercial activation are not certified",
+    "Wallet/order/financial-ledger/invoice/webhook objects are absent; their isolation must be tested when those modules are delivered",
+    "Fixture reviews use a named development-operator actor type with nil actor UUID, not a real compliance reviewer"
+  ]
+}

@@ -4,6 +4,8 @@ mod onboarding;
 mod operations;
 mod registry;
 mod signers;
+mod solana;
+pub use solana::tick as solana_tick;
 mod wallets;
 use axum::{
     Extension, Router,
@@ -114,6 +116,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "signers:read",
         "wallets:read",
         "destinations:read",
+        "solana:read",
     ];
     match role {
         "owner" | "admin" => result.extend([
@@ -121,6 +124,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "signers:write",
             "wallets:write",
             "destinations:write",
+            "solana:write",
             "keys:read",
             "keys:write",
             "jobs:write",
@@ -133,12 +137,14 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "signers:write",
             "wallets:write",
             "destinations:write",
+            "solana:write",
         ]),
         "operator" => result.extend([
             "jobs:write",
             "signers:write",
             "wallets:write",
             "destinations:write",
+            "solana:write",
         ]),
         "finance" | "auditor" => result.push("audit:read"),
         "approver" => {}
@@ -146,7 +152,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
     }
     result
 }
-const KEY_SCOPES: [&str; 11] = [
+const KEY_SCOPES: [&str; 13] = [
     "organization:read",
     "members:read",
     "jobs:read",
@@ -155,9 +161,11 @@ const KEY_SCOPES: [&str; 11] = [
     "signers:read",
     "wallets:read",
     "destinations:read",
+    "solana:read",
     "signers:write",
     "wallets:write",
     "destinations:write",
+    "solana:write",
 ];
 const ROLES: [&str; 7] = [
     "owner",
@@ -418,6 +426,38 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/deposit-destinations/observations/{observation}",
             get(handle),
         )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/examples",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/streams",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/streams/{stream}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/streams/{stream}/control",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/streams/{stream}/pages",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/streams/{stream}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/solana-indexer/pages/{page}",
+            get(handle),
+        )
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
         .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
         .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))
@@ -503,9 +543,18 @@ async fn handle(
         let body = if method == Method::GET {
             json!({})
         } else {
-            let bytes = to_bytes(request.into_body(), 4096)
-                .await
-                .map_err(|_| bad("request exceeds input limit"))?;
+            let bytes = to_bytes(
+                request.into_body(),
+                if path.ends_with("/solana-indexer/streams")
+                    || path.ends_with("/pages") && path.contains("/solana-indexer/")
+                {
+                    1048576
+                } else {
+                    4096
+                },
+            )
+            .await
+            .map_err(|_| bad("request exceeds input limit"))?;
             if bytes.is_empty() {
                 json!({})
             } else {

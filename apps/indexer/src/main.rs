@@ -129,6 +129,7 @@ async fn main() -> Result<(), &'static str> {
         tokio::select! {
             _=&mut shutdown=>break,
             _=interval.tick()=>{
+                if azums_identity::solana_tick(&pool,&config.environment).await.is_err(){tracing::warn!(event="solana_fixture_replay_degraded",alert=true);}
                 match cycle(&pool,&client,&config.environment,&source,&token).await {
                     Ok(count)=>if count>0 {tracing::info!(event="fixture_page_committed",count,evidence_mode="simulated");},
                     Err(_)=>tracing::warn!(event="fixture_indexer_degraded",alert=true,evidence_mode="simulated"),

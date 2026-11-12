@@ -1,7 +1,7 @@
 """Read-only export of the known M13 test fixture pack; never actual deposit evidence."""
 from pathlib import Path
 from datetime import datetime,timezone
-import json,re,subprocess,uuid
+import json,os,re,subprocess,uuid
 from dev_stack import ROOT,environment,compose
 
 def main():
@@ -32,7 +32,10 @@ def main():
         assert check.returncode==0,'public wallet receipt failed independent verification'
         request=row['wallet_receipt']['request']
         assert request['wallet_id']==row['wallet_id'] and request['customer_reference']==row['customer_reference'] and request['network_id']==row['input']['network_id']
-    out=ROOT/'evidence/v2/m13/attribution-fixture-pack.json'
+    folder=(ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m13')).resolve()
+    assert folder.is_relative_to(ROOT)
+    folder.mkdir(parents=True,exist_ok=True)
+    out=folder/'attribution-fixture-pack.json'
     record={'milestone':'V2 M13','exported_at_utc':datetime.now(timezone.utc).isoformat(),'source':'read-only canonical persisted synthetic fixture state; not captured HTTP wire messages','runtime_image_id':image,'organization_id':organization,'fixture_count':100,'asset_distribution':{asset:sum(r['input']['asset_id']==asset for r in rows) for asset in ['USDC_SOL','USDT_SOL','USDC_BASE']},'provider_protocol_public_key':public_key,'actual_receiving_addresses':0,'actual_deposits_verified':0,'financial_credits':0,'independent_custody_certification':False,'fixtures':rows}
     out.write_text(json.dumps(record,indent=2)+'\n')
     print('PASS exported 100 canonical synthetic attribution fixtures across all three assets; sampled signed wallet mappings independently verified; no real deposits or credits.')

@@ -113,7 +113,7 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"V2 M13","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"V2 M14","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
         "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),

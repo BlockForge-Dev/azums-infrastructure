@@ -185,6 +185,7 @@ dependencies = [
  "azums-platform",
  "azums-registry",
  "azums-signer",
+ "azums-solana",
  "data-encoding",
  "hmac",
  "serde",
@@ -202,6 +203,7 @@ name = "azums-indexer"
 version = "0.1.0"
 dependencies = [
  "azums-fixtures",
+ "azums-identity",
  "azums-platform",
  "reqwest",
  "serde_json",
@@ -296,6 +298,16 @@ dependencies = [
  "serde_json",
  "tokio",
  "uuid",
+]
+
+[[package]]
+name = "azums-solana"
+version = "0.1.0"
+dependencies = [
+ "azums-registry",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]

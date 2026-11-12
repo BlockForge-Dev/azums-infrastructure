@@ -1,0 +1,3920 @@
+{
+  "milestone": "V2 M13",
+  "exported_at_utc": "2026-11-12T08:21:55.931722+00:00",
+  "source": "read-only canonical persisted synthetic fixture state; not captured HTTP wire messages",
+  "runtime_image_id": "sha256:56a697adb012591d581266cdc38593e29560a6b8c8e0dc7d53276387d8dfdc01",
+  "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+  "fixture_count": 100,
+  "asset_distribution": {
+    "USDC_SOL": 35,
+    "USDT_SOL": 35,
+    "USDC_BASE": 30
+  },
+  "provider_protocol_public_key": "d2559aaf232132a9c8c75515de0012c272131935254ec614d9357ccc5a7a6135",
+  "actual_receiving_addresses": 0,
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "independent_custody_certification": false,
+  "fixtures": [
+    {
+      "destination_id": "17413cd2-9057-4196-a8a4-42995a0c0c74",
+      "wallet_id": "212eac9f-d7b9-4fe5-885f-179edbc62c68",
+      "customer_reference": "attribution_000",
+      "input": {
+        "event_id": "f5bd2b84-f4a2-4308-b59a-630e030ce6da",
+        "provider_wallet_reference": "fixture_provisioned_212eac9fd7b94fe5885f179edbc62c68",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "25fd3c72-7ac3-4c7b-9e52-dbdc1aee3bfe",
+        "destination_id": "17413cd2-9057-4196-a8a4-42995a0c0c74",
+        "customer_reference": "attribution_000",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "212eac9f-d7b9-4fe5-885f-179edbc62c68",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_000",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "076866354ee04c15f5e1e7861bb1e20968bd4c347a3d1afcc6e8795bed8422f5a347bb7e4dba72ac7d3527f6fd6bab2858ac0d769044a7a8ef8fb796bfc34a0a",
+        "provider_wallet_reference": "fixture_provisioned_212eac9fd7b94fe5885f179edbc62c68"
+      }
+    },
+    {
+      "destination_id": "f20fc92f-8887-4066-bac0-7c98d443df2b",
+      "wallet_id": "cc34961f-628e-49d6-a2ba-da2494d65c5c",
+      "customer_reference": "attribution_001",
+      "input": {
+        "event_id": "d49d9acc-9fce-4b55-b918-f0ce830b6e22",
+        "provider_wallet_reference": "fixture_provisioned_cc34961f628e49d6a2bada2494d65c5c",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ea7dffb4-69c4-4456-a9fa-1ff5bada449e",
+        "destination_id": "f20fc92f-8887-4066-bac0-7c98d443df2b",
+        "customer_reference": "attribution_001",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "cc34961f-628e-49d6-a2ba-da2494d65c5c",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_001",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5bd26bd415b569fdfe258241a7adab2d9d9d25ff666fdcc88b5d9a194db579adfcacda7519d36c226e1863837a8f9739f408dd99cdd11abd37d7c571ba35b70b",
+        "provider_wallet_reference": "fixture_provisioned_cc34961f628e49d6a2bada2494d65c5c"
+      }
+    },
+    {
+      "destination_id": "4c051dc7-e5dc-49c9-9b90-61ea0331e755",
+      "wallet_id": "f5b4f161-a700-48a7-9c94-91314dd25ff1",
+      "customer_reference": "attribution_002",
+      "input": {
+        "event_id": "4acaa5c6-94a3-41bd-9a7c-1b0c72986d71",
+        "provider_wallet_reference": "fixture_provisioned_f5b4f161a70048a79c9491314dd25ff1",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "670fa20b-3151-4239-830e-e3494d1fe068",
+        "destination_id": "4c051dc7-e5dc-49c9-9b90-61ea0331e755",
+        "customer_reference": "attribution_002",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f5b4f161-a700-48a7-9c94-91314dd25ff1",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_002",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "7bda6fcc57f1f96b757deb25fdc629c5324af3523e653dd78b3bfe0b804261ef20ee7a1bb704deeaeb06dd7e1462850e6421cf9b50899f44486900f29a6ac401",
+        "provider_wallet_reference": "fixture_provisioned_f5b4f161a70048a79c9491314dd25ff1"
+      }
+    },
+    {
+      "destination_id": "c3422928-c55b-464b-9b8a-ac2ee122d1c8",
+      "wallet_id": "51974ab8-1431-4640-832b-baba89372a9a",
+      "customer_reference": "attribution_003",
+      "input": {
+        "event_id": "05706420-db1e-4ed5-8397-d09b9054f78e",
+        "provider_wallet_reference": "fixture_provisioned_51974ab814314640832bbaba89372a9a",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c2951bf9-94a8-4480-b780-c668c26bf7cf",
+        "destination_id": "c3422928-c55b-464b-9b8a-ac2ee122d1c8",
+        "customer_reference": "attribution_003",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "51974ab8-1431-4640-832b-baba89372a9a",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_003",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "8f072963fdc916ff9994161a2f49bddaa9662e8a19ea34ba530447ac883df2d2f1e21bc82225eb7dac2a75edcf3838f04bcbe00c0b64bc7b3409f570afbd7f07",
+        "provider_wallet_reference": "fixture_provisioned_51974ab814314640832bbaba89372a9a"
+      }
+    },
+    {
+      "destination_id": "57b48c68-682b-41e1-a379-5c760f277da9",
+      "wallet_id": "373032e2-cb18-4d34-82da-64ac91fcbf35",
+      "customer_reference": "attribution_004",
+      "input": {
+        "event_id": "17b4d092-ce96-4fd5-8ca6-7da03ae3ee5a",
+        "provider_wallet_reference": "fixture_provisioned_373032e2cb184d3482da64ac91fcbf35",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "1b00b59d-50d8-4584-b80b-e1a0e0cbf929",
+        "destination_id": "57b48c68-682b-41e1-a379-5c760f277da9",
+        "customer_reference": "attribution_004",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "373032e2-cb18-4d34-82da-64ac91fcbf35",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_004",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "ad0c179e9335c56f77f6751783e77e7ffb2b3ab5000c67bc2bce55caf3bb38a8e37fe04bff71521f7f84f77fda35fa74ebd6ed6acf706724ca68516701660809",
+        "provider_wallet_reference": "fixture_provisioned_373032e2cb184d3482da64ac91fcbf35"
+      }
+    },
+    {
+      "destination_id": "fd7ce5bd-d93f-4b73-9e0f-ef0f829ffdca",
+      "wallet_id": "fe6a2659-0c8d-4167-a36f-07b693892517",
+      "customer_reference": "attribution_005",
+      "input": {
+        "event_id": "6b2eab36-cb06-4beb-81b7-3f7189c2c8e5",
+        "provider_wallet_reference": "fixture_provisioned_fe6a26590c8d4167a36f07b693892517",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ff609df8-e8da-4cbc-9533-bdf2eb302b10",
+        "destination_id": "fd7ce5bd-d93f-4b73-9e0f-ef0f829ffdca",
+        "customer_reference": "attribution_005",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "fe6a2659-0c8d-4167-a36f-07b693892517",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_005",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "77c2b10dc8262c139e7a4474bd2179b378da06d9c69e573da6cac10c85fa23effab907dc46ee8e411b99912ef26daeba9db4241576622a24b03a878f828e5304",
+        "provider_wallet_reference": "fixture_provisioned_fe6a26590c8d4167a36f07b693892517"
+      }
+    },
+    {
+      "destination_id": "0e044033-3d83-4d27-b5aa-6e32ae20cc06",
+      "wallet_id": "d456b596-54cb-4f0f-9cab-ebbaeec0ef3e",
+      "customer_reference": "attribution_006",
+      "input": {
+        "event_id": "f9edc1e0-d3a0-401e-a7a3-0802984b519c",
+        "provider_wallet_reference": "fixture_provisioned_d456b59654cb4f0f9cabebbaeec0ef3e",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "8654d4a1-5e3a-4110-8d24-f473a1d4a81d",
+        "destination_id": "0e044033-3d83-4d27-b5aa-6e32ae20cc06",
+        "customer_reference": "attribution_006",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d456b596-54cb-4f0f-9cab-ebbaeec0ef3e",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_006",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "3cd28e35f10f7faee453b3a1535ac3cc938e465d58ec5fa5712736427bf5b808b9b4b0a1ad78211cbf8a3dbe8748fd2b2b5f2a3dada4d6e5d3d5dcaa1b972408",
+        "provider_wallet_reference": "fixture_provisioned_d456b59654cb4f0f9cabebbaeec0ef3e"
+      }
+    },
+    {
+      "destination_id": "3413f572-04f3-4e2e-bb77-49b670b7bf97",
+      "wallet_id": "86f4f48a-dcb1-497c-b6bf-4ec2aea1d9a8",
+      "customer_reference": "attribution_007",
+      "input": {
+        "event_id": "ac030494-3a36-4146-af0e-ca3f270ae252",
+        "provider_wallet_reference": "fixture_provisioned_86f4f48adcb1497cb6bf4ec2aea1d9a8",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "e4323f9f-7626-4f91-a593-2c0af5da0165",
+        "destination_id": "3413f572-04f3-4e2e-bb77-49b670b7bf97",
+        "customer_reference": "attribution_007",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "86f4f48a-dcb1-497c-b6bf-4ec2aea1d9a8",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_007",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "2fdccdf4a05d8a155335aadda5a766beb48e837672dca8cb5024cc8c00dc486029c0def5a5c62d513dc5fc34719e9d7f59b88828c1791bdd876a52d6b9dfc807",
+        "provider_wallet_reference": "fixture_provisioned_86f4f48adcb1497cb6bf4ec2aea1d9a8"
+      }
+    },
+    {
+      "destination_id": "9c3c76fe-c78c-46ad-8880-988a90104c45",
+      "wallet_id": "01fb75a3-c1d0-4e15-9b9f-e338552f2321",
+      "customer_reference": "attribution_008",
+      "input": {
+        "event_id": "5c8cdebf-494e-4872-bfa7-d8dc2e8364db",
+        "provider_wallet_reference": "fixture_provisioned_01fb75a3c1d04e159b9fe338552f2321",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "3a2cba42-ae9e-4091-86e9-7dca21d5b3bb",
+        "destination_id": "9c3c76fe-c78c-46ad-8880-988a90104c45",
+        "customer_reference": "attribution_008",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "01fb75a3-c1d0-4e15-9b9f-e338552f2321",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_008",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "48eeebb1410dc955db8584a18f4d78aba0cbdd7852ff3cadd4084d3901202121f24e6d2cf489cdd4df70e158a33b5e3c5803dc4fdeee5e7863a420d3355c9006",
+        "provider_wallet_reference": "fixture_provisioned_01fb75a3c1d04e159b9fe338552f2321"
+      }
+    },
+    {
+      "destination_id": "d6686068-acc1-4e79-b9a4-a2d1f177bc48",
+      "wallet_id": "491585ce-1012-426f-8fdf-bd1b3c69aefa",
+      "customer_reference": "attribution_009",
+      "input": {
+        "event_id": "9441cb90-372c-4b68-9c73-57f3443cf798",
+        "provider_wallet_reference": "fixture_provisioned_491585ce1012426f8fdfbd1b3c69aefa",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "e1f34b3a-d0b9-4e4f-b28c-2cee61547dec",
+        "destination_id": "d6686068-acc1-4e79-b9a4-a2d1f177bc48",
+        "customer_reference": "attribution_009",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "491585ce-1012-426f-8fdf-bd1b3c69aefa",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_009",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "6495628729777267fd2230e859158dbd48b077897babb45648d70af27eb93da8dab7a91c90a0510bb24756f717235cab34a5f5af218973a70c077a691de4a40e",
+        "provider_wallet_reference": "fixture_provisioned_491585ce1012426f8fdfbd1b3c69aefa"
+      }
+    },
+    {
+      "destination_id": "c726b8f0-5f55-48d3-8cee-7aa1da71bf74",
+      "wallet_id": "dc8f69d9-299d-466c-96c5-38245c6fba24",
+      "customer_reference": "attribution_010",
+      "input": {
+        "event_id": "7884c4a5-9c93-4e02-969d-7326c7f11224",
+        "provider_wallet_reference": "fixture_provisioned_dc8f69d9299d466c96c538245c6fba24",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c869b616-31fc-4643-a608-65ecf66646ea",
+        "destination_id": "c726b8f0-5f55-48d3-8cee-7aa1da71bf74",
+        "customer_reference": "attribution_010",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "dc8f69d9-299d-466c-96c5-38245c6fba24",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_010",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "272a5294627b3befb9656385d9d9b6096710f0f92528221b224433803ac7a1ac633ed63048d8076be3f4a1c22c598d1580f9e37ae11c145f33cee30f987eea01",
+        "provider_wallet_reference": "fixture_provisioned_dc8f69d9299d466c96c538245c6fba24"
+      }
+    },
+    {
+      "destination_id": "06774247-e5dc-43b9-a22c-e3d159914889",
+      "wallet_id": "a9baf8c8-e128-4d2d-bfc0-0e42fe32e761",
+      "customer_reference": "attribution_011",
+      "input": {
+        "event_id": "c6790827-d472-460d-a558-f45336c8dc53",
+        "provider_wallet_reference": "fixture_provisioned_a9baf8c8e1284d2dbfc00e42fe32e761",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ffeb186a-2879-4052-8c2b-f9187f809490",
+        "destination_id": "06774247-e5dc-43b9-a22c-e3d159914889",
+        "customer_reference": "attribution_011",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "a9baf8c8-e128-4d2d-bfc0-0e42fe32e761",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_011",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "d3b331dfe07540e47107a449ebe0c9d0fb3ac3318a085965bf22bd1fd815098dc903d97e77db774c59da7442b759ace1e2a20ace6cc33292caa15a384c161503",
+        "provider_wallet_reference": "fixture_provisioned_a9baf8c8e1284d2dbfc00e42fe32e761"
+      }
+    },
+    {
+      "destination_id": "889f2d1b-e844-4eca-b075-55c67ca8d2a8",
+      "wallet_id": "548162b6-4c4f-4770-90e6-99d259e7bfbb",
+      "customer_reference": "attribution_012",
+      "input": {
+        "event_id": "28723b86-9d55-4282-a008-5a5f68b96785",
+        "provider_wallet_reference": "fixture_provisioned_548162b64c4f477090e699d259e7bfbb",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "669d71c5-9eaf-413a-bb4b-5b10dba2fd02",
+        "destination_id": "889f2d1b-e844-4eca-b075-55c67ca8d2a8",
+        "customer_reference": "attribution_012",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "548162b6-4c4f-4770-90e6-99d259e7bfbb",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_012",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5db93c8bc889731a3ca87894022200ad68ccc7be74ca9e1378ad782607021a77d99529c20184d6a8d4f555faea4d7a5d13c9ad75f45d30a2904b3201ddc7a609",
+        "provider_wallet_reference": "fixture_provisioned_548162b64c4f477090e699d259e7bfbb"
+      }
+    },
+    {
+      "destination_id": "a06c3410-dcdf-460a-be2c-922d0dd2649e",
+      "wallet_id": "a970195f-c529-4d38-b93b-6ac14c33d8be",
+      "customer_reference": "attribution_013",
+      "input": {
+        "event_id": "435240dd-303a-4cf3-bf70-e8186c33abe5",
+        "provider_wallet_reference": "fixture_provisioned_a970195fc5294d38b93b6ac14c33d8be",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "fff100b4-62a1-4d00-afac-e2f0121d83c1",
+        "destination_id": "a06c3410-dcdf-460a-be2c-922d0dd2649e",
+        "customer_reference": "attribution_013",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "a970195f-c529-4d38-b93b-6ac14c33d8be",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_013",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "48abc93f9e1c4de81f20f8e9840a8a76e4322bb3fb31d51ddcfdc064f2fc817c319e6fe86fa67589653f7f58ad3b586fa0788785cdfd80257020938643fa6604",
+        "provider_wallet_reference": "fixture_provisioned_a970195fc5294d38b93b6ac14c33d8be"
+      }
+    },
+    {
+      "destination_id": "a037d287-bd58-4cd1-bed9-59e3b216915a",
+      "wallet_id": "c2aa404c-eb08-47c9-abc8-768fed50e9ed",
+      "customer_reference": "attribution_014",
+      "input": {
+        "event_id": "5a1c2d47-d66a-4ac9-a290-f72965b4f501",
+        "provider_wallet_reference": "fixture_provisioned_c2aa404ceb0847c9abc8768fed50e9ed",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "34bd14dd-bf73-482a-ad09-118420d0a11f",
+        "destination_id": "a037d287-bd58-4cd1-bed9-59e3b216915a",
+        "customer_reference": "attribution_014",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "c2aa404c-eb08-47c9-abc8-768fed50e9ed",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_014",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "323268b6808c44f01c550a087f97e49f5a2aac3d54f1d1b528d44d79e5ea05c996b2334f06164661e4578eb2d176c016641e9e3b72a0ef007817cbdc99cba609",
+        "provider_wallet_reference": "fixture_provisioned_c2aa404ceb0847c9abc8768fed50e9ed"
+      }
+    },
+    {
+      "destination_id": "9a27389f-c010-43b3-9fd7-14d38299e475",
+      "wallet_id": "82f679ce-df0c-42e9-b81c-483a53dffd70",
+      "customer_reference": "attribution_015",
+      "input": {
+        "event_id": "a1174314-10bd-4b84-86c6-2765ec48cc74",
+        "provider_wallet_reference": "fixture_provisioned_82f679cedf0c42e9b81c483a53dffd70",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "7f052a08-1bd1-444f-b903-2628d7829815",
+        "destination_id": "9a27389f-c010-43b3-9fd7-14d38299e475",
+        "customer_reference": "attribution_015",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "82f679ce-df0c-42e9-b81c-483a53dffd70",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_015",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e2734b102e696925b7791fc1d0ee61cbb1f912e9cde213c579f344abd7dcd0d42376e603ed44cf4e56c4d31c8daa98282e8bb7e5f5130e33a64ef6de549bf101",
+        "provider_wallet_reference": "fixture_provisioned_82f679cedf0c42e9b81c483a53dffd70"
+      }
+    },
+    {
+      "destination_id": "967a91a6-ffe5-4226-b4d5-4cb79b52c08e",
+      "wallet_id": "58233d1e-f280-4087-8957-1564517ce348",
+      "customer_reference": "attribution_016",
+      "input": {
+        "event_id": "76ac2aed-0413-4b7d-9936-4ea9276ccb96",
+        "provider_wallet_reference": "fixture_provisioned_58233d1ef280408789571564517ce348",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "1d91f112-e9ca-4604-96aa-74fc8684267d",
+        "destination_id": "967a91a6-ffe5-4226-b4d5-4cb79b52c08e",
+        "customer_reference": "attribution_016",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "58233d1e-f280-4087-8957-1564517ce348",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_016",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f765cbcde561eb3c31b83e784d3fba15a46da25cfec83ff63fb43644ebaa4b42a15068d9fdddd55048ff590d916da8702f091a1b7ccc5321857e8f493018d709",
+        "provider_wallet_reference": "fixture_provisioned_58233d1ef280408789571564517ce348"
+      }
+    },
+    {
+      "destination_id": "2b5e38ee-28b8-4040-8f74-2873454aa942",
+      "wallet_id": "224c50a5-dd2b-4a9b-85ad-eab97092e8d5",
+      "customer_reference": "attribution_017",
+      "input": {
+        "event_id": "2b85d806-fea6-4325-982a-9636c4ca067c",
+        "provider_wallet_reference": "fixture_provisioned_224c50a5dd2b4a9b85adeab97092e8d5",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "5224d31f-f184-4949-b5a3-77b53eb3994e",
+        "destination_id": "2b5e38ee-28b8-4040-8f74-2873454aa942",
+        "customer_reference": "attribution_017",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "224c50a5-dd2b-4a9b-85ad-eab97092e8d5",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_017",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "1fef30ac9c8b75b2b4def830d46734c608eeea381eeb8e21c96f47850dab1bf1435edebf894afe9488c62fdee6694ebddb4f98c0e1311470d03b3fa163223a0d",
+        "provider_wallet_reference": "fixture_provisioned_224c50a5dd2b4a9b85adeab97092e8d5"
+      }
+    },
+    {
+      "destination_id": "69f8a747-1254-47d1-a448-3dbced715014",
+      "wallet_id": "0e10d6db-ec6e-4d33-b874-d6cffd6f8fd5",
+      "customer_reference": "attribution_018",
+      "input": {
+        "event_id": "2dfbab1d-153b-4b72-b663-30fbbc5fae8e",
+        "provider_wallet_reference": "fixture_provisioned_0e10d6dbec6e4d33b874d6cffd6f8fd5",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "8227b0ac-e10a-4d1a-a87c-f221013a1df6",
+        "destination_id": "69f8a747-1254-47d1-a448-3dbced715014",
+        "customer_reference": "attribution_018",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "0e10d6db-ec6e-4d33-b874-d6cffd6f8fd5",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_018",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "18c57375e5a82bcfd4163e52d802a132465e102947dfab172912b0a6546f1d7c5bc22bf9cf438dee0d6fff547a0de27084dabf57c4f81d9dce40f8e7380ef001",
+        "provider_wallet_reference": "fixture_provisioned_0e10d6dbec6e4d33b874d6cffd6f8fd5"
+      }
+    },
+    {
+      "destination_id": "82867cb9-e2c7-4aec-ae35-655c14dfd0cd",
+      "wallet_id": "1c56952b-2cd5-4059-be51-c7f177b173c2",
+      "customer_reference": "attribution_019",
+      "input": {
+        "event_id": "d5db1f53-c6c4-4d2d-a12b-9c6fce991485",
+        "provider_wallet_reference": "fixture_provisioned_1c56952b2cd54059be51c7f177b173c2",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "eacb8fc1-ff22-4623-b398-44ac90a2700c",
+        "destination_id": "82867cb9-e2c7-4aec-ae35-655c14dfd0cd",
+        "customer_reference": "attribution_019",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "1c56952b-2cd5-4059-be51-c7f177b173c2",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_019",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5ddea04f0c343417dfadb870db01c29c0aa5e4b61c5047fb2415a8b16312e2612f20ef39359affc5b33303f3858e6f31933f0eb8bcea35f2b91f412b712ce602",
+        "provider_wallet_reference": "fixture_provisioned_1c56952b2cd54059be51c7f177b173c2"
+      }
+    },
+    {
+      "destination_id": "dc8b265c-4964-486f-a9f6-47a3749b118e",
+      "wallet_id": "59fa82a7-3bba-4b19-ad55-b8bbc6ac42bc",
+      "customer_reference": "attribution_020",
+      "input": {
+        "event_id": "fd5e0e5a-ffa7-4924-a97f-451aec7ce184",
+        "provider_wallet_reference": "fixture_provisioned_59fa82a73bba4b19ad55b8bbc6ac42bc",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "655740b5-9ff5-4ad6-8627-1c41771e817c",
+        "destination_id": "dc8b265c-4964-486f-a9f6-47a3749b118e",
+        "customer_reference": "attribution_020",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "59fa82a7-3bba-4b19-ad55-b8bbc6ac42bc",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_020",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "1979e08ad6f65acf5f73d3b2335a46f044cfbd8dc44bdca176e4979c2a1cbd59712d23497af0c0015939086993460230d5b73b862b4069d0f02e5cabf7fbaf04",
+        "provider_wallet_reference": "fixture_provisioned_59fa82a73bba4b19ad55b8bbc6ac42bc"
+      }
+    },
+    {
+      "destination_id": "92dceca8-74b5-45f3-a0eb-060f0af1fdbe",
+      "wallet_id": "1fff93a9-80ad-4fd4-90f5-53390ebc190f",
+      "customer_reference": "attribution_021",
+      "input": {
+        "event_id": "e598b07c-de5e-4417-a756-1ba1a39045f9",
+        "provider_wallet_reference": "fixture_provisioned_1fff93a980ad4fd490f553390ebc190f",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "2feb01eb-3991-4a5e-8baa-fc6e5d623ba0",
+        "destination_id": "92dceca8-74b5-45f3-a0eb-060f0af1fdbe",
+        "customer_reference": "attribution_021",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "1fff93a9-80ad-4fd4-90f5-53390ebc190f",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_021",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f9c27215027e49d5d6604e9cfe6ea7df82c2e92efdb8bc20d1bdb432da28297b21549201cb079f0e27162964523c3d91a4d56acd6503a0fa114c7ea0209fe409",
+        "provider_wallet_reference": "fixture_provisioned_1fff93a980ad4fd490f553390ebc190f"
+      }
+    },
+    {
+      "destination_id": "22dd7694-b763-411c-8acb-02a811ba19c9",
+      "wallet_id": "41bb79e7-9e8e-4fd0-a052-8e158ed3ad13",
+      "customer_reference": "attribution_022",
+      "input": {
+        "event_id": "4bea5f61-2385-495a-b209-4b1a45071045",
+        "provider_wallet_reference": "fixture_provisioned_41bb79e79e8e4fd0a0528e158ed3ad13",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "35bff2ad-178c-4741-b41d-ee0ab96e3103",
+        "destination_id": "22dd7694-b763-411c-8acb-02a811ba19c9",
+        "customer_reference": "attribution_022",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "41bb79e7-9e8e-4fd0-a052-8e158ed3ad13",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_022",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "1729c11600ac2c8bb6949fd526e175e373276c9a408a56bf1e4b8942208d16e4e1f77934ae6739c94bac2a105cbcaebc86d18b9e737d621428cb9a7351eb8e02",
+        "provider_wallet_reference": "fixture_provisioned_41bb79e79e8e4fd0a0528e158ed3ad13"
+      }
+    },
+    {
+      "destination_id": "4c64f2de-82b6-45ab-9b69-63d5e80ad807",
+      "wallet_id": "8edd465e-523b-4ebf-834d-1ae3f40f9b63",
+      "customer_reference": "attribution_023",
+      "input": {
+        "event_id": "94bef07d-5e01-4af4-bd67-75d7826e6767",
+        "provider_wallet_reference": "fixture_provisioned_8edd465e523b4ebf834d1ae3f40f9b63",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6bb5e373-3ea9-4bd2-88cb-d18e4d03cc90",
+        "destination_id": "4c64f2de-82b6-45ab-9b69-63d5e80ad807",
+        "customer_reference": "attribution_023",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "8edd465e-523b-4ebf-834d-1ae3f40f9b63",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_023",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e49cbd38fec52c078f93c5e6bb104571929d2ca6bc816ac740f3982d394c45f5b7145c36163804a9d7b4f59ff1536b4dfb76a02cb3f5092cb622ac8399d0ee09",
+        "provider_wallet_reference": "fixture_provisioned_8edd465e523b4ebf834d1ae3f40f9b63"
+      }
+    },
+    {
+      "destination_id": "e3c64c4d-0b49-4ed1-884d-e26326075e3f",
+      "wallet_id": "abed418e-0bac-457b-8fd7-8921d9f17fa3",
+      "customer_reference": "attribution_024",
+      "input": {
+        "event_id": "0c21df44-1659-4431-a82e-6670b81708a3",
+        "provider_wallet_reference": "fixture_provisioned_abed418e0bac457b8fd78921d9f17fa3",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6641fd47-a263-4fec-974f-15dade3264d4",
+        "destination_id": "e3c64c4d-0b49-4ed1-884d-e26326075e3f",
+        "customer_reference": "attribution_024",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "abed418e-0bac-457b-8fd7-8921d9f17fa3",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_024",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "8be676a6ec1d8159b481b1c608ad1478ada40c876a511b39cce1745de9e0645c43a85113669655c818afe636b81ef21742eb97bf3e5738395dd9aa8a58b1bc06",
+        "provider_wallet_reference": "fixture_provisioned_abed418e0bac457b8fd78921d9f17fa3"
+      }
+    },
+    {
+      "destination_id": "5ea73a4d-b49d-435c-b161-46248fb42b24",
+      "wallet_id": "78905dee-a363-4fd7-b735-f5567a6d4c67",
+      "customer_reference": "attribution_025",
+      "input": {
+        "event_id": "01059a4b-9363-43ba-bcbc-b7f5af799b00",
+        "provider_wallet_reference": "fixture_provisioned_78905deea3634fd7b735f5567a6d4c67",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "2e093d82-dd21-4198-8cd0-7146e7ade2a7",
+        "destination_id": "5ea73a4d-b49d-435c-b161-46248fb42b24",
+        "customer_reference": "attribution_025",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "78905dee-a363-4fd7-b735-f5567a6d4c67",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_025",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "01b33de9b4158c89a7b977e7e9f09fa733f3fea551ed37d8343b708afea21224170eb2920feea53c4f2a58285cbc438e606d3cfb30361f801b16b3585b857f0f",
+        "provider_wallet_reference": "fixture_provisioned_78905deea3634fd7b735f5567a6d4c67"
+      }
+    },
+    {
+      "destination_id": "480c8a6b-7ea2-459b-b18e-82288ea6af2d",
+      "wallet_id": "77a67723-c550-49e5-9248-a0419ce48b9e",
+      "customer_reference": "attribution_026",
+      "input": {
+        "event_id": "b5d23783-77c4-40b4-948b-0b56c7f194a3",
+        "provider_wallet_reference": "fixture_provisioned_77a67723c55049e59248a0419ce48b9e",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "2b3e8317-608f-4227-82ab-62f4542f04ba",
+        "destination_id": "480c8a6b-7ea2-459b-b18e-82288ea6af2d",
+        "customer_reference": "attribution_026",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "77a67723-c550-49e5-9248-a0419ce48b9e",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_026",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "4f04a12ba5d48fee231f9829947336e28a7fd86074688a335dfb573095e01e738671a8079b37125e9e373f069493ae6ca4ef979d615077cd94c1713b46c79d0b",
+        "provider_wallet_reference": "fixture_provisioned_77a67723c55049e59248a0419ce48b9e"
+      }
+    },
+    {
+      "destination_id": "0f9459c8-ae44-4327-bfb8-6d1974e70710",
+      "wallet_id": "806b8df1-7903-4a68-a274-110d384d7643",
+      "customer_reference": "attribution_027",
+      "input": {
+        "event_id": "fdf82fd0-e4d8-415b-9e20-c45c905010fe",
+        "provider_wallet_reference": "fixture_provisioned_806b8df179034a68a274110d384d7643",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "01dce0d6-e816-4018-bd94-0dd8140f301c",
+        "destination_id": "0f9459c8-ae44-4327-bfb8-6d1974e70710",
+        "customer_reference": "attribution_027",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "806b8df1-7903-4a68-a274-110d384d7643",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_027",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5be7ab163bdc2b5000ab65122ec427817bc5e20179fc5348e0d25889d1a4ca1b969464baa727fd9840486236b4150f2c4182011ec3e0385a938171954088350b",
+        "provider_wallet_reference": "fixture_provisioned_806b8df179034a68a274110d384d7643"
+      }
+    },
+    {
+      "destination_id": "9f4ec6d1-0ce6-42a6-b62c-09b076971da2",
+      "wallet_id": "d23e660c-c8ef-4419-9c3d-6e375e01e4f3",
+      "customer_reference": "attribution_028",
+      "input": {
+        "event_id": "474b9372-6fb6-451d-8741-ffcbcc6c43be",
+        "provider_wallet_reference": "fixture_provisioned_d23e660cc8ef44199c3d6e375e01e4f3",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "4ef1c637-c199-4b9f-880b-ddd4b31f7164",
+        "destination_id": "9f4ec6d1-0ce6-42a6-b62c-09b076971da2",
+        "customer_reference": "attribution_028",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d23e660c-c8ef-4419-9c3d-6e375e01e4f3",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_028",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "725bc1618e20f92c9cb74a2022bffefc184b91a8f4afe3edb4527dd74c5e36a8c13154be4cb525741f40df10d582d7e96a01c4cc31b1cdb10cc4dc37ea835f0a",
+        "provider_wallet_reference": "fixture_provisioned_d23e660cc8ef44199c3d6e375e01e4f3"
+      }
+    },
+    {
+      "destination_id": "61061ee8-f3b2-4db3-ac01-780f76d321e2",
+      "wallet_id": "05bc4aab-ee75-450b-92a7-8e664697a5f9",
+      "customer_reference": "attribution_029",
+      "input": {
+        "event_id": "5b31d94b-7b8a-4ec4-9f55-808d00954889",
+        "provider_wallet_reference": "fixture_provisioned_05bc4aabee75450b92a78e664697a5f9",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "14b5ca85-e23f-4794-8ea1-9d2f1bafe3a0",
+        "destination_id": "61061ee8-f3b2-4db3-ac01-780f76d321e2",
+        "customer_reference": "attribution_029",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "05bc4aab-ee75-450b-92a7-8e664697a5f9",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_029",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "650411a762ecd2c0dd6cb56ec70a562c58a6e7072a44e90a1ef0110b9927cc26999e3128371a9167b6fda207724220be7f965a4731439c02d28dcb4f446c5d0d",
+        "provider_wallet_reference": "fixture_provisioned_05bc4aabee75450b92a78e664697a5f9"
+      }
+    },
+    {
+      "destination_id": "6321dd07-4fe0-4bdb-9b33-cf5c36d0fe96",
+      "wallet_id": "07650884-ba1e-4177-ae6c-ae90e048192c",
+      "customer_reference": "attribution_030",
+      "input": {
+        "event_id": "0f008fab-ccd4-4c79-a01b-da3b58f919c5",
+        "provider_wallet_reference": "fixture_provisioned_07650884ba1e4177ae6cae90e048192c",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "7c74115a-7856-40b8-be22-399a8c71fe62",
+        "destination_id": "6321dd07-4fe0-4bdb-9b33-cf5c36d0fe96",
+        "customer_reference": "attribution_030",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "07650884-ba1e-4177-ae6c-ae90e048192c",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_030",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "764891be37a2d681134cd9a5f0e2a538815d07734bb192d19f371ff1496aabe2a5c03fd25dc613695871ddff95bf525640ec9a3c06c506924366f3fc61125b00",
+        "provider_wallet_reference": "fixture_provisioned_07650884ba1e4177ae6cae90e048192c"
+      }
+    },
+    {
+      "destination_id": "77d89db0-0f23-47d3-b71d-d0cd9f04e656",
+      "wallet_id": "48d59d50-3b5c-4bc9-b8c6-02cdb830fc99",
+      "customer_reference": "attribution_031",
+      "input": {
+        "event_id": "a6c65e0e-040c-4e99-a060-71911fe42eab",
+        "provider_wallet_reference": "fixture_provisioned_48d59d503b5c4bc9b8c602cdb830fc99",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "06132365-17dd-4497-a370-29ae7a06c343",
+        "destination_id": "77d89db0-0f23-47d3-b71d-d0cd9f04e656",
+        "customer_reference": "attribution_031",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "48d59d50-3b5c-4bc9-b8c6-02cdb830fc99",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_031",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "23502315615211c3719751a58708fef5d543e770af38b79e5319149ac65d342931da8be8abc6fbbfac1ebd4c9aa3b8badebd497329fc290763f6467f49b58d07",
+        "provider_wallet_reference": "fixture_provisioned_48d59d503b5c4bc9b8c602cdb830fc99"
+      }
+    },
+    {
+      "destination_id": "8cfd96c7-e626-42bb-a619-34f1293c3a9d",
+      "wallet_id": "b50fbe29-8cf5-4a56-9256-25bdb44ef30c",
+      "customer_reference": "attribution_032",
+      "input": {
+        "event_id": "c67af7cf-1dba-4b12-a067-97fd875cc483",
+        "provider_wallet_reference": "fixture_provisioned_b50fbe298cf54a56925625bdb44ef30c",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "51a4a01d-ab61-4aba-b055-de86b1b3bf7f",
+        "destination_id": "8cfd96c7-e626-42bb-a619-34f1293c3a9d",
+        "customer_reference": "attribution_032",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "b50fbe29-8cf5-4a56-9256-25bdb44ef30c",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_032",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "2dfc588ab530ae5647f880cdeea6706d114ec3ae71b66a551d6689833493085d7729a8acf14ac7dedf3c0c11ac5263f3bc52d076eec746405869f3ef9b48170c",
+        "provider_wallet_reference": "fixture_provisioned_b50fbe298cf54a56925625bdb44ef30c"
+      }
+    },
+    {
+      "destination_id": "8d33bf93-7b17-41fd-8bc3-c7121c3c75a6",
+      "wallet_id": "4635487d-6660-4679-9210-a08d2ae3fc4a",
+      "customer_reference": "attribution_033",
+      "input": {
+        "event_id": "11cce25a-7e10-4e68-ab9d-681001505cc1",
+        "provider_wallet_reference": "fixture_provisioned_4635487d666046799210a08d2ae3fc4a",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "1bf412ff-2ee4-4561-9fed-6d8b53f72a30",
+        "destination_id": "8d33bf93-7b17-41fd-8bc3-c7121c3c75a6",
+        "customer_reference": "attribution_033",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "4635487d-6660-4679-9210-a08d2ae3fc4a",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_033",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "d7da730c6e6d2f8f6f45417ba570d6e4e5463aac81fdbdf3e4bcf9d2ac5ec9843c06e46721e367cb3773a16b7e6f3002f31d5a5fb28eb9194f0ddb9873a30a02",
+        "provider_wallet_reference": "fixture_provisioned_4635487d666046799210a08d2ae3fc4a"
+      }
+    },
+    {
+      "destination_id": "2c1ada2c-227f-4f32-bbe7-29c05e747205",
+      "wallet_id": "e60f2997-2499-4d13-9eab-62bfe6ef4461",
+      "customer_reference": "attribution_034",
+      "input": {
+        "event_id": "678daa73-3d09-4c5a-8736-a156fdf27235",
+        "provider_wallet_reference": "fixture_provisioned_e60f299724994d139eab62bfe6ef4461",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "9c3545ae-184f-49b5-a88d-86d2750f4f9a",
+        "destination_id": "2c1ada2c-227f-4f32-bbe7-29c05e747205",
+        "customer_reference": "attribution_034",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "e60f2997-2499-4d13-9eab-62bfe6ef4461",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_034",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b672b1f67161571c4748d6fdf0b0b7baf78491f46126300055ce8575c39fe5b4344efa73ad7132430c97a30ca2249ffe622702538c43e52981045ff3383cdd03",
+        "provider_wallet_reference": "fixture_provisioned_e60f299724994d139eab62bfe6ef4461"
+      }
+    },
+    {
+      "destination_id": "6e574c0f-8f76-4a59-bceb-e0997da0c4b4",
+      "wallet_id": "345fe571-491d-445c-9a50-84dee80e6577",
+      "customer_reference": "attribution_035",
+      "input": {
+        "event_id": "0312f1f6-729b-4a09-903f-6f1a8e85b68c",
+        "provider_wallet_reference": "fixture_provisioned_345fe571491d445c9a5084dee80e6577",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "1da176ab-06bf-4eb2-af5c-66b961ccb6c4",
+        "destination_id": "6e574c0f-8f76-4a59-bceb-e0997da0c4b4",
+        "customer_reference": "attribution_035",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "345fe571-491d-445c-9a50-84dee80e6577",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_035",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5ae9bb672a247b16a0c60fb60a9385865136d84a809e20769a445ac5ba35e7751cef72f743567a9caf729f690bea31f035e602092286f74dd6fb64670a2b7d08",
+        "provider_wallet_reference": "fixture_provisioned_345fe571491d445c9a5084dee80e6577"
+      }
+    },
+    {
+      "destination_id": "f5a293c7-6fbd-4b55-9b3b-97702fc07f14",
+      "wallet_id": "20049dd2-4539-49e4-8e22-53a2cf8534ec",
+      "customer_reference": "attribution_036",
+      "input": {
+        "event_id": "046441b6-f459-4157-9aec-76a4e15577cd",
+        "provider_wallet_reference": "fixture_provisioned_20049dd2453949e48e2253a2cf8534ec",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "b0aabcfd-62c3-4d0a-a899-16283496bde6",
+        "destination_id": "f5a293c7-6fbd-4b55-9b3b-97702fc07f14",
+        "customer_reference": "attribution_036",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "20049dd2-4539-49e4-8e22-53a2cf8534ec",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_036",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "a429d5030fa372a82272f8a13bade170fc1feb47eef9ec375fa3129bbdff46af77b0ea3394075726144f729ef7d58f61d7e16bfbb9c94adafa15026bc6121302",
+        "provider_wallet_reference": "fixture_provisioned_20049dd2453949e48e2253a2cf8534ec"
+      }
+    },
+    {
+      "destination_id": "655b8caa-8b85-4b2f-9c56-b2fcc33cfa06",
+      "wallet_id": "157ac116-fffa-42e3-a701-fabdb49a4586",
+      "customer_reference": "attribution_037",
+      "input": {
+        "event_id": "2b59b1d9-7554-4299-a5d7-5c87ffb00d18",
+        "provider_wallet_reference": "fixture_provisioned_157ac116fffa42e3a701fabdb49a4586",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6f60bd3a-f705-4e82-ae5b-8ada64d8b9a8",
+        "destination_id": "655b8caa-8b85-4b2f-9c56-b2fcc33cfa06",
+        "customer_reference": "attribution_037",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "157ac116-fffa-42e3-a701-fabdb49a4586",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_037",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "4e1d5a72343ad5f1c350e91dd2bb0729a9cff6ef2e41b618148ce485c5389cd6b07290a3a69d4c6a39390a8cef4fceed4e2a1980d435e609b32b931338e91b07",
+        "provider_wallet_reference": "fixture_provisioned_157ac116fffa42e3a701fabdb49a4586"
+      }
+    },
+    {
+      "destination_id": "5e132438-a342-498d-ab6e-beaf05ae18c3",
+      "wallet_id": "d5df3da3-6895-4b85-ad11-30c99453fd3c",
+      "customer_reference": "attribution_038",
+      "input": {
+        "event_id": "f7b03610-12e0-40e7-be0f-094d61a408da",
+        "provider_wallet_reference": "fixture_provisioned_d5df3da368954b85ad1130c99453fd3c",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6537210a-da16-429c-af86-c1efbd227179",
+        "destination_id": "5e132438-a342-498d-ab6e-beaf05ae18c3",
+        "customer_reference": "attribution_038",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d5df3da3-6895-4b85-ad11-30c99453fd3c",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_038",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "22156e5f861d7ccef19b988986250564d5dfbade4a94c998d4eaabff0621364b68c903c2bfc9ab6e288beed3b067e7c594f511994edd513a014777624610ef05",
+        "provider_wallet_reference": "fixture_provisioned_d5df3da368954b85ad1130c99453fd3c"
+      }
+    },
+    {
+      "destination_id": "c00e43d1-dc0b-4ff3-9109-a6dd8ff438b3",
+      "wallet_id": "2d6978e9-d4af-4341-b992-6c3fdd319e92",
+      "customer_reference": "attribution_039",
+      "input": {
+        "event_id": "3511e78c-586a-48cf-838c-258f1148cd98",
+        "provider_wallet_reference": "fixture_provisioned_2d6978e9d4af4341b9926c3fdd319e92",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "71374f38-1888-439c-b619-f25e25d5b851",
+        "destination_id": "c00e43d1-dc0b-4ff3-9109-a6dd8ff438b3",
+        "customer_reference": "attribution_039",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "2d6978e9-d4af-4341-b992-6c3fdd319e92",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_039",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f1b9834cd0aa770bf868825535ef2fd28f584f700f891aa88b1f813172e0f87d998f3e8ac0889f9af8d6880aa75c48cd8597ed6d29dd6e2fd046c821c602c60b",
+        "provider_wallet_reference": "fixture_provisioned_2d6978e9d4af4341b9926c3fdd319e92"
+      }
+    },
+    {
+      "destination_id": "162f4da6-f18a-4a00-b545-ccedad926f23",
+      "wallet_id": "bc5d151a-928d-4131-8ac8-9ae269f44b8a",
+      "customer_reference": "attribution_040",
+      "input": {
+        "event_id": "c5cf9852-50ba-417b-92ea-92aa9d648a31",
+        "provider_wallet_reference": "fixture_provisioned_bc5d151a928d41318ac89ae269f44b8a",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6eb567f7-87c3-4c27-b905-e5204ba8b882",
+        "destination_id": "162f4da6-f18a-4a00-b545-ccedad926f23",
+        "customer_reference": "attribution_040",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "bc5d151a-928d-4131-8ac8-9ae269f44b8a",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_040",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "9b921a12d02fdff39d9d70dc96e1ea78ab06a8790abd833655823cf7d3211825fa2bf6e83de1a83ff35daff700d919500686e57205d58efce5e1602a0baa8705",
+        "provider_wallet_reference": "fixture_provisioned_bc5d151a928d41318ac89ae269f44b8a"
+      }
+    },
+    {
+      "destination_id": "f098716f-8719-40eb-8c0d-cc44ee00ca51",
+      "wallet_id": "aab3606e-1a1c-4be3-89a7-b97d006cb877",
+      "customer_reference": "attribution_041",
+      "input": {
+        "event_id": "4b24c793-f26e-4b2f-8394-92c93569faea",
+        "provider_wallet_reference": "fixture_provisioned_aab3606e1a1c4be389a7b97d006cb877",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "d711ecf4-b422-4cfb-8de6-49f6fe54d48f",
+        "destination_id": "f098716f-8719-40eb-8c0d-cc44ee00ca51",
+        "customer_reference": "attribution_041",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "aab3606e-1a1c-4be3-89a7-b97d006cb877",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_041",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e510b48c54be4523e1b2083abb8e3f1cfb8eee779e5ad0b62d4dbe9966e12aa3a9661fa6230642cc3781a15bdab37ff3348522ecab5f72f5193147992622b806",
+        "provider_wallet_reference": "fixture_provisioned_aab3606e1a1c4be389a7b97d006cb877"
+      }
+    },
+    {
+      "destination_id": "367ff7a4-1a1f-4f05-9499-3268a5b7d8ce",
+      "wallet_id": "5c00943e-9320-4867-b1dd-9a968cebe1f2",
+      "customer_reference": "attribution_042",
+      "input": {
+        "event_id": "b2e31212-ac12-4667-9ce3-d986c81612c1",
+        "provider_wallet_reference": "fixture_provisioned_5c00943e93204867b1dd9a968cebe1f2",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "166bdab4-a989-4eb7-b1b2-79f062b7715c",
+        "destination_id": "367ff7a4-1a1f-4f05-9499-3268a5b7d8ce",
+        "customer_reference": "attribution_042",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "5c00943e-9320-4867-b1dd-9a968cebe1f2",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_042",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b462a48c131d4875fa06020d3cd0d706aae11c7f73368904052728fc6dcaad20e31cd3d5e26a4bc907ca11a84ed7feadcdf293ab71c2a94dc7710bd94fad550e",
+        "provider_wallet_reference": "fixture_provisioned_5c00943e93204867b1dd9a968cebe1f2"
+      }
+    },
+    {
+      "destination_id": "322f9865-66a8-4f4a-86ef-4f567491e396",
+      "wallet_id": "14f5db89-fa51-4bef-938a-146c22a49833",
+      "customer_reference": "attribution_043",
+      "input": {
+        "event_id": "f0c1febf-0669-4418-a681-6d2328037974",
+        "provider_wallet_reference": "fixture_provisioned_14f5db89fa514bef938a146c22a49833",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "3c09bf81-982d-428a-946b-1369ae5a407e",
+        "destination_id": "322f9865-66a8-4f4a-86ef-4f567491e396",
+        "customer_reference": "attribution_043",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "14f5db89-fa51-4bef-938a-146c22a49833",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_043",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "dc46ad535efcfd7b98d0921783638ed29ce99389fbd1966d63cb2f4279cbfbe63287d8ff1e6c49f38d079e48be8a5ad0bdc5807033301d590492b88fac429000",
+        "provider_wallet_reference": "fixture_provisioned_14f5db89fa514bef938a146c22a49833"
+      }
+    },
+    {
+      "destination_id": "ae93c24a-4cc5-4ddd-a897-84e0d514af4d",
+      "wallet_id": "c538753a-7bcf-41a7-8690-a4e69ee5bd62",
+      "customer_reference": "attribution_044",
+      "input": {
+        "event_id": "cbfcb950-f1d8-4902-970f-768017f66277",
+        "provider_wallet_reference": "fixture_provisioned_c538753a7bcf41a78690a4e69ee5bd62",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "336e0b99-4a05-4d6a-9d01-7c4a14b940de",
+        "destination_id": "ae93c24a-4cc5-4ddd-a897-84e0d514af4d",
+        "customer_reference": "attribution_044",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "c538753a-7bcf-41a7-8690-a4e69ee5bd62",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_044",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "3e1c031f12c7ec67709af73510e58aaa3717f1732592541446bc978e596785c3e68b019ea452106a4c9a099faab3822f609555e633c66c72d78813b2985cdb04",
+        "provider_wallet_reference": "fixture_provisioned_c538753a7bcf41a78690a4e69ee5bd62"
+      }
+    },
+    {
+      "destination_id": "ed345a84-d97c-4e0f-8b85-542e50e1c0e4",
+      "wallet_id": "0688634e-7347-48d6-8dec-5603d2b555ae",
+      "customer_reference": "attribution_045",
+      "input": {
+        "event_id": "b59d289a-9a19-43b2-854a-402128893259",
+        "provider_wallet_reference": "fixture_provisioned_0688634e734748d68dec5603d2b555ae",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "225678a4-78bc-4db6-ac39-ff28692cb258",
+        "destination_id": "ed345a84-d97c-4e0f-8b85-542e50e1c0e4",
+        "customer_reference": "attribution_045",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "0688634e-7347-48d6-8dec-5603d2b555ae",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_045",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f3a740c1fcd277b82056028781b3943e485cbbd97bad4fb439bea1ba99f1536abc916b5ccd422c306503b79655dac53aeb1b082f7a9759ff1b8199e7e9aa8504",
+        "provider_wallet_reference": "fixture_provisioned_0688634e734748d68dec5603d2b555ae"
+      }
+    },
+    {
+      "destination_id": "d7dc56dd-c47b-465f-b102-8201c333ccd9",
+      "wallet_id": "8cb3bbfa-7b87-4bda-991b-cd084d61d051",
+      "customer_reference": "attribution_046",
+      "input": {
+        "event_id": "dc3a6ffd-aaf9-42d0-8db7-a79f26ee67d2",
+        "provider_wallet_reference": "fixture_provisioned_8cb3bbfa7b874bda991bcd084d61d051",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "f2aeee1c-a90b-4858-b955-00697d846613",
+        "destination_id": "d7dc56dd-c47b-465f-b102-8201c333ccd9",
+        "customer_reference": "attribution_046",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "8cb3bbfa-7b87-4bda-991b-cd084d61d051",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_046",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "96cd1cb48b431b873a6e9dd29918d4da678be8ee4b1ed63f59ca4a6b516bd1aa86c5c242340abd35711b7574dcbd06c878601e434d9effabca9bba48f5ccdd0e",
+        "provider_wallet_reference": "fixture_provisioned_8cb3bbfa7b874bda991bcd084d61d051"
+      }
+    },
+    {
+      "destination_id": "604fd353-ed12-44e0-a4c9-81a9105739ac",
+      "wallet_id": "9c279f5c-5d53-4b4c-aa5b-fddede0422bc",
+      "customer_reference": "attribution_047",
+      "input": {
+        "event_id": "833a1e2e-153d-41e5-b324-f3b0c926b347",
+        "provider_wallet_reference": "fixture_provisioned_9c279f5c5d534b4caa5bfddede0422bc",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "aaec1c9e-4d47-4d76-8e1a-4ad54f060749",
+        "destination_id": "604fd353-ed12-44e0-a4c9-81a9105739ac",
+        "customer_reference": "attribution_047",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "9c279f5c-5d53-4b4c-aa5b-fddede0422bc",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_047",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "19c72ebec774573a2b497ca8b9d1538a4690b9573dd1aa3d23039fbcfe39bc1bea26762e79dd5d2ddef3d46c9950ba1985a76019b94e5762b874116425d8f509",
+        "provider_wallet_reference": "fixture_provisioned_9c279f5c5d534b4caa5bfddede0422bc"
+      }
+    },
+    {
+      "destination_id": "f090a774-2575-4dfd-bdd7-47438cdc460a",
+      "wallet_id": "c1adec29-7441-43a4-a383-43542f91e816",
+      "customer_reference": "attribution_048",
+      "input": {
+        "event_id": "ad7e9c46-443b-4a6a-bd7c-39756c811049",
+        "provider_wallet_reference": "fixture_provisioned_c1adec29744143a4a38343542f91e816",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "dd18ed16-ccae-41e4-ac63-babc14573b20",
+        "destination_id": "f090a774-2575-4dfd-bdd7-47438cdc460a",
+        "customer_reference": "attribution_048",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "c1adec29-7441-43a4-a383-43542f91e816",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_048",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "03df46391d9cb0472ae6d6ff86d6a987809812a2d70693d4a18d72e7429820d765d1868150b57d79e1729ddae639c119a22f883557a8263e0224599a11138906",
+        "provider_wallet_reference": "fixture_provisioned_c1adec29744143a4a38343542f91e816"
+      }
+    },
+    {
+      "destination_id": "8951ef2a-fd7d-4b8f-ae3e-84cab90a97c4",
+      "wallet_id": "0f538146-67c9-4b97-962d-e5d51d95251e",
+      "customer_reference": "attribution_049",
+      "input": {
+        "event_id": "e45b89c2-1370-467c-a0dc-454f15385360",
+        "provider_wallet_reference": "fixture_provisioned_0f53814667c94b97962de5d51d95251e",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "12b978d0-9066-4280-bfbe-7961edb92f94",
+        "destination_id": "8951ef2a-fd7d-4b8f-ae3e-84cab90a97c4",
+        "customer_reference": "attribution_049",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "0f538146-67c9-4b97-962d-e5d51d95251e",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_049",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "ff3ac2af0081a620509eb13c1d05ae62d2e92aa56285dd4d5d255db112c09b32ea6684cf34cc68c453275e360cc5a6c5a3315fa271814df7ed10730dd06d6805",
+        "provider_wallet_reference": "fixture_provisioned_0f53814667c94b97962de5d51d95251e"
+      }
+    },
+    {
+      "destination_id": "2140aa78-c4c2-42ff-8ce5-bf643093431c",
+      "wallet_id": "6a06250c-b1f5-4576-8083-0628349117fd",
+      "customer_reference": "attribution_050",
+      "input": {
+        "event_id": "8b9848d2-1e4d-489c-87f8-a0cf6c68bc28",
+        "provider_wallet_reference": "fixture_provisioned_6a06250cb1f5457680830628349117fd",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "0f9d1b30-ab6d-49a6-8f80-14e3415e4fca",
+        "destination_id": "2140aa78-c4c2-42ff-8ce5-bf643093431c",
+        "customer_reference": "attribution_050",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "6a06250c-b1f5-4576-8083-0628349117fd",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_050",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "1962340fa00a21edfaccb070ee6abf0d01de658de756d589d08bfd79f7d70b395236e692f5a53018b1a6aa9659c2574258082e839b4436c5fe83df117dadbb0d",
+        "provider_wallet_reference": "fixture_provisioned_6a06250cb1f5457680830628349117fd"
+      }
+    },
+    {
+      "destination_id": "7f9706d8-50cc-4167-a159-ffac024e9fa6",
+      "wallet_id": "9a159238-1ac8-43ea-ae6d-ab055fb8e14d",
+      "customer_reference": "attribution_051",
+      "input": {
+        "event_id": "e5576883-d160-4bea-ab4f-91201398ca3b",
+        "provider_wallet_reference": "fixture_provisioned_9a1592381ac843eaae6dab055fb8e14d",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "a41b5c4f-00ef-4985-a007-6c576d14e98f",
+        "destination_id": "7f9706d8-50cc-4167-a159-ffac024e9fa6",
+        "customer_reference": "attribution_051",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "9a159238-1ac8-43ea-ae6d-ab055fb8e14d",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_051",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "cb4a6f2fdd261f32c18a3645582ff1971ad8fc75cd74533f3b8f0c48a8f3af7edabf5471aaed67582dd94939a6b71ce4551433b2fd0b5c77261f2741e6cc1a0b",
+        "provider_wallet_reference": "fixture_provisioned_9a1592381ac843eaae6dab055fb8e14d"
+      }
+    },
+    {
+      "destination_id": "d74a126e-dca8-42e6-9732-7d7cff3f00d8",
+      "wallet_id": "f1c7b5b8-5755-4214-afc9-f13f082c4c10",
+      "customer_reference": "attribution_052",
+      "input": {
+        "event_id": "de9b2c41-38cc-490f-9a6a-1639a802798b",
+        "provider_wallet_reference": "fixture_provisioned_f1c7b5b857554214afc9f13f082c4c10",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6a4199c4-0a93-4c8f-99d8-d7e2bfd149ae",
+        "destination_id": "d74a126e-dca8-42e6-9732-7d7cff3f00d8",
+        "customer_reference": "attribution_052",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f1c7b5b8-5755-4214-afc9-f13f082c4c10",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_052",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "d2c40dd3fb7c46a1e09db9f52bc16abc63e7ed97588e629eca9aae11e40e25c589cecadd6dee46751b938647dce050a17d91fcb0d18f481b57076a389f93180f",
+        "provider_wallet_reference": "fixture_provisioned_f1c7b5b857554214afc9f13f082c4c10"
+      }
+    },
+    {
+      "destination_id": "65486489-16d1-4656-befb-a9dd8cd69055",
+      "wallet_id": "98637aac-816d-4217-a6ad-ce989cfdf550",
+      "customer_reference": "attribution_053",
+      "input": {
+        "event_id": "530b6e5f-8646-48d3-98a2-b6321e238906",
+        "provider_wallet_reference": "fixture_provisioned_98637aac816d4217a6adce989cfdf550",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "3a6e7bd7-1752-4b44-8f4d-29042ead4886",
+        "destination_id": "65486489-16d1-4656-befb-a9dd8cd69055",
+        "customer_reference": "attribution_053",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "98637aac-816d-4217-a6ad-ce989cfdf550",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_053",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "03727376d9a499015dc4f269cf93d7f9bd4db16786b3a3b00f24ee82085ee90d55bb645c5934d4a4dae45badd2d43e8b16cbb27ee769c7bfef3b18eb26ed7d0c",
+        "provider_wallet_reference": "fixture_provisioned_98637aac816d4217a6adce989cfdf550"
+      }
+    },
+    {
+      "destination_id": "c5f46d43-cdc4-4803-909a-f8bf97ddc01f",
+      "wallet_id": "164a87f9-d0d3-499a-bdc2-6e3b100bdd9f",
+      "customer_reference": "attribution_054",
+      "input": {
+        "event_id": "ce9a325e-e829-4ab8-ac08-0cf6c90ec70c",
+        "provider_wallet_reference": "fixture_provisioned_164a87f9d0d3499abdc26e3b100bdd9f",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c6dcb475-777f-4550-a137-68df4963ee0d",
+        "destination_id": "c5f46d43-cdc4-4803-909a-f8bf97ddc01f",
+        "customer_reference": "attribution_054",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "164a87f9-d0d3-499a-bdc2-6e3b100bdd9f",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_054",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "400bedbe403de808d3aeeb8778761633542dab74a8523e60a06ac845711942533a833b8724ee816dfb763e14fc253ada2f5c88b2ee6c44d68b187c5503439103",
+        "provider_wallet_reference": "fixture_provisioned_164a87f9d0d3499abdc26e3b100bdd9f"
+      }
+    },
+    {
+      "destination_id": "380563fd-e90a-490d-a511-fad89e9b2daa",
+      "wallet_id": "fe6993d6-ee6c-44af-9755-4a029776a30f",
+      "customer_reference": "attribution_055",
+      "input": {
+        "event_id": "f66e5ae1-670f-48ea-b274-ef115718654b",
+        "provider_wallet_reference": "fixture_provisioned_fe6993d6ee6c44af97554a029776a30f",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ac456a12-0961-44c5-81bc-e759cc1486b1",
+        "destination_id": "380563fd-e90a-490d-a511-fad89e9b2daa",
+        "customer_reference": "attribution_055",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "fe6993d6-ee6c-44af-9755-4a029776a30f",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_055",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "5182f3b4fee1f7583e957a2358e7a82d9bbdbda1708fe9a29adf03871b22a93965eecaea17ae042298b151df23708789bee17518117767c89f24f91b72f4150d",
+        "provider_wallet_reference": "fixture_provisioned_fe6993d6ee6c44af97554a029776a30f"
+      }
+    },
+    {
+      "destination_id": "77a24de8-8f37-418d-9ad3-bbde76e9bb9d",
+      "wallet_id": "d5264697-f4d4-4023-b694-e1fabffce52c",
+      "customer_reference": "attribution_056",
+      "input": {
+        "event_id": "3867e6be-a80b-4b75-891e-de1024b48cc9",
+        "provider_wallet_reference": "fixture_provisioned_d5264697f4d44023b694e1fabffce52c",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "42e51852-e5cd-45a0-be4b-ef525128299e",
+        "destination_id": "77a24de8-8f37-418d-9ad3-bbde76e9bb9d",
+        "customer_reference": "attribution_056",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d5264697-f4d4-4023-b694-e1fabffce52c",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_056",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f0afb77008c4defcef0494d9bdf59b9d58729e7ac8d8ef426e41b4f0f236712566b8de7dfff92a122f805a24e39268c15aa989c4cc76cd259564fef4fe1f310c",
+        "provider_wallet_reference": "fixture_provisioned_d5264697f4d44023b694e1fabffce52c"
+      }
+    },
+    {
+      "destination_id": "f6e76379-3abf-41b3-8606-be2e35ea822f",
+      "wallet_id": "51426b70-1b89-4f7e-b4c0-72547e4ac3e1",
+      "customer_reference": "attribution_057",
+      "input": {
+        "event_id": "4b9c0ef2-9abd-459d-8aa0-5e7ff37bebdc",
+        "provider_wallet_reference": "fixture_provisioned_51426b701b894f7eb4c072547e4ac3e1",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c86b46dc-701d-4cf8-a910-bf113eff270f",
+        "destination_id": "f6e76379-3abf-41b3-8606-be2e35ea822f",
+        "customer_reference": "attribution_057",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "51426b70-1b89-4f7e-b4c0-72547e4ac3e1",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_057",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b093f152f18218a3ce9bb244e813a8ab0bfb56d79f79e4177e8720f1b8f7dbea0e531a5710d648da864de2c8a0093b73f38871a6ec34f566f9e122d46b4e020a",
+        "provider_wallet_reference": "fixture_provisioned_51426b701b894f7eb4c072547e4ac3e1"
+      }
+    },
+    {
+      "destination_id": "8de62194-6e43-48f8-9488-7d08fe6db02a",
+      "wallet_id": "f11f7865-1f2a-4657-a45c-90d562bb35e4",
+      "customer_reference": "attribution_058",
+      "input": {
+        "event_id": "c232c61c-1c6e-4d7a-a381-8dc745014bb6",
+        "provider_wallet_reference": "fixture_provisioned_f11f78651f2a4657a45c90d562bb35e4",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ddb201ca-dda8-429f-b29f-11d0f3fb00f8",
+        "destination_id": "8de62194-6e43-48f8-9488-7d08fe6db02a",
+        "customer_reference": "attribution_058",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f11f7865-1f2a-4657-a45c-90d562bb35e4",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_058",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "daf778eaea07b1fc6c82bcb70d1e419c9e4aa22af7d8244e42dde8bf239c1c9ac5ce42410a8355307a51fbff03ee55e8160d7fdf773d9bf70bbd9ffef0a6090a",
+        "provider_wallet_reference": "fixture_provisioned_f11f78651f2a4657a45c90d562bb35e4"
+      }
+    },
+    {
+      "destination_id": "03624217-fae7-4ef3-8904-260e0d793087",
+      "wallet_id": "ffee2a90-d580-4a6c-8a70-96c5b7624726",
+      "customer_reference": "attribution_059",
+      "input": {
+        "event_id": "c0454e84-eb86-4929-8a0e-b08ad3d704b5",
+        "provider_wallet_reference": "fixture_provisioned_ffee2a90d5804a6c8a7096c5b7624726",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "dc9ea635-522f-4b15-8617-9f516b27e030",
+        "destination_id": "03624217-fae7-4ef3-8904-260e0d793087",
+        "customer_reference": "attribution_059",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "ffee2a90-d580-4a6c-8a70-96c5b7624726",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_059",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "2068eac186a7bdb8e8818ff5fda2ac85ec52dd29c43e538b8161037741ba908f8b79d4212cf49d4b097f4de89a5162d7b9c7dcde9f8cf151e074fab51a87c600",
+        "provider_wallet_reference": "fixture_provisioned_ffee2a90d5804a6c8a7096c5b7624726"
+      }
+    },
+    {
+      "destination_id": "c7c980b6-9e4e-4785-94af-616cd7616235",
+      "wallet_id": "befc8d18-2ec1-462a-a8d3-04718359740d",
+      "customer_reference": "attribution_060",
+      "input": {
+        "event_id": "895397e9-cf3c-47b7-8ef5-2dd7aedfc261",
+        "provider_wallet_reference": "fixture_provisioned_befc8d182ec1462aa8d304718359740d",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "b12640a7-8197-47b7-b8c2-1c11fbfde283",
+        "destination_id": "c7c980b6-9e4e-4785-94af-616cd7616235",
+        "customer_reference": "attribution_060",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "befc8d18-2ec1-462a-a8d3-04718359740d",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_060",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "eac4c47b51d8dc9aa364cb6a4325c4a7382b27c4482101e10817d8d396a0c0331b9fa453d6586a99c5720afc4deab49ca557eedeb05837ede0f716a3772e6d0a",
+        "provider_wallet_reference": "fixture_provisioned_befc8d182ec1462aa8d304718359740d"
+      }
+    },
+    {
+      "destination_id": "b4d979b6-a096-41d8-9261-2e735a60605e",
+      "wallet_id": "78ab0539-c0c0-4112-9948-2f6dc560ac32",
+      "customer_reference": "attribution_061",
+      "input": {
+        "event_id": "3c334e9a-391a-4173-bf44-77d191129fa6",
+        "provider_wallet_reference": "fixture_provisioned_78ab0539c0c0411299482f6dc560ac32",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "24e42256-92ae-4f50-bccc-518261ee56c7",
+        "destination_id": "b4d979b6-a096-41d8-9261-2e735a60605e",
+        "customer_reference": "attribution_061",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "78ab0539-c0c0-4112-9948-2f6dc560ac32",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_061",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "0f56592f8754f085dbfcc80312515df47612706a8a08c7b93ece9dbe3df84503ef184f9c60ea5dbb372450816197a92d4d7817499357a103fd45de655c5c0f02",
+        "provider_wallet_reference": "fixture_provisioned_78ab0539c0c0411299482f6dc560ac32"
+      }
+    },
+    {
+      "destination_id": "e655d79a-af8b-40f4-a3a5-1510702d5220",
+      "wallet_id": "6992419a-514d-4465-b550-f131689e7d0d",
+      "customer_reference": "attribution_062",
+      "input": {
+        "event_id": "1ca11235-6af4-4523-898a-27a179d85c9c",
+        "provider_wallet_reference": "fixture_provisioned_6992419a514d4465b550f131689e7d0d",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "059321fb-d1e5-44e8-a505-64bad0b35699",
+        "destination_id": "e655d79a-af8b-40f4-a3a5-1510702d5220",
+        "customer_reference": "attribution_062",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "6992419a-514d-4465-b550-f131689e7d0d",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_062",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "ef0852e56d0e60d90b882cb657dd28621593b94bb9b347bf0d77f0ef193aaaa8158627db106e902831d4d6a365d064db63577ad47ee0fb2ecb68ea4f0812a903",
+        "provider_wallet_reference": "fixture_provisioned_6992419a514d4465b550f131689e7d0d"
+      }
+    },
+    {
+      "destination_id": "05176dd0-8863-4bea-af08-65f0cab8cc5e",
+      "wallet_id": "f659ee9c-6a9a-43ca-aa21-8fbf1bfa20e0",
+      "customer_reference": "attribution_063",
+      "input": {
+        "event_id": "6a8b1097-d0df-42a4-803d-3714760414d3",
+        "provider_wallet_reference": "fixture_provisioned_f659ee9c6a9a43caaa218fbf1bfa20e0",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "1d054bcb-990a-41b7-a0ea-ee1bb7a2d2c1",
+        "destination_id": "05176dd0-8863-4bea-af08-65f0cab8cc5e",
+        "customer_reference": "attribution_063",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f659ee9c-6a9a-43ca-aa21-8fbf1bfa20e0",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_063",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "d1bd9e9e916434fd697fb4f5120e771a9b7607e546465e0aad5cae5004c9993edd2b0e120f9319852856107c691a68b5e97bdbc3d43426ea36823503d19e2401",
+        "provider_wallet_reference": "fixture_provisioned_f659ee9c6a9a43caaa218fbf1bfa20e0"
+      }
+    },
+    {
+      "destination_id": "a8c42de5-3571-4acd-862b-e559c56f8223",
+      "wallet_id": "1f9b6eb3-1c76-4350-8ef6-9da9d77643c4",
+      "customer_reference": "attribution_064",
+      "input": {
+        "event_id": "83baee96-eab9-4168-84e0-e7caa7d23753",
+        "provider_wallet_reference": "fixture_provisioned_1f9b6eb31c7643508ef69da9d77643c4",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c77359bd-9eb6-411a-8239-72d1d1958bb0",
+        "destination_id": "a8c42de5-3571-4acd-862b-e559c56f8223",
+        "customer_reference": "attribution_064",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "1f9b6eb3-1c76-4350-8ef6-9da9d77643c4",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_064",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "8107fd31a8a163be46a5ae464b8c22c0c44cae6d131c9f4c487cac1403df1d28aa4dc046a596ba517468db20776c6a9dfcfa37ab5faaf5338f318467ff694d00",
+        "provider_wallet_reference": "fixture_provisioned_1f9b6eb31c7643508ef69da9d77643c4"
+      }
+    },
+    {
+      "destination_id": "5f6c4972-7a05-4c9f-a590-6d226c729e17",
+      "wallet_id": "b6d6410b-8bc4-4bed-9d9c-9232307eca33",
+      "customer_reference": "attribution_065",
+      "input": {
+        "event_id": "23d5a148-c455-4988-9159-069e04bb7fc3",
+        "provider_wallet_reference": "fixture_provisioned_b6d6410b8bc44bed9d9c9232307eca33",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "c78e20a7-99b4-4850-95e4-4a6fb3cba2ef",
+        "destination_id": "5f6c4972-7a05-4c9f-a590-6d226c729e17",
+        "customer_reference": "attribution_065",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "b6d6410b-8bc4-4bed-9d9c-9232307eca33",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_065",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f061cb8b6ccd027032d30099ccd7610b5159c19988ae126cc086501b19ea90b6ccd345a07d364d6edba912c0e1d7fa10a042ebb67726b29da4b4ff1415115909",
+        "provider_wallet_reference": "fixture_provisioned_b6d6410b8bc44bed9d9c9232307eca33"
+      }
+    },
+    {
+      "destination_id": "80214bc3-a9de-4cd8-a9e9-a7d1718a677c",
+      "wallet_id": "d5442c92-4bc0-470e-9f48-90623c38d48e",
+      "customer_reference": "attribution_066",
+      "input": {
+        "event_id": "d03f6eb7-5f1b-402f-a577-db7f9994f406",
+        "provider_wallet_reference": "fixture_provisioned_d5442c924bc0470e9f4890623c38d48e",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "7ede69dd-508a-4488-8d70-5f7865ad134d",
+        "destination_id": "80214bc3-a9de-4cd8-a9e9-a7d1718a677c",
+        "customer_reference": "attribution_066",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d5442c92-4bc0-470e-9f48-90623c38d48e",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_066",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "efb35cad94c1f068af741e432320fbdf8033218781de5d588ea6e5f6865510f1d3915c3ae538aadab19bded6fc3c4ee61c5b7ca9a38ad6435a68545d89e9400a",
+        "provider_wallet_reference": "fixture_provisioned_d5442c924bc0470e9f4890623c38d48e"
+      }
+    },
+    {
+      "destination_id": "f85ad550-675a-4506-b0d4-b533b92ba099",
+      "wallet_id": "eb911a66-3f5c-40aa-9233-f64ef790cb54",
+      "customer_reference": "attribution_067",
+      "input": {
+        "event_id": "27f02e04-52dc-4b03-a2d4-bc092a0f9da4",
+        "provider_wallet_reference": "fixture_provisioned_eb911a663f5c40aa9233f64ef790cb54",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "5c34dce8-81a1-4d1f-9ace-d6de82f9f3ed",
+        "destination_id": "f85ad550-675a-4506-b0d4-b533b92ba099",
+        "customer_reference": "attribution_067",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "eb911a66-3f5c-40aa-9233-f64ef790cb54",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_067",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "22ac428b1cf78141fa4e9c2e7b1e61c3e49d1ddb5a1872097fbf021afdde5a19d66a8d5fe37a910757f35b5c428c0090bbf6e6f544ba6c90d7166c8a87e38b0f",
+        "provider_wallet_reference": "fixture_provisioned_eb911a663f5c40aa9233f64ef790cb54"
+      }
+    },
+    {
+      "destination_id": "241adab4-b62d-46ff-96fc-2d43f588e3f6",
+      "wallet_id": "aa1d1776-5e1f-4fc9-8d1b-0cce315cb67f",
+      "customer_reference": "attribution_068",
+      "input": {
+        "event_id": "19e18ff1-049e-454b-b3ea-3e44d1b439e9",
+        "provider_wallet_reference": "fixture_provisioned_aa1d17765e1f4fc98d1b0cce315cb67f",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "755be2b5-4da4-4ebe-876c-4c7efac0a661",
+        "destination_id": "241adab4-b62d-46ff-96fc-2d43f588e3f6",
+        "customer_reference": "attribution_068",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "aa1d1776-5e1f-4fc9-8d1b-0cce315cb67f",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_068",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "91d6787902441a00446729751fe1be2b5ec9b2d06464ea19a90188fadafeaacdd8a949e07434e1a7637cfb4620edd59e0905100fd7cc2e2fb87f0dde2851e504",
+        "provider_wallet_reference": "fixture_provisioned_aa1d17765e1f4fc98d1b0cce315cb67f"
+      }
+    },
+    {
+      "destination_id": "6a43d53c-0fd7-4c4f-bdf7-e8e838f7b4df",
+      "wallet_id": "d1478e42-2664-4af9-951b-cc2330ccf07b",
+      "customer_reference": "attribution_069",
+      "input": {
+        "event_id": "cf8ee042-3b59-461c-8122-820ed5be59fd",
+        "provider_wallet_reference": "fixture_provisioned_d1478e4226644af9951bcc2330ccf07b",
+        "network_id": "solana-mainnet",
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ca2d8714-2d34-46f0-973c-bff9fed938a5",
+        "destination_id": "6a43d53c-0fd7-4c4f-bdf7-e8e838f7b4df",
+        "customer_reference": "attribution_069",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d1478e42-2664-4af9-951b-cc2330ccf07b",
+          "binding_id": "89e9a46b-0545-48bd-b35e-322dfeab84b4",
+          "network_id": "solana-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_069",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "c61e860c09019b15f2e66bb476db27c105cd5b88510ceed2bae994e91e55d8f3fc6dad45474d132b5f06bb8caba329a6396d6e9500a0d5bc04c76e56e201ff0c",
+        "provider_wallet_reference": "fixture_provisioned_d1478e4226644af9951bcc2330ccf07b"
+      }
+    },
+    {
+      "destination_id": "ace5e6cf-569d-4d55-8726-dee80e562953",
+      "wallet_id": "9bd9715f-5d2d-41e7-babe-bc6512281b97",
+      "customer_reference": "attribution_070",
+      "input": {
+        "event_id": "8839968d-2c98-4b13-bc91-9d8a929c68fc",
+        "provider_wallet_reference": "fixture_provisioned_9bd9715f5d2d41e7babebc6512281b97",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "b6d62023-4ea2-4d87-a5e6-5a432b07cc5c",
+        "destination_id": "ace5e6cf-569d-4d55-8726-dee80e562953",
+        "customer_reference": "attribution_070",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "9bd9715f-5d2d-41e7-babe-bc6512281b97",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_070",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b1f7fc20cb4fddf2ca0ace65e949428efefb1d99c1011bce8bb9487b556c04a8f96c44beac24dbf1ba45775c2d5cd39305998d142fc0eae5be561f7b95f7e103",
+        "provider_wallet_reference": "fixture_provisioned_9bd9715f5d2d41e7babebc6512281b97"
+      }
+    },
+    {
+      "destination_id": "235a29a0-6195-4c55-af45-bd91a04379b8",
+      "wallet_id": "1437407e-f6c9-47a2-80a5-452ade1f8f5c",
+      "customer_reference": "attribution_071",
+      "input": {
+        "event_id": "d0f724d3-d6f4-42ac-a8f5-93da21c9cb5f",
+        "provider_wallet_reference": "fixture_provisioned_1437407ef6c947a280a5452ade1f8f5c",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "140b2941-8e20-490d-9927-3b52e0e43f01",
+        "destination_id": "235a29a0-6195-4c55-af45-bd91a04379b8",
+        "customer_reference": "attribution_071",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "1437407e-f6c9-47a2-80a5-452ade1f8f5c",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_071",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "8c3ba6981f3d60bf7efa9d3d3368347193f7fd7acac746f315534e703384a8c0a44eff83332ba8ea6c1d113be6068825af5931aae73bd848ea8eb86c5f10cb0e",
+        "provider_wallet_reference": "fixture_provisioned_1437407ef6c947a280a5452ade1f8f5c"
+      }
+    },
+    {
+      "destination_id": "02c5d5bc-19aa-4854-b277-e0a4add3f6fc",
+      "wallet_id": "88f0aaa7-da28-4843-8d23-7db67ec3d699",
+      "customer_reference": "attribution_072",
+      "input": {
+        "event_id": "309c6343-ff12-4194-aef9-cac65c49e325",
+        "provider_wallet_reference": "fixture_provisioned_88f0aaa7da2848438d237db67ec3d699",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "ecf980c1-f8a0-4a2d-925d-b0d926c373f6",
+        "destination_id": "02c5d5bc-19aa-4854-b277-e0a4add3f6fc",
+        "customer_reference": "attribution_072",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "88f0aaa7-da28-4843-8d23-7db67ec3d699",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_072",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "08b0116ade4898c0c5ef1dc088d6926328a4ba4d5f10acefeca58e6ac7298acba952e29c08cf40702063c12b00c47a15f8c5173a7a0b5337526203d30537c70b",
+        "provider_wallet_reference": "fixture_provisioned_88f0aaa7da2848438d237db67ec3d699"
+      }
+    },
+    {
+      "destination_id": "e8e2b011-80ab-4bb8-a0aa-43db2e045671",
+      "wallet_id": "cf21b806-7d83-4ffe-9fa1-7c4cb37224be",
+      "customer_reference": "attribution_073",
+      "input": {
+        "event_id": "01df9d09-5990-42e5-a38c-12828463d8f1",
+        "provider_wallet_reference": "fixture_provisioned_cf21b8067d834ffe9fa17c4cb37224be",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "9c9c0bb0-d6ba-4578-b18d-f3d31cdb168a",
+        "destination_id": "e8e2b011-80ab-4bb8-a0aa-43db2e045671",
+        "customer_reference": "attribution_073",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "cf21b806-7d83-4ffe-9fa1-7c4cb37224be",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_073",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b9829d81934c008774b8f4fa05f7b146e749c010a6cef95376c5393bba00b5a25c8e50bca6161e8e474a1eb6a6c5481c387503f2db1722dca3ac3f0907ec240a",
+        "provider_wallet_reference": "fixture_provisioned_cf21b8067d834ffe9fa17c4cb37224be"
+      }
+    },
+    {
+      "destination_id": "dc7fdb4a-5d2c-4c93-9421-8551afc8337a",
+      "wallet_id": "5bb1e61b-4170-42dd-8ff6-5058ec9b006f",
+      "customer_reference": "attribution_074",
+      "input": {
+        "event_id": "13299486-02a2-4756-8bd4-02036b2aa6e7",
+        "provider_wallet_reference": "fixture_provisioned_5bb1e61b417042dd8ff65058ec9b006f",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "f08acb3f-e4e5-4ae1-aa81-c408d6446c75",
+        "destination_id": "dc7fdb4a-5d2c-4c93-9421-8551afc8337a",
+        "customer_reference": "attribution_074",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "5bb1e61b-4170-42dd-8ff6-5058ec9b006f",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_074",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "ea980f097ea0546ab5d3d09a5f762c5ee1ce1adcb16fc2b430c2a531ee64ffb3e6a3bd3ee84ecc4755dcecf2d015cb62857beb58841f4665e196fee7831a7204",
+        "provider_wallet_reference": "fixture_provisioned_5bb1e61b417042dd8ff65058ec9b006f"
+      }
+    },
+    {
+      "destination_id": "22af5455-03a5-4168-9bae-882fc9f315b0",
+      "wallet_id": "94c6c0c7-08e3-4396-9b87-4d4d6adddb30",
+      "customer_reference": "attribution_075",
+      "input": {
+        "event_id": "2d2f7cf3-e6cd-434b-84a2-bf0cd658901e",
+        "provider_wallet_reference": "fixture_provisioned_94c6c0c708e343969b874d4d6adddb30",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "8f029322-0e5e-458c-8569-29e591564ddc",
+        "destination_id": "22af5455-03a5-4168-9bae-882fc9f315b0",
+        "customer_reference": "attribution_075",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "94c6c0c7-08e3-4396-9b87-4d4d6adddb30",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_075",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "c38e28e0c12405406fcd8644329b8ad0f08dfd96a95ee77c01f549eaed71afae4fa39fe81404a30981f2a12580c2c9eaff41a2742cdf16aaf51e872321bfbb08",
+        "provider_wallet_reference": "fixture_provisioned_94c6c0c708e343969b874d4d6adddb30"
+      }
+    },
+    {
+      "destination_id": "ed4fd0d3-74e4-4304-9916-3c78529b32bf",
+      "wallet_id": "f665572d-c919-475b-9739-ea8f318ea50b",
+      "customer_reference": "attribution_076",
+      "input": {
+        "event_id": "c894b016-ac4f-4c5f-bf9c-7b398ec403f4",
+        "provider_wallet_reference": "fixture_provisioned_f665572dc919475b9739ea8f318ea50b",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "e4c52542-8654-480f-83f8-102fdca60d98",
+        "destination_id": "ed4fd0d3-74e4-4304-9916-3c78529b32bf",
+        "customer_reference": "attribution_076",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f665572d-c919-475b-9739-ea8f318ea50b",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_076",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f597d20dd649561300fabe3e9ab68c6b972ac4ee8e9071f61d30239bd16804d9771f1d8b827f7e8e7131bf3276487205a88bd6dbfb938ad78e6ecb411c0bda07",
+        "provider_wallet_reference": "fixture_provisioned_f665572dc919475b9739ea8f318ea50b"
+      }
+    },
+    {
+      "destination_id": "1ad7fd52-0297-42b9-9a98-b57e878f0330",
+      "wallet_id": "dd15b9bc-6387-4b52-a7f8-0d66ffae5a8a",
+      "customer_reference": "attribution_077",
+      "input": {
+        "event_id": "f293ec94-8248-4f68-9f81-8d56f24f3b97",
+        "provider_wallet_reference": "fixture_provisioned_dd15b9bc63874b52a7f80d66ffae5a8a",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "7274a95c-eaef-49b0-b30a-9ec48e7aec21",
+        "destination_id": "1ad7fd52-0297-42b9-9a98-b57e878f0330",
+        "customer_reference": "attribution_077",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "dd15b9bc-6387-4b52-a7f8-0d66ffae5a8a",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_077",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "815b81ad03d7313727bc0d2c8110962980949a46b4077f293e89dd6393faa731873719f9111b23fe60bc1c1a058c6a83298c61d55396a1e04fef4f1d551eda0f",
+        "provider_wallet_reference": "fixture_provisioned_dd15b9bc63874b52a7f80d66ffae5a8a"
+      }
+    },
+    {
+      "destination_id": "332b0e0b-608a-4555-ba1b-038c10754e1b",
+      "wallet_id": "8ea2301b-6193-4a45-a6c7-f278cc6ddc04",
+      "customer_reference": "attribution_078",
+      "input": {
+        "event_id": "0545f676-c010-45bd-93e1-99090cbaa1c1",
+        "provider_wallet_reference": "fixture_provisioned_8ea2301b61934a45a6c7f278cc6ddc04",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "b8fadb00-58db-4bf7-94a4-d0b0868de7f0",
+        "destination_id": "332b0e0b-608a-4555-ba1b-038c10754e1b",
+        "customer_reference": "attribution_078",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "8ea2301b-6193-4a45-a6c7-f278cc6ddc04",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_078",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "033dd18fe50c03f8e3996ad50b569038f821bc78947033e870007f1e5635f52c9cc518fa129c8fdbfb238a74a4d4f9c0eeaca83f7cb5bc737da23131ddc98304",
+        "provider_wallet_reference": "fixture_provisioned_8ea2301b61934a45a6c7f278cc6ddc04"
+      }
+    },
+    {
+      "destination_id": "d6a795e6-6774-4333-bc3c-e2aa433fbbf6",
+      "wallet_id": "f038c853-a3b2-41b1-b2e4-34765c62bd1b",
+      "customer_reference": "attribution_079",
+      "input": {
+        "event_id": "9f4eb721-c832-4df5-81a7-2ea9487de1e1",
+        "provider_wallet_reference": "fixture_provisioned_f038c853a3b241b1b2e434765c62bd1b",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "be41c873-faf8-4b27-9f0b-2b48eb21ef42",
+        "destination_id": "d6a795e6-6774-4333-bc3c-e2aa433fbbf6",
+        "customer_reference": "attribution_079",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f038c853-a3b2-41b1-b2e4-34765c62bd1b",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_079",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "d04192b08c31a4d03dfe1f1276a95e3ecc5cd1b0a6c65aae647ff03ea83b6a3e0f4ff0711c6ea83895c663efa8e86f19f3d3cc22075192aa5a8849f62b3d3508",
+        "provider_wallet_reference": "fixture_provisioned_f038c853a3b241b1b2e434765c62bd1b"
+      }
+    },
+    {
+      "destination_id": "6acf8919-a24a-441d-8e1e-b5ab855bf1da",
+      "wallet_id": "4c31a12f-17b7-4897-a2c4-5a422e60a8ce",
+      "customer_reference": "attribution_080",
+      "input": {
+        "event_id": "ef7b1669-797b-44eb-9311-de14276009e3",
+        "provider_wallet_reference": "fixture_provisioned_4c31a12f17b74897a2c45a422e60a8ce",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "923fab98-3160-4621-a8a4-ff371433f8c2",
+        "destination_id": "6acf8919-a24a-441d-8e1e-b5ab855bf1da",
+        "customer_reference": "attribution_080",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "4c31a12f-17b7-4897-a2c4-5a422e60a8ce",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_080",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "acc5c5283e0900fdea21f312168d9b2652edcc31cb6f4bedd3a67954e245a28d3115ace4b9eda04cda2e9e81095b2117f428627168355ba9814e8dbcbc51bd0c",
+        "provider_wallet_reference": "fixture_provisioned_4c31a12f17b74897a2c45a422e60a8ce"
+      }
+    },
+    {
+      "destination_id": "1f355905-b709-4c2f-bcb1-cc1be8b75e49",
+      "wallet_id": "a871fa8e-6c12-4bac-9477-be0dcb149843",
+      "customer_reference": "attribution_081",
+      "input": {
+        "event_id": "67f45692-9c4a-4070-b1b5-66e33acb25e1",
+        "provider_wallet_reference": "fixture_provisioned_a871fa8e6c124bac9477be0dcb149843",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "10618fa8-2783-43db-97fe-9adc0c32bb2c",
+        "destination_id": "1f355905-b709-4c2f-bcb1-cc1be8b75e49",
+        "customer_reference": "attribution_081",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "a871fa8e-6c12-4bac-9477-be0dcb149843",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_081",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e460bb6376b83509736be6d7222c523536eec16a56214fbf9528e1c4a57fd62ec30e1fb0c6198907fd0299fca02574abb407a8bce358963a288f922ab9d32f0c",
+        "provider_wallet_reference": "fixture_provisioned_a871fa8e6c124bac9477be0dcb149843"
+      }
+    },
+    {
+      "destination_id": "173315d5-ff2a-4158-80a3-c8d8d00e3fac",
+      "wallet_id": "d151ba9d-8efc-4cde-8c8f-3969d4a82774",
+      "customer_reference": "attribution_082",
+      "input": {
+        "event_id": "04504359-c96d-417e-82a3-2dc73cbe5372",
+        "provider_wallet_reference": "fixture_provisioned_d151ba9d8efc4cde8c8f3969d4a82774",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "4c6ee7eb-7eef-4f37-84bf-a8fa954847cc",
+        "destination_id": "173315d5-ff2a-4158-80a3-c8d8d00e3fac",
+        "customer_reference": "attribution_082",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "d151ba9d-8efc-4cde-8c8f-3969d4a82774",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_082",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "0d96b390d6689677e585c7c4e9d5c4efc76bf11ab8ac302b98bd96e4c88c256baca8acc8cc8e452a0654b2f08508b0f9526c8a21e66d3e2de36f903cc47e0404",
+        "provider_wallet_reference": "fixture_provisioned_d151ba9d8efc4cde8c8f3969d4a82774"
+      }
+    },
+    {
+      "destination_id": "6e7fac58-67ad-47dd-9b54-163b9870ff89",
+      "wallet_id": "c7c4edc7-3aaf-42ab-aa03-32bf63c508f3",
+      "customer_reference": "attribution_083",
+      "input": {
+        "event_id": "d2532e75-028a-4325-a75f-d67de36c40f8",
+        "provider_wallet_reference": "fixture_provisioned_c7c4edc73aaf42abaa0332bf63c508f3",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "054bf12a-bebb-48a4-af16-3659c0c5fa76",
+        "destination_id": "6e7fac58-67ad-47dd-9b54-163b9870ff89",
+        "customer_reference": "attribution_083",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "c7c4edc7-3aaf-42ab-aa03-32bf63c508f3",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_083",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "c688da72aeb314ceaf0da76d92dfe0ac9b39a3595130b4d99385deba75bc5ae9ee1ac8997a204ba8f87dfb1a3352d8ae693c997dde4defc2822ed3e7f0115f06",
+        "provider_wallet_reference": "fixture_provisioned_c7c4edc73aaf42abaa0332bf63c508f3"
+      }
+    },
+    {
+      "destination_id": "ef156772-39ec-4717-ac5a-72a35e53b194",
+      "wallet_id": "3f52e4ba-c99e-4e47-8d74-05ef58c05786",
+      "customer_reference": "attribution_084",
+      "input": {
+        "event_id": "a47c032c-947f-495b-838f-1c3db01dbfc4",
+        "provider_wallet_reference": "fixture_provisioned_3f52e4bac99e4e478d7405ef58c05786",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "8c6e1256-6e2d-4ccb-b982-a82451ab7d21",
+        "destination_id": "ef156772-39ec-4717-ac5a-72a35e53b194",
+        "customer_reference": "attribution_084",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "3f52e4ba-c99e-4e47-8d74-05ef58c05786",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_084",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e6bfd852421df6316e77a1f929f6450ea431c8beb3479555b04dfe7edafa5006fc7dec93bb002589757d89630038d1e7bd468674f78b1593c02713bedb1cf907",
+        "provider_wallet_reference": "fixture_provisioned_3f52e4bac99e4e478d7405ef58c05786"
+      }
+    },
+    {
+      "destination_id": "8b686ff5-d11a-4cb6-a56b-7e55af0892c6",
+      "wallet_id": "88ff8c19-25ad-46f6-a105-4d3b434c3284",
+      "customer_reference": "attribution_085",
+      "input": {
+        "event_id": "8a2406c7-1611-45a8-a986-85cd30e89d0c",
+        "provider_wallet_reference": "fixture_provisioned_88ff8c1925ad46f6a1054d3b434c3284",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "5efcff40-6f10-43ea-8d15-b09e13aa1850",
+        "destination_id": "8b686ff5-d11a-4cb6-a56b-7e55af0892c6",
+        "customer_reference": "attribution_085",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "88ff8c19-25ad-46f6-a105-4d3b434c3284",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_085",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "2a763bb86dbf5cd5ef41b81365183e8ff52df925244d76d33a075d26f7319056daed7e0e9ba0a46ef28465440c1a19af89fe12fad57a57ddf7ccb1909d3b6206",
+        "provider_wallet_reference": "fixture_provisioned_88ff8c1925ad46f6a1054d3b434c3284"
+      }
+    },
+    {
+      "destination_id": "1ae5c771-a3a7-4ae4-8afa-db14e4de9eed",
+      "wallet_id": "6ba8a22c-e8dd-4ef2-93a2-7e36f63229f3",
+      "customer_reference": "attribution_086",
+      "input": {
+        "event_id": "1f17490f-b5d6-438a-9ed4-929c55f91e09",
+        "provider_wallet_reference": "fixture_provisioned_6ba8a22ce8dd4ef293a27e36f63229f3",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "2a82a1d2-bf5f-40cf-9f1a-4ea187b8db43",
+        "destination_id": "1ae5c771-a3a7-4ae4-8afa-db14e4de9eed",
+        "customer_reference": "attribution_086",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "6ba8a22c-e8dd-4ef2-93a2-7e36f63229f3",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_086",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "e3df63c91e7fe2e7ec29ff65a718186564e9a8fdfd7b5587f2d539ab7bee70e5c79894c34938b414eeb96bf9dc2f73a1ef44f2a20454506d4ee8b8396df41306",
+        "provider_wallet_reference": "fixture_provisioned_6ba8a22ce8dd4ef293a27e36f63229f3"
+      }
+    },
+    {
+      "destination_id": "d9093b14-f1ec-4c80-9f75-e26cad1d378b",
+      "wallet_id": "82680f43-fb1d-4714-a9f9-c58b92e6b769",
+      "customer_reference": "attribution_087",
+      "input": {
+        "event_id": "dbef9ea1-03f2-4af9-b505-2809205a1d5c",
+        "provider_wallet_reference": "fixture_provisioned_82680f43fb1d4714a9f9c58b92e6b769",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "6ba7d9f5-7b89-45a5-a206-fc136590af23",
+        "destination_id": "d9093b14-f1ec-4c80-9f75-e26cad1d378b",
+        "customer_reference": "attribution_087",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "82680f43-fb1d-4714-a9f9-c58b92e6b769",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_087",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f884c6b9eba8aed702f8e81f19b607fbb59d3f9c94b9e6c3bd5a88b926659cfb7fba31de5ea4e32690fc5b1eedcea44a5f65c8015acf6c2e03c7a0fdd593a309",
+        "provider_wallet_reference": "fixture_provisioned_82680f43fb1d4714a9f9c58b92e6b769"
+      }
+    },
+    {
+      "destination_id": "3d73d05c-fe33-45e2-ad55-8ec4b1135413",
+      "wallet_id": "1c6879ba-bf3e-4534-8324-80219dcefbd9",
+      "customer_reference": "attribution_088",
+      "input": {
+        "event_id": "5b2226ea-cc3a-4991-8e56-e95bd39d061d",
+        "provider_wallet_reference": "fixture_provisioned_1c6879babf3e4534832480219dcefbd9",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "5169be42-9b52-474e-b096-b0b706f645c3",
+        "destination_id": "3d73d05c-fe33-45e2-ad55-8ec4b1135413",
+        "customer_reference": "attribution_088",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "1c6879ba-bf3e-4534-8324-80219dcefbd9",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_088",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "00e5108d8f3c9be8dcc3dbffff1628d5f830d2ac5a382cbb27ccbba4ac3bb6bb42c9750175ec0eecdcaf7f26111aa208c77957b461b23a2fbfd229405cc11205",
+        "provider_wallet_reference": "fixture_provisioned_1c6879babf3e4534832480219dcefbd9"
+      }
+    },
+    {
+      "destination_id": "bf0facfa-e1f3-4771-a174-93486e818906",
+      "wallet_id": "cbbad089-be8a-42e6-b27f-e448e8cc0bc3",
+      "customer_reference": "attribution_089",
+      "input": {
+        "event_id": "07b03bd2-819f-48e3-9a97-1e42fa6d4670",
+        "provider_wallet_reference": "fixture_provisioned_cbbad089be8a42e6b27fe448e8cc0bc3",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "d7a91ffe-7ce0-41b8-a6fe-1c66ef02f30f",
+        "destination_id": "bf0facfa-e1f3-4771-a174-93486e818906",
+        "customer_reference": "attribution_089",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "cbbad089-be8a-42e6-b27f-e448e8cc0bc3",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_089",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "9dac4664aa7d0f6feaa58321ee35510b77f60a49224df48ed722b58e0a5a5a0b4979c5252303f90d94d2bed1cd15dbd57e2e6fb9528e7ccac6b5f2babf3edc0d",
+        "provider_wallet_reference": "fixture_provisioned_cbbad089be8a42e6b27fe448e8cc0bc3"
+      }
+    },
+    {
+      "destination_id": "901e2937-4b36-4619-8a4d-335d3d75e1e4",
+      "wallet_id": "84184cad-9d3d-40f4-8d0f-eb45a99d5437",
+      "customer_reference": "attribution_090",
+      "input": {
+        "event_id": "ed1f5d38-0bf7-4cdf-b4c4-ff5b7306c92c",
+        "provider_wallet_reference": "fixture_provisioned_84184cad9d3d40f48d0feb45a99d5437",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "3b3f9a3b-d42d-4460-a41c-bb68306806db",
+        "destination_id": "901e2937-4b36-4619-8a4d-335d3d75e1e4",
+        "customer_reference": "attribution_090",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "84184cad-9d3d-40f4-8d0f-eb45a99d5437",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_090",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "9da441a78aa38788cedc47d05406b948f5adb0c80f0d393cfd39f5fa07a18e72321065316d24a884816e4681e3437a07de30ddd9948dc1ba08a12dc6bf1b2a0d",
+        "provider_wallet_reference": "fixture_provisioned_84184cad9d3d40f48d0feb45a99d5437"
+      }
+    },
+    {
+      "destination_id": "cf7608f1-5b24-4cd6-8706-e436f1fdef78",
+      "wallet_id": "c3a4aa11-dd78-40c3-9527-538cc5e7bf09",
+      "customer_reference": "attribution_091",
+      "input": {
+        "event_id": "007c5798-110b-4921-bd28-331cf4ee015c",
+        "provider_wallet_reference": "fixture_provisioned_c3a4aa11dd7840c39527538cc5e7bf09",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "27c8a29d-204a-4259-a191-d8e70d30bc7c",
+        "destination_id": "cf7608f1-5b24-4cd6-8706-e436f1fdef78",
+        "customer_reference": "attribution_091",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "c3a4aa11-dd78-40c3-9527-538cc5e7bf09",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_091",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "a5f1ee8fa4bfde25b31d096bfc82f8b1b3c040e807e83a7993d170f714ca2144ba75ff87af1fc128e1683bb2c0bbb9f4e8c459dec00a772da613ee02fe6f290a",
+        "provider_wallet_reference": "fixture_provisioned_c3a4aa11dd7840c39527538cc5e7bf09"
+      }
+    },
+    {
+      "destination_id": "43886204-baf9-4f5a-b88a-3ee4819ca34e",
+      "wallet_id": "6b9e79cc-6039-48df-a1fa-be001a3549c3",
+      "customer_reference": "attribution_092",
+      "input": {
+        "event_id": "5262dfd3-f294-47d5-850d-4b43ae0a5686",
+        "provider_wallet_reference": "fixture_provisioned_6b9e79cc603948dfa1fabe001a3549c3",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "581864f3-c860-4c06-b348-0fc2be665b22",
+        "destination_id": "43886204-baf9-4f5a-b88a-3ee4819ca34e",
+        "customer_reference": "attribution_092",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "6b9e79cc-6039-48df-a1fa-be001a3549c3",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_092",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "6ecb0c71774f7f9c53066ba7b378dab8e4b1a9b1ba187cd8fa5d3ce61da97129cf31b4352f1c96cbe23fd78a6fa70cae298741df4f08d2e5ad0372042d5ebf01",
+        "provider_wallet_reference": "fixture_provisioned_6b9e79cc603948dfa1fabe001a3549c3"
+      }
+    },
+    {
+      "destination_id": "9e4e309f-8332-4691-a88a-09ef198b0e46",
+      "wallet_id": "55d4d7ba-2b32-4c42-8072-ded04f7ac667",
+      "customer_reference": "attribution_093",
+      "input": {
+        "event_id": "beac9b2d-12ab-44d0-b0e9-670fccc55a0c",
+        "provider_wallet_reference": "fixture_provisioned_55d4d7ba2b324c428072ded04f7ac667",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "4eab5e17-81b5-47d2-b549-ddb6353c366c",
+        "destination_id": "9e4e309f-8332-4691-a88a-09ef198b0e46",
+        "customer_reference": "attribution_093",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "55d4d7ba-2b32-4c42-8072-ded04f7ac667",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_093",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "f7f90355fb3206ce54dd70e45a4803468740a0c5dd187f1557641908f3e26bb329b18caed3364bde8af69d2bac4a65e32543c5b45e78207576e237a6dbed7807",
+        "provider_wallet_reference": "fixture_provisioned_55d4d7ba2b324c428072ded04f7ac667"
+      }
+    },
+    {
+      "destination_id": "8c70565c-770c-4d35-a64c-57cf9b236e0e",
+      "wallet_id": "803dd3b9-c0df-408d-8c2a-49503c873c60",
+      "customer_reference": "attribution_094",
+      "input": {
+        "event_id": "ae0bb3b6-aa2b-4c01-9014-551ad9869db6",
+        "provider_wallet_reference": "fixture_provisioned_803dd3b9c0df408d8c2a49503c873c60",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "633a83d3-b510-4edf-b626-efce351da20d",
+        "destination_id": "8c70565c-770c-4d35-a64c-57cf9b236e0e",
+        "customer_reference": "attribution_094",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "803dd3b9-c0df-408d-8c2a-49503c873c60",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_094",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b823e5334aaa22d699a242e741958722b81b9b67137a6de846095794c3d08967b53c18e7e1af807446d15b611f0ecdb04605d257e1b635c4a606dc32f0dbf90a",
+        "provider_wallet_reference": "fixture_provisioned_803dd3b9c0df408d8c2a49503c873c60"
+      }
+    },
+    {
+      "destination_id": "ae01cd4d-6cf0-4021-b226-eb02c1b93594",
+      "wallet_id": "f89b784e-0214-4068-94bc-75a4126f543a",
+      "customer_reference": "attribution_095",
+      "input": {
+        "event_id": "22853c2f-8e29-46eb-9316-eeddaf2c01b8",
+        "provider_wallet_reference": "fixture_provisioned_f89b784e0214406894bc75a4126f543a",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "884e3779-9260-459d-a40d-ddaa11f18fa8",
+        "destination_id": "ae01cd4d-6cf0-4021-b226-eb02c1b93594",
+        "customer_reference": "attribution_095",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "f89b784e-0214-4068-94bc-75a4126f543a",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_095",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "b46906e4a9cecf7754a15a7ef0a93089dbd594342f82834c5b7ae17402447b508090e27e230197f2abc3d510ab00cbe7feb25595b93ceb60f9f7ff569d596a05",
+        "provider_wallet_reference": "fixture_provisioned_f89b784e0214406894bc75a4126f543a"
+      }
+    },
+    {
+      "destination_id": "be1b4c90-7377-4902-98fe-d4d5281024f8",
+      "wallet_id": "b7af1dcd-8ec2-4986-b033-c31b371f305b",
+      "customer_reference": "attribution_096",
+      "input": {
+        "event_id": "f1dcab49-acee-4429-a2e7-b39bae61bf38",
+        "provider_wallet_reference": "fixture_provisioned_b7af1dcd8ec24986b033c31b371f305b",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "9ae6da50-5e7f-43ba-9a51-85e3fa182951",
+        "destination_id": "be1b4c90-7377-4902-98fe-d4d5281024f8",
+        "customer_reference": "attribution_096",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "b7af1dcd-8ec2-4986-b033-c31b371f305b",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_096",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "2791b1c508749b8c7e008152f12a4e5ddb0624dfb5c83483e99100da355e09dfba2901081969badbceab7c69bf83340392f9e834eb71f3f62375e501f3efd503",
+        "provider_wallet_reference": "fixture_provisioned_b7af1dcd8ec24986b033c31b371f305b"
+      }
+    },
+    {
+      "destination_id": "3a31e2dd-657d-4a27-ac30-a2da9389a82b",
+      "wallet_id": "bbf25ba0-e441-414e-86b9-5cc03c48c4bb",
+      "customer_reference": "attribution_097",
+      "input": {
+        "event_id": "399753c3-3b21-43b1-8d63-c200c7f155c2",
+        "provider_wallet_reference": "fixture_provisioned_bbf25ba0e441414e86b95cc03c48c4bb",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "02fc774c-1539-4018-93b9-a3dd910416aa",
+        "destination_id": "3a31e2dd-657d-4a27-ac30-a2da9389a82b",
+        "customer_reference": "attribution_097",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "bbf25ba0-e441-414e-86b9-5cc03c48c4bb",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_097",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "48c48a0a2724ee9d836b68947d5b5e7d17fbd46e07aacac26419a0c1c6db9dc51d9fafa0dfff1a98a52e7468086d291d582a7326772827212c48375e87803d02",
+        "provider_wallet_reference": "fixture_provisioned_bbf25ba0e441414e86b95cc03c48c4bb"
+      }
+    },
+    {
+      "destination_id": "cfacb344-1b1a-4322-b851-f0ef46320790",
+      "wallet_id": "b6a7968f-17fd-4522-ade9-d0748afc2a16",
+      "customer_reference": "attribution_098",
+      "input": {
+        "event_id": "4aed2b2e-797c-44d0-bdd2-c46aa58aebe9",
+        "provider_wallet_reference": "fixture_provisioned_b6a7968f17fd4522ade9d0748afc2a16",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "77103542-5436-4a7b-af20-bbf8c1196233",
+        "destination_id": "cfacb344-1b1a-4322-b851-f0ef46320790",
+        "customer_reference": "attribution_098",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "b6a7968f-17fd-4522-ade9-d0748afc2a16",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_098",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "74e877c449841b14a67b0b90b744b883338e071fb94d23adf5c849a5d368ee7ea6beaf04dd01c29311e4d15095040419a123cccf88aec10f2cb639bd0f1fad00",
+        "provider_wallet_reference": "fixture_provisioned_b6a7968f17fd4522ade9d0748afc2a16"
+      }
+    },
+    {
+      "destination_id": "a1e3547f-306a-4d34-9e9c-901bace97bff",
+      "wallet_id": "6c153238-b5e3-4e95-8d76-ed55634b09cd",
+      "customer_reference": "attribution_099",
+      "input": {
+        "event_id": "32f9840c-fe49-4c14-8fe7-6c5c59abaf6b",
+        "provider_wallet_reference": "fixture_provisioned_6c153238b5e34e958d76ed55634b09cd",
+        "network_id": "base-mainnet",
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount_raw": "9007199254740993",
+        "account_status": "fixture_funded"
+      },
+      "expected": {
+        "observation_id": "986629e2-d7dc-4128-9a9a-fa99ba3e7688",
+        "destination_id": "a1e3547f-306a-4d34-9e9c-901bace97bff",
+        "customer_reference": "attribution_099",
+        "status": "attributed_fixture",
+        "credited": false,
+        "source_mode": "synthetic_fixture"
+      },
+      "wallet_receipt": {
+        "request": {
+          "protocol": "azums-fixture-wallet-v1",
+          "wallet_id": "6c153238-b5e3-4e95-8d76-ed55634b09cd",
+          "binding_id": "f52f1ead-787a-4df4-8c6e-415c8284532f",
+          "network_id": "base-mainnet",
+          "environment": "local",
+          "organization_id": "cfdeddc4-7799-4155-a92d-52391afbb74c",
+          "binding_revision": 1,
+          "fixture_scenario": "success",
+          "customer_reference": "attribution_099",
+          "customer_public_key": "149820b2563ac92e515289125a5696a4472bd0a809d1336d42431edb05433a03"
+        },
+        "provider_signature": "4af1b3c93a7ec001f1d45fc0697510b298154f787adba79093a0b7955ee6916748edb0af8e61593bca8cd756263b1663fbe72758db866f71276cbcd4bd7c8a03",
+        "provider_wallet_reference": "fixture_provisioned_6c153238b5e34e958d76ed55634b09cd"
+      }
+    }
+  ]
+}
