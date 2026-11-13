@@ -113,7 +113,7 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"V2 M16","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"V2 M17","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
         "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
@@ -255,6 +255,21 @@ async fn dashboard_css() -> impl IntoResponse {
     )
 }
 
+async fn checkout_page() -> axum::response::Html<&'static str> {
+    axum::response::Html(include_str!("../../dashboard/checkout.html"))
+}
+async fn checkout_js() -> impl IntoResponse {
+    (
+        [("content-type", "text/javascript; charset=utf-8")],
+        include_str!("../../dashboard/checkout.js"),
+    )
+}
+async fn checkout_css() -> impl IntoResponse {
+    (
+        [("content-type", "text/css; charset=utf-8")],
+        include_str!("../../dashboard/checkout.css"),
+    )
+}
 fn router(state: AppState) -> Router {
     let diagnostics = Router::new()
         .route("/jobs", post(submit))
@@ -269,6 +284,9 @@ fn router(state: AppState) -> Router {
         .route("/", get(dashboard))
         .route("/assets/app.js", get(dashboard_js))
         .route("/assets/app.css", get(dashboard_css))
+        .route("/checkout/{token}", get(checkout_page))
+        .route("/assets/checkout.js", get(checkout_js))
+        .route("/assets/checkout.css", get(checkout_css))
         .route("/health/live", get(live))
         .route("/health/ready", get(ready))
         .route("/v1/system", get(system))

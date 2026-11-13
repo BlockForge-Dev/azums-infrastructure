@@ -1,0 +1,42 @@
+{
+  "milestone": "V2 M16",
+  "checked_at_utc": "2026-11-13T00:48:15.893Z",
+  "checks": [
+    {
+      "name": "endpoint creation shows its secret once and read APIs never return it; secret is dismissed before recording",
+      "status": "PASS"
+    },
+    {
+      "name": "collections console renders four exact customer registrations, 200 immutable events and signed delivery/inbox history",
+      "status": "PASS"
+    },
+    {
+      "name": "pause, resume and retained-history rescan operate through versioned controls in the rendered console",
+      "status": "PASS"
+    },
+    {
+      "name": "endpoint scenario controls and same-event replay are available with retained attempt history",
+      "status": "PASS"
+    },
+    {
+      "name": "destination registration rejects unsupported public accounts without changing immutable customer bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor sees collection and delivery evidence while mutation forms, controls and replay actions are hidden",
+      "status": "PASS"
+    },
+    {
+      "name": "organization switching clears prior collection, event, endpoint and receipt state before rendering another tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop and mobile console remains usable without horizontal page overflow, CSP violations or JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa_and_webhook_secret_dismissal": true,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "fixture_only": true
+}

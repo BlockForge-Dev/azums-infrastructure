@@ -565,7 +565,7 @@ async fn sync(pool: &PgPool, config: &Config) -> Result<()> {
     }
     db::query("UPDATE collection_controls SET last_fingerprint=CASE WHEN $2::text IS NULL THEN $3 ELSE last_fingerprint END,last_error=$2,next_due_at=now()+interval '1 second',updated_at=now() WHERE organization_id=$1").bind(org).bind(error).bind(fingerprint).execute(&mut *tx).await?;
     if active {
-        db::query("INSERT INTO webhook_deliveries(id,organization_id,endpoint_id,event_id) SELECT gen_random_uuid(),e.organization_id,w.id,e.id FROM collection_events e JOIN webhook_endpoints w ON w.organization_id=e.organization_id AND w.environment=$2 AND w.enabled WHERE e.organization_id=$1 ON CONFLICT(organization_id,endpoint_id,event_id) DO NOTHING").bind(org).bind(&config.environment).execute(&mut *tx).await?;
+        fanout(&mut tx, org, &config.environment).await?;
     }
     tx.commit().await?;
     Ok(())
@@ -595,7 +595,7 @@ async fn dispatch(pool: &PgPool, config: &Config, owner: Uuid) -> Result<()> {
             .bind(org)
             .fetch_one(&mut *tx)
             .await?;
-    let row=db::query("SELECT d.state,d.attempts,d.cycle_attempts,d.lease_until<now() AS expired,e.id AS endpoint_id,e.enabled,e.secret_cipher,e.created_by,ce.id AS event_id,ce.payload,ce.payload_sha256,EXISTS(SELECT 1 FROM iam_memberships m JOIN iam_users u ON u.id=m.user_id WHERE m.organization_id=e.organization_id AND m.user_id=e.created_by AND m.active AND m.role IN ('owner','admin','developer','operator') AND u.email_verified AND u.mfa_cipher IS NOT NULL) AND (e.actor_key_id IS NULL OR EXISTS(SELECT 1 FROM iam_api_keys k WHERE k.id=e.actor_key_id AND k.revoked_at IS NULL AND k.expires_at>now() AND k.scopes @> ARRAY['organization:read','webhooks:read','webhooks:write'])) AS authorized FROM webhook_deliveries d JOIN webhook_endpoints e ON e.organization_id=d.organization_id AND e.id=d.endpoint_id JOIN collection_events ce ON ce.organization_id=d.organization_id AND ce.id=d.event_id WHERE d.organization_id=$1 AND d.id=$2 FOR UPDATE OF d,e").bind(org).bind(id).fetch_one(&mut *tx).await?;
+    let row=db::query("SELECT d.state,d.attempts,d.cycle_attempts,d.lease_until<now() AS expired,e.id AS endpoint_id,e.enabled,e.secret_cipher,e.created_by,ce.id AS event_id,ce.payload,ce.payload_sha256,EXISTS(SELECT 1 FROM iam_memberships m JOIN iam_users u ON u.id=m.user_id WHERE m.organization_id=e.organization_id AND m.user_id=e.created_by AND m.active AND m.role IN ('owner','admin','developer','operator') AND u.email_verified AND u.mfa_cipher IS NOT NULL) AND (e.actor_key_id IS NULL OR EXISTS(SELECT 1 FROM iam_api_keys k WHERE k.id=e.actor_key_id AND k.revoked_at IS NULL AND k.expires_at>now() AND k.scopes @> ARRAY['organization:read','webhooks:read','webhooks:write'])) AS authorized FROM webhook_deliveries d JOIN webhook_endpoints e ON e.organization_id=d.organization_id AND e.id=d.endpoint_id JOIN fixture_webhook_events ce ON ce.organization_id=d.organization_id AND ce.id=d.event_id WHERE d.organization_id=$1 AND d.id=$2 FOR UPDATE OF d,e").bind(org).bind(id).fetch_one(&mut *tx).await?;
     let state: String = row.try_get("state")?;
     if state == "dispatching" && !row.try_get::<Option<bool>, _>("expired")?.unwrap_or(false)
         || !["queued", "retry_scheduled", "dispatching"].contains(&state.as_str())
@@ -768,7 +768,9 @@ async fn receive_inner(
     if value["id"] != event.to_string()
         || value["organization_id"] != org.to_string()
         || value["environment"] != config.environment
-        || value["type"] != "deposit.finalized_fixture"
+        || !["deposit.finalized_fixture", "checkout.updated_fixture"]
+            .iter()
+            .any(|kind| value["type"] == *kind)
         || value["source_mode"] != "rpc_shaped_fixture"
         || value["financial_credit_created"] != false
         || value["chain_signature_verified"] != false
@@ -809,4 +811,10 @@ async fn receive_inner(
     Ok(
         json!({"endpoint_id":endpoint,"event_id":event,"payload_sha256":digest,"duplicate":duplicate,"fixture_effect_count":1,"financial_credit_created":false}),
     )
+}
+
+pub(super) async fn fanout(conn: &mut PgConnection, org: Uuid, environment: &str) -> Result<()> {
+    db::query("INSERT INTO fixture_webhook_events(id,organization_id,environment,source_kind,source_id,event_type,payload,payload_sha256,created_at) SELECT id,organization_id,$2,'collection',id,event_type,payload,payload_sha256,created_at FROM collection_events WHERE organization_id=$1 ON CONFLICT(id) DO NOTHING").bind(org).bind(environment).execute(&mut *conn).await?;
+    db::query("INSERT INTO webhook_deliveries(id,organization_id,endpoint_id,event_id) SELECT gen_random_uuid(),e.organization_id,w.id,e.id FROM fixture_webhook_events e JOIN webhook_endpoints w ON w.organization_id=e.organization_id AND w.environment=$2 AND w.enabled WHERE e.organization_id=$1 ON CONFLICT(organization_id,endpoint_id,event_id) DO NOTHING").bind(org).bind(environment).execute(conn).await?;
+    Ok(())
 }

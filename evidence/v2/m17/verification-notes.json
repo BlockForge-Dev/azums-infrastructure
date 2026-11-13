@@ -1,0 +1,46 @@
+{
+  "milestone": "V2 M17",
+  "checked_at_utc": "2026-11-13T00:52:26.229926+00:00",
+  "status": "PASS_FINAL_SOURCE_AND_IMAGE_VALIDATED",
+  "fixture_harness_corrections": [
+    {
+      "area": "Solana one-transfer page builder",
+      "reason": "Recalculate sender/recipient pre/post raw balances when changing the instruction amount; unchanged parser correctly rejected unexplained token deltas.",
+      "application_validation_relaxed": false
+    },
+    {
+      "area": "Role invitation harness",
+      "reason": "Mailbox token is an authentication token, distinct from public token_identifier metadata. Corrected the lookup without changing permissions.",
+      "application_rules_changed": false
+    }
+  ],
+  "deadline_policy": {
+    "policy": "first_retained_fixture_movement",
+    "new_movement_default": "clock_timestamp()",
+    "historical_timestamps_modified": false,
+    "checkout_expiry_and_scheduler_clock": "clock_timestamp()",
+    "actual_short_expiry_tested": true,
+    "actual_hour_gap_elapsed": false
+  },
+  "dependency_audit": {
+    "fetched": true,
+    "advisory_count": 1490,
+    "commit": "af7b3ec33460b8e2de8d422e16d628518891a519",
+    "commit_date": "2026-11-12T15:21:59+01:00",
+    "packages": 253,
+    "vulnerabilities": 0,
+    "warnings": 0,
+    "ignored_advisories": []
+  },
+  "public_payer": {
+    "cookie_count": 0,
+    "wallet_calls": 0,
+    "receiving_addresses": 0,
+    "payment_qr": 0,
+    "real_payments": 0,
+    "source_mode": "rpc_shaped_fixture"
+  },
+  "financial_credits": 0,
+  "merchant_invoice_settlement": false,
+  "hosted_execution": false
+}

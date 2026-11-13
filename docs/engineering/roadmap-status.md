@@ -1,8 +1,8 @@
 # Current roadmap — V2 M00–M35
 
-Updated: 12 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
+Updated: 13 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M16 collections and signed fixture webhooks](../v2/m16/README.md), local fixture slice. Earlier local releases are preserved. M11-M15 real signer/provider/ownership/chain acceptance remains open; M00-M07 business/formal gates stay deferred under the existing user sequencing decision.
+Active: [V2 M17 payment orders and locally served checkout](../v2/m17/README.md), local fixture slice. Earlier local releases are preserved. M11-M16 live signer/provider/ownership/chain and real financial-credit acceptance remains open. M00-M07 business/formal gates stay deferred under existing user direction.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Active: [V2 M16 collections and signed fixture webhooks](../v2/m16/README.md), l
 | M14 | Solana USDC and USDT indexer and finality | LOCAL RPC-FIXTURE VERIFIED - 33 Rust tests, 167 runtime/browser groups and 100 exact USDC/USDT observations; disconnect/backfill, retained forks and fixture finality tested. Live transport, independent RPCs, actual signatures/finality and customer deposit binding remain open; full milestone not done. |
 | M15 | Base USDC indexer and finality | LOCAL RPC-FIXTURE VERIFIED - 38 Rust tests, 191 runtime/browser groups and 100 exact Base USDC log observations; distinct unsafe/safe/finalized states, replacement history and replay recovery tested. Live provider transport, ordinary/system transaction compatibility, actual receipt/signature/L1 finality and customer deposit binding remain open; full milestone not done. |
 | M16 | Collection API, deposit detection, webhooks and unmatched queue | LOCAL FIXTURE VERIFIED - 40 Rust tests, 217 runtime/browser groups, 200 exact three-asset events and 100 concurrent duplicate HTTP deliveries; worker crash, outage, lost ACK, unmatched/conflict, immutable mappings and signed outbox/inbox tested. Real deposit.verified, financial credits and external receiver acceptance remain open; full milestone not done. |
-| M17 | Payment order and hosted stablecoin checkout | NOT STARTED UNDER V2 |
+| M17 | Payment order and hosted stablecoin checkout | LOCAL CHECKOUT FIXTURE VERIFIED - 44 Rust tests and 247 runtime/browser groups; immutable three-asset quotes, branding/asset snapshots, exact expiry/allocation states, minimal payer links, 100 admission retries and signed notification recovery tested. Real address/QR, payer wallet, verified payment, invoice settlement and hosted acceptance remain open; full milestone not done. |
 | M18 | Payout transaction engine for Solana and Base | NOT STARTED UNDER V2 |
 | M19 | Batch payout orchestration and partial success | NOT STARTED UNDER V2 |
 | M20 | Financial authorization, policies and budgets | NOT STARTED UNDER V2 |

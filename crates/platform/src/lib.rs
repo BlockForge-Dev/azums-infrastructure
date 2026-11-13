@@ -112,6 +112,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                12,
+                Cow::Borrowed("v2 m17 checkout"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0012_v2_m17_checkout.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

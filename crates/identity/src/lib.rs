@@ -1,4 +1,7 @@
 mod base;
+mod checkout;
+mod checkout_model;
+pub use checkout::tick as checkout_tick;
 mod collections;
 mod webhooks;
 pub use collections::{receive as collection_fixture_receive, tick as collection_tick};
@@ -124,6 +127,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "solana:read",
         "base:read",
         "collections:read",
+        "orders:read",
         "webhooks:read",
     ];
     match role {
@@ -135,6 +139,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "solana:write",
             "base:write",
             "collections:write",
+            "orders:write",
             "webhooks:write",
             "keys:read",
             "keys:write",
@@ -151,6 +156,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "solana:write",
             "base:write",
             "collections:write",
+            "orders:write",
             "webhooks:write",
         ]),
         "operator" => result.extend([
@@ -161,6 +167,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "solana:write",
             "base:write",
             "collections:write",
+            "orders:write",
             "webhooks:write",
         ]),
         "finance" | "auditor" => result.push("audit:read"),
@@ -169,7 +176,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
     }
     result
 }
-const KEY_SCOPES: [&str; 19] = [
+const KEY_SCOPES: [&str; 21] = [
     "organization:read",
     "members:read",
     "jobs:read",
@@ -181,6 +188,7 @@ const KEY_SCOPES: [&str; 19] = [
     "solana:read",
     "base:read",
     "collections:read",
+    "orders:read",
     "webhooks:read",
     "signers:write",
     "wallets:write",
@@ -188,6 +196,7 @@ const KEY_SCOPES: [&str; 19] = [
     "solana:write",
     "base:write",
     "collections:write",
+    "orders:write",
     "webhooks:write",
 ];
 const ROLES: [&str; 7] = [
@@ -530,6 +539,36 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/collections/reconcile",
             post(handle),
         )
+        .route("/v1/checkout/{token}", get(handle))
+        .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/checkout/settings",
+            get(handle).patch(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders/{order}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders/{order}/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders/{order}/allocations",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders/{order}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payment-orders/{order}/events/{event}",
+            get(handle),
+        )
         .route("/v1/organizations/{org}/collections/movements", get(handle))
         .route("/v1/organizations/{org}/collections/unmatched", get(handle))
         .route("/v1/organizations/{org}/collections/events", get(handle))
@@ -657,6 +696,15 @@ async fn handle(
                 serde_json::from_slice(&bytes).map_err(|_| bad("valid JSON required"))?
             }
         };
+        if method == Method::GET
+            && let Some(token) = path.strip_prefix("/v1/checkout/")
+        {
+            let mut conn = state.pool.acquire().await?;
+            rate(&mut conn, &format!("checkout-public:{peer}"), 120).await?;
+            return checkout::public(&mut conn, &state.config, token)
+                .await
+                .map(ok);
+        }
         operations::execute(&state, &method, &path, &headers, body, request_id.0).await
     }
     .await;
