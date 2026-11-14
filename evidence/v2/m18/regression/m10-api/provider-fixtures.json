@@ -1,0 +1,1101 @@
+{
+  "source_mode": "local_fixture",
+  "independent_providers": false,
+  "checks": [
+    {
+      "id": "1df2d574-46fa-4717-b43e-eee04bdc2976",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": true,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "metadata_agreement",
+        "scenario": "success",
+        "source_mode": "local_fixture",
+        "status": "healthy"
+      }
+    },
+    {
+      "id": "2eebd220-df7c-4e19-8952-1abb2bb317d2",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "secondary_fallback",
+        "scenario": "primary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "f73208b1-da1a-4add-ad58-24ff54760d69",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "primary_only",
+        "scenario": "secondary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "81e61622-2aa1-439c-ac9e-1495a4e1ae55",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "both_unavailable",
+        "scenario": "both_timeout",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "8b382417-8ae1-4b6b-979a-c36aebb4d274",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "identity_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_chain",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "58e447a1-ff57-4baf-8610-5ec7705f525f",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_decimals",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "18449715-b7ed-45d4-9386-250803cd8e04",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_program",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "6120014f-e477-491a-a781-506b8b655bd6",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "missing_token",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "4abbe2cd-4357-4879-9303-59912c23b337",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "malformed",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "0f469bb8-98a5-4cc6-911f-62cf2c8acdef",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "rpc_error",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "fc9e1ea2-950a-480d-8bb9-093b3ac6cddb",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 9000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "provider_height_disagreement",
+        "scenario": "lagging",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "26facf0d-5ac6-481b-9770-3b2de18758cf",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_id",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "a0b2c4da-27ed-4677-9148-c216d4ab55b6",
+      "report": {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_environment"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_environment",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "6b2af743-32d0-4264-a08b-bd18c3d886be",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": true,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "metadata_agreement",
+        "scenario": "success",
+        "source_mode": "local_fixture",
+        "status": "healthy"
+      }
+    },
+    {
+      "id": "4912f0e1-1ffe-46a7-88b1-63935e8b1e50",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "secondary_fallback",
+        "scenario": "primary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "d0af3c81-7631-49b7-8202-df5d6b47c340",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "primary_only",
+        "scenario": "secondary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "02d1b194-5eee-413b-9e87-6842c4b0444f",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "both_unavailable",
+        "scenario": "both_timeout",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "299107b8-d293-466e-b2dd-16c75c26268d",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "identity_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_chain",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "b44f342b-db1e-48c7-8519-f8f36ee9a86f",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_decimals",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "24bee4f5-bd9e-4027-889e-6056d85c772f",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_program",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "02d23c8f-9aaf-405a-977e-20344d0cd4fc",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "missing_token",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "2d691c6c-80dc-4302-a0dd-322a844126b6",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "malformed",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "7fb555e3-b518-4c7b-997d-c297f5084d94",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "rpc_error",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "ce675d2b-5c61-43cf-abfd-32d86fd10a6c",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 9000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "provider_height_disagreement",
+        "scenario": "lagging",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "c7be2773-9747-4a3d-83d8-c712535acc42",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_id",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "2d7e62c1-82f9-483f-8b0d-6feac1ccca77",
+      "report": {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_environment"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_environment",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "5acc55cc-bfc0-419f-8bfb-af493812a3bb",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": true,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "metadata_agreement",
+        "scenario": "success",
+        "source_mode": "local_fixture",
+        "status": "healthy"
+      }
+    },
+    {
+      "id": "3e251521-c546-4e7e-b6a7-aa2ee7778534",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "height": 10000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "secondary_fallback",
+        "scenario": "primary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "5c36893a-ec9c-4f36-b38e-abfa91795a7f",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "primary_only",
+        "scenario": "secondary_timeout",
+        "source_mode": "local_fixture",
+        "status": "degraded"
+      }
+    },
+    {
+      "id": "20024aa4-d49a-4f68-8804-d839fe39832c",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "provider": "fixture_primary",
+            "status": "unavailable"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "unavailable"
+          }
+        ],
+        "reason": "both_unavailable",
+        "scenario": "both_timeout",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "ee33e099-9e77-4adb-a9fa-554e55f9c024",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "identity_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_chain",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "79b27056-93e9-415b-8175-dce962c2858f",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_decimals",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "8be2ede6-4f04-40b9-9baf-2482e4939fea",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_program",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "078a868c-a7d2-4141-993e-1638c9585546",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "asset_metadata_mismatch"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "missing_token",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "c1f74243-1ac7-455d-a24c-908cd958a810",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "malformed",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "085f481f-1187-4ee6-ab98-9b48cd4e46ca",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "rpc_error",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "94533e2a-a362-41e7-97dc-c48cf31b793a",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "height": 9000,
+            "provider": "fixture_secondary",
+            "status": "metadata_matches"
+          }
+        ],
+        "reason": "provider_height_disagreement",
+        "scenario": "lagging",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "f6e13b87-6b3a-4c96-8b4d-537c7faef56f",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_response"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_id",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "d1761c50-8383-4c87-8d1b-c056ecd025fc",
+      "report": {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "independent_operators": false,
+        "live_source_certified": false,
+        "mainnet_enabled": false,
+        "manifest_sha256": "99a4bf3424dbc34187c1e1ef700662d1b4dc132e84d6ed5ba80282f9f7d5dcc6",
+        "metadata_agreement": false,
+        "payment_or_finality_verified": false,
+        "providers": [
+          {
+            "height": 10000,
+            "provider": "fixture_primary",
+            "status": "metadata_matches"
+          },
+          {
+            "provider": "fixture_secondary",
+            "status": "invalid_environment"
+          }
+        ],
+        "reason": "untrusted_provider_response",
+        "scenario": "wrong_environment",
+        "source_mode": "local_fixture",
+        "status": "unknown"
+      }
+    }
+  ]
+}

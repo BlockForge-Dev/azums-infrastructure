@@ -1,5 +1,6 @@
 //! Fixture approval protocol, not a blockchain transaction signer or custody certificate.
 pub mod client;
+pub mod payout;
 pub mod wallet;
 use data_encoding::HEXLOWER;
 use ring::{

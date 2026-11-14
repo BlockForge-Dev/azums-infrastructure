@@ -1,0 +1,8 @@
+FROM azums-m17-tests:local
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+# Cached dependency artifacts are allowed; workspace source must be recompiled.
+RUN find crates apps migrations -type f -exec touch {} + && touch Cargo.toml Cargo.lock && cargo test --release --workspace --locked --offline -j 1

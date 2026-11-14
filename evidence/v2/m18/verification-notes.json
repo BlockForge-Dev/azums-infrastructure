@@ -1,0 +1,21 @@
+{
+  "milestone": "V2 M18",
+  "checked_at_utc": "2026-11-14T07:09:12.580133+00:00",
+  "status": "PASS_LOCAL_DEVELOPMENT_ONLY",
+  "console_review": {
+    "payout_read_write_scopes_in_key_wizard": true,
+    "human_approval_excluded_from_key_scopes": true,
+    "default_asset_matches_source_network": true,
+    "pre_review_results_archived": true
+  },
+  "actual_worker_exit": true,
+  "actual_http_timeout_after_commit": true,
+  "model_finality": "Elapsed development clock; not native chain evidence",
+  "source_reservation": "Exclusive workflow wallet/sequence lock; not verified balance or gas budget",
+  "actual_native_transaction_signatures": 0,
+  "actual_rpc_broadcasts": 0,
+  "actual_payouts_verified": 0,
+  "financial_credits": 0,
+  "hosted_execution": false,
+  "business_provider_formal_acceptance": "Deferred under existing user instruction"
+}

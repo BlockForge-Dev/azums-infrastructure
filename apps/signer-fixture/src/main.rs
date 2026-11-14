@@ -34,6 +34,8 @@ struct Journal {
     operations: BTreeMap<Uuid, Receipt>,
     #[serde(default)]
     wallets: BTreeMap<Uuid, protocol::wallet::WalletReceipt>,
+    #[serde(default)]
+    payouts: BTreeMap<Uuid, protocol::payout::Signed>,
 }
 struct Signer {
     environment: String,
@@ -301,6 +303,61 @@ fn read_key(path: &FsPath) -> Result<Ed25519KeyPair, &'static str> {
     let raw = std::fs::read(path).map_err(|_| "fixture protocol key unavailable")?;
     Ed25519KeyPair::from_pkcs8(&raw).map_err(|_| "invalid fixture protocol key")
 }
+async fn sign_payout(
+    State(s): State<Arc<Signer>>,
+    body: std::result::Result<Json<protocol::payout::Proof>, JsonRejection>,
+) -> Result<Json<protocol::payout::Signed>, Error> {
+    let Json(proof) = body.map_err(|_| invalid("strict payout proof required"))?;
+    proof
+        .verify(&s.environment, protocol::now())
+        .map_err(invalid)?;
+    let mut current = s.journal.lock().await;
+    if let Some(prior) = current.payouts.get(&proof.template.payout_id) {
+        if prior.proof != proof {
+            return Err(Error(
+                StatusCode::CONFLICT,
+                "payout identity binds different proof",
+            ));
+        }
+        return Ok(Json(prior.clone()));
+    }
+    let binding = current
+        .bindings
+        .get(&proof.template.binding_id)
+        .ok_or_else(|| reject("customer binding required"))?;
+    let wallet = current
+        .wallets
+        .get(&proof.template.wallet_id)
+        .ok_or_else(|| reject("customer wallet required"))?;
+    if binding.revoked
+        || !proof.template.matches_control(&binding.control)
+        || wallet.request.binding_id != proof.template.binding_id
+        || wallet.request.organization_id != proof.template.organization_id
+        || wallet.request.network_id != proof.template.network_id
+        || wallet.request.customer_public_key != proof.template.customer_public_key
+    {
+        return Err(reject(
+            "payout customer mapping, binding or authority differs",
+        ));
+    }
+    if current.payouts.values().any(|p| {
+        p.proof.template.organization_id == proof.template.organization_id
+            && p.proof.template.wallet_id == proof.template.wallet_id
+            && p.proof.template.sequence == proof.template.sequence
+    }) {
+        return Err(Error(
+            StatusCode::CONFLICT,
+            "fixture wallet sequence already signed",
+        ));
+    }
+    let signed = protocol::payout::Signed::issue(proof, &s.key).map_err(invalid)?;
+    let mut next = current.clone();
+    next.payouts
+        .insert(signed.proof.template.payout_id, signed.clone());
+    persist(&s.path, &next)?;
+    *current = next;
+    Ok(Json(signed))
+}
 fn init(directory: &str, prefix: &str) -> Result<(), &'static str> {
     let directory = FsPath::new(directory);
     std::fs::create_dir_all(directory).map_err(|_| "fixture key directory unavailable")?;
@@ -366,7 +423,10 @@ async fn main() -> Result<(), &'static str> {
     {
         return Err("signer fixture restricted to explicitly enabled development");
     }
-    if matches!(command.as_str(), "approve" | "approve-offline" | "lookup") {
+    if matches!(
+        command.as_str(),
+        "approve" | "approve-offline" | "lookup" | "approve-payout" | "approve-payout-offline"
+    ) {
         let adapter = protocol::client::Adapter::load(&environment)?;
         if command == "lookup" {
             let id = Uuid::parse_str(&std::env::args().nth(2).ok_or("operation UUID required")?)
@@ -385,6 +445,27 @@ async fn main() -> Result<(), &'static str> {
             .map_err(|_| "approval input unavailable")?;
         if raw.len() > 4096 {
             return Err("approval package exceeds limit");
+        }
+        if command.starts_with("approve-payout") {
+            let template: protocol::payout::Template =
+                serde_json::from_slice(&raw).map_err(|_| "strict payout template required")?;
+            template.validate(&environment, protocol::now())?;
+            let key = read_key(FsPath::new("/run/customer.pk8"))?;
+            if template.customer_public_key != protocol::public(&key) {
+                return Err("payout belongs to another customer");
+            }
+            let proof = protocol::payout::Proof {
+                customer_signature: protocol::sign(&key, "payout-template-v1", &template)?,
+                template,
+            };
+            let result = if command == "approve-payout-offline" {
+                serde_json::to_value(proof)
+            } else {
+                serde_json::to_value(adapter.sign_payout(proof).await?)
+            }
+            .map_err(|_| "payout output failed")?;
+            println!("{result}");
+            return Ok(());
         }
         let approval: Approval =
             serde_json::from_slice(&raw).map_err(|_| "strict approval package required")?;
@@ -431,6 +512,7 @@ async fn main() -> Result<(), &'static str> {
             bindings: BTreeMap::new(),
             operations: BTreeMap::new(),
             wallets: BTreeMap::new(),
+            payouts: BTreeMap::new(),
         }
     };
     if journal.environment != environment {
@@ -449,6 +531,7 @@ async fn main() -> Result<(), &'static str> {
         .route("/v1/operations/{id}", get(lookup))
         .route("/v1/wallets/provision", post(provision_wallet))
         .route("/v1/wallets/{id}", get(lookup_wallet))
+        .route("/v1/payouts/sign", post(sign_payout))
         .route_layer(middleware::from_fn_with_state(state.clone(), guard));
     let app = Router::new()
         .route("/health/ready", get(health))

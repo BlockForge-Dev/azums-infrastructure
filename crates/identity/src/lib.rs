@@ -8,6 +8,8 @@ pub use collections::{receive as collection_fixture_receive, tick as collection_
 pub mod crypto;
 mod destinations;
 mod onboarding;
+mod payouts;
+pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod operations;
 mod registry;
 mod signers;
@@ -128,6 +130,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "base:read",
         "collections:read",
         "orders:read",
+        "payouts:read",
         "webhooks:read",
     ];
     match role {
@@ -171,12 +174,20 @@ fn permissions(role: &str) -> Vec<&'static str> {
             "webhooks:write",
         ]),
         "finance" | "auditor" => result.push("audit:read"),
-        "approver" => {}
+        "approver" => result.push("payouts:approve"),
         _ => return vec![],
+    }
+    if matches!(role, "owner" | "admin" | "developer" | "operator") {
+        result.push("payouts:write");
+    }
+    if matches!(role, "owner" | "admin") {
+        result.push("payouts:approve");
     }
     result
 }
-const KEY_SCOPES: [&str; 21] = [
+const KEY_SCOPES: [&str; 23] = [
+    "payouts:read",
+    "payouts:write",
     "organization:read",
     "members:read",
     "jobs:read",
@@ -537,6 +548,29 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route(
             "/v1/organizations/{org}/collections/reconcile",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/payouts/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/payouts/control",
+            get(handle).patch(handle),
+        )
+        .route("/v1/organizations/{org}/payouts", get(handle).post(handle))
+        .route("/v1/organizations/{org}/payouts/{payout}", get(handle))
+        .route(
+            "/v1/organizations/{org}/payouts/{payout}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payouts/{payout}/approve",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payouts/{payout}/signed",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payouts/{payout}/reconcile",
             post(handle),
         )
         .route("/v1/checkout/{token}", get(handle))

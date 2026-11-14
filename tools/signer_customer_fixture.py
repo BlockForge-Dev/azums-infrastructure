@@ -19,7 +19,7 @@ def init(env,name):
     if result.returncode:raise RuntimeError('customer fixture initialization failed (private output omitted)')
     return json.loads(result.stdout)
 
-def complete(env,name,approval,offline=False,ok=True):
+def complete(env,name,approval,offline=False,ok=True,payout=False):
     private=customer_directory(env,name)/'customer_private.pk8'
     key_directory=ROOT/env['AZUMS_SIGNER_KEY_DIRECTORY'];token=ROOT/env['AZUMS_SECRET_DIRECTORY']/'signer_transport_token'
     command=['docker','run','--rm','-i','--network',env['AZUMS_PROJECT_NAME']+'_default',
@@ -30,7 +30,7 @@ def complete(env,name,approval,offline=False,ok=True):
              '-e','AZUMS_SIGNER_URL=http://signer-fixture:8082/',
              '-e','AZUMS_SIGNER_TRANSPORT_TOKEN_FILE=/run/transport-token',
              '-e','AZUMS_SIGNER_PUBLIC_KEY_FILE=/run/provider-public',
-             'azums-local:'+env['AZUMS_IMAGE_TAG'],'azums-signer-fixture','approve-offline' if offline else 'approve']
+             'azums-local:'+env['AZUMS_IMAGE_TAG'],'azums-signer-fixture',('approve-payout-offline' if offline else 'approve-payout') if payout else ('approve-offline' if offline else 'approve')]
     result=subprocess.run(command,cwd=ROOT,input=json.dumps(approval).encode(),capture_output=True,timeout=30)
     if not ok:
         assert result.returncode!=0,'invalid customer fixture request unexpectedly succeeded'
@@ -41,10 +41,10 @@ def complete(env,name,approval,offline=False,ok=True):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--environment',choices=['local','sandbox'],default='local')
     sub=parser.add_subparsers(dest='action',required=True)
-    for action in ['init','approve','approve-offline']:
+    for action in ['init','approve','approve-offline','approve-payout','approve-payout-offline']:
         cmd=sub.add_parser(action);cmd.add_argument('customer')
         if action!='init':cmd.add_argument('approval_file',help='JSON approval package saved from the dashboard/API')
     args=parser.parse_args();env=environment(args.environment)
-    result=init(env,args.customer) if args.action=='init' else complete(env,args.customer,json.loads(Path(args.approval_file).read_text(encoding='utf-8-sig')),offline=args.action=='approve-offline')
+    result=init(env,args.customer) if args.action=='init' else complete(env,args.customer,json.loads(Path(args.approval_file).read_text(encoding='utf-8-sig')),offline=args.action.endswith('offline'),payout=args.action.startswith('approve-payout'))
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

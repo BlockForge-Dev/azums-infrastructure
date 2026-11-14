@@ -1,0 +1,44 @@
+{
+  "milestone": "V2 M10",
+  "checked_at_utc": "2026-11-14T06:25:02.022Z",
+  "browser": "Chromium / Playwright 1.58.2",
+  "checks": [
+    {
+      "name": "MFA dashboard displays all three exact token identities, manifest version and disabled live operations",
+      "status": "PASS"
+    },
+    {
+      "name": "converter preserves integers above JavaScript safe range and uint256 maximum without rounding",
+      "status": "PASS"
+    },
+    {
+      "name": "excess precision and exponent input show a bounded error",
+      "status": "PASS"
+    },
+    {
+      "name": "source agreement, fallback and wrong-chain results remain distinct and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace switch shows only the newly selected organization source evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor sees registry and history without source-write controls",
+      "status": "PASS"
+    },
+    {
+      "name": "same browser opens isolated sandbox registry without replacing local identity",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive registry desktop/mobile layouts, CSP and credential-free DOM",
+      "status": "PASS"
+    }
+  ],
+  "application_errors": 0,
+  "csp_errors": 0,
+  "source_mode": "local_fixture",
+  "mainnet_enabled": false,
+  "credentials_captured": false
+}

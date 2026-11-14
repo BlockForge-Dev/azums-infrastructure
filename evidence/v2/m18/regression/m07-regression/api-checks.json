@@ -1,0 +1,63 @@
+{
+  "milestone": "M07",
+  "checked_at_utc": "2026-11-14T06:21:43.504553+00:00",
+  "scope": "local PostgreSQL-backed identity and tenancy",
+  "delivery_mode": "local_fixture",
+  "mainnet_enabled": false,
+  "checks": [
+    {
+      "name": "email verification, MFA gates, session rotation, OTP and recovery-code replay rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "two organizations cannot read or mutate each other\u00e2\u20ac\u2122s IAM data or job lists",
+      "status": "PASS"
+    },
+    {
+      "name": "tenant jobs and idempotency are isolated; operator bootstrap cannot access tenant data",
+      "status": "PASS"
+    },
+    {
+      "name": "six role-specific invitations require the verified recipient and are single use",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles enforce positive and negative access rules; owner and admin escalation guarded",
+      "status": "PASS"
+    },
+    {
+      "name": "scopes, ownership, shown-once secrets, production denial, rotation, revocation and expiry",
+      "status": "PASS"
+    },
+    {
+      "name": "role demotion and disabled membership immediately affect sessions and existing API keys",
+      "status": "PASS"
+    },
+    {
+      "name": "logout, session expiry, forged cookies and cross-origin/CSRF attempts are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "expired verification, MFA enrollment and invitation challenges cannot grant access",
+      "status": "PASS"
+    },
+    {
+      "name": "organization suspension blocks new jobs while preserving existing records",
+      "status": "PASS"
+    },
+    {
+      "name": "persistent login and concurrent API-key quotas are enforced atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "audit events are attributable and append-only; production is database-blocked; stored secrets are hashed/encrypted and absent from logs",
+      "status": "PASS"
+    }
+  ],
+  "fixture_secrets": "ignored .local directory; not included in this report",
+  "limitations": [
+    "Real SMTP delivery not configured",
+    "Future signer/billing/webhook resource isolation requires testing when those modules exist",
+    "Hosted CI, independent assessment and live activation remain open"
+  ]
+}

@@ -281,6 +281,20 @@ async fn collection_webhook(
         .into_response(),
     }
 }
+async fn payout_submit(State(state): State<Lab>, body: axum::body::Bytes) -> Response {
+    match azums_identity::payout_fixture_network(&state.pool, &state.config, Some(&body), None)
+        .await
+    {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => Error(StatusCode::SERVICE_UNAVAILABLE, e).into_response(),
+    }
+}
+async fn payout_lookup(State(state): State<Lab>, Path(id): Path<Uuid>) -> Response {
+    match azums_identity::payout_fixture_network(&state.pool, &state.config, None, Some(id)).await {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => Error(StatusCode::NOT_FOUND, e).into_response(),
+    }
+}
 #[tokio::main]
 async fn main() -> std::result::Result<(), &'static str> {
     azums_platform::telemetry("azums_lab");
@@ -302,6 +316,8 @@ async fn main() -> std::result::Result<(), &'static str> {
         token,
     };
     let protected = Router::new()
+        .route("/v1/fixture/payouts", post(payout_submit))
+        .route("/v1/fixture/payouts/{id}", get(payout_lookup))
         .route(
             "/v1/fixture/webhooks/{endpoint}",
             post(collection_webhook).layer(DefaultBodyLimit::max(16384)),

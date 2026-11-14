@@ -1,0 +1,50 @@
+{
+  "milestone": "V2 M10",
+  "checked_at_utc": "2026-11-14T06:22:24.903772+00:00",
+  "checks": [
+    {
+      "name": "versioned manifest matches embedded digest and exact three-asset allowlist; all live operations disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown versions, wrong chain, same-symbol lookalikes, decimals and Base USDT rejected; SPL identity is case-sensitive",
+      "status": "PASS"
+    },
+    {
+      "name": "independent Python integer oracle matches raw/decimal conversion across full u64/u256 limits and rejects floats/rounding",
+      "status": "PASS"
+    },
+    {
+      "name": "39 real HTTP fixture reads classify agreement, timeout/fallback, dual outage, invalid identity/metadata/envelope and lag",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven MFA roles can inspect registry; only owners/admins/developers/operators may run source checks",
+      "status": "PASS"
+    },
+    {
+      "name": "actual source-check records are tenant-scoped; read/write key scopes, attribution and immediate revocation enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "registry versions and source evidence reject UPDATE/DELETE and remain auditable with immutable asset versions",
+      "status": "PASS"
+    },
+    {
+      "name": "all three source connections run in physically isolated sandbox without leaking local check identities",
+      "status": "PASS"
+    },
+    {
+      "name": "tenant URLs/private keys/unknown methods rejected and source checks cannot enable production",
+      "status": "PASS"
+    },
+    {
+      "name": "credential-free API/lab logs and generated browser fixtures remain outside Git",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "local_fixture",
+  "mainnet_enabled": false,
+  "signed_manifest": false,
+  "real_provider_acceptance": false
+}

@@ -26,6 +26,22 @@ pub fn origin(value: &str) -> Result<Url, &'static str> {
     Ok(u)
 }
 impl Adapter {
+    pub async fn sign_payout(
+        &self,
+        proof: crate::payout::Proof,
+    ) -> Result<crate::payout::Signed, &'static str> {
+        proof.verify(&self.environment, now())?;
+        let expected = proof.template.clone();
+        let signed: crate::payout::Signed = self
+            .response(
+                self.client
+                    .post(format!("{}v1/payouts/sign", self.origin))
+                    .json(&proof),
+            )
+            .await?;
+        signed.verify(&expected, &self.public_key, &self.environment, now())?;
+        Ok(signed)
+    }
     pub async fn provision_wallet(
         &self,
         request: &crate::wallet::Provision,
