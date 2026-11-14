@@ -80,6 +80,7 @@ async fn main() -> Result<(), &'static str> {
             _ = &mut signal => break,
             _ = interval.tick() => {
                 if azums_identity::payout_tick(&pool,&config,owner).await.is_err(){tracing::warn!(event="payout_fixture_worker_degraded",alert=true);}
+                if azums_identity::batch_tick(&pool,&config).await.is_err(){tracing::warn!(event="batch_fixture_worker_degraded",alert=true);}
                 if azums_identity::checkout_tick(&pool,&config).await.is_err(){tracing::warn!(event="checkout_fixture_worker_degraded",alert=true);}
                 if azums_identity::collection_tick(&pool,&config,owner).await.is_err(){tracing::warn!(event="collection_fixture_worker_degraded",alert=true);}
                 if azums_identity::wallet_tick(&pool,&config.environment,owner).await.is_err() {

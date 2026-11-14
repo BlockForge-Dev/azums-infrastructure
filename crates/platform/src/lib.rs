@@ -126,6 +126,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0013_v2_m18_payouts.sql")),
                 false,
             ),
+            Migration::new(
+                14,
+                Cow::Borrowed("v2 m19 batches"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0014_v2_m19_batches.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

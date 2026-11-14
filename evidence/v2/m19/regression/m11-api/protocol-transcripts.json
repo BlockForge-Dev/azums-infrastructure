@@ -1,0 +1,82 @@
+{
+  "purpose": "Public fixture protocol proofs, not asset transactions",
+  "receipts": [
+    {
+      "approval_digest": "95d2b86678ad119ba6b0a6d78cff4b4212a6d5b32f1d23f9eb84f0422eac1b55",
+      "outcome": "connected_fixture",
+      "proof": {
+        "approval": {
+          "binding_id": "8b5b08a9-6dbc-4925-baaa-c7ae0d891d0f",
+          "customer_public_key": "bfa022bbfdc21454008b6095840546f19f1dabd3984b27b8d8d090c53f574ef0",
+          "environment": "local",
+          "expires_at": 1794660520,
+          "intent": null,
+          "kind": "connect",
+          "network_id": "solana-mainnet",
+          "nonce": "4556c759de00f85659680de5d4c68c692c0b56a0825a8f6c6d60621a05176e95",
+          "operation_id": "c2387dfa-99dd-46ae-bd00-d88f00b85122",
+          "organization_id": "487345ab-8711-4a5a-86dd-2e0a38732156",
+          "profile": "fixture_strict",
+          "protocol": "azums-fixture-signer-v1",
+          "wallet_reference": "fixture_wallet_alice"
+        },
+        "customer_signature": "addea071788863aefbb06463110de1cd985ee1bb80cda33cbb03a2b2e70766e8786d8e3bd47b6d81ae86799bbcbaa251210028bd62cd30952f18511126b32e08"
+      },
+      "provider_signature": "50d59ae0b87cecaa48c94db70d7bfbfdd39d6e0da9aebd1ce1cd4e19dd65ef34aca23b1fbf158901ced0574fd118ff5abc6b64839c14439dcc7655dc2f4e7b0a"
+    },
+    {
+      "proof": {
+        "approval": {
+          "protocol": "azums-fixture-signer-v1",
+          "environment": "local",
+          "organization_id": "487345ab-8711-4a5a-86dd-2e0a38732156",
+          "binding_id": "8b5b08a9-6dbc-4925-baaa-c7ae0d891d0f",
+          "operation_id": "50e335d5-4056-4e23-8614-7cc02d73f9e0",
+          "nonce": "4bfca127e3d2a4d4f593fdade74b3b8b5bba624e4e0eca8705b789e7c8cca658",
+          "expires_at": 1794660529,
+          "profile": "fixture_strict",
+          "network_id": "solana-mainnet",
+          "wallet_reference": "fixture_wallet_alice",
+          "customer_public_key": "bfa022bbfdc21454008b6095840546f19f1dabd3984b27b8d8d090c53f574ef0",
+          "kind": "sign",
+          "intent": {
+            "asset_id": "USDT_SOL",
+            "asset_version": "2026-11-12.1",
+            "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+            "recipient": "fixture_wallet_bob",
+            "amount_raw": "1000000",
+            "policy_reference": "fixture_policy_manual"
+          }
+        },
+        "customer_signature": "946f0bd673632fc83d86cd9a057ab0ca57e0e74440fedc8226e7c0c12b3fb6798583f115470084bf9a8e9faa1d74b921c2b6ff97b4b973b1b9a1930a544ade06"
+      },
+      "approval_digest": "9aea1704d1be01f8d32cf06fae2cc927e5bacfbe1ab56c24c01d0ec764a8fd21",
+      "outcome": "signed_fixture_protocol",
+      "provider_signature": "587339e2308b7851718b855d3a8c066c8c73869a3ee336a1a9f03a0de3647611b353714740dc9db6a6e7f055c1d4bc353c752642c2a442162b3c5d1ffc0d2c0e"
+    },
+    {
+      "approval_digest": "a4c15bffcb82e5c6df3f092e122ede665fd74da87df4ddad80d875d2e79458f2",
+      "outcome": "revoked_fixture",
+      "proof": {
+        "approval": {
+          "binding_id": "8b5b08a9-6dbc-4925-baaa-c7ae0d891d0f",
+          "customer_public_key": "bfa022bbfdc21454008b6095840546f19f1dabd3984b27b8d8d090c53f574ef0",
+          "environment": "local",
+          "expires_at": 1794660568,
+          "intent": null,
+          "kind": "revoke",
+          "network_id": "solana-mainnet",
+          "nonce": "8eb2550b973bf5ae09f38bd4727fc84cb2bba2bd149609d3415aadd4b12734ca",
+          "operation_id": "a5223bcc-c5a0-4a46-a988-b6efb5ea47a9",
+          "organization_id": "487345ab-8711-4a5a-86dd-2e0a38732156",
+          "profile": "fixture_strict",
+          "protocol": "azums-fixture-signer-v1",
+          "wallet_reference": "fixture_wallet_alice"
+        },
+        "customer_signature": "6157c9b30aaf47c2cc774aca663dcd9028a473454aeeeb2d3bd32528bce265c3feb72009bab94d22388b571afd6e86b38a640c93a31790a993e2ce95ef2c9b0b"
+      },
+      "provider_signature": "145327e6197ff74f561780f088a3cb3f5f5ed7e2c0f39fec938d75e9622da826e05da49b94926b2039da2e9b9daaf614b182765e2547407c62f4dce30a5f700c"
+    }
+  ],
+  "independently_certified": false
+}

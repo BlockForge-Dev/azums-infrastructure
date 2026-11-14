@@ -1,0 +1,8 @@
+FROM azums-m18-tests:local
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+# Recompile all workspace inputs; cached external dependencies remain offline.
+RUN find crates apps migrations -type f -exec touch {} + && touch Cargo.toml Cargo.lock && cargo test --release --workspace --locked --offline -j 1

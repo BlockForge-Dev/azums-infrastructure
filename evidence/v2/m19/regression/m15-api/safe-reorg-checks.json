@@ -1,0 +1,26 @@
+{
+  "milestone": "V2 M15",
+  "source_mode": "rpc_shaped_fixture",
+  "supplementary_assertions": [
+    {
+      "scenario": "replace_safe_history_to_initial_anchor",
+      "status": "PASS",
+      "canonical_events": 16,
+      "retained_inclusions": 32,
+      "safe_block": null,
+      "finalized_block": null
+    },
+    {
+      "scenario": "replace_safe_suffix_preserve_safe_prefix",
+      "status": "PASS",
+      "current_block": 102,
+      "safe_block": 101,
+      "finalized_block": null,
+      "canonical_events": 32,
+      "retained_inclusions": 48
+    }
+  ],
+  "counted_as_additional_runtime_groups": false,
+  "financial_credits": 0,
+  "live_certification": false
+}

@@ -1,0 +1,31 @@
+{
+  "event": {
+    "allocation_snapshot_sha256": "0a954bc852a0ac23b6783788e295af9d7317593e7d085b119491e20a659ebea9",
+    "id": "91007c72-7fdf-4664-884c-1a29d3958772",
+    "payload": "{\"chain_signature_verified\":false,\"created_at\":1794661799,\"data\":{\"allocation_count\":1,\"allocation_snapshot_sha256\":\"0a954bc852a0ac23b6783788e295af9d7317593e7d085b119491e20a659ebea9\",\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"collection_id\":\"043c9b76-dabc-435a-9ed9-60e8a00e6fc0\",\"merchant_invoice_settled\":false,\"merchant_reference\":\"eligible_USDC_SOL\",\"network_id\":\"solana-mainnet\",\"order_id\":\"65f6c187-07cc-49b8-bab7-136ca8c70c0a\",\"receiving_address\":null,\"revision\":2,\"summary\":{\"actual_deposit_verified\":false,\"conflicting_movements\":0,\"finalized_on_time_raw\":\"1000000\",\"financial_credit_created\":false,\"late_observed_raw\":\"0\",\"link_expired\":false,\"merchant_invoice_settled\":false,\"overpaid_raw\":\"0\",\"pending_on_time_raw\":\"0\",\"remaining_raw\":\"0\",\"review_required\":false,\"source_holds\":0,\"state\":\"paid_fixture\",\"wrong_asset_movements\":0}},\"environment\":\"local\",\"financial_credit_created\":false,\"id\":\"91007c72-7fdf-4664-884c-1a29d3958772\",\"organization_id\":\"4d8b3fb4-77ba-43d0-8684-ef37c4200ff4\",\"source_mode\":\"rpc_shaped_fixture\",\"type\":\"checkout.updated_fixture\"}",
+    "payload_sha256": "ef2954f764f1bd32cc45bdecc2c9dd7ecbdd3938d69cb5f8488f944181495ea1",
+    "revision": 2,
+    "state": "paid_fixture"
+  },
+  "receipt": {
+    "endpoint_id": "732b1adc-57fa-433f-9125-e5bb3d9b02f0",
+    "event_id": "91007c72-7fdf-4664-884c-1a29d3958772",
+    "financial_credit_created": false,
+    "fixture_effect_count": 1,
+    "payload": "{\"chain_signature_verified\":false,\"created_at\":1794661799,\"data\":{\"allocation_count\":1,\"allocation_snapshot_sha256\":\"0a954bc852a0ac23b6783788e295af9d7317593e7d085b119491e20a659ebea9\",\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"collection_id\":\"043c9b76-dabc-435a-9ed9-60e8a00e6fc0\",\"merchant_invoice_settled\":false,\"merchant_reference\":\"eligible_USDC_SOL\",\"network_id\":\"solana-mainnet\",\"order_id\":\"65f6c187-07cc-49b8-bab7-136ca8c70c0a\",\"receiving_address\":null,\"revision\":2,\"summary\":{\"actual_deposit_verified\":false,\"conflicting_movements\":0,\"finalized_on_time_raw\":\"1000000\",\"financial_credit_created\":false,\"late_observed_raw\":\"0\",\"link_expired\":false,\"merchant_invoice_settled\":false,\"overpaid_raw\":\"0\",\"pending_on_time_raw\":\"0\",\"remaining_raw\":\"0\",\"review_required\":false,\"source_holds\":0,\"state\":\"paid_fixture\",\"wrong_asset_movements\":0}},\"environment\":\"local\",\"financial_credit_created\":false,\"id\":\"91007c72-7fdf-4664-884c-1a29d3958772\",\"organization_id\":\"4d8b3fb4-77ba-43d0-8684-ef37c4200ff4\",\"source_mode\":\"rpc_shaped_fixture\",\"type\":\"checkout.updated_fixture\"}",
+    "payload_sha256": "ef2954f764f1bd32cc45bdecc2c9dd7ecbdd3938d69cb5f8488f944181495ea1",
+    "request_count": 1,
+    "webhook_signature": "v1,ZyWCJuIoA4Q92qspdff1/6kp7Pa/oESs7gty+FP1OtU=",
+    "webhook_timestamp": "1794661799"
+  },
+  "detail": {
+    "allocation_snapshot": "[{\"classification\":\"finalized_on_time\",\"financial_credit_created\":false,\"first_retained_at_epoch\":1794661793,\"movement_id\":\"f3929a63-9e47-4b5b-864c-aaaee58221b6\",\"on_time\":true,\"source_event_id\":\"4000ca48-f31d-4665-bbbf-a443d6a0a246\",\"source_evidence\":[{\"blockhash\":\"5ovSdzvjgrGabdMp5rhsABA1j1Mpy8yeN2WfHe8QmoaA\",\"canonical\":true,\"event_key\":\"68d1194b68b55d33c268c3c29db46db468ec7251fa00fc1150b9610cf8c7d20e\",\"finality\":\"finalized_fixture\",\"source_kind\":\"solana_fixture\",\"stream_id\":\"f742e0c9-15bb-47cc-8e30-0d1e4c19e943\"}],\"source_reason\":\"matching_finalized_fixture_registration\",\"source_state\":\"attributed_fixture\",\"transfer\":{\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"event_position\":\"outer:0\",\"observed_account\":\"CcZFRTEJb9kNzKrvv5WkThXx4nomCxitYG99urWGWQss\",\"recipient\":\"HGMuuaK1aB2BYaVDQTjX84fGEE7q3eYpJy5FCZnK3U1h\",\"sender\":\"7XSVobk1tojickvqbZxwPFDcxUPLTQSZC7Jpp8W8ui8s\",\"token_identifier\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"transaction_id\":\"PR1P4csvSJD9bSv3Ex7TgxcMe1T7CXUmLsViLQ8M34cPcrXJ2KeGufTmuxLDQraN1KTnyBopUSHs7M1Dtch6c2C\"}}]",
+    "allocation_snapshot_sha256": "0a954bc852a0ac23b6783788e295af9d7317593e7d085b119491e20a659ebea9",
+    "id": "91007c72-7fdf-4664-884c-1a29d3958772",
+    "payload": "{\"chain_signature_verified\":false,\"created_at\":1794661799,\"data\":{\"allocation_count\":1,\"allocation_snapshot_sha256\":\"0a954bc852a0ac23b6783788e295af9d7317593e7d085b119491e20a659ebea9\",\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"collection_id\":\"043c9b76-dabc-435a-9ed9-60e8a00e6fc0\",\"merchant_invoice_settled\":false,\"merchant_reference\":\"eligible_USDC_SOL\",\"network_id\":\"solana-mainnet\",\"order_id\":\"65f6c187-07cc-49b8-bab7-136ca8c70c0a\",\"receiving_address\":null,\"revision\":2,\"summary\":{\"actual_deposit_verified\":false,\"conflicting_movements\":0,\"finalized_on_time_raw\":\"1000000\",\"financial_credit_created\":false,\"late_observed_raw\":\"0\",\"link_expired\":false,\"merchant_invoice_settled\":false,\"overpaid_raw\":\"0\",\"pending_on_time_raw\":\"0\",\"remaining_raw\":\"0\",\"review_required\":false,\"source_holds\":0,\"state\":\"paid_fixture\",\"wrong_asset_movements\":0}},\"environment\":\"local\",\"financial_credit_created\":false,\"id\":\"91007c72-7fdf-4664-884c-1a29d3958772\",\"organization_id\":\"4d8b3fb4-77ba-43d0-8684-ef37c4200ff4\",\"source_mode\":\"rpc_shaped_fixture\",\"type\":\"checkout.updated_fixture\"}",
+    "payload_sha256": "ef2954f764f1bd32cc45bdecc2c9dd7ecbdd3938d69cb5f8488f944181495ea1",
+    "revision": 2,
+    "state": "paid_fixture"
+  },
+  "financial_credits": 0
+}

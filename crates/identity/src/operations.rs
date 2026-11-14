@@ -621,7 +621,7 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
-        ["payouts", ..] => {
+        [resource @ ("payouts" | "payout-batches"), ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "payouts:read", false)?;
             if method != Method::GET {
@@ -631,23 +631,35 @@ async fn org_route(
                     require(&principal, "payouts:write", false)?;
                 }
             }
-            payouts::route(
-                &mut tx,
-                &state.config,
-                signers::Actor {
-                    org,
-                    user: principal.user,
-                    key: principal.key,
-                    role: &principal.role,
-                    request,
-                    environment: &state.config.environment,
-                },
-                method,
-                rest,
-                headers,
-                body,
-            )
-            .await?
+            let actor = signers::Actor {
+                org,
+                user: principal.user,
+                key: principal.key,
+                role: &principal.role,
+                request,
+                environment: &state.config.environment,
+            };
+            if *resource == "payout-batches" {
+                batches::route(&mut tx, &state.config, actor, method, rest, headers, body).await?
+            } else {
+                payouts::route(
+                    &mut tx,
+                    &state.config,
+                    signers::Actor {
+                        org,
+                        user: principal.user,
+                        key: principal.key,
+                        role: &principal.role,
+                        request,
+                        environment: &state.config.environment,
+                    },
+                    method,
+                    rest,
+                    headers,
+                    body,
+                )
+                .await?
+            }
         }
         ["checkout", ..] | ["payment-orders", ..] => {
             require(&principal, "organization:read", false)?;

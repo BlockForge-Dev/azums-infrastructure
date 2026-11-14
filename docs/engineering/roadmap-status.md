@@ -2,7 +2,7 @@
 
 Updated: 14 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M18 payout transaction engine](../v2/m18/README.md), local development slice. Earlier releases and exact applied migrations are preserved. Real signer/provider/chain and financial acceptance remain open; business/formal work stays deferred under existing user direction.
+Active: [V2 M19 batch payout orchestration](../v2/m19/README.md), local development slice. Earlier releases and exact applied migrations are preserved. Native signer/provider/chain, verified fee/billing and financial acceptance remain open; business/formal work stays deferred under existing user direction.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Active: [V2 M18 payout transaction engine](../v2/m18/README.md), local developme
 | M16 | Collection API, deposit detection, webhooks and unmatched queue | LOCAL FIXTURE VERIFIED - 40 Rust tests, 217 runtime/browser groups, 200 exact three-asset events and 100 concurrent duplicate HTTP deliveries; worker crash, outage, lost ACK, unmatched/conflict, immutable mappings and signed outbox/inbox tested. Real deposit.verified, financial credits and external receiver acceptance remain open; full milestone not done. |
 | M17 | Payment order and hosted stablecoin checkout | LOCAL CHECKOUT FIXTURE VERIFIED - 44 Rust tests and 247 runtime/browser groups; immutable three-asset quotes, branding/asset snapshots, exact expiry/allocation states, minimal payer links, 100 admission retries and signed notification recovery tested. Real address/QR, payer wallet, verified payment, invoice settlement and hosted acceptance remain open; full milestone not done. |
 | M18 | Payout transaction engine for Solana and Base | LOCAL DEVELOPMENT PAYOUT VERIFIED - 46 Rust tests and 273 runtime/browser groups. Immutable customer-approved payout envelopes, native-unit fee caps, source sequence reservation, durable dispatch and uncertainty-preserving lookup. No native transaction, actual payout verification or live broadcast; full milestone open. |
-| M19 | Batch payout orchestration and partial success | NOT STARTED UNDER V2 |
+| M19 | Batch payout orchestration and partial success | LOCAL BATCH ORCHESTRATION VERIFIED - 50 Rust tests and 301 runtime/browser groups. Independent child approvals, exact outcome counts, safe unsigned re-preparation, immutable attempt/snapshot history and deterministic fixture accounting. Native payout, real fee/billing and hosted acceptance remain open; full milestone not done. |
 | M20 | Financial authorization, policies and budgets | NOT STARTED UNDER V2 |
 | M21 | Solana gas fee payer sponsorship | NOT STARTED UNDER V2 |
 | M22 | Base sponsored gas on certified smart-account path | NOT STARTED UNDER V2 |

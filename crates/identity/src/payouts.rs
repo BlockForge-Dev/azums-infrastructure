@@ -28,7 +28,7 @@ struct Control {
     expected_revision: i64,
     paused: bool,
 }
-const SELECT: &str = "SELECT p.*,p.asset_snapshot::text AS asset_json FROM payouts p";
+pub(super) const SELECT: &str = "SELECT p.*,p.asset_snapshot::text AS asset_json FROM payouts p";
 fn encode<T: serde::Serialize>(v: &T) -> Result<String> {
     serde_json::to_string(v).map_err(|_| internal())
 }
@@ -38,7 +38,7 @@ fn optional_json(row: &PgRow, key: &str) -> Result<Value> {
         .transpose()
         .map(|v| v.unwrap_or(Value::Null))
 }
-fn view(r: &PgRow) -> Result<Value> {
+pub(super) fn view(r: &PgRow) -> Result<Value> {
     let asset: azums_registry::Asset =
         serde_json::from_str(&r.try_get::<String, _>("asset_json")?).map_err(|_| internal())?;
     let amount: String = r.try_get("amount_raw")?;

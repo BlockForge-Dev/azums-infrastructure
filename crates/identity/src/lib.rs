@@ -1,4 +1,7 @@
 mod base;
+mod batch_model;
+mod batches;
+pub use batches::tick as batch_tick;
 mod checkout;
 mod checkout_model;
 pub use checkout::tick as checkout_tick;
@@ -573,6 +576,30 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/payouts/{payout}/reconcile",
             post(handle),
         )
+        .route(
+            "/v1/organizations/{org}/payout-batches/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payout-batches",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payout-batches/{batch}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payout-batches/{batch}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payout-batches/{batch}/retry-safe",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/payout-batches/{batch}/events/{event}",
+            get(handle),
+        )
         .route("/v1/checkout/{token}", get(handle))
         .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
         .route(
@@ -718,6 +745,8 @@ async fn handle(
                         && (path.contains("/solana-indexer/") || path.contains("/base-indexer/"))
                 {
                     1048576
+                } else if path.split('/').nth(4) == Some("payout-batches") {
+                    32768
                 } else {
                     4096
                 },
