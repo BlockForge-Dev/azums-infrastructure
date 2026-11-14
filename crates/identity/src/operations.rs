@@ -621,6 +621,28 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["financial", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "payouts:read", false)?;
+            if method != Method::GET {
+                require(&principal, "payouts:write", true)?;
+            }
+            financial::route(
+                &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                body,
+            )
+            .await?
+        }
         [resource @ ("payouts" | "payout-batches"), ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "payouts:read", false)?;

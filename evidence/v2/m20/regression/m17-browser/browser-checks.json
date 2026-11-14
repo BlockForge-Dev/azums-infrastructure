@@ -1,0 +1,46 @@
+{
+  "milestone": "V2 M17",
+  "checked_at_utc": "2026-11-14T15:22:26.853Z",
+  "checks": [
+    {
+      "name": "merchant console exposes exact single-token quotes, expiry and fresh collections with no real-address, wallet or invoice promise",
+      "status": "PASS"
+    },
+    {
+      "name": "versioned merchant branding is editable and the checkout creation form locks amount, asset, network and deadline",
+      "status": "PASS"
+    },
+    {
+      "name": "three independent unauthenticated payer pages observe pending then paid fixture states across Solana USDC/USDT and Base USDC",
+      "status": "PASS"
+    },
+    {
+      "name": "merchant order inspector retains exact allocation snapshots, immutable signed state payloads and webhook delivery history",
+      "status": "PASS"
+    },
+    {
+      "name": "branding changes affect new orders while an existing payer page retains its original merchant identity and accent",
+      "status": "PASS"
+    },
+    {
+      "name": "late, wrong-token and full uint256 overpayment views preserve distinct human-readable review states and exact raw precision",
+      "status": "PASS"
+    },
+    {
+      "name": "auditors can inspect order evidence but cannot see creation, branding or rescan controls; foreign workspaces clear order state",
+      "status": "PASS"
+    },
+    {
+      "name": "merchant and payer desktop/mobile layouts remain usable without page overflow, credential capture, wallet calls, CSP violations or JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "rpc_shaped_fixture",
+  "independent_payer_cookies": 0,
+  "wallet_calls": 0,
+  "financial_credits": 0,
+  "real_receiving_addresses": 0,
+  "recording_begins_after_mfa": true,
+  "live_payments_enabled": false,
+  "rate_limited_responses": []
+}

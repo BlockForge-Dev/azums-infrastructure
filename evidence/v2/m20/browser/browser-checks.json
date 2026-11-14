@@ -1,0 +1,46 @@
+{
+  "milestone": "V2 M20",
+  "checked_at_utc": "2026-11-14T14:45:33.425Z",
+  "checks": [
+    {
+      "name": "MFA financial console discloses monitor-only external keys, fixture-only gating and no verified balance or billing claims",
+      "status": "PASS"
+    },
+    {
+      "name": "human policy editor appends a revision with exact decimal token limits and explicit source, recipient and approval-role allowlists",
+      "status": "PASS"
+    },
+    {
+      "name": "above-limit payout approval is visibly denied before any signable template or authorization exists",
+      "status": "PASS"
+    },
+    {
+      "name": "allowed payout uses independent operator/customer approval and settles one policy-bound fixture reservation through the existing payout UI",
+      "status": "PASS"
+    },
+    {
+      "name": "halt and resume controls fence future approval without presenting resume as restoration of old authorization",
+      "status": "PASS"
+    },
+    {
+      "name": "complete immutable authorization history shows reserved, consumed and modeled spent states while auditor controls remain read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace switching clears policy, budget, authorization and selected history before rendering an empty tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile policies remain usable with reachable logout and no overflow, credential capture, external calls, CSP or JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "external_signer_enforcement": "monitor_only",
+  "certified_signer_routes": 0,
+  "actual_funds_reserved": false,
+  "actual_payouts_verified": 0,
+  "billing_enabled": false,
+  "live_broadcast": false,
+  "rate_limited_responses": []
+}

@@ -1,0 +1,85 @@
+{
+  "milestone": "V2 M16",
+  "checked_at_utc": "2026-11-14T15:13:20.441430+00:00",
+  "checks": [
+    {
+      "name": "three-asset capabilities and four immutable customer/destination mappings retain fixture and no-credit boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "simulated one-hour matching gap recovers all 200 retained observations without a timestamp cursor; unknown customers remain unmatched",
+      "status": "PASS"
+    },
+    {
+      "name": "late registration preserves customer identity; pending finality emits no event; exact retry deduplicates and changed/reused mappings fail",
+      "status": "PASS"
+    },
+    {
+      "name": "200 finality-gated events match independent Solana USDC/USDT and Base USDC raw-unit/customer/asset oracles exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "a second retained source stream converges to one logical event per movement and preserves exact signed payload bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "durable outbox survives an actual worker crash after dispatch; expired claim becomes unknown and two workers deliver 200 unique events",
+      "status": "PASS"
+    },
+    {
+      "name": "independent Python HMAC-SHA256 verifies every Rust receiver signature against exact event ID, timestamp and raw payload",
+      "status": "PASS"
+    },
+    {
+      "name": "100 concurrent repeated HTTP deliveries retain one inbox effect, one immutable event and zero financial credits",
+      "status": "PASS"
+    },
+    {
+      "name": "changed bytes, stale/future timestamps, forged ID/MAC, changed duplicate payload, wrong environment and arbitrary URLs fail before effects",
+      "status": "PASS"
+    },
+    {
+      "name": "actual receiver outage uses bounded retry and dead-letter history; revision-checked replay recovers the same event and body",
+      "status": "PASS"
+    },
+    {
+      "name": "permanent 4xx stops after one attempt and disabled endpoints cannot be replayed; explicit recovery retains identity",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles, explicit collection/webhook key scopes and immediate revocation enforce the new authority boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "actual foreign destination, stream, event, endpoint and delivery identifiers cannot cross tenant boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "separate sandbox commits the inbox before an actual acknowledgement timeout; retry produces two requests and one effect with environment isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "revoked endpoint creator authority blocks already queued deliveries before dispatch and retains explicit operator holds",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting economic evidence across retained streams enters the review queue without rewriting an emitted event or creating another effect",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain customer bindings, immutable event/attempt/delivery identities and exactly one fixture inbox effect",
+      "status": "PASS"
+    },
+    {
+      "name": "collections create no real deposit verification or production access; replay audit and secret-free service logs remain intact",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "rpc_shaped_fixture",
+  "fixture_events": 200,
+  "duplicate_http_deliveries": 100,
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "live_webhook_urls": false,
+  "live_deposits_enabled": false
+}

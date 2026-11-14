@@ -1,0 +1,43 @@
+{
+  "milestone": "V2 M11",
+  "checked_at_utc": "2026-11-14T14:50:43.759Z",
+  "checks": [
+    {
+      "name": "MFA console exposes fixture-only signer modes with live and custody certification disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "control challenge requires an external customer proof and verified provider receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "exact approval package produces protocol-only result; forged receipt is rejected in UI",
+      "status": "PASS"
+    },
+    {
+      "name": "observe-only connection is labeled and excluded from signing choices",
+      "status": "PASS"
+    },
+    {
+      "name": "external revocation first disables locally, then records the customer-approved revocation receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "organization switching cannot display another organization binding or approval package",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor is read-only and the same browser keeps sandbox signer identity separate",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile signer layout, CSP and credential-free rendered page",
+      "status": "PASS"
+    }
+  ],
+  "application_errors": 0,
+  "csp_errors": 0,
+  "customer_asset_signing": false,
+  "real_key_control_certified": false,
+  "credentials_captured": false
+}

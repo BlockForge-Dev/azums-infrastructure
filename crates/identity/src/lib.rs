@@ -1,6 +1,8 @@
 mod base;
 mod batch_model;
 mod batches;
+mod financial;
+mod financial_model;
 pub use batches::tick as batch_tick;
 mod checkout;
 mod checkout_model;
@@ -598,6 +600,31 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route(
             "/v1/organizations/{org}/payout-batches/{batch}/events/{event}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/financial/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/financial/control",
+            get(handle).patch(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/financial/policies",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/financial/budgets", get(handle))
+        .route(
+            "/v1/organizations/{org}/financial/authorizations",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/financial/authorizations/{authorization}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/financial/authorizations/{authorization}/events",
             get(handle),
         )
         .route("/v1/checkout/{token}", get(handle))

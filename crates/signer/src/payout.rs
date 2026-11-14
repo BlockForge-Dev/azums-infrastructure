@@ -24,6 +24,16 @@ pub fn fee(network: &str) -> Result<(&'static str, u64), &'static str> {
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
+pub struct FinancialAuthorization {
+    pub id: Uuid,
+    pub policy_id: Uuid,
+    pub policy_revision: i64,
+    pub policy_sha256: String,
+    pub control_revision: i64,
+    pub expires_at: i64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
 pub struct Template {
     pub protocol: String,
     pub environment: String,
@@ -48,9 +58,25 @@ pub struct Template {
     pub fixture_blockhash: Option<String>,
     pub expires_at: i64,
     pub scenario: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub financial_authorization: Option<FinancialAuthorization>,
 }
 impl Template {
     pub fn validate(&self, environment: &str, time: i64) -> Result<(), &'static str> {
+        if let Some(g) = &self.financial_authorization
+            && (g.id.is_nil()
+                || g.policy_id.is_nil()
+                || g.policy_revision < 1
+                || g.control_revision < 1
+                || g.expires_at != self.expires_at
+                || g.policy_sha256.len() != 64
+                || !g
+                    .policy_sha256
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
+        {
+            return Err("invalid financial authorization binding");
+        }
         let asset = azums_registry::asset(&self.asset_id, &self.asset_version)?;
         let (unit, estimate) = fee(&self.network_id)?;
         let cap = self
@@ -181,7 +207,7 @@ mod tests {
         let provider = make()?;
         let wallet = Uuid::new_v4();
         let asset = azums_registry::asset("USDC_BASE", "2026-11-12.1")?;
-        let t = Template {
+        let mut t = Template {
             protocol: PROTOCOL.into(),
             environment: "local".into(),
             organization_id: Uuid::new_v4(),
@@ -205,14 +231,29 @@ mod tests {
             fixture_blockhash: None,
             expires_at: crate::now() + 120,
             scenario: "success".into(),
+            financial_authorization: None,
         };
+        assert!(
+            serde_json::to_value(&t)
+                .map_err(|_| "json")?
+                .get("financial_authorization")
+                .is_none()
+        );
+        t.financial_authorization = Some(FinancialAuthorization {
+            id: Uuid::new_v4(),
+            policy_id: Uuid::new_v4(),
+            policy_revision: 1,
+            policy_sha256: "a".repeat(64),
+            control_revision: 1,
+            expires_at: t.expires_at,
+        });
         let proof = Proof {
             customer_signature: sign(&customer, "payout-template-v1", &t)?,
             template: t.clone(),
         };
         let signed = Signed::issue(proof, &provider)?;
         signed.verify(&t, &public(&provider), "local", crate::now())?;
-        for n in 0..12 {
+        for n in 0..18 {
             let mut changed = t.clone();
             match n {
                 0 => changed.amount_raw = "1".into(),
@@ -226,7 +267,33 @@ mod tests {
                 8 => changed.scenario = "pending".into(),
                 9 => changed.token_identifier = "bad".into(),
                 10 => changed.payout_id = Uuid::new_v4(),
-                _ => changed.expires_at += 1,
+                11 => changed.expires_at += 1,
+                12 => {
+                    if let Some(g) = &mut changed.financial_authorization {
+                        g.id = Uuid::new_v4()
+                    }
+                }
+                13 => {
+                    if let Some(g) = &mut changed.financial_authorization {
+                        g.policy_id = Uuid::new_v4()
+                    }
+                }
+                14 => {
+                    if let Some(g) = &mut changed.financial_authorization {
+                        g.policy_revision += 1
+                    }
+                }
+                15 => {
+                    if let Some(g) = &mut changed.financial_authorization {
+                        g.policy_sha256 = "b".repeat(64)
+                    }
+                }
+                16 => {
+                    if let Some(g) = &mut changed.financial_authorization {
+                        g.control_revision += 1
+                    }
+                }
+                _ => changed.financial_authorization = None,
             };
             assert!(
                 signed

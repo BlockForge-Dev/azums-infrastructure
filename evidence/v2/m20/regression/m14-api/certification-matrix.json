@@ -1,0 +1,148 @@
+{
+  "milestone": "V2 M14",
+  "checked_at_utc": "2026-11-14T14:57:30.747716+00:00",
+  "source_mode": "rpc_shaped_fixture",
+  "actual_deposits_verified": 0,
+  "transaction_signatures_verified": 0,
+  "independent_rpc_providers": false,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "fixture_pack_sha256": "8187557d0bb339ffefcff2c524425287d9c37aa0266e94b400f61f6bfe438d5e",
+  "case_results": [
+    {
+      "case": "historical_landed_blockhash_is_not_pending_expiry",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 1
+    },
+    {
+      "case": "failed_transfer",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 0
+    },
+    {
+      "case": "stale_unlanded_blockhash_failure",
+      "status": "PASS",
+      "expected_valid": true,
+      "expected_events": 0
+    },
+    {
+      "case": "spoofed_same_symbol_mint",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "wrong_genesis",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "peer_blockhash_disagreement",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "missing_confirmation",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "stale_status_context",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "status_slot_mismatch",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "unbound_status_signature",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "wrong_decimals",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "floating_amount",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "zero_amount",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "raw_u64_overflow",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "unexplained_token_delta",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "spoofed_token_program",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "missing_balance_metadata",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "malformed_signature",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "private_material_field",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    },
+    {
+      "case": "unsupported_version",
+      "status": "PASS",
+      "expected_valid": false,
+      "expected_events": 0
+    }
+  ],
+  "oracle": "Independent Python construction; no live chain certification",
+  "all_100_fields_exact": [
+    "event_key",
+    "signature",
+    "instruction_path",
+    "source_token_account",
+    "destination_token_account",
+    "sender_owner",
+    "recipient_owner",
+    "mint",
+    "asset_id",
+    "asset_version",
+    "amount_raw",
+    "decimals"
+  ]
+}

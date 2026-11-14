@@ -42,7 +42,7 @@ def main():
  customer='m19_'+uuid.uuid4().hex[:12];public=signer.init(LOCAL,customer)['public_key'];bindings={};sources={};records={};roles={'owner':owner}
  def source(net):return payouts.provision(c,o,bindings[net])
  def capabilities():
-  assert c.call('/v1/system')['milestone']=='V2 M19';caps=c.call(r+'/payout-batches/capabilities');assert caps['maximum_items']==50 and caps['maximum_admission_tries']==8 and not caps['combined_transaction'] and not caps['live_broadcast'] and caps['billable_units']==0
+  assert c.call('/v1/system')['milestone'] in ['V2 M19','V2 M20'];caps=c.call(r+'/payout-batches/capabilities');assert caps['maximum_items']==50 and caps['maximum_admission_tries']==8 and not caps['combined_transaction'] and not caps['live_broadcast'] and caps['billable_units']==0
   for net in ['solana-mainnet','base-mainnet']:bindings[net]=wallets.connect(c,o,public,customer,network=net);sources[net]=source(net)
   payouts.enabled(c,o)
  check('bounded three-asset batch capabilities reuse separate M18 customer approval with no combined transaction, live broadcast or billing',capabilities)

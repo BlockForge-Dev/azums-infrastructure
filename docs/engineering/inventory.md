@@ -1,4 +1,4 @@
-# V2 engineering inventory through M19
+# V2 engineering inventory through M20
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -52,3 +52,5 @@ M17 adds five checkout/envelope tables (migration 12), orders read/write scopes,
 M18 adds six retained payout/control/sequence/dispatch/network-fixture tables in migration 13, explicit payout read/write scopes and separate human approval permission. It reuses the M11 protocol signer and existing workers/lab, without an external dependency change or new service. The lab receives the pinned signer public key only. Customer/private provider protocol keys remain outside API/worker/lab. Fixture sequence reservations are not verified balances or financial budgets. Native transaction encoding/signing/broadcast, real gas/finality and production remain disabled. See [M18 boundaries](../v2/m18/README.md).
 
 M19 adds five retained batch/child/attempt/snapshot/action tables in migration 14, reuses existing payout read/write and separate child approval authority, and extends the dashboard with Batch payouts. Canonical views use M18 payout rows and durable dispatch identities, never an audit fallback. Requests are limited to 50 items/32 KiB. Safe unsigned re-preparation preserves logical identities and creates no extra logical billing unit. No external dependency, service, combined transaction, native signing/broadcast, verified cost, billing or production capability is added. See [M19 boundaries](../v2/m19/README.md).
+
+M20 adds migration 15 financial controls, immutable policies, one-use authorization reservations and immutable transition snapshots. It gates the canonical M18 approval and durable dispatch transactions, including M19 children. Budget usage comes from the reservation ledger; policy changes never reset it. Unrestricted signer keys remain monitor-only, with no certified route, native signing, actual principal or gas reservation, billing or production claim. See [M20](../v2/m20/README.md).
