@@ -448,6 +448,24 @@ async fn main() -> Result<(), &'static str> {
     {
         return Err("signer fixture restricted to explicitly enabled development");
     }
+    if command == "approve-treasury-offline" {
+        let mut raw = Vec::new();
+        std::io::stdin()
+            .take(4097)
+            .read_to_end(&mut raw)
+            .map_err(|_| "challenge input unavailable")?;
+        if raw.len() > 4096 {
+            return Err("treasury challenge exceeds limit");
+        }
+        let challenge: protocol::treasury::Challenge =
+            serde_json::from_slice(&raw).map_err(|_| "strict treasury challenge required")?;
+        let key_path = std::env::var("AZUMS_CUSTOMER_PROTOCOL_KEY_FILE")
+            .unwrap_or_else(|_| "/run/customer.pk8".into());
+        let key = read_key(FsPath::new(&key_path))?;
+        let signature = challenge.sign(&key, &environment, protocol::now())?;
+        println!("{}", serde_json::json!({"customer_signature":signature}));
+        return Ok(());
+    }
     if matches!(
         command.as_str(),
         "approve" | "approve-offline" | "lookup" | "approve-payout" | "approve-payout-offline"

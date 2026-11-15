@@ -18,7 +18,7 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     build:
       context: .
       dockerfile: infra/Dockerfile
@@ -55,7 +55,7 @@ services:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     command: ["azums-worker"]
     environment: *app_environment
     secrets:
@@ -72,7 +72,7 @@ services:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -86,7 +86,7 @@ services:
       - api
       - worker
   lab:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     command: ["azums-lab"]
     environment:
       <<: *app_environment
@@ -107,7 +107,7 @@ services:
       postgres:
         condition: service_healthy
   indexer:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     command: ["azums-indexer"]
     environment:
       <<: *app_environment
@@ -123,7 +123,7 @@ services:
     depends_on:
       - lab
   signer-fixture:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m23}
     command: ["azums-signer-fixture"]
     environment:
       AZUMS_ENV: ${AZUMS_ENVIRONMENT:-local}

@@ -607,6 +607,26 @@ async fn org_route(
         let user = session(&mut conn, headers, true, &state.config.environment).await?;
         rate(&mut conn, &format!("user:{}", user.user_id), 300).await?;
     }
+    let _treasury_admission = if method == Method::POST
+        && matches!(&parts[3..], ["treasury", "rules", _, "evaluate"])
+    {
+        {
+            let mut conn = state.pool.acquire().await?;
+            let principal =
+                authenticate_org(&mut conn, headers, org, &state.config.environment).await?;
+            require(&principal, "organization:read", false)?;
+            require(&principal, "payouts:read", false)?;
+            require(&principal, "payouts:write", true)?;
+            if principal.key.is_some() || !matches!(principal.role.as_str(), "owner" | "admin") {
+                return Err(denied(
+                    "owner/admin MFA session required for treasury management",
+                ));
+            }
+        }
+        Some(treasury::evaluation_gate(org).await)
+    } else {
+        None
+    };
     let mut tx = state.pool.begin().await?;
     // Authenticate before object lookup, then refresh authorization after acquiring
     // the organization lock. Revocation and membership changes use this same lock.
@@ -659,6 +679,29 @@ async fn org_route(
             }
             base_sponsorship::route(
                 &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                body,
+            )
+            .await?
+        }
+        ["treasury", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "payouts:read", false)?;
+            if method != Method::GET {
+                require(&principal, "payouts:write", true)?;
+            }
+            treasury::route(
+                &mut tx,
+                &state.config,
                 signers::Actor {
                     org,
                     user: principal.user,

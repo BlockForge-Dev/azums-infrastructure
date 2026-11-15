@@ -2,6 +2,7 @@
 pub mod base_sponsor;
 pub mod client;
 pub mod payout;
+pub mod treasury;
 pub mod wallet;
 use data_encoding::HEXLOWER;
 use ring::{

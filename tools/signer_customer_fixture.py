@@ -38,13 +38,23 @@ def complete(env,name,approval,offline=False,ok=True,payout=False):
     if result.returncode:raise RuntimeError('customer fixture approval unavailable; external outcome may be unknown (private output omitted)')
     return json.loads(result.stdout)
 
+def treasury_proof(env,name,challenge,ok=True):
+    private=customer_directory(env,name)/'customer_private.pk8'
+    command=['docker','run','--rm','-i','--network','none','--mount',f'type=bind,source={private},target=/run/customer.pk8,readonly','-e','AZUMS_ENV='+env['AZUMS_ENVIRONMENT'],'-e','AZUMS_SIGNER_FIXTURE_ENABLED=true','azums-local:'+env['AZUMS_IMAGE_TAG'],'azums-signer-fixture','approve-treasury-offline']
+    result=subprocess.run(command,cwd=ROOT,input=json.dumps(challenge).encode(),capture_output=True,timeout=60)
+    if not ok:
+        assert result.returncode!=0,'invalid treasury challenge accepted'
+        return None
+    assert result.returncode==0,'treasury protocol approval failed (private output omitted)'
+    return json.loads(result.stdout)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--environment',choices=['local','sandbox'],default='local')
     sub=parser.add_subparsers(dest='action',required=True)
-    for action in ['init','approve','approve-offline','approve-payout','approve-payout-offline']:
+    for action in ['init','approve','approve-offline','approve-payout','approve-payout-offline','approve-treasury-offline']:
         cmd=sub.add_parser(action);cmd.add_argument('customer')
         if action!='init':cmd.add_argument('approval_file',help='JSON approval package saved from the dashboard/API')
     args=parser.parse_args();env=environment(args.environment)
-    result=init(env,args.customer) if args.action=='init' else complete(env,args.customer,json.loads(Path(args.approval_file).read_text(encoding='utf-8-sig')),offline=args.action.endswith('offline'),payout=args.action.startswith('approve-payout'))
+    result=init(env,args.customer) if args.action=='init' else (treasury_proof(env,args.customer,json.loads(Path(args.approval_file).read_text(encoding='utf-8-sig'))) if args.action=='approve-treasury-offline' else complete(env,args.customer,json.loads(Path(args.approval_file).read_text(encoding='utf-8-sig')),offline=args.action.endswith('offline'),payout=args.action.startswith('approve-payout')))
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

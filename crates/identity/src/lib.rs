@@ -3,6 +3,8 @@ mod base_sponsorship;
 mod batch_model;
 mod batches;
 mod financial;
+mod treasury;
+pub use treasury::tick as treasury_tick;
 mod financial_model;
 mod sponsor_model;
 mod sponsorship;
@@ -702,6 +704,38 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/base-sponsorship/accounts/{account}",
             patch(handle),
         )
+        .route("/v1/organizations/{org}/treasury", get(handle).post(handle))
+        .route("/v1/organizations/{org}/treasury/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/treasury/accounts/{treasury}/confirm",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/treasury/accounts/{treasury}/disable",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/treasury/rules",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/treasury/rules/{rule}/evaluate",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/treasury/rules/{rule}/control",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/treasury/proposals", get(handle))
+        .route(
+            "/v1/organizations/{org}/treasury/proposals/{proposal}/attach",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/treasury/proposals/{proposal}/release",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/treasury/events", get(handle))
         .route("/v1/checkout/{token}", get(handle))
         .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
         .route(

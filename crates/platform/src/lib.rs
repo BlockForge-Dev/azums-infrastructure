@@ -160,6 +160,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                18,
+                Cow::Borrowed("v2 m23 treasury"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0018_v2_m23_treasury.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

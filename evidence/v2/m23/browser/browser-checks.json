@@ -1,0 +1,43 @@
+{
+  "milestone": "V2 M23",
+  "checked_at_utc": "2026-11-15T23:04:32.316Z",
+  "checks": [
+    {
+      "name": "treasury console clearly distinguishes proposal monitoring from manual review, external signatures and unverified native ownership",
+      "status": "PASS"
+    },
+    {
+      "name": "owner registers a fixed treasury destination and verifies an externally signed ownership challenge through the actual form",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable exact-unit rule forms create manual-only limits without activating proposal monitoring or accepting a changed network",
+      "status": "PASS"
+    },
+    {
+      "name": "manual evaluation shows original deposit allocations and creates one unsigned reviewed payout with explicit separate approval",
+      "status": "PASS"
+    },
+    {
+      "name": "existing payout review and customer signature finish the sweep and return deposit reconciliation to the treasury history",
+      "status": "PASS"
+    },
+    {
+      "name": "proposal monitoring runs under two workers without automatic payout creation and stopping it fences stale plans",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor sees decisions but no mutation controls and tenant switching clears all treasury and proposal state",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop and mobile treasury controls stay usable with no overflow, credential capture, external calls, CSP violations or JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "mode": "MANUAL_SWEEP_ONLY",
+  "actual_sweeps_verified": 0,
+  "automatic_execution": false,
+  "rate_limited_responses": []
+}

@@ -426,6 +426,34 @@ async fn scan(conn: &mut PgConnection, org: Uuid) -> Result<Vec<Source>> {
     }
     Ok(values)
 }
+// Call only while holding the canonical organization transaction lock. Every
+// indexer inclusion/finality change increments its stream revision atomically;
+// registration identity and collection control revision are also in this key.
+// Reuse only the same successfully materialized evidence as the M16 matcher.
+pub(super) async fn ensure_current(
+    conn: &mut PgConnection,
+    org: Uuid,
+    environment: &str,
+) -> Result<()> {
+    let row=db::query("SELECT revision,last_fingerprint,last_error FROM collection_controls WHERE organization_id=$1").bind(org).fetch_one(&mut *conn).await?;
+    let versions:Vec<String>=db::query_scalar("SELECT 's:'||id::text||':'||revision::text FROM solana_fixture_streams WHERE organization_id=$1 UNION ALL SELECT 'b:'||id::text||':'||revision::text FROM base_fixture_streams WHERE organization_id=$1 UNION ALL SELECT 'r:'||id::text FROM collection_registrations WHERE organization_id=$1 ORDER BY 1").bind(org).fetch_all(&mut *conn).await?;
+    let fingerprint = crypto::hash(&format!(
+        "{}:{}",
+        row.try_get::<i64, _>("revision")?,
+        versions.join("|")
+    ));
+    if row
+        .try_get::<Option<String>, _>("last_fingerprint")?
+        .as_deref()
+        == Some(&fingerprint)
+        && row.try_get::<Option<String>, _>("last_error")?.is_none()
+    {
+        return Ok(());
+    }
+    reconcile(conn, org, environment).await?;
+    db::query("UPDATE collection_controls SET last_fingerprint=$1,last_error=NULL,updated_at=now() WHERE organization_id=$2").bind(fingerprint).bind(org).execute(conn).await?;
+    Ok(())
+}
 async fn reconcile(conn: &mut PgConnection, org: Uuid, environment: &str) -> Result<()> {
     let observations = scan(conn, org).await?;
     let mut groups: BTreeMap<(String, String), Vec<Source>> = BTreeMap::new();
