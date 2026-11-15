@@ -142,6 +142,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                16,
+                Cow::Borrowed("v2 m21 solana sponsorship"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0016_v2_m21_solana_sponsorship.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

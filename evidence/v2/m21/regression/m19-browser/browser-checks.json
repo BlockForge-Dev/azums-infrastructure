@@ -1,0 +1,45 @@
+{
+  "milestone": "V2 M19",
+  "checked_at_utc": "2026-11-15T03:41:50.389Z",
+  "checks": [
+    {
+      "name": "batch composer supports bounded independent items, network-matched defaults and explicit no-combined-transaction or real-billing boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "three-asset batch creation preserves exact decimal strings and creates pending child instructions without signing or submission",
+      "status": "PASS"
+    },
+    {
+      "name": "every child uses the existing separate operator/customer approval UI and the parent reaches success only after all three child finality outcomes",
+      "status": "PASS"
+    },
+    {
+      "name": "mixed outcome counts and safe revalidation keep successful and unknown child identities intact without bulk resubmission",
+      "status": "PASS"
+    },
+    {
+      "name": "unsigned-expiry recovery keeps the logical item ID, retains old history and requires a fresh child approval without another logical or billable unit",
+      "status": "PASS"
+    },
+    {
+      "name": "batch inspector exposes complete immutable snapshot hashes and separates modeled lamport/wei fees from real billing",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor controls are read-only and switching workspaces clears batch, child and snapshot data before rendering an empty tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile batch workflows remain usable without overflow, credential capture, external requests, CSP violations, JavaScript errors or quota weakening",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "combined_transactions": 0,
+  "native_transactions_signed": 0,
+  "actual_payouts_verified": 0,
+  "billable_units": 0,
+  "live_broadcast": false,
+  "rate_limited_responses": []
+}

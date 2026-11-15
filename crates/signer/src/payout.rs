@@ -34,6 +34,28 @@ pub struct FinancialAuthorization {
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
+pub struct Sponsorship {
+    pub id: Uuid,
+    pub policy_id: Uuid,
+    pub policy_revision: i64,
+    pub policy_sha256: String,
+    pub control_revision: i64,
+    pub fee_payer_public_key: String,
+    pub quoted_fee_lamports: u64,
+    pub fee_ceiling_lamports: u64,
+    pub quoted_rent_lamports: u64,
+    pub rent_ceiling_lamports: u64,
+    pub budget_day: i64,
+    pub expires_at: i64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct FeeSignature {
+    pub public_key: String,
+    pub signature: String,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
 pub struct Template {
     pub protocol: String,
     pub environment: String,
@@ -60,9 +82,38 @@ pub struct Template {
     pub scenario: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub financial_authorization: Option<FinancialAuthorization>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sponsorship: Option<Sponsorship>,
 }
 impl Template {
     pub fn validate(&self, environment: &str, time: i64) -> Result<(), &'static str> {
+        if let Some(g) = &self.sponsorship {
+            decode(&g.fee_payer_public_key, 32)?;
+            if self.network_id != "solana-mainnet"
+                || !matches!(self.asset_id.as_str(), "USDC_SOL" | "USDT_SOL")
+                || self.financial_authorization.is_none()
+                || g.id.is_nil()
+                || g.policy_id.is_nil()
+                || g.policy_revision < 1
+                || g.control_revision < 1
+                || g.policy_sha256.len() != 64
+                || !g
+                    .policy_sha256
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+                || g.fee_payer_public_key == self.customer_public_key
+                || g.quoted_fee_lamports != 5000
+                || !(5000..=1000000).contains(&g.fee_ceiling_lamports)
+                || g.quoted_fee_lamports > g.fee_ceiling_lamports
+                || g.quoted_rent_lamports != 0
+                || g.rent_ceiling_lamports != 0
+                || g.expires_at < self.expires_at
+                || g.expires_at > time + 300
+                || g.budget_day != time.div_euclid(86400)
+            {
+                return Err("exact Solana fee-only sponsorship required");
+            }
+        }
         if let Some(g) = &self.financial_authorization
             && (g.id.is_nil()
                 || g.policy_id.is_nil()
@@ -155,15 +206,48 @@ impl Proof {
 pub struct Signed {
     pub proof: Proof,
     pub provider_signature: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_signature: Option<FeeSignature>,
 }
 impl Signed {
     pub fn issue(proof: Proof, key: &Ed25519KeyPair) -> Result<Self, &'static str> {
+        if proof.template.sponsorship.is_some() {
+            return Err("separate sponsor fee signature required");
+        }
         if proof.template.customer_public_key == public(key) {
             return Err("distinct customer protocol key required");
         }
         Ok(Self {
             provider_signature: sign(key, "payout-signed-v1", &proof)?,
             proof,
+            fee_signature: None,
+        })
+    }
+    pub fn issue_sponsored(
+        proof: Proof,
+        provider: &Ed25519KeyPair,
+        sponsor: &Ed25519KeyPair,
+    ) -> Result<Self, &'static str> {
+        let g = proof
+            .template
+            .sponsorship
+            .as_ref()
+            .ok_or("sponsorship grant required")?;
+        if g.fee_payer_public_key != public(sponsor)
+            || public(sponsor) == public(provider)
+            || public(sponsor) == proof.template.customer_public_key
+            || public(provider) == proof.template.customer_public_key
+        {
+            return Err("three distinct protocol keys required");
+        }
+        let fee_signature = FeeSignature {
+            public_key: public(sponsor),
+            signature: sign(sponsor, "solana-fee-obligation-v1", &proof)?,
+        };
+        Ok(Self {
+            provider_signature: sign(provider, "payout-signed-v1", &proof)?,
+            proof,
+            fee_signature: Some(fee_signature),
         })
     }
     pub fn verify(
@@ -177,6 +261,22 @@ impl Signed {
             return Err("signed envelope differs from approved template");
         }
         self.proof.verify(environment, time)?;
+        match (&expected.sponsorship, &self.fee_signature) {
+            (None, None) => {}
+            (Some(g), Some(f))
+                if f.public_key == g.fee_payer_public_key
+                    && f.public_key != provider
+                    && f.public_key != expected.customer_public_key =>
+            {
+                verify(
+                    &f.public_key,
+                    "solana-fee-obligation-v1",
+                    &self.proof,
+                    &f.signature,
+                )?
+            }
+            _ => return Err("fee obligation signature missing or differs"),
+        }
         verify(
             provider,
             "payout-signed-v1",
@@ -232,6 +332,7 @@ mod tests {
             expires_at: crate::now() + 120,
             scenario: "success".into(),
             financial_authorization: None,
+            sponsorship: None,
         };
         assert!(
             serde_json::to_value(&t)
@@ -316,6 +417,68 @@ mod tests {
                     "local",
                     crate::now()
                 )
+                .is_err()
+        );
+        let sponsor_bytes =
+            Ed25519KeyPair::generate_pkcs8(&SystemRandom::new()).map_err(|_| "key")?;
+        let sponsor = Ed25519KeyPair::from_pkcs8(sponsor_bytes.as_ref()).map_err(|_| "key")?;
+        let asset = azums_registry::asset("USDC_SOL", "2026-11-12.1")?;
+        let mut sponsored = t.clone();
+        sponsored.network_id = asset.network_id;
+        sponsored.asset_id = asset.asset_id;
+        sponsored.asset_version = asset.asset_version;
+        sponsored.token_identifier = asset.token_identifier;
+        sponsored.fee_unit = "lamports".into();
+        sponsored.estimated_fee_raw = "5000".into();
+        sponsored.max_fee_raw = "10000".into();
+        sponsored.fixture_blockhash = Some(crate::nonce()?);
+        sponsored.sponsorship = Some(Sponsorship {
+            id: Uuid::new_v4(),
+            policy_id: Uuid::new_v4(),
+            policy_revision: 1,
+            policy_sha256: "c".repeat(64),
+            control_revision: 1,
+            fee_payer_public_key: public(&sponsor),
+            quoted_fee_lamports: 5000,
+            fee_ceiling_lamports: 10000,
+            quoted_rent_lamports: 0,
+            rent_ceiling_lamports: 0,
+            budget_day: crate::now().div_euclid(86400),
+            expires_at: sponsored.expires_at,
+        });
+        let proof = Proof {
+            customer_signature: sign(&customer, "payout-template-v1", &sponsored)?,
+            template: sponsored.clone(),
+        };
+        assert!(Signed::issue(proof.clone(), &provider).is_err());
+        let packet = Signed::issue_sponsored(proof, &provider, &sponsor)?;
+        packet.verify(&sponsored, &public(&provider), "local", crate::now())?;
+        let mut missing = packet.clone();
+        missing.proof.customer_signature = packet
+            .fee_signature
+            .as_ref()
+            .ok_or("fee")?
+            .signature
+            .clone();
+        assert!(
+            missing
+                .verify(&sponsored, &public(&provider), "local", crate::now())
+                .is_err()
+        );
+        let mut stripped = packet.clone();
+        stripped.fee_signature = None;
+        assert!(
+            stripped
+                .verify(&sponsored, &public(&provider), "local", crate::now())
+                .is_err()
+        );
+        let mut changed = sponsored.clone();
+        if let Some(g) = &mut changed.sponsorship {
+            g.fee_ceiling_lamports += 1;
+        }
+        assert!(
+            packet
+                .verify(&changed, &public(&provider), "local", crate::now())
                 .is_err()
         );
         assert_eq!(signed.identity()?, signed.clone().identity()?);

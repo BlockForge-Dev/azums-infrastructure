@@ -1,0 +1,38 @@
+{
+  "fixture_only": true,
+  "real_wallet_creation": false,
+  "receipts": [
+    {
+      "provider_signature": "61c3642677f5000ffeec43cb4c76748c411d015abdf91bac11e4e2ef8b3728577abb85401176899dc4a872596f71e4a890a4fb5c62877ce5b81fd84de39dfa03",
+      "provider_wallet_reference": "fixture_provisioned_1e8d716713664a628af48d00658bd65a",
+      "request": {
+        "binding_id": "653494bb-318d-42f6-ae16-930dcb680205",
+        "binding_revision": 1,
+        "customer_public_key": "75699b28a072a1963c371ac25ca5d781b3d16082e7f7ca3d513e17c33ee731d3",
+        "customer_reference": "customer_049",
+        "environment": "local",
+        "fixture_scenario": "success",
+        "network_id": "solana-mainnet",
+        "organization_id": "c4c51492-e3c3-4856-bcab-96d3bcfd25c1",
+        "protocol": "azums-fixture-wallet-v1",
+        "wallet_id": "1e8d7167-1366-4a62-8af4-8d00658bd65a"
+      }
+    },
+    {
+      "provider_signature": "4588ad1b28db8be9b1d3e8d50be90f49c35eeec13c71a06fbb57eec91aabae5702154863865cacf776b13afe6e0a5cede80e2ffb0b767c0e09693d9744cb4a07",
+      "provider_wallet_reference": "fixture_provisioned_aee9e51f370e471991e874c3f128bf6a",
+      "request": {
+        "binding_id": "7b5e744e-c7b5-4175-a9b8-749e54611557",
+        "binding_revision": 1,
+        "customer_public_key": "75699b28a072a1963c371ac25ca5d781b3d16082e7f7ca3d513e17c33ee731d3",
+        "customer_reference": "customer_099",
+        "environment": "local",
+        "fixture_scenario": "success",
+        "network_id": "base-mainnet",
+        "organization_id": "c4c51492-e3c3-4856-bcab-96d3bcfd25c1",
+        "protocol": "azums-fixture-wallet-v1",
+        "wallet_id": "aee9e51f-370e-4719-91e8-74c3f128bf6a"
+      }
+    }
+  ]
+}

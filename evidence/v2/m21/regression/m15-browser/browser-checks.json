@@ -1,0 +1,77 @@
+{
+  "milestone": "V2 M15",
+  "checked_at_utc": "2026-11-15T00:55:54.908Z",
+  "checks": [
+    {
+      "name": "authenticated console creates a watch using public fixture configuration and records no credential screens",
+      "status": "PASS"
+    },
+    {
+      "name": "streamed ERC-20 observations display native USDC and raw units through the full uint256 maximum",
+      "status": "PASS"
+    },
+    {
+      "name": "pause preserves a queued replacement page without changing the displayed checkpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "resume replaces an unfinalized fork while preserving 16 orphaned observations and 16 canonical identities",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe, safe and finalized fixture states stay distinct and a subsequent rewind is visibly rejected with the checkpoint preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "a fresh watch backfills all 100 transfers and finalizes block 108 without financial credit",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace changes clear replay history and auditors can inspect without mutation controls",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile replay console has no page overflow, CSP violations or unhandled application errors",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "rpc_shaped_fixture",
+  "transaction_signatures_verified": 0,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "recording_begins_after_mfa": true,
+  "browser_request_pacing": {
+    "reserved_window_budget": 200,
+    "server_actor_limit_unchanged": 300,
+    "observed_browser_windows": [
+      {
+        "window": 29911729,
+        "browser_requests": 0
+      },
+      {
+        "window": 29911730,
+        "browser_requests": 149
+      },
+      {
+        "window": 29911731,
+        "browser_requests": 136
+      },
+      {
+        "window": 29911732,
+        "browser_requests": 135
+      },
+      {
+        "window": 29911733,
+        "browser_requests": 45
+      },
+      {
+        "window": 29911734,
+        "browser_requests": 175
+      },
+      {
+        "window": 29911735,
+        "browser_requests": 36
+      }
+    ]
+  }
+}

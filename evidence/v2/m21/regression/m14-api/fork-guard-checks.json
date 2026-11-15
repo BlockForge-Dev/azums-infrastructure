@@ -1,0 +1,27 @@
+{
+  "milestone": "V2 M14",
+  "source_mode": "rpc_shaped_fixture",
+  "supplementary_assertions": [
+    {
+      "scenario": "block_hash_reused_with_changed_content",
+      "status": "PASS",
+      "cursor_unchanged": true,
+      "partial_inclusions": 0
+    },
+    {
+      "scenario": "canonical_instruction_content_changed",
+      "status": "PASS",
+      "cursor_unchanged": true,
+      "partial_inclusions": 0
+    },
+    {
+      "scenario": "instruction_already_in_canonical_branch",
+      "status": "PASS",
+      "cursor_unchanged": true,
+      "partial_inclusions": 0
+    }
+  ],
+  "counted_as_additional_runtime_groups": false,
+  "financial_credits": 0,
+  "live_certification": false
+}

@@ -1,0 +1,54 @@
+{
+  "milestone": "V2 M14",
+  "checked_at_utc": "2026-11-15T00:48:03.155Z",
+  "checks": [
+    {
+      "name": "authenticated console creates a watch using public fixture configuration and records no credential screens",
+      "status": "PASS"
+    },
+    {
+      "name": "streamed SPL observations display both exact assets and raw units above the JavaScript integer limit",
+      "status": "PASS"
+    },
+    {
+      "name": "pause preserves a queued replacement page without changing the displayed checkpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "resume replaces an unfinalized fork while preserving 13 orphaned observations and 13 canonical identities",
+      "status": "PASS"
+    },
+    {
+      "name": "fixture finalization is explicit and a subsequent rewind is visibly rejected with the checkpoint preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "a fresh watch backfills all 100 transfers and finalizes slot 108 without financial credit",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace changes clear replay history and auditors can inspect without mutation controls",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile replay console has no page overflow, CSP violations or unhandled application errors",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "rpc_shaped_fixture",
+  "transaction_signatures_verified": 0,
+  "financial_credits": 0,
+  "live_deposits_enabled": false,
+  "recording_begins_after_mfa": true,
+  "browser_request_pacing": {
+    "reserved_window_budget": 200,
+    "server_actor_limit_unchanged": 300,
+    "rate_limited_responses": [],
+    "observed_browser_windows": [
+      {
+        "window": 29911727,
+        "browser_requests": 0
+      }
+    ]
+  }
+}

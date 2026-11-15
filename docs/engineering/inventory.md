@@ -1,4 +1,4 @@
-# V2 engineering inventory through M20
+# V2 engineering inventory through M21
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -54,3 +54,5 @@ M18 adds six retained payout/control/sequence/dispatch/network-fixture tables in
 M19 adds five retained batch/child/attempt/snapshot/action tables in migration 14, reuses existing payout read/write and separate child approval authority, and extends the dashboard with Batch payouts. Canonical views use M18 payout rows and durable dispatch identities, never an audit fallback. Requests are limited to 50 items/32 KiB. Safe unsigned re-preparation preserves logical identities and creates no extra logical billing unit. No external dependency, service, combined transaction, native signing/broadcast, verified cost, billing or production capability is added. See [M19 boundaries](../v2/m19/README.md).
 
 M20 adds migration 15 financial controls, immutable policies, one-use authorization reservations and immutable transition snapshots. It gates the canonical M18 approval and durable dispatch transactions, including M19 children. Budget usage comes from the reservation ledger; policy changes never reset it. Unrestricted signer keys remain monitor-only, with no certified route, native signing, actual principal or gas reservation, billing or production claim. See [M20](../v2/m20/README.md).
+
+M21 adds five sponsor tables in migration 16, a distinct fixture company fee key, optional signed fee grants and the Solana sponsorship console. Principal remains governed by M20. Fee liabilities and rates persist across policy revisions, with no actual SOL balance/spend, rent/ATA creation, Base gasless, native signing or billing claim. See [M21](../v2/m21/README.md).
