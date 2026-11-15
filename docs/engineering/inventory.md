@@ -1,4 +1,4 @@
-# V2 engineering inventory through M21
+# V2 engineering inventory through M22
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -56,3 +56,5 @@ M19 adds five retained batch/child/attempt/snapshot/action tables in migration 1
 M20 adds migration 15 financial controls, immutable policies, one-use authorization reservations and immutable transition snapshots. It gates the canonical M18 approval and durable dispatch transactions, including M19 children. Budget usage comes from the reservation ledger; policy changes never reset it. Unrestricted signer keys remain monitor-only, with no certified route, native signing, actual principal or gas reservation, billing or production claim. See [M20](../v2/m20/README.md).
 
 M21 adds five sponsor tables in migration 16, a distinct fixture company fee key, optional signed fee grants and the Solana sponsorship console. Principal remains governed by M20. Fee liabilities and rates persist across policy revisions, with no actual SOL balance/spend, rent/ATA creation, Base gasless, native signing or billing claim. See [M21](../v2/m21/README.md).
+
+M22 adds separate Base sponsor protocol keys, explicit fixture smart-account registrations, transfer-only grant domains and exact modeled ETH fee obligations. Registration is not a deployed/certified account; company funding, native UserOperations/paymaster and actual ETH reconciliation remain open. No external infrastructure or provider was purchased/connected by this slice.

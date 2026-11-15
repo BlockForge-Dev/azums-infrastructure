@@ -1,0 +1,110 @@
+{
+  "milestone": "V2 M21",
+  "checked_at_utc": "2026-11-15T20:39:02.452946+00:00",
+  "checks": [
+    {
+      "name": "Solana-only capabilities require customer and separate company signatures; 100 mapped fixture sources are provisioned with no funded SOL claim",
+      "status": "PASS"
+    },
+    {
+      "name": "three distinct keys and container mounts separate company protocol signing from API/worker/lab; Base and malformed fee policies fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+      "status": "PASS"
+    },
+    {
+      "name": "100 actual malicious competing approvals across USDC/USDT reserve seven 5000-lamport liabilities under one 35000-lamport tenant/day cap and atomically deny 93",
+      "status": "PASS"
+    },
+    {
+      "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+      "status": "PASS"
+    },
+    {
+      "name": "USDT and USDC share native SOL fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with separate rent zero",
+      "status": "PASS"
+    },
+    {
+      "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+      "status": "PASS"
+    },
+    {
+      "name": "fee spikes, unverified token-account rent and unavailable quotes cannot create a signable sponsored template or invented rent spend",
+      "status": "PASS"
+    },
+    {
+      "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+      "status": "PASS"
+    },
+    {
+      "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+      "status": "PASS"
+    },
+    {
+      "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+      "status": "PASS"
+    },
+    {
+      "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors USDT with a different company protocol key and independent ledger",
+      "status": "PASS"
+    },
+    {
+      "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real SOL or billing claims",
+      "status": "PASS"
+    }
+  ],
+  "race": {
+    "requests": 100,
+    "approved": 7,
+    "denied": 93,
+    "fee_budget_lamports": "35000",
+    "fee_per_item_lamports": 5000,
+    "payout_ids": [
+      "a7ccfb1e-08ce-45a3-8671-8b347a6ad522",
+      "907be8ab-f070-4dde-9bcc-5a3f1063248f",
+      "c5c852ab-3df4-4a8a-b36d-ef5b18f98f44",
+      "3bb7e59e-e4a2-49dc-9d0e-101b11774343",
+      "7430ede1-64bf-40d1-8db3-58e5b3e0b884",
+      "b1f3caf2-01dd-4cad-bd4f-1ef4e29ddc83",
+      "529b0213-f98f-48ed-961c-1bf39b38f10b"
+    ]
+  },
+  "actual_worker_crash": true,
+  "separate_customer_provider_company_protocol_signatures": true,
+  "actual_sol_spend_verified": false,
+  "native_transactions_signed": 0,
+  "actual_payouts_verified": 0,
+  "customer_principal_charged": false,
+  "billing_enabled": false,
+  "live_broadcast": false
+}

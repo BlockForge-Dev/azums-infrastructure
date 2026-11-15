@@ -2,7 +2,7 @@
 
 Updated: 15 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M21 Solana fee sponsorship](../v2/m21/README.md), local development slice. Prior releases/migrations are preserved; actual native fee-payer, SOL cost/rent, certified signer and hosted acceptance remain open.
+Active: [V2 M22 Base smart-account sponsorship](../v2/m22/README.md), local development slice. Prior releases/migrations are preserved; native paymaster execution, ETH cost/deposit reconciliation and certification remain open.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Active: [V2 M21 Solana fee sponsorship](../v2/m21/README.md), local development 
 | M19 | Batch payout orchestration and partial success | LOCAL BATCH ORCHESTRATION VERIFIED - 50 Rust tests and 301 runtime/browser groups. Independent child approvals, exact outcome counts, safe unsigned re-preparation, immutable attempt/snapshot history and deterministic fixture accounting. Native payout, real fee/billing and hosted acceptance remain open; full milestone not done. |
 | M20 | Financial authorization, policies and budgets | LOCAL FINANCIAL GATES VERIFIED - 54 Rust tests and 329 runtime/browser groups. Atomic fixture reservations, immutable policy digests, one-use dispatch, exact budget/rate limits and monitor-only bypass disclosure. Certified signer and real financial acceptance remain open; full milestone not done. |
 | M21 | Solana gas fee payer sponsorship | LOCAL SOLANA FEE OBLIGATIONS VERIFIED - 58 Rust tests and 357 runtime/browser groups. Separate company/customer signatures, atomic fee liabilities, tenant/day caps, halt and conservative cost recovery. Actual SOL spend/rent and certified live paths remain open; full milestone not done. |
-| M22 | Base sponsored gas on certified smart-account path | NOT STARTED UNDER V2 |
+| M22 | Base sponsored gas on certified smart-account path | LOCAL BASE SMART-ACCOUNT BOUNDARY VERIFIED - 62 Rust tests and 151 selected runtime/browser groups. Explicit fixture eligibility, EOA/relay rejection, exact ETH fee liabilities and customer/company protocol signatures. Native smart-account/paymaster execution, funding and certification remain open; full milestone not done. |
 | M23 | Customer treasury registration and auto-sweeping | NOT STARTED UNDER V2 |
 | M24 | KYT, sanctions, KYB and risk control integration | NOT STARTED UNDER V2 |
 | M25 | USDC CCTP transfer orchestration on Solana and Base | NOT STARTED UNDER V2 |

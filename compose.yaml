@@ -18,7 +18,7 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     build:
       context: .
       dockerfile: infra/Dockerfile
@@ -39,6 +39,7 @@ services:
       AZUMS_SIGNER_TRANSPORT_TOKEN_FILE: /run/secrets/signer_transport_token
       AZUMS_SIGNER_PUBLIC_KEY_FILE: /run/secrets/signer_public_key
       AZUMS_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/sponsor_public_key
+      AZUMS_BASE_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/base_sponsor_public_key
     secrets: &app_secrets
       - database_url
       - sandbox_token
@@ -47,13 +48,14 @@ services:
       - signer_transport_token
       - signer_public_key
       - sponsor_public_key
+      - base_sponsor_public_key
     ports:
       - "127.0.0.1:${AZUMS_API_PORT:-18080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     command: ["azums-worker"]
     environment: *app_environment
     secrets:
@@ -64,12 +66,13 @@ services:
       - signer_transport_token
       - signer_public_key
       - sponsor_public_key
+      - base_sponsor_public_key
     restart: on-failure:5
     depends_on:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -83,7 +86,7 @@ services:
       - api
       - worker
   lab:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     command: ["azums-lab"]
     environment:
       <<: *app_environment
@@ -97,13 +100,14 @@ services:
       - lab_token
       - signer_public_key
       - sponsor_public_key
+      - base_sponsor_public_key
     ports:
       - "127.0.0.1:${AZUMS_LAB_PORT:-18081}:8081"
     depends_on:
       postgres:
         condition: service_healthy
   indexer:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     command: ["azums-indexer"]
     environment:
       <<: *app_environment
@@ -119,17 +123,19 @@ services:
     depends_on:
       - lab
   signer-fixture:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m21}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m22}
     command: ["azums-signer-fixture"]
     environment:
       AZUMS_ENV: ${AZUMS_ENVIRONMENT:-local}
       AZUMS_SIGNER_FIXTURE_ENABLED: "true"
       AZUMS_SIGNER_PRIVATE_KEY_FILE: /run/secrets/signer_private_key
       AZUMS_SPONSOR_PRIVATE_KEY_FILE: /run/secrets/sponsor_private_key
+      AZUMS_BASE_SPONSOR_PRIVATE_KEY_FILE: /run/secrets/base_sponsor_private_key
       AZUMS_SIGNER_TRANSPORT_TOKEN_FILE: /run/secrets/signer_transport_token
     secrets:
       - signer_private_key
       - sponsor_private_key
+      - base_sponsor_private_key
       - signer_transport_token
     volumes:
       - signer_fixture_state:/var/lib/azums-signer
@@ -150,6 +156,10 @@ secrets:
     file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/signer_transport_token
   signer_private_key:
     file: ${AZUMS_SIGNER_KEY_DIRECTORY:-.local/signer-fixture/local}/provider_private.pk8
+  base_sponsor_private_key:
+    file: ${AZUMS_SIGNER_KEY_DIRECTORY:-.local/signer-fixture/local}/base_sponsor_private.pk8
+  base_sponsor_public_key:
+    file: ${AZUMS_SIGNER_KEY_DIRECTORY:-.local/signer-fixture/local}/base_sponsor_public.hex
   sponsor_private_key:
     file: ${AZUMS_SIGNER_KEY_DIRECTORY:-.local/signer-fixture/local}/sponsor_private.pk8
   sponsor_public_key:

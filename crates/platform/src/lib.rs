@@ -151,6 +151,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                17,
+                Cow::Borrowed("v2 m22 base sponsorship"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0017_v2_m22_base_sponsorship.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

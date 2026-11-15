@@ -42,6 +42,7 @@ struct Signer {
     token: String,
     key: Ed25519KeyPair,
     sponsor_key: Ed25519KeyPair,
+    base_sponsor_key: Ed25519KeyPair,
     journal: Mutex<Journal>,
     path: PathBuf,
 }
@@ -351,7 +352,9 @@ async fn sign_payout(
             "fixture wallet sequence already signed",
         ));
     }
-    let signed = if proof.template.sponsorship.is_some() {
+    let signed = if proof.template.base_sponsorship.is_some() {
+        protocol::payout::Signed::issue_sponsored(proof, &s.key, &s.base_sponsor_key)
+    } else if proof.template.sponsorship.is_some() {
         protocol::payout::Signed::issue_sponsored(proof, &s.key, &s.sponsor_key)
     } else {
         protocol::payout::Signed::issue(proof, &s.key)
@@ -411,6 +414,14 @@ fn init(directory: &str, prefix: &str) -> Result<(), &'static str> {
 #[tokio::main]
 async fn main() -> Result<(), &'static str> {
     let command = std::env::args().nth(1).unwrap_or_else(|| "serve".into());
+    if command == "init-base-sponsor" {
+        return init(
+            &std::env::args()
+                .nth(2)
+                .ok_or("fixture output directory required")?,
+            "base_sponsor",
+        );
+    }
     if command == "init-sponsor" {
         return init(
             &std::env::args()
@@ -536,6 +547,10 @@ async fn main() -> Result<(), &'static str> {
         environment,
         token: token.trim().into(),
         key,
+        base_sponsor_key: read_key(FsPath::new(
+            &std::env::var("AZUMS_BASE_SPONSOR_PRIVATE_KEY_FILE")
+                .map_err(|_| "Base sponsor key configuration required")?,
+        ))?,
         sponsor_key: read_key(FsPath::new(
             &std::env::var("AZUMS_SPONSOR_PRIVATE_KEY_FILE")
                 .map_err(|_| "sponsor key configuration required")?,

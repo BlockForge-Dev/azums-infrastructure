@@ -1,0 +1,47 @@
+{
+  "milestone": "V2 M21",
+  "checked_at_utc": "2026-11-15T20:42:47.814Z",
+  "checks": [
+    {
+      "name": "sponsor console discloses customer-controlled token signing, separate company fee signature and unavailable real SOL/rent/Base paths",
+      "status": "PASS"
+    },
+    {
+      "name": "owner appends an exact lamport/SOL policy and enables fixture fee approval without inventing a funded company balance",
+      "status": "PASS"
+    },
+    {
+      "name": "sponsorship selection preserves the existing payout and creates no signature, fee reservation or principal charge before human approval",
+      "status": "PASS"
+    },
+    {
+      "name": "existing operator/customer payout UI verifies all three signatures and records one modeled fee without reducing token principal",
+      "status": "PASS"
+    },
+    {
+      "name": "exhausted daily company fee budget denies the next payout before creating a new signable template or liability",
+      "status": "PASS"
+    },
+    {
+      "name": "halt/resume and explicit rent-required quote reject unsupported signing while preserving immutable fee history",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor mutation controls remain hidden and changing tenants clears sponsor policies, requests, costs and selected history",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile fee controls remain usable with reachable logout and zero overflow, credential capture, external calls, CSP errors or JavaScript failures",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "actual_sol_spend_verified": false,
+  "actual_sol_balance_verified": false,
+  "actual_rent_verified": false,
+  "customer_principal_charged": false,
+  "actual_payouts_verified": 0,
+  "billing_enabled": false,
+  "live_broadcast": false,
+  "rate_limited_responses": []
+}

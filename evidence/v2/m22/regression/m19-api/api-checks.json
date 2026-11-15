@@ -1,0 +1,94 @@
+{
+  "milestone": "V2 M19",
+  "checked_at_utc": "2026-11-15T20:23:37.271621+00:00",
+  "checks": [
+    {
+      "name": "bounded three-asset batch capabilities reuse separate M18 customer approval with no combined transaction, live broadcast or billing",
+      "status": "PASS"
+    },
+    {
+      "name": "strict envelope bounds, unique references and nested types reject secrets, real addresses and oversized payloads before retaining a batch",
+      "status": "PASS"
+    },
+    {
+      "name": "per-item business validation preserves valid children while denied wallet, token, amount and network items retain distinct immutable identities",
+      "status": "PASS"
+    },
+    {
+      "name": "100 simultaneous actual batch admissions produce one envelope and the same stable child/payout IDs; changed economics and reference reuse conflict",
+      "status": "PASS"
+    },
+    {
+      "name": "an actual database fault on the second child rolls back the entire envelope and all prior child admissions; exact retry commits one complete batch",
+      "status": "PASS"
+    },
+    {
+      "name": "each eligible asset requires its own human/customer approval and reaches modeled fixture success without a parent signature or combined transaction",
+      "status": "PASS"
+    },
+    {
+      "name": "successful, failed, denied, unknown and pending buckets exactly partition a genuinely mixed seven-item fixture batch",
+      "status": "PASS"
+    },
+    {
+      "name": "a real fifty-item body above the single-payout limit preserves exact cumulative amounts above uint256 without truncation or floating point",
+      "status": "PASS"
+    },
+    {
+      "name": "shared-wallet children serialize approval and sequence ownership while distinct assets retain separate logical identities and exact native fee accounting",
+      "status": "PASS"
+    },
+    {
+      "name": "safe unsigned expiry re-preparation keeps the logical item ID and old attempt, requires a new approval and never adds another logical instruction unit",
+      "status": "PASS"
+    },
+    {
+      "name": "100 simultaneous safe-retry requests record one immutable retry receipt and one new unsigned attempt while successful/unknown payout IDs and dispatches stay unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker crash after child dispatch preserves successful/uncertain children and permits only an independent expired unsigned item to be re-prepared",
+      "status": "PASS"
+    },
+    {
+      "name": "an expired signed envelope is never treated as an unsigned retry even when no network dispatch occurred",
+      "status": "PASS"
+    },
+    {
+      "name": "unadmitted provisioning-dependent items can be revalidated later with the same item/economics and exactly one first payout admission",
+      "status": "PASS"
+    },
+    {
+      "name": "a later operator cannot use batch retry to replace revoked original creator-key authority with their own authority",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles and reused payout read/write scopes enforce batch visibility, mutation and immediate revocation without granting a bulk signing authority",
+      "status": "PASS"
+    },
+    {
+      "name": "actual batch/event/wallet identities stay tenant-scoped and a physically isolated sandbox independently completes a Base batch child",
+      "status": "PASS"
+    },
+    {
+      "name": "delayed batch projection cannot hide canonical child success; earlier complete snapshots remain byte-identical while a fresh snapshot is appended",
+      "status": "PASS"
+    },
+    {
+      "name": "database retention guards preserve envelope economics, successful child links, all attempts, retry receipts and immutable snapshot digests",
+      "status": "PASS"
+    },
+    {
+      "name": "batch/retry audit attribution and credential-free service telemetry retain explicit zero real-payment, fee-verification and billing boundaries",
+      "status": "PASS"
+    }
+  ],
+  "duplicate_batch_admissions": 100,
+  "duplicate_safe_retry_requests": 100,
+  "actual_child_worker_crash": true,
+  "actual_admission_database_fault": true,
+  "native_transactions_signed": 0,
+  "actual_payouts_verified": 0,
+  "billable_units": 0,
+  "live_broadcast": false
+}

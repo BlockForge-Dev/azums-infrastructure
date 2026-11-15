@@ -1,4 +1,5 @@
 mod base;
+mod base_sponsorship;
 mod batch_model;
 mod batches;
 mod financial;
@@ -661,6 +662,46 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/solana-sponsorship/usage",
             get(handle),
         )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/control",
+            get(handle).patch(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/policies",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/requests",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/reservations",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/reservations/{reservation}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/reservations/{reservation}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/usage",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/accounts",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/base-sponsorship/accounts/{account}",
+            patch(handle),
+        )
         .route("/v1/checkout/{token}", get(handle))
         .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
         .route(
@@ -808,6 +849,13 @@ async fn handle(
                     1048576
                 } else if path.split('/').nth(4) == Some("payout-batches") {
                     32768
+                } else if method == Method::POST
+                    && path.split('/').nth(4) == Some("base-sponsorship")
+                    && path.split('/').nth(5) == Some("policies")
+                    && path.split('/').count() == 6
+                {
+                    // Up to 200 explicit account UUIDs plus bounded policy fields.
+                    16384
                 } else {
                     4096
                 },

@@ -84,9 +84,14 @@ pub struct Template {
     pub financial_authorization: Option<FinancialAuthorization>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sponsorship: Option<Sponsorship>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base_sponsorship: Option<crate::base_sponsor::Grant>,
 }
 impl Template {
     pub fn validate(&self, environment: &str, time: i64) -> Result<(), &'static str> {
+        if let Some(g) = &self.base_sponsorship {
+            crate::base_sponsor::validate(self, g, time)?;
+        }
         if let Some(g) = &self.sponsorship {
             decode(&g.fee_payer_public_key, 32)?;
             if self.network_id != "solana-mainnet"
@@ -211,7 +216,7 @@ pub struct Signed {
 }
 impl Signed {
     pub fn issue(proof: Proof, key: &Ed25519KeyPair) -> Result<Self, &'static str> {
-        if proof.template.sponsorship.is_some() {
+        if proof.template.sponsorship.is_some() || proof.template.base_sponsorship.is_some() {
             return Err("separate sponsor fee signature required");
         }
         if proof.template.customer_public_key == public(key) {
@@ -228,12 +233,15 @@ impl Signed {
         provider: &Ed25519KeyPair,
         sponsor: &Ed25519KeyPair,
     ) -> Result<Self, &'static str> {
-        let g = proof
-            .template
-            .sponsorship
-            .as_ref()
-            .ok_or("sponsorship grant required")?;
-        if g.fee_payer_public_key != public(sponsor)
+        let (payer, domain) = match (
+            &proof.template.sponsorship,
+            &proof.template.base_sponsorship,
+        ) {
+            (Some(g), None) => (&g.fee_payer_public_key, "solana-fee-obligation-v1"),
+            (None, Some(g)) => (&g.fee_payer_public_key, crate::base_sponsor::DOMAIN),
+            _ => return Err("one network-specific fee grant required"),
+        };
+        if *payer != public(sponsor)
             || public(sponsor) == public(provider)
             || public(sponsor) == proof.template.customer_public_key
             || public(provider) == proof.template.customer_public_key
@@ -242,7 +250,7 @@ impl Signed {
         }
         let fee_signature = FeeSignature {
             public_key: public(sponsor),
-            signature: sign(sponsor, "solana-fee-obligation-v1", &proof)?,
+            signature: sign(sponsor, domain, &proof)?,
         };
         Ok(Self {
             provider_signature: sign(provider, "payout-signed-v1", &proof)?,
@@ -261,19 +269,20 @@ impl Signed {
             return Err("signed envelope differs from approved template");
         }
         self.proof.verify(environment, time)?;
-        match (&expected.sponsorship, &self.fee_signature) {
+        let grant = match (&expected.sponsorship, &expected.base_sponsorship) {
+            (None, None) => None,
+            (Some(g), None) => Some((&g.fee_payer_public_key, "solana-fee-obligation-v1")),
+            (None, Some(g)) => Some((&g.fee_payer_public_key, crate::base_sponsor::DOMAIN)),
+            _ => return Err("conflicting fee grants"),
+        };
+        match (grant, &self.fee_signature) {
             (None, None) => {}
-            (Some(g), Some(f))
-                if f.public_key == g.fee_payer_public_key
+            (Some((payer, domain)), Some(f))
+                if &f.public_key == payer
                     && f.public_key != provider
                     && f.public_key != expected.customer_public_key =>
             {
-                verify(
-                    &f.public_key,
-                    "solana-fee-obligation-v1",
-                    &self.proof,
-                    &f.signature,
-                )?
+                verify(&f.public_key, domain, &self.proof, &f.signature)?
             }
             _ => return Err("fee obligation signature missing or differs"),
         }
@@ -333,6 +342,7 @@ mod tests {
             scenario: "success".into(),
             financial_authorization: None,
             sponsorship: None,
+            base_sponsorship: None,
         };
         assert!(
             serde_json::to_value(&t)
