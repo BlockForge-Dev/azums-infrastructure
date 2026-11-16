@@ -1,0 +1,65 @@
+{
+  "milestone": "V2 M24",
+  "checked_at_utc": "2026-11-16T01:45:40.071766+00:00",
+  "checks": [
+    {
+      "name": "monitor-only defaults, permanent opt-in, revision fencing and missing screenings deny admission",
+      "status": "PASS"
+    },
+    {
+      "name": "current M09 fixture KYB plus four fresh subjects permits independently signed payouts for all three assets",
+      "status": "PASS"
+    },
+    {
+      "name": "provider outage, timeout and malformed fixture responses hold payments and cannot be manually cleared",
+      "status": "PASS"
+    },
+    {
+      "name": "ambiguous cases need a separate MFA reviewer; self-review and duplicate disposition are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed evidence invalidates exact approval bindings even after a later clear result; reservations remain held",
+      "status": "PASS"
+    },
+    {
+      "name": "stopped workers prove queued signed payouts retain reservations and wallet provisioning cancels before any dispatch after risk changes",
+      "status": "PASS"
+    },
+    {
+      "name": "risk changes do not prevent original-identity reconciliation or authorize duplicate dispatch after an unknown outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "database-clock freshness expiry denies new payments without rewriting retained evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "profile changes, missing current KYB approval and disallowed jurisdictions fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "sticky sanctions signals block payout and wallet entry, including twenty concurrent submissions and later low-risk fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "batch child admission uses the same risk gate and cannot create a payout for a blocked signer",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles retain read access; only authorized MFA humans mutate; keys, foreign tenants and the separate sandbox cannot bypass authority",
+      "status": "PASS"
+    },
+    {
+      "name": "risk denial rolls back principal-policy reservations atomically; fresh screening permits a jointly bound signed payout",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain immutable case, review and exact template/snapshot evidence with independently recomputed digests",
+      "status": "PASS"
+    }
+  ],
+  "vendor_sandbox_verified": false,
+  "legal_raci_signed": false,
+  "production_cleared": false
+}

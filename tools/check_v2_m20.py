@@ -27,7 +27,7 @@ def raw_approval(c,o,p):
 def main():
  wait_ready(LOCAL);wait_ready(SANDBOX);owner=signup('m20-owner');c=pay.pace(owner['client']);o=c.call('/v1/organizations',{'name':'M20 Financial Sandbox'},expected=201)['organization']['id'];r=pay.root(o);customer='m20_'+uuid.uuid4().hex[:12];public=pay.signer.init(LOCAL,customer)['public_key'];bindings={};wallet_ids=[];base_ids=[];records={};roles={'owner':owner};snapshots=[];race={}
  def provision():
-  assert c.call('/v1/system')['milestone'] in ['V2 M20','V2 M21','V2 M22','V2 M23'];caps=c.call(api(o)+'/capabilities');assert caps['external_signer_enforcement']=='monitor_only' and caps['certified_signer_routes']==0 and not caps['live_payments_enabled']
+  assert c.call('/v1/system')['milestone'] in ['V2 M20','V2 M21','V2 M22','V2 M23','V2 M24'];caps=c.call(api(o)+'/capabilities');assert caps['external_signer_enforcement']=='monitor_only' and caps['certified_signer_routes']==0 and not caps['live_payments_enabled']
   assert not c.call(api(o)+'/control')['control']['enabled'];pay.enabled(c,o)
   for net in ['solana-mainnet','base-mainnet']:bindings[net]=pay.wallets.connect(c,o,public,customer,network=net)
   def create(i):return pay.wallets.create(c,o,bindings['solana-mainnet' if i<50 else 'base-mainnet'],customer='policy_source_'+str(i))['wallet_id']
@@ -105,10 +105,15 @@ def main():
   pay.wait(c,o,p['id'],'action_required_fixture');control(c,o);assert auth(c,o,p)['state']=='reserved' and pay.payout(c,o,p['id'])['dispatch_attempts']==0;records['halted']=p
  check('halt immediately fences queued dispatch and resuming cannot restore an older one-use authorization',halt)
  def rate():
+  # Keep released-attempt and policy-revision assertions in one actual DB minute.
+  # An approval at xx:59 followed by xx+1:00 is correctly a new allowance.
+  c.fixture_budget(50)
+  while float(sql("SELECT extract(second FROM clock_timestamp())"))>10:time.sleep(1)
+  minute=sql("SELECT floor(extract(epoch FROM clock_timestamp())/60)::bigint")
   c.fixture_budget(35)
   if 60-time.time()%60<15:time.sleep(60-time.time()%60+.2)
   wallets=[free()];wallets.append(next(w for w in wallet_ids if w!=wallets[0] and sql(f"SELECT count(*) FROM payouts WHERE organization_id='{o}' AND wallet_id='{w}' AND reservation_held")=='0'))
-  policy(c,o,wallets,'USDT_SOL',max_authorizations_per_minute=1,authorization_ttl_seconds=1);p=pay.approve(c,o,pay.create(c,o,wallets[0],'USDT_SOL')['payout'])['payout'];pay.wait(c,o,p['id'],'expired_fixture');q=pay.create(c,o,wallets[1],'USDT_SOL')['payout'];pay.approve(c,o,q,expected=403);policy(c,o,wallets,'USDT_SOL',max_authorizations_per_minute=1);pay.approve(c,o,q,expected=403);assert auth(c,o,p)['state']=='released'
+  policy(c,o,wallets,'USDT_SOL',max_authorizations_per_minute=1,authorization_ttl_seconds=1);p=pay.approve(c,o,pay.create(c,o,wallets[0],'USDT_SOL')['payout'])['payout'];pay.wait(c,o,p['id'],'expired_fixture');q=pay.create(c,o,wallets[1],'USDT_SOL')['payout'];pay.approve(c,o,q,expected=403);policy(c,o,wallets,'USDT_SOL',max_authorizations_per_minute=1);pay.approve(c,o,q,expected=403);assert auth(c,o,p)['state']=='released';assert sql("SELECT floor(extract(epoch FROM clock_timestamp())/60)::bigint")==minute
  check('per-asset authorization rate includes released attempts and survives policy revisions instead of refunding an abuse allowance',rate)
  def permissions():
   for role in ['admin','developer','operator','finance','approver','auditor']:

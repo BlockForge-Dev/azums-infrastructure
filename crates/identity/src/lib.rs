@@ -3,6 +3,7 @@ mod base_sponsorship;
 mod batch_model;
 mod batches;
 mod financial;
+mod risk;
 mod treasury;
 pub use treasury::tick as treasury_tick;
 mod financial_model;
@@ -704,6 +705,19 @@ pub fn router(state: IdentityState) -> Router {
             "/v1/organizations/{org}/base-sponsorship/accounts/{account}",
             patch(handle),
         )
+        .route("/v1/organizations/{org}/risk/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/risk/control",
+            get(handle).patch(handle),
+        )
+        .route("/v1/organizations/{org}/risk/screenings", post(handle))
+        .route("/v1/organizations/{org}/risk/cases", get(handle))
+        .route(
+            "/v1/organizations/{org}/risk/cases/{case}/review",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/risk/reviews", get(handle))
+        .route("/v1/organizations/{org}/risk/authorizations", get(handle))
         .route("/v1/organizations/{org}/treasury", get(handle).post(handle))
         .route("/v1/organizations/{org}/treasury/capabilities", get(handle))
         .route(

@@ -1,0 +1,43 @@
+{
+  "milestone": "V2 M18",
+  "checked_at_utc": "2026-11-16T01:53:27.560Z",
+  "checks": [
+    {
+      "name": "payout console exposes three exact assets, provisioned source wallets, native fixture fee disclosure, matching default network and explicit service-key scopes",
+      "status": "PASS"
+    },
+    {
+      "name": "three customer-approved UI flows preserve exact decimal input, immutable templates and modeled finality for Solana USDC/USDT and Base USDC",
+      "status": "PASS"
+    },
+    {
+      "name": "response loss after acceptance displays unknown with its reservation held and original-identity lookup recovers without another submission",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered recipient envelope is rejected in the form while original approval and zero dispatch remain intact",
+      "status": "PASS"
+    },
+    {
+      "name": "payout inspector retains immutable state payloads and digests without presenting a fixture identity as a native transaction hash",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor payout view hides creation, operator approval, control and recovery mutations while preserving readable evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace switching clears selected payout/template/history before rendering an empty tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile payout console has no overflow, credential capture, external requests, CSP violations, JavaScript errors or quota weakening",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "native_transactions_signed": 0,
+  "actual_payouts_verified": 0,
+  "live_broadcast": false,
+  "rate_limited_responses": []
+}

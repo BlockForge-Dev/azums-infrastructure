@@ -1,0 +1,13 @@
+{
+  "suite": "M20 per-asset authorization rate",
+  "initial_attempt": "FAILED_TEST_WINDOW_ASSUMPTION",
+  "database_utc_timestamps": [
+    "02:01:59.896",
+    "02:02:00.659"
+  ],
+  "finding": "The two valid authorizations belonged to different UTC minute buckets. The old test expected one allowance across them.",
+  "correction": "Wait for the beginning of a database-clock minute after reserving actor request headroom, and assert that the entire test remains in the same minute. Released-attempt and policy-revision denial assertions remain unchanged.",
+  "product_rate_policy_changed": false,
+  "limits_or_quotas_weakened": false,
+  "rerun": "PASS: all 20 financial groups rerun from fresh fixtures, including the corrected same-minute test."
+}

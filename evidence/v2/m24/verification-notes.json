@@ -1,0 +1,37 @@
+{
+  "milestone": "V2 M24",
+  "recorded_at_utc": "2026-11-16T02:34:44.501528+00:00",
+  "status": "LOCAL_RISK_FIXTURE_BOUNDARY_VERIFIED",
+  "rust_tests": 65,
+  "runtime_browser_groups": {
+    "api-checks.json": 14,
+    "browser/browser-checks.json": 5,
+    "regression/foundation-regression/runtime-checks.json": 15,
+    "regression/m06-regression/runtime-checks.json": 12,
+    "regression/m09-api/api-checks.json": 11,
+    "regression/m12-api/api-checks.json": 13,
+    "regression/m18-api/api-checks.json": 18,
+    "regression/m18-browser/browser-checks.json": 8,
+    "regression/m19-api/api-checks.json": 20,
+    "regression/m20-api/api-checks.json": 20,
+    "regression/m21-api/api-checks.json": 20,
+    "regression/m22-api/api-checks.json": 22,
+    "regression/m23-api/api-checks.json": 22
+  },
+  "total_runtime_browser_groups": 200,
+  "contract_paths": 146,
+  "contract_operations": 180,
+  "fixture_cases_only": true,
+  "vendor_connected": false,
+  "vendor_sandbox_verified": false,
+  "legal_raci_signed": false,
+  "native_signer_enforcement": false,
+  "full_m24_done": false,
+  "hosted_execution": false,
+  "production_enabled": false,
+  "next_engineering_milestone": "V2 M25 CCTP orchestration",
+  "fixture_timing_correction": {
+    "report": "regression/rate-test-timing.json",
+    "product_rate_policy_changed": false
+  }
+}

@@ -66,6 +66,16 @@ pub(super) async fn route(
         {
             return Err(bad("wallet network or environment does not match binding"));
         }
+        if !risk::wallet_permitted(
+            conn,
+            a.org,
+            input.binding_id,
+            &binding.try_get::<String, _>("network_id")?,
+        )
+        .await?
+        {
+            return Err(denied("risk hold before wallet provisioning"));
+        }
         let request = Provision {
             protocol: "azums-fixture-wallet-v1".into(),
             environment: a.environment.into(),
@@ -206,6 +216,14 @@ pub async fn tick(
             .map_err(|_| "wallet request read")?,
     )
     .map_err(|_| "wallet request invalid")?;
+    if !risk::wallet_permitted(&mut tx, org, request.binding_id, &request.network_id)
+        .await
+        .map_err(|_| "wallet risk gate")?
+    {
+        db::query("UPDATE customer_wallets SET state='cancelled_authorization',result_code='risk_hold_before_dispatch',updated_at=now() WHERE id=$1").bind(id).execute(&mut *tx).await.map_err(|_|"wallet risk hold")?;
+        tx.commit().await.map_err(|_| "wallet risk commit")?;
+        return Ok(());
+    }
     db::query("UPDATE customer_wallets SET state='dispatching',dispatch_attempts=1,lease_owner=$1,lease_until=now()+interval '10 seconds',result_code='dispatch_started',updated_at=now() WHERE id=$2").bind(owner).bind(id).execute(&mut *tx).await.map_err(|_|"wallet dispatch")?;
     tx.commit().await.map_err(|_| "wallet dispatch commit")?;
     if request.fixture_scenario == "crash_after_dispatch"

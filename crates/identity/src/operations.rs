@@ -716,6 +716,36 @@ async fn org_route(
             )
             .await?
         }
+        ["risk", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "payouts:read", false)?;
+            if method != Method::GET {
+                require(
+                    &principal,
+                    if rest.get(3) == Some(&"review") {
+                        "payouts:approve"
+                    } else {
+                        "payouts:write"
+                    },
+                    true,
+                )?;
+            }
+            risk::route(
+                &mut tx,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                body,
+            )
+            .await?
+        }
         ["financial", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "payouts:read", false)?;

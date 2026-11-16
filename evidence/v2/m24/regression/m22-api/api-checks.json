@@ -1,0 +1,624 @@
+{
+  "milestone": "V2 M22",
+  "checked_at_utc": "2026-11-16T02:20:33.454635+00:00",
+  "checks": [
+    {
+      "name": "100 provisioned Base source mappings explicitly register fixture smart accounts with customer binding and no deployed/certified or funded ETH claim",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct customer, provider, Solana-company and Base-company keys preserve isolated mounts and canonical bounded Base gas policy inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary EOA gasless, relay, unregistered wallets and forged certification fail explicitly; exact registration replay retains one account identity",
+      "status": "PASS"
+    },
+    {
+      "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+      "status": "PASS"
+    },
+    {
+      "name": "100 competing approvals across 50 eligible Base sources admit seven bounded fee liabilities, deny 86 at the daily fee cap and fence seven conflicting source-wallet proposals",
+      "status": "PASS"
+    },
+    {
+      "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+      "status": "PASS"
+    },
+    {
+      "name": "Base USDC preserves separate ETH fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with no principal gas deduction",
+      "status": "PASS"
+    },
+    {
+      "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+      "status": "PASS"
+    },
+    {
+      "name": "fee spikes, rejected paymaster, validation reentry, unsupported calls and unavailable quotes cannot create a signable sponsored template or an invented UserOperation",
+      "status": "PASS"
+    },
+    {
+      "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+      "status": "PASS"
+    },
+    {
+      "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+      "status": "PASS"
+    },
+    {
+      "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+      "status": "PASS"
+    },
+    {
+      "name": "disabling and reenabling a registered account invalidates old signed authority without freeing a possibly signed fee liability",
+      "status": "PASS"
+    },
+    {
+      "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors Base USDC with a different company protocol key and independent ledger",
+      "status": "PASS"
+    },
+    {
+      "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real ETH or billing claims",
+      "status": "PASS"
+    }
+  ],
+  "race": {
+    "requests": 100,
+    "eligible_wallets": 50,
+    "registered_accounts": 100,
+    "approved": 7,
+    "denied": 93,
+    "fee_budget_denied": 86,
+    "source_lock_denied": 7,
+    "outcomes": [
+      {
+        "payout_id": "45c3c4f1-0f3f-42cf-a416-541ad2544952",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "17d10efa-4014-43e4-b7b2-e26a879bfe5b",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "75a5d5b3-97f3-4f6b-ad51-9b0a5c64e724",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "0f87394d-2e61-48e9-9fd7-50e84d2613b8",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "6705aef3-4ac8-4413-8123-1d71c37831a2",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "1efc5a50-ad4e-44e1-a915-3178bdda33a4",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "b4356954-d799-4956-a7b8-0ce2eb168cf1",
+        "status": 200,
+        "reason": "approved"
+      },
+      {
+        "payout_id": "26f8eb88-df21-4949-bd03-f9adefb080a9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "e5ac74de-94cf-45fd-ad26-190917a0a2ba",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c6e82e3b-9afc-4d3e-99cb-81d27dbe1ae2",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c9c039ce-cae4-47bf-b1be-3e0850642f06",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "8213238a-2252-4270-b56d-cf6d334c6a12",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "37718ec9-8caa-4712-8f82-8c0b5d545bcc",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "9109ba6e-4db7-42b0-8098-dbfc59ee20b9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "3a178829-1f76-4def-87b9-f0c477a9eea8",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "2541dea1-0e6c-46c1-8b12-ea2af4c2fe7d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "0dd9ee20-2599-425c-abda-8e0607619cc9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f073a369-e595-4924-b663-eedae889d275",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "7f216658-507d-4d20-b069-fb1e0a1c37db",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "41857262-2ccf-4813-ab07-fc1b29716c2c",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "2be15849-2f90-44b9-8fb8-3e8551c74ef9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "dadd12e0-0539-499b-81ff-5a84b196b339",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "e028a24e-cdbb-4a41-b262-7b1952fd2184",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c5e26b73-78fc-49cd-9a99-35085b147f2f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "364fd587-c5b6-4767-bbaf-b6022214b93f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "21ada526-affe-4cd6-acd4-940d68aa15d1",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "fea6567b-3fb0-4497-ba3a-eff01969c7b9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "8393c203-9ce3-41e4-ba7e-8f2cef14e01b",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "b4f835f1-6892-47f0-a014-2a22b7b1a536",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "96a4b721-ad98-4173-9a1f-9d36bca012df",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "e0114950-ad39-4e36-a73b-6f9b24a5882a",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "19dd82b8-0031-4a64-8e32-32a5c2ce607f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "3f3a9656-5be7-4404-a6b4-e3f7eb4a0b00",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "24fea0f9-8177-4300-b1d7-82d933d57c94",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c4e25bdd-5101-424f-86ef-d6ddd81a66e7",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "00406600-7038-4ebd-9e8c-153e91d170f1",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "3e5dfdbf-f988-496f-83e0-53c0342e6a06",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "4e19d5d1-a641-490f-9d44-1a2916c3231d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "868a10bd-fb78-4d33-8a76-bdb93a5d008e",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "7450f15f-6bb2-4e48-8aaa-c7a42a2fe716",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "97b1f7c8-6120-4575-987c-271d57ab5fad",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "b9be2d47-7139-49e1-a2cb-66c0699f67ca",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "d8ff4f92-eac9-45d5-a8cb-98c5b193eca7",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "b63887e5-20dc-48a5-87b0-ce22ae7bad72",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "6ed37221-4b88-439d-832b-706f5427b5e3",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c270191e-5a57-43c1-842a-63dd8295b0cd",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f4a161c6-f2dc-47fe-9beb-1a4ea4bed98d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f0da313b-de2e-4202-8488-a8848f9bd7a9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "87ab5d46-8ca0-419b-9249-2120bd40c317",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c5ad1d32-ab69-4d2c-bde9-9dddb5cd6aa5",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "fabec2fe-84ee-48e5-b1d8-45e291d27a12",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "a2e0c6d5-44dc-4c0d-b2a1-78fb6e09a30a",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "9ed3c38b-9353-4114-93ae-e348ce9dc69d",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "24173343-48e5-466c-9062-4b4ef83d1346",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "6751fa07-4a0d-4655-899c-0b2cf29c9af6",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "8969a08f-cc2c-4fb5-942a-aeb15c2bb3fc",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "8508c1f1-187c-4149-9704-47ada508ec66",
+        "status": 409,
+        "reason": "source_wallet_reserved"
+      },
+      {
+        "payout_id": "4b846c66-0c8c-47f6-87e3-bbfb173fa526",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "b68faab8-b162-40ad-b54f-59002c58f6fe",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "3b4ce2ce-2b88-4fba-89bf-a274ef340fce",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "fb33b160-9c14-4580-8158-df601898263d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "d60092c0-373c-4753-b1ba-5c175d5c2053",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "26163440-add9-43d7-97e3-a10f1c7d43ce",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "9999ca1b-1ed8-4e0e-9cdf-218b290b5178",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "4882a616-6275-4c71-b734-028d41bf24fe",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "163e7780-f170-4e15-9981-d4f35dc016f7",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "a917a293-6de0-4520-83f2-c00905b83548",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "69b5af8c-5c21-4e32-a22b-c9fa8051b5f4",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "c78fbc3d-bed8-4a19-9744-ab470796c56f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f3b76f2b-f181-4d11-bd20-d7872eb7c579",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "e6b2476c-f33e-4d03-b78f-c89472148b0c",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "bf01008f-92ec-4ef1-9336-fbe2b3b32747",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "99dbdb4d-51cc-4ba2-a289-10d658d5891c",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "5bf95ff2-2a5c-4a85-816c-64039688561f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "190bd91d-3b37-45cc-bb65-2baf906d2c12",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "657c1a52-0afb-46bc-a3fa-42609622fa3f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "19bd1627-9dca-4cb3-86ea-dbd151a27d7a",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "2ea8e127-5270-4c00-a69b-23a3878d0931",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "27b2f1c6-1a77-4516-ab8c-354471640ef3",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "174846f8-72f4-4076-a4be-5f3dc19e74ed",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "820846c9-2d14-49fc-af6b-ac40488a7859",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "fc1d9f14-c5cc-431f-9797-314ae07bbd84",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "2d9f999c-ccea-446e-b7ca-f8ebf9206f16",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "36d98268-71a2-4a63-9006-5aaeb5ead835",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "53b9987a-d326-493d-93a3-1a2e377dbfd6",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "4aea03b7-8823-4134-8975-a9503ab64d7f",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "20bbd70e-eb92-49ca-890d-9c75975f9a1d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "32c2df24-3fa6-46b0-8a11-02ad488ef37b",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "e949f741-8a7e-4c78-9c73-f64cddb40a05",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f19e539e-691f-4499-a0b1-48ab1a39ca2e",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "a5d91ead-c137-4d68-8a5e-fcbd1aa6eb14",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "9f3a618b-355c-4d41-8aed-19a48e8abe87",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "d3d0ae3b-7a0a-4dcb-91bd-4790b06aace5",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "2eaf13c1-8b44-4c44-b6f2-1eb0faab2f09",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "290231a6-16a0-4cd7-95d9-768e94ca73a4",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "55dc237b-31ce-47ff-9811-69da2ebf7140",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f2deb90f-7e61-43b2-906c-3eaafc680b4c",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "b6d68604-3167-47c0-9ac8-9f2e7a317ce2",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "f71f83cb-be82-4e3a-9759-34959b91e68d",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      },
+      {
+        "payout_id": "923c318b-e96f-401d-b997-3bb416da92c9",
+        "status": 403,
+        "reason": "daily_fee_budget"
+      }
+    ],
+    "fee_budget_wei": "294000000000000",
+    "fee_per_item_wei": 42000000000000,
+    "payout_ids": [
+      "45c3c4f1-0f3f-42cf-a416-541ad2544952",
+      "17d10efa-4014-43e4-b7b2-e26a879bfe5b",
+      "75a5d5b3-97f3-4f6b-ad51-9b0a5c64e724",
+      "0f87394d-2e61-48e9-9fd7-50e84d2613b8",
+      "6705aef3-4ac8-4413-8123-1d71c37831a2",
+      "1efc5a50-ad4e-44e1-a915-3178bdda33a4",
+      "b4356954-d799-4956-a7b8-0ce2eb168cf1"
+    ]
+  },
+  "actual_worker_crash": true,
+  "separate_customer_provider_company_protocol_signatures": true,
+  "actual_eth_spend_verified": false,
+  "native_transactions_signed": 0,
+  "actual_payouts_verified": 0,
+  "customer_principal_charged": false,
+  "billing_enabled": false,
+  "live_broadcast": false
+}

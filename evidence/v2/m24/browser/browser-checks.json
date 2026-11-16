@@ -1,0 +1,30 @@
+{
+  "milestone": "V2 M24",
+  "checked_at_utc": "2026-11-16T01:46:14.313Z",
+  "checks": [
+    {
+      "name": "owner sees retained screening evidence, distinct fixture labels and enabled admission policy",
+      "status": "PASS"
+    },
+    {
+      "name": "risk policy form persists a halt and resumed policy with revision checks",
+      "status": "PASS"
+    },
+    {
+      "name": "screening form records an ambiguous merchant case without offering self-review",
+      "status": "PASS"
+    },
+    {
+      "name": "different authorized reviewer resolves the case while auditor retains read-only access",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop and mobile render without overflow, script errors, outside requests or credential capture",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "vendor_connected": false,
+  "production_cleared": false,
+  "rate_limited_responses": []
+}

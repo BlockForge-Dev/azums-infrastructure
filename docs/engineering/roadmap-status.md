@@ -2,7 +2,7 @@
 
 Updated: 16 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M23 treasury registration and reviewed sweeping](../v2/m23/README.md), locally verified development slice. MANUAL_SWEEP_ONLY; native ownership, balances, restricted signing delegation and live sweeping remain open.
+Active: [V2 M24 risk control integration](../v2/m24/README.md), locally verified fixture slice. Real vendor screening, signed legal/RACI, native enforcement and full M24 remain open.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Active: [V2 M23 treasury registration and reviewed sweeping](../v2/m23/README.md
 | M21 | Solana gas fee payer sponsorship | LOCAL SOLANA FEE OBLIGATIONS VERIFIED - 58 Rust tests and 357 runtime/browser groups. Separate company/customer signatures, atomic fee liabilities, tenant/day caps, halt and conservative cost recovery. Actual SOL spend/rent and certified live paths remain open; full milestone not done. |
 | M22 | Base sponsored gas on certified smart-account path | LOCAL BASE SMART-ACCOUNT BOUNDARY VERIFIED - 62 Rust tests and 151 selected runtime/browser groups. Explicit fixture eligibility, EOA/relay rejection, exact ETH fee liabilities and customer/company protocol signatures. Native smart-account/paymaster execution, funding and certification remain open; full milestone not done. |
 | M23 | Customer treasury registration and auto-sweeping | LOCAL MANUAL TREASURY BOUNDARY VERIFIED - 63 Rust tests and 145 selected runtime/browser groups. Protocol ownership challenges, exact deposit allocations, reviewed payouts, cap/gas decisions and recovery. Native ownership/balances, restricted delegation, live sweeping and full M23 remain open. |
-| M24 | KYT, sanctions, KYB and risk control integration | NOT STARTED UNDER V2 |
+| M24 | KYT, sanctions, KYB and risk control integration | LOCAL FIXTURE BOUNDARY VERIFIED - 65 Rust tests; 200 selected API/browser groups. Current KYB, four-subject screening, independent review, immutable evidence and dispatch fences. Vendor/legal/native/full acceptance open. |
 | M25 | USDC CCTP transfer orchestration on Solana and Base | NOT STARTED UNDER V2 |
 | M26 | Verified Outcomes: orders, invoices, payout obligations | NOT STARTED UNDER V2 |
 | M27 | Proof receipts, reconciliation exports and evidence verifier | NOT STARTED UNDER V2 |
