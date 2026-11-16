@@ -10,3 +10,6 @@ evidence/v2/m27/**/*.csv -text
 
 # Preserve original signed exports from M28 regression and recovery evidence.
 evidence/v2/m28/**/*.csv -text
+
+# Fixture billing exports retain exact download bytes across platforms.
+evidence/v2/m29/**/*.csv -text

@@ -79,6 +79,8 @@ async fn main() -> Result<(), &'static str> {
         tokio::select! {
             _ = &mut signal => break,
             _ = interval.tick() => {
+                if azums_identity::billing_collection_tick(&pool,&config,owner).await.is_err(){tracing::warn!(event="billing_fixture_collection_degraded",alert=true);}
+                if azums_identity::billing_meter_tick(&pool,&config).await.is_err(){tracing::warn!(event="billing_fixture_meter_degraded",alert=true);}
                 if azums_identity::evidence_tick(&pool,&config,owner).await.is_err(){tracing::warn!(event="receipt_fixture_worker_degraded",alert=true);}
                 if azums_identity::outcome_tick(&pool,&config).await.is_err(){tracing::warn!(event="outcome_fixture_projection_degraded",alert=true);}
                 if azums_identity::crosschain_tick(&pool,&config,owner).await.is_err(){tracing::warn!(event="cctp_fixture_worker_degraded",alert=true);}

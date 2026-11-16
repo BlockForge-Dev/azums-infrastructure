@@ -1,3 +1,9 @@
+mod billing;
+mod billing_meter;
+mod billing_model;
+mod billing_psp;
+pub use billing_meter::tick as billing_meter_tick;
+pub use billing_psp::{fixture as billing_fixture, tick as billing_collection_tick};
 mod evidence;
 mod recovery;
 mod recovery_model;
@@ -140,6 +146,7 @@ fn email(value: &str) -> Result<String> {
 }
 fn permissions(role: &str) -> Vec<&'static str> {
     let mut result = vec![
+        "billing:read",
         "organization:read",
         "members:read",
         "jobs:read",
@@ -210,9 +217,13 @@ fn permissions(role: &str) -> Vec<&'static str> {
     ) {
         result.push("outcomes:write");
     }
+    if matches!(role, "owner" | "admin" | "finance") {
+        result.push("billing:write");
+    }
     result
 }
-const KEY_SCOPES: [&str; 25] = [
+const KEY_SCOPES: [&str; 26] = [
+    "billing:read",
     "outcomes:read",
     "outcomes:write",
     "payouts:read",
@@ -431,6 +442,49 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
+        .route("/v1/organizations/{org}/billing/exports", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/preview/{month}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/invoices/{invoice}/disputes",
+            post(handle),
+        )
+        .route("/v1/billing/provider-callback", post(handle))
+        .route("/v1/organizations/{org}/billing/capabilities", get(handle))
+        .route("/v1/organizations/{org}/billing/catalog", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/subscription",
+            get(handle).put(handle),
+        )
+        .route("/v1/organizations/{org}/billing/preview", get(handle))
+        .route("/v1/organizations/{org}/billing/reconcile", post(handle))
+        .route("/v1/organizations/{org}/billing/replay", post(handle))
+        .route("/v1/organizations/{org}/billing/usage", get(handle))
+        .route("/v1/organizations/{org}/billing/costs", get(handle))
+        .route("/v1/organizations/{org}/billing/ledger", get(handle))
+        .route("/v1/organizations/{org}/billing/events", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/invoices",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/invoices/{invoice}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/invoices/{invoice}/credits",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/invoices/{invoice}/collections",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/collections/{attempt}/lookup",
+            post(handle),
+        )
         .route("/v1/auth/register", post(handle))
         .route("/v1/auth/login", post(handle))
         .route("/v1/auth/logout", post(handle))
@@ -997,6 +1051,14 @@ async fn handle(
         {
             return Err(denied("production access is disabled"));
         }
+        if path == "/v1/billing/provider-callback" && method == Method::POST {
+            let raw = to_bytes(request.into_body(), 16384)
+                .await
+                .map_err(|_| bad("bounded callback required"))?;
+            return billing_psp::callback(&state.pool, &state.config, &headers, &raw)
+                .await
+                .map(ok);
+        }
         if method != Method::GET {
             if headers
                 .get("origin")
@@ -1076,6 +1138,7 @@ async fn handle(
             let code = match status.as_u16() {
                 400 => "invalid_request",
                 401 => "unauthorized",
+                402 => "billing_overdue",
                 403 => "forbidden",
                 404 => "not_found",
                 409 => "conflict",

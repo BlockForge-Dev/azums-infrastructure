@@ -1,0 +1,9 @@
+journal_id,invoice_id,source_kind,source_id,currency,account,direction,amount_minor
+"d2e859f3-bdeb-4dcb-be41-435e65fbb4f5","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","invoice","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","USD","product_revenue","CREDIT","24"
+"d2e859f3-bdeb-4dcb-be41-435e65fbb4f5","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","invoice","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","USD","accounts_receivable","DEBIT","26"
+"d2e859f3-bdeb-4dcb-be41-435e65fbb4f5","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","invoice","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","USD","tax_payable","CREDIT","2"
+"f52ab611-19de-497a-8fa1-b6e0970c8653","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","provider_payment","b48eda2b-ab81-49e5-bb1e-4b912271bf15","USD","fixture_cash","DEBIT","26"
+"f52ab611-19de-497a-8fa1-b6e0970c8653","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","provider_payment","b48eda2b-ab81-49e5-bb1e-4b912271bf15","USD","accounts_receivable","CREDIT","26"
+"38c87d67-44ae-4d77-b5e2-79b18cbdad32","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","credit_note","a166f2c4-4312-4b54-b57a-52efd85f1b6a","USD","product_revenue","DEBIT","1"
+"38c87d67-44ae-4d77-b5e2-79b18cbdad32","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","credit_note","a166f2c4-4312-4b54-b57a-52efd85f1b6a","USD","accounts_receivable","CREDIT","1"
+"38c87d67-44ae-4d77-b5e2-79b18cbdad32","d3df96cc-3cb3-4571-b2c3-fe1ec1637493","credit_note","a166f2c4-4312-4b54-b57a-52efd85f1b6a","USD","tax_payable","DEBIT","0"

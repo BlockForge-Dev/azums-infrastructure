@@ -231,6 +231,7 @@ pub(super) async fn route(
         } else {
             "received_fixture"
         };
+        billing_meter::admission(conn, a.org, a.environment, "payout", id).await?;
         db::query("INSERT INTO payouts(id,organization_id,environment,merchant_reference,wallet_id,binding_id,binding_revision,network_id,asset_id,asset_version,asset_snapshot,recipient_reference,amount_raw,max_fee_raw,scenario,idempotency_hash,input_digest,created_by,actor_key_id,request_id,state) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)").bind(id).bind(a.org).bind(a.environment).bind(v.merchant_reference).bind(v.wallet_id).bind(w.try_get::<Uuid,_>("binding_id")?).bind(w.try_get::<i64,_>("binding_revision")?).bind(&asset.network_id).bind(&v.asset_id).bind(&v.asset_version).bind(encode(&asset)?).bind(v.recipient_reference).bind(v.amount_raw).bind(v.max_fee_raw).bind(v.scenario).bind(crypto::hash(key)).bind(digest).bind(a.user).bind(a.key).bind(a.request).bind(state).execute(&mut *conn).await?;
         event(conn, a.org, id, "immutable_instruction_received").await?;
         return Ok(created(json!({"payout":view(&row(conn,a.org,id).await?)?})));

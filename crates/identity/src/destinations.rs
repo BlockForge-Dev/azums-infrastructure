@@ -137,6 +137,7 @@ pub(super) async fn route(
             ));
         }
         let id = Uuid::new_v4();
+        billing_meter::admission(conn, a.org, a.environment, "destination", id).await?;
         db::query("INSERT INTO fixture_deposit_destinations(id,organization_id,environment,wallet_id,customer_reference,network_id,asset_id,asset_version,token_identifier,provider_wallet_reference,model,idempotency_hash,input_digest,created_by,actor_key_id,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)").bind(id).bind(a.org).bind(a.environment).bind(input.wallet_id).bind(row.try_get::<String,_>("customer_reference")?).bind(&asset.network_id).bind(&input.asset_id).bind(&input.asset_version).bind(&asset.token_identifier).bind(&receipt.provider_wallet_reference).bind(&input.model).bind(key_hash).bind(digest).bind(a.user).bind(a.key).bind(a.request).execute(&mut *conn).await?;
         audit(conn,Some(a.org),a.user,"destination.fixture_assigned",id,a.request,json!({"wallet_id":input.wallet_id,"asset_id":input.asset_id,"live_deposits_enabled":false})).await?;
         return Ok(created(

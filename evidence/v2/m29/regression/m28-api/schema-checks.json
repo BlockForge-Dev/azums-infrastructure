@@ -1,0 +1,21 @@
+{
+  "milestone": "V2 M28",
+  "checked_at_utc": "2026-11-16T23:30:25.813127+00:00",
+  "status": "PASS",
+  "wire_samples": 251,
+  "fault_scenarios": 18,
+  "source_kinds_exercised": [
+    "base_stream",
+    "cctp",
+    "obligation",
+    "payout",
+    "receipt",
+    "solana_stream",
+    "sweep",
+    "webhook"
+  ],
+  "unknown_payout_holds_and_original_identity": "PASS",
+  "snapshot_commitments": "PASS",
+  "forged_financial_or_native_claims": "REJECTED",
+  "independent_acceptance": false
+}

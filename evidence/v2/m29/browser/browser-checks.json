@@ -1,0 +1,42 @@
+{
+  "milestone": "V2 M29",
+  "checked_at_utc": "2026-11-16T23:16:13.082Z",
+  "checks": [
+    {
+      "name": "billing portal shows illustrative USD rates, quota and tax while excluding real collection and customer principal",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice close opens immutable source-linked minor-unit lines and an overdue account retains billing access",
+      "status": "PASS"
+    },
+    {
+      "name": "lost collection acknowledgement stays unknown with one dispatch and offers only original collection lookup",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated original provider-event lookup pays only the test invoice and retains its original snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "finance can append a billing credit and dispute without rewriting the paid invoice or claiming a token refund",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice JSON and usage/ledger CSV downloads preserve original bytes and exact ledger/source links",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor has read-only invoices and exports while tenant switching clears selected billing evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile billing stays readable with no captured credentials, script/CSP errors, external requests or quota changes",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "actual_psp_verified": false,
+  "production_invoices": false,
+  "rate_limited_responses": []
+}

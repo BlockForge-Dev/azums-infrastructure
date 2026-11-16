@@ -1,8 +1,8 @@
 # Current roadmap — V2 M00–M35
 
-Updated: 16 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
+Updated: 17 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M28 Recovery engine and Financial Failure Lab](../v2/m28/README.md), locally verified recovery/fixture slice. Native/provider/ERP, independent/hosted acceptance and full M28 remain open.
+Active: [V2 M29 Subscriptions, metering and full billing ledger](../v2/m29/README.md), locally verified fixture billing slice. Commercial tariffs, finance approval, real PSP, independent/hosted acceptance and full M29 remain open.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Active: [V2 M28 Recovery engine and Financial Failure Lab](../v2/m28/README.md),
 | M26 | Verified Outcomes: orders, invoices, payout obligations | LOCAL FIXTURE BOUNDARY VERIFIED - 71 Rust tests; 158 selected API/browser groups. Conserved 1:N/N:1 allocations, separate movement/business truth, exact customer assertions, disputes and changed-evidence withdrawal. Native/ERP/customer/finance/full acceptance open. |
 | M27 | Proof receipts, reconciliation exports and evidence verifier | LOCAL ISSUER/FIXTURE BOUNDARY VERIFIED - 74 Rust tests; 113 selected API/browser groups; 30 regular-auditor API reconstructions. Separate Ed25519 as-of issuer statements, original protocol/source checks, trust labels and exact JSON/CSV exports. Native/ERP/vendor/independent/hosted/full acceptance open. |
 | M28 | Recovery engine and Financial Failure Lab | LOCAL RECOVERY/FIXTURE BOUNDARY VERIFIED - 77 Rust tests; 136 selected API/browser groups; 18 repeatable fault scripts. Assigned immutable evidence cases, revision-fenced actions, original-identity lookup, safe outbox replay and unknown-preserving escalation. Native/provider/ERP/independent/hosted/full acceptance open. |
-| M29 | Subscriptions, metering and full billing ledger | NOT STARTED UNDER V2 |
+| M29 | Subscriptions, metering and full billing ledger | LOCAL BILLING SLICE VERIFIED - 81 Rust tests; 90 selected API/browser groups; 10,000 canonical event replays. Versioned tariffs, transactional quotas, exact invoices/credits, balanced ledger, authenticated fixture callbacks and dunning with recovery retained. Finance, real PSP, hosted/independent/full acceptance open. |
 | M30 | Dashboard, API docs, SDK, website and customer support | NOT STARTED UNDER V2 |
 | M31 | Independent signing, treasury, product and billing security assessment | NOT STARTED UNDER V2 |
 | M32 | Production SRE, provider redundancy, backup/restore and customer support | NOT STARTED UNDER V2 |

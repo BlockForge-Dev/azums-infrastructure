@@ -25,6 +25,7 @@ password = write_once("postgres_password", secrets.token_hex(32))
 write_once("sandbox_token", secrets.token_hex(32))
 write_once("identity_key", secrets.token_hex(32))
 write_once("lab_token", secrets.token_hex(32))
+write_once("billing_psp_key", secrets.token_hex(32))
 write_once("signer_transport_token", secrets.token_hex(32))
 write_once("database_url", f"postgres://azums_local:{password}@postgres:5432/azums_local")
 port = 55432 if args.environment == 'local' else 55442

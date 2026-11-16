@@ -18,7 +18,7 @@ services:
       timeout: 2s
       retries: 30
   api:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     build:
       context: .
       dockerfile: infra/Dockerfile
@@ -41,7 +41,10 @@ services:
       AZUMS_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/sponsor_public_key
       AZUMS_BASE_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/base_sponsor_public_key
       AZUMS_RECEIPT_PUBLIC_KEY_FILE: /run/secrets/receipt_public_key
+      AZUMS_BILLING_PSP_KEY_FILE: /run/secrets/billing_psp_key
+      AZUMS_BILLING_CALLBACK_URL: http://api:8080/v1/billing/provider-callback
     secrets: &app_secrets
+      - billing_psp_key
       - database_url
       - sandbox_token
       - identity_key
@@ -57,7 +60,7 @@ services:
       postgres:
         condition: service_healthy
   worker:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     command: ["azums-worker"]
     environment: *app_environment
     secrets:
@@ -75,7 +78,7 @@ services:
       postgres:
         condition: service_healthy
   simulator:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     command: ["azums-simulator"]
     profiles: ["tools"]
     environment:
@@ -89,7 +92,7 @@ services:
       - api
       - worker
   lab:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     command: ["azums-lab"]
     environment:
       <<: *app_environment
@@ -97,6 +100,7 @@ services:
       AZUMS_LAB_BIND: 0.0.0.0:8081
       AZUMS_LAB_TOKEN_FILE: /run/secrets/lab_token
     secrets:
+      - billing_psp_key
       - database_url
       - sandbox_token
       - identity_key
@@ -111,7 +115,7 @@ services:
       postgres:
         condition: service_healthy
   indexer:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     command: ["azums-indexer"]
     environment:
       <<: *app_environment
@@ -127,7 +131,7 @@ services:
     depends_on:
       - lab
   signer-fixture:
-    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m28}
+    image: azums-local:${AZUMS_IMAGE_TAG:-v2-m29}
     command: ["azums-signer-fixture"]
     environment:
       AZUMS_ENV: ${AZUMS_ENVIRONMENT:-local}
@@ -148,6 +152,8 @@ services:
     ports:
       - "127.0.0.1:${AZUMS_SIGNER_PORT:-18082}:8082"
 secrets:
+  billing_psp_key:
+    file: ${AZUMS_SECRET_DIRECTORY:-.local/secrets}/billing_psp_key
   receipt_private_key:
     file: ${AZUMS_SIGNER_KEY_DIRECTORY:-.local/signer-fixture/local}/receipt_private.pk8
   receipt_public_key:

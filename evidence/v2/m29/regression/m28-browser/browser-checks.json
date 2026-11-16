@@ -1,0 +1,42 @@
+{
+  "milestone": "V2 M28",
+  "checked_at_utc": "2026-11-16T23:34:31.935Z",
+  "checks": [
+    {
+      "name": "recovery workspace exposes administrative evidence and no financial override",
+      "status": "PASS"
+    },
+    {
+      "name": "opening an unknown payout case retains original evidence and offers escalation without resolve or resubmit",
+      "status": "PASS"
+    },
+    {
+      "name": "owner assignment, investigation notes and escalation append attributed case history",
+      "status": "PASS"
+    },
+    {
+      "name": "original-identity lookup recovers the retained payout and enables evidence-based administrative resolution",
+      "status": "PASS"
+    },
+    {
+      "name": "later source conflict marks historical resolution as requiring a new case",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor can inspect the retained case and navigate supporting evidence with no mutation forms",
+      "status": "PASS"
+    },
+    {
+      "name": "tenant switching clears case ownership, snapshots and selected evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile recovery evidence remains readable without credentials, outside requests, CSP errors or quota changes",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "native_chain_verified": false,
+  "actual_erp_integration": false,
+  "rate_limited_responses": []
+}

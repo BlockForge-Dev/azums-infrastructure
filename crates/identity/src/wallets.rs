@@ -95,6 +95,7 @@ pub(super) async fn route(
                 "customer already mapped on this network; inspect original request",
             ));
         }
+        billing_meter::admission(conn, a.org, a.environment, "wallet", request.wallet_id).await?;
         db::query("INSERT INTO customer_wallets(id,organization_id,environment,customer_reference,network_id,binding_id,binding_revision,idempotency_hash,input_digest,provider_request,created_by,actor_key_id,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13)").bind(request.wallet_id).bind(a.org).bind(a.environment).bind(&request.customer_reference).bind(&request.network_id).bind(request.binding_id).bind(request.binding_revision).bind(key_hash).bind(digest).bind(serde_json::to_string(&request).map_err(|_|internal())?).bind(a.user).bind(a.key).bind(a.request).execute(&mut *conn).await?;
         audit(conn,Some(a.org),a.user,"wallet.fixture_provisioning_queued",request.wallet_id,a.request,json!({"actor_key_id":a.key,"network_id":request.network_id,"binding_id":request.binding_id,"fixture_only":true})).await?;
         return Ok(Reply {

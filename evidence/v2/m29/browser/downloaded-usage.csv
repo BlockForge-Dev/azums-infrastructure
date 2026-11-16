@@ -1,0 +1,6 @@
+meter,source_kind,source_id,source_at_ms,quantity,included_quantity,unit_minor,price_version,tax_version
+"wallet","wallet","94899a01-3271-4f85-bc38-e118c7c3a2be","1794870625775","1","1","0","sandbox_free_v1","fixture_tax_zero_v1"
+"wallet","wallet","23f0bd9d-eecf-4f34-83ab-37a64c665392","1794870633237","1","1","0","sandbox_free_v1","fixture_tax_zero_v1"
+"payout","payout","11cb78f4-f296-4682-8d8b-5c660b7a9b25","1794870646178","1","1","25","fixture_standard_v1","fixture_tax_750_v1"
+"payout","payout","9acfca64-48c8-4145-8c4e-f03c15a57ddc","1794870660389","1","1","25","fixture_standard_v1","fixture_tax_750_v1"
+"payout","payout","9044cec1-4c09-4038-b755-36f91e940ca7","1794870671500","1","0","25","fixture_standard_v1","fixture_tax_750_v1"

@@ -383,6 +383,7 @@ pub(super) async fn route(
   }
         if db::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM payout_batches WHERE organization_id=$1 AND merchant_reference=$2)").bind(a.org).bind(&input.merchant_reference).fetch_one(&mut *conn).await?{return Err(conflict("batch merchant reference retained"));}
         let id = Uuid::new_v4();
+        billing_meter::new_parent(conn, a.org, a.environment).await?;
         db::query("INSERT INTO payout_batches(id,organization_id,environment,merchant_reference,idempotency_hash,input_digest,item_count,created_by,actor_key_id,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)").bind(id).bind(a.org).bind(a.environment).bind(input.merchant_reference).bind(idem).bind(digest).bind(i32::try_from(input.items.len()).map_err(|_|internal())?).bind(a.user).bind(a.key).bind(a.request).execute(&mut *conn).await?;
         let b = batch(conn, a.org, id).await?;
         for (position, input) in input.items.into_iter().enumerate() {

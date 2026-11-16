@@ -624,6 +624,35 @@ async fn org_route(
             }
         }
         Some(treasury::evaluation_gate(org).await)
+    } else if parts.get(3) == Some(&"billing") {
+        {
+            let mut conn = state.pool.acquire().await?;
+            let principal =
+                authenticate_org(&mut conn, headers, org, &state.config.environment).await?;
+            require(&principal, "organization:read", false)?;
+            require(&principal, "billing:read", false)?;
+        }
+        Some(treasury::evaluation_gate(org).await)
+    } else if method == Method::POST
+        && matches!(
+            parts.get(3),
+            Some(
+                &"wallets"
+                    | &"deposit-destinations"
+                    | &"payment-orders"
+                    | &"payouts"
+                    | &"payout-batches"
+                    | &"crosschain-intents"
+            )
+        )
+    {
+        {
+            let mut conn = state.pool.acquire().await?;
+            let principal =
+                authenticate_org(&mut conn, headers, org, &state.config.environment).await?;
+            require(&principal, "organization:read", false)?;
+        }
+        Some(treasury::evaluation_gate(org).await)
     } else if matches!(
         parts.get(3),
         Some(&"obligations" | &"evidence" | &"recovery")
@@ -653,6 +682,30 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["billing", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "billing:read", false)?;
+            if method != Method::GET {
+                require(&principal, "billing:write", true)?;
+            }
+            billing::route(
+                &mut tx,
+                &state.config,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
+        }
         ["solana-sponsorship", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "payouts:read", false)?;
