@@ -2,7 +2,7 @@
 
 Updated: 16 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M26 Verified Outcomes](../v2/m26/README.md), locally verified fixture slice. Native chain proof, actual ERP integration, customer sample acceptance, formal finance semantics review and full M26 remain open.
+Active: [V2 M27 Proof receipts, reconciliation exports and evidence verifier](../v2/m27/README.md), locally verified issuer/fixture slice. Native chain verification, actual ERP/vendor integration, independent/hosted acceptance and full M27 remain open.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Active: [V2 M26 Verified Outcomes](../v2/m26/README.md), locally verified fixtur
 | M24 | KYT, sanctions, KYB and risk control integration | LOCAL FIXTURE BOUNDARY VERIFIED - 65 Rust tests; 200 selected API/browser groups. Current KYB, four-subject screening, independent review, immutable evidence and dispatch fences. Vendor/legal/native/full acceptance open. |
 | M25 | USDC CCTP transfer orchestration on Solana and Base | LOCAL FIXTURE BOUNDARY VERIFIED - 68 Rust tests; 197 selected API/browser groups. Separate burn/attestation/mint states, two customer authorizations, immutable nonce/dispatch identities and recovery without reburn. Circle/native/independent/full acceptance open. |
 | M26 | Verified Outcomes: orders, invoices, payout obligations | LOCAL FIXTURE BOUNDARY VERIFIED - 71 Rust tests; 158 selected API/browser groups. Conserved 1:N/N:1 allocations, separate movement/business truth, exact customer assertions, disputes and changed-evidence withdrawal. Native/ERP/customer/finance/full acceptance open. |
-| M27 | Proof receipts, reconciliation exports and evidence verifier | NOT STARTED UNDER V2 |
+| M27 | Proof receipts, reconciliation exports and evidence verifier | LOCAL ISSUER/FIXTURE BOUNDARY VERIFIED - 74 Rust tests; 113 selected API/browser groups; 30 regular-auditor API reconstructions. Separate Ed25519 as-of issuer statements, original protocol/source checks, trust labels and exact JSON/CSV exports. Native/ERP/vendor/independent/hosted/full acceptance open. |
 | M28 | Recovery engine and Financial Failure Lab | NOT STARTED UNDER V2 |
 | M29 | Subscriptions, metering and full billing ledger | NOT STARTED UNDER V2 |
 | M30 | Dashboard, API docs, SDK, website and customer support | NOT STARTED UNDER V2 |

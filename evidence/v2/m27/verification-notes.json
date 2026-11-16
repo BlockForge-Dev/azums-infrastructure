@@ -1,0 +1,42 @@
+{
+  "milestone": "V2 M27",
+  "recorded_at_utc": "2026-11-16T13:08:58.252327+00:00",
+  "status": "LOCAL_ISSUER_RECEIPT_AND_FIXTURE_VERIFIER_BOUNDARY_VERIFIED",
+  "rust_tests": 74,
+  "runtime_browser_groups": {
+    "api-checks.json": 13,
+    "browser/browser-checks.json": 8,
+    "regression/m06-regression/runtime-checks.json": 12,
+    "regression/m18-api/api-checks.json": 18,
+    "regression/m23-api/api-checks.json": 22,
+    "regression/m25-api/api-checks.json": 16,
+    "regression/m26-api/api-checks.json": 18,
+    "regression/m26-browser/browser-checks.json": 6
+  },
+  "total_runtime_browser_groups": 113,
+  "contract_paths": 175,
+  "contract_operations": 216,
+  "regular_auditor_api_reconstructions": 30,
+  "cohort_categories": {
+    "checkout_order": 10,
+    "ordinary_payout": 10,
+    "reviewed_treasury_sweep": 10
+  },
+  "issuer_statements_signed": true,
+  "external_issuer_and_provider_trust_anchors_required": true,
+  "independent_offline_implementation": "Node standard-library OpenSSL verification of Rust issuer/customer/provider/treasury protocols and fixture consistency",
+  "fixture_cases_only": true,
+  "as_of_only": true,
+  "native_chain_verified": false,
+  "actual_erp_delivery_verified": false,
+  "actual_invoice_settled": false,
+  "vendor_connected": false,
+  "external_auditor_signoff": false,
+  "independent_security_review": false,
+  "finance_semantics_formally_approved": false,
+  "customer_assertions_are_independent_proof": false,
+  "hosted_execution": false,
+  "production_enabled": false,
+  "full_m27_done": false,
+  "next_engineering_milestone": "V2 M28 Recovery engine and Financial Failure Lab"
+}

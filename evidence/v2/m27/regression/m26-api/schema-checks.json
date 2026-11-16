@@ -1,0 +1,10 @@
+{
+  "milestone": "V2 M26",
+  "checked_at_utc": "2026-11-16T12:46:21.528567+00:00",
+  "status": "PASS",
+  "obligation_samples": 29,
+  "request_and_response_samples": 358,
+  "retained_assessment_digests": "PASS",
+  "false_native_settlement_credit_and_numeric_amounts": "REJECTED",
+  "actual_erp_integration": false
+}

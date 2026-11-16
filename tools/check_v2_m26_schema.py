@@ -5,10 +5,11 @@ import copy,hashlib,json,os
 from jsonschema import Draft202012Validator
 ROOT=Path(__file__).resolve().parents[1]
 def main():
- r=json.loads((ROOT/'docs/contracts/v2-m26.openapi.json').read_text());schemas=r['components']['schemas']
+ out=(ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m26')).resolve();assert out.is_relative_to(ROOT);data=json.loads((out/'outcome-scenarios.json').read_text())
+ current=any(i['schema']=='OutcomeCapabilities' and i['body'].get('receipt_signing_enabled') is True for i in data['responses'])
+ r=json.loads((ROOT/('docs/contracts/v2-m27.openapi.json' if current else 'docs/contracts/v2-m26.openapi.json')).read_text());schemas=r['components']['schemas']
  for s in schemas.values():Draft202012Validator.check_schema(s)
  def v(name):return Draft202012Validator({'$ref':'#/components/schemas/'+name,'components':{'schemas':schemas}})
- out=(ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m26')).resolve();assert out.is_relative_to(ROOT);data=json.loads((out/'outcome-scenarios.json').read_text())
  for item in data['responses']+data['requests']:v(item['schema']).validate(item['body'])
  samples=list(data['obligations'].values())+[data['sandbox']]
  for t in samples:

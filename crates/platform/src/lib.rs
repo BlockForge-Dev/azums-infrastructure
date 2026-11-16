@@ -188,6 +188,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0021_v2_m26_outcomes.sql")),
                 false,
             ),
+            Migration::new(
+                22,
+                Cow::Borrowed("v2 m27 evidence"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0022_v2_m27_evidence.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

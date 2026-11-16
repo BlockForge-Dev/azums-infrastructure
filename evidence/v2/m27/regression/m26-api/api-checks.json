@@ -1,0 +1,82 @@
+{
+  "milestone": "V2 M26",
+  "checked_at_utc": "2026-11-16T12:46:17.661189+00:00",
+  "checks": [
+    {
+      "name": "explicit fixture scope, exact asset limits, deadlines and strict DTOs reject numeric amounts, forged fulfillment/native proof and private fields",
+      "status": "PASS"
+    },
+    {
+      "name": "all three payout asset paths keep finalized movement pending until the exact customer-ledger assertion is recorded and labeled",
+      "status": "PASS"
+    },
+    {
+      "name": "one obligation matches two distinct finalized payouts exactly without premature fulfillment after its first partial allocation",
+      "status": "PASS"
+    },
+    {
+      "name": "many obligations share one payment conservatively; fifty competing real HTTP allocations consume its last 100 units once with 49 atomic denials",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent exact obligation admission and allocation replays retain one immutable contract and reject changed economics",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong recipient, token and direction retain finalized source facts but contribute no eligible business amount and require review",
+      "status": "PASS"
+    },
+    {
+      "name": "partial and overpayment policies are immutable explicit choices with exact remaining/excess units and no automatic refund or credit",
+      "status": "PASS"
+    },
+    {
+      "name": "first-retained source timestamps enforce late/deadline policy without inventing native settlement times or silently accepting late money",
+      "status": "PASS"
+    },
+    {
+      "name": "an authenticated customer assertion cannot finalize a pending source and becomes stale when later chain evidence changes",
+      "status": "PASS"
+    },
+    {
+      "name": "failed and unknown payouts remain distinct; original-identity recovery needs a fresh customer assertion and creates no second dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting source finality immediately withdraws fulfillment and restoring source state cannot resurrect the old customer assertion",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice disputes override fulfillment; resolution cannot override a rejected assertion, and corrections append immutable assertion revisions",
+      "status": "PASS"
+    },
+    {
+      "name": "checkout-linked incoming obligations on all three assets require exact destination/asset/amount and retained registered finality before ledger acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "name": "collection source holds withdraw business completion immediately and resuming requires a new assertion over the current retained assessment",
+      "status": "PASS"
+    },
+    {
+      "name": "Base uint256-scale obligations and allocations preserve exact decimal strings through matching, assertions and serialized evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "all roles retain isolated reads, finance acknowledgements require permitted MFA humans, scoped keys cannot assert/dispute, and sandbox truth stays separate",
+      "status": "PASS"
+    },
+    {
+      "name": "a retained CCTP source burn cannot masquerade as a recipient payout or satisfy a business obligation",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable contracts, allocations, customer assertions and decision digests retain source attribution without manufacturing independent or settled claims",
+      "status": "PASS"
+    }
+  ],
+  "native_chain_verified": false,
+  "actual_erp_integration": false,
+  "finance_semantics_formally_approved": false,
+  "full_m26_done": false
+}

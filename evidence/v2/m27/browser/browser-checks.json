@@ -1,0 +1,42 @@
+{
+  "milestone": "V2 M27",
+  "checked_at_utc": "2026-11-16T12:39:30.507Z",
+  "checks": [
+    {
+      "name": "outcomes console separates retained movement, business obligation and customer assertion with separate customer assertions and as-of receipt meaning",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice creation and exact source allocation display finalized movement while the business remains PENDING_LEDGER_ACK",
+      "status": "PASS"
+    },
+    {
+      "name": "finance assertions fulfill only the exact assessment, rejection withdraws fulfillment and correction preserves all three assertion revisions",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice dispute form overrides fulfillment and retains the resolution without creating a chain fact",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt request commits an as-of snapshot and the downloaded JSON and CSV pass independent issuer and source verification",
+      "status": "PASS"
+    },
+    {
+      "name": "a subsequent customer rejection visibly marks the immutable issued receipt stale",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor has no mutation forms and tenant switching clears selected obligation, assessment, assertions and dispute state",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile evidence is readable without overflow, captured credentials, outside requests, JavaScript/CSP errors or changed quotas",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "native_chain_verified": false,
+  "actual_erp_integration": false,
+  "rate_limited_responses": []
+}

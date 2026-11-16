@@ -391,7 +391,7 @@ async fn assess(c: &mut PgConnection, a: &signers::Actor<'_>, id: Uuid) -> Resul
     }
     Ok(())
 }
-async fn view(c: &mut PgConnection, a: &signers::Actor<'_>, id: Uuid) -> Result<Value> {
+pub(super) async fn view(c: &mut PgConnection, a: &signers::Actor<'_>, id: Uuid) -> Result<Value> {
     assess(c, a, id).await?;
     let r = row(c, a.org, id).await?;
     let raw:String=db::query_scalar("SELECT (to_jsonb(o)-ARRAY['idempotency_hash','input_digest','next_due_at'])::text FROM outcome_obligations o WHERE organization_id=$1 AND id=$2").bind(a.org).bind(id).fetch_one(c).await?;
@@ -417,7 +417,7 @@ pub(super) async fn route(
     }
     if rest == ["obligations", "capabilities"] && method == Method::GET {
         return Ok(ok(
-            json!({"mode":"retained_fixture_outcomes","source_kinds":["collection_movement","payout"],"allocation_limit":200,"allocation_batch_limit":20,"customer_assertions_are_chain_proof":false,"native_chain_verified":false,"actual_invoice_settled":false,"receipt_signing_enabled":false,"billing_enabled":false,"production_enabled":false}),
+            json!({"mode":"retained_fixture_outcomes","source_kinds":["collection_movement","payout"],"allocation_limit":200,"allocation_batch_limit":20,"customer_assertions_are_chain_proof":false,"native_chain_verified":false,"actual_invoice_settled":false,"receipt_signing_enabled":true,"billing_enabled":false,"production_enabled":false}),
         ));
     }
     if rest == ["obligations"] && method == Method::POST {

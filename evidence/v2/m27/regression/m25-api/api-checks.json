@@ -1,0 +1,74 @@
+{
+  "milestone": "V2 M25",
+  "checked_at_utc": "2026-11-16T13:06:53.547624+00:00",
+  "checks": [
+    {
+      "name": "two exact USDC domain routes, standard-only internal fee assumptions and explicit Circle/native/forwarder boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "same-chain, USDT, fast/forwarder-style inputs, wrong fee bounds, native keys and units above Solana u64 fail before a source payout",
+      "status": "PASS"
+    },
+    {
+      "name": "both directions require source customer/provider and separate destination customer signatures before independently verified fixture completion",
+      "status": "PASS"
+    },
+    {
+      "name": "twenty concurrent exact retries retain one intent/source instruction; changed input conflicts and cancelled unsigned source cannot be approved",
+      "status": "PASS"
+    },
+    {
+      "name": "a finalized source remains IN_TRANSIT during delayed attestation, then completes using the same single source burn",
+      "status": "PASS"
+    },
+    {
+      "name": "missing, malformed and wrong-context attestations cannot mint or create another source payout and remain IN_TRANSIT",
+      "status": "PASS"
+    },
+    {
+      "name": "attestation substitution and mint amount tampering are denied, while exact proof replay retains one nonce and one destination dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "pending, failed, lost-ack and absent mint outcomes preserve one source burn; only original identity evidence can resolve completion",
+      "status": "PASS"
+    },
+    {
+      "name": "CCTP halt, principal halt and changed destination risk invalidate old mint approvals even after resuming; a fresh unsigned approval is required",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker exit after durable mint dispatch leaves an unknown single-attempt liability; absence never authorizes source or mint replay",
+      "status": "PASS"
+    },
+    {
+      "name": "expired pre-burn quotes cannot sign; unsigned destination approval expiry can renew only against the same retained burn and attestation",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source burn recovers through M18 original-identity lookup without replacing the source instruction",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting retained source finality immediately withdraws completion while preserving original mint evidence and both dispatch identities",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed source failure stays explicit, releases the source reservation and cannot attest, mint or automatically retry the source",
+      "status": "PASS"
+    },
+    {
+      "name": "all roles retain tenant-scoped reads, MFA controls and approvals exclude keys, and the separate sandbox independently completes the reverse direction",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain quotes, original source links, signed approvals, nonce effects and immutable decisions with exact digests",
+      "status": "PASS"
+    }
+  ],
+  "circle_sandbox_verified": false,
+  "native_source_and_destination_independently_verified": false,
+  "production_enabled": false,
+  "full_m25_done": false
+}

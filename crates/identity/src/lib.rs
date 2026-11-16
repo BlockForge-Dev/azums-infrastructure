@@ -1,3 +1,5 @@
+mod evidence;
+pub use evidence::tick as evidence_tick;
 mod outcome_model;
 mod outcomes;
 pub use outcomes::tick as outcome_tick;
@@ -844,6 +846,33 @@ pub fn router(state: IdentityState) -> Router {
         .route(
             "/v1/organizations/{org}/obligations/{obligation}/evaluate",
             post(handle),
+        )
+        .route("/v1/organizations/{org}/evidence/capabilities", get(handle))
+        .route("/v1/organizations/{org}/evidence/issuer-key", get(handle))
+        .route("/v1/organizations/{org}/evidence/receipts", get(handle))
+        .route(
+            "/v1/organizations/{org}/evidence/receipts/{receipt}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/evidence/receipts/{receipt}/export",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/evidence/receipts/{receipt}/facts",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/evidence/receipts/{receipt}/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/evidence",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/receipts",
+            get(handle).post(handle),
         )
         .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
         .route(

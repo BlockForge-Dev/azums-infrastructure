@@ -36,6 +36,8 @@ struct Journal {
     wallets: BTreeMap<Uuid, protocol::wallet::WalletReceipt>,
     #[serde(default)]
     payouts: BTreeMap<Uuid, protocol::payout::Signed>,
+    #[serde(default)]
+    outcome_receipts: BTreeMap<Uuid, protocol::evidence::Signed>,
 }
 struct Signer {
     environment: String,
@@ -43,6 +45,7 @@ struct Signer {
     key: Ed25519KeyPair,
     sponsor_key: Ed25519KeyPair,
     base_sponsor_key: Ed25519KeyPair,
+    receipt_key: Option<Ed25519KeyPair>,
     journal: Mutex<Journal>,
     path: PathBuf,
 }
@@ -310,6 +313,62 @@ fn read_key(path: &FsPath) -> Result<Ed25519KeyPair, &'static str> {
 struct CctpSource {
     source_payout_id: Uuid,
 }
+async fn issue_outcome_receipt(
+    State(s): State<Arc<Signer>>,
+    body: Result<Json<protocol::evidence::Material>, JsonRejection>,
+) -> Result<Json<protocol::evidence::Signed>, Error> {
+    let Json(material) = body.map_err(|_| invalid("strict receipt material required"))?;
+    material.validate(&s.environment).map_err(invalid)?;
+    if material.statement.issued_at_epoch > protocol::now().saturating_add(30) {
+        return Err(invalid("receipt capture time is in the future"));
+    }
+    let key = s.receipt_key.as_ref().ok_or(Error(
+        StatusCode::SERVICE_UNAVAILABLE,
+        "receipt issuer unavailable",
+    ))?;
+    if protocol::public(key) == protocol::public(&s.key)
+        || protocol::public(key) == protocol::public(&s.sponsor_key)
+        || protocol::public(key) == protocol::public(&s.base_sponsor_key)
+    {
+        return Err(reject(
+            "receipt key must be separate from provider and fee keys",
+        ));
+    }
+    let mut current = s.journal.lock().await;
+    if let Some(old) = current.outcome_receipts.get(&material.statement.receipt_id) {
+        if old.statement != material.statement {
+            return Err(Error(
+                StatusCode::CONFLICT,
+                "receipt identity already binds another statement",
+            ));
+        }
+        return Ok(Json(old.clone()));
+    }
+    let signed = protocol::evidence::Signed::issue(material.statement, key, &s.environment)
+        .map_err(invalid)?;
+    let mut next = current.clone();
+    next.outcome_receipts
+        .insert(signed.statement.receipt_id, signed.clone());
+    persist(&s.path, &next)?;
+    *current = next;
+    Ok(Json(signed))
+}
+async fn lookup_outcome_receipt(
+    State(s): State<Arc<Signer>>,
+    Path(id): Path<Uuid>,
+) -> Result<Json<protocol::evidence::Signed>, Error> {
+    s.journal
+        .lock()
+        .await
+        .outcome_receipts
+        .get(&id)
+        .cloned()
+        .map(Json)
+        .ok_or(Error(
+            StatusCode::NOT_FOUND,
+            "receipt not retained at issuer",
+        ))
+}
 async fn attest_cctp(
     State(s): State<Arc<Signer>>,
     body: std::result::Result<Json<CctpSource>, JsonRejection>,
@@ -433,6 +492,14 @@ fn init(directory: &str, prefix: &str) -> Result<(), &'static str> {
 #[tokio::main]
 async fn main() -> Result<(), &'static str> {
     let command = std::env::args().nth(1).unwrap_or_else(|| "serve".into());
+    if command == "init-receipt" {
+        return init(
+            &std::env::args()
+                .nth(2)
+                .ok_or("receipt key output directory required")?,
+            "receipt",
+        );
+    }
     if command == "init-base-sponsor" {
         return init(
             &std::env::args()
@@ -609,6 +676,7 @@ async fn main() -> Result<(), &'static str> {
             operations: BTreeMap::new(),
             wallets: BTreeMap::new(),
             payouts: BTreeMap::new(),
+            outcome_receipts: BTreeMap::new(),
         }
     };
     if journal.environment != environment {
@@ -618,6 +686,10 @@ async fn main() -> Result<(), &'static str> {
         environment,
         token: token.trim().into(),
         key,
+        receipt_key: std::env::var("AZUMS_RECEIPT_PRIVATE_KEY_FILE")
+            .ok()
+            .map(|p| read_key(FsPath::new(&p)))
+            .transpose()?,
         base_sponsor_key: read_key(FsPath::new(
             &std::env::var("AZUMS_BASE_SPONSOR_PRIVATE_KEY_FILE")
                 .map_err(|_| "Base sponsor key configuration required")?,
@@ -637,6 +709,11 @@ async fn main() -> Result<(), &'static str> {
         .route("/v1/wallets/{id}", get(lookup_wallet))
         .route("/v1/payouts/sign", post(sign_payout))
         .route("/v1/cctp/attest", post(attest_cctp))
+        .route(
+            "/v1/outcome-receipts",
+            post(issue_outcome_receipt).layer(DefaultBodyLimit::max(2_097_152)),
+        )
+        .route("/v1/outcome-receipts/{id}", get(lookup_outcome_receipt))
         .route_layer(middleware::from_fn_with_state(state.clone(), guard));
     let app = Router::new()
         .route("/health/ready", get(health))

@@ -2,6 +2,7 @@
 pub mod base_sponsor;
 pub mod cctp;
 pub mod client;
+pub mod evidence;
 pub mod payout;
 pub mod treasury;
 pub mod wallet;

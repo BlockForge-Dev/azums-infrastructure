@@ -43,7 +43,7 @@ def main():
  wait_ready(LOCAL);wait_ready(SANDBOX);f=setup('m26-owner');c=f['client'];o=f['org'];r=root(o);records={};roles={'owner':f['actor']}
  (ROOT/'.local/m26-fixtures.json').write_text(json.dumps({'owner':pay.private(f['actor']),'org':o,'customer':f['customer']})+'\n')
  def boundaries():
-  caps=c.call(r+'/capabilities');assert caps['allocation_batch_limit']==20 and all(caps[k] is False for k in ['customer_assertions_are_chain_proof','native_chain_verified','actual_invoice_settled','receipt_signing_enabled','billing_enabled','production_enabled']);SAMPLES['responses'].append({'schema':'OutcomeCapabilities','body':caps})
+  caps=c.call(r+'/capabilities');assert caps['allocation_batch_limit']==20 and all(caps[k] is False for k in ['customer_assertions_are_chain_proof','native_chain_verified','actual_invoice_settled','billing_enabled','production_enabled']);SAMPLES['responses'].append({'schema':'OutcomeCapabilities','body':caps})
   for e in [{'amount_raw':'0'},{'amount_raw':'01'},{'amount_raw':1.0},{'amount_raw':'1e6'},{'amount_raw':'18446744073709551616'},{'native_chain_verified':True},{'business_state':'FULFILLED'},{'private_key':'forbidden'},{'asset_id':'USDT_BASE'},{'destination_reference':'0x123'},{'deadline_epoch':0},{'deadline_epoch':int(time.time())+40000000}]:create(f,expected=400,**e)
  check('explicit fixture scope, exact asset limits, deadlines and strict DTOs reject numeric amounts, forged fulfillment/native proof and private fields',boundaries)
  def exact():

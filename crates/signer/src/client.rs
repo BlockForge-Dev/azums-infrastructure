@@ -26,6 +26,36 @@ pub fn origin(value: &str) -> Result<Url, &'static str> {
     Ok(u)
 }
 impl Adapter {
+    pub async fn issue_outcome_receipt(
+        &self,
+        material: &crate::evidence::Material,
+        trusted_key: &str,
+    ) -> Result<crate::evidence::Signed, &'static str> {
+        material.validate(&self.environment)?;
+        let result: crate::evidence::Signed = self
+            .response(
+                self.client
+                    .post(format!("{}v1/outcome-receipts", self.origin))
+                    .json(material),
+            )
+            .await?;
+        result.verify(&material.statement, trusted_key, &self.environment)?;
+        Ok(result)
+    }
+    pub async fn lookup_outcome_receipt(
+        &self,
+        statement: &crate::evidence::Statement,
+        trusted_key: &str,
+    ) -> Result<crate::evidence::Signed, &'static str> {
+        let result: crate::evidence::Signed = self
+            .response(self.client.get(format!(
+                "{}v1/outcome-receipts/{}",
+                self.origin, statement.receipt_id
+            )))
+            .await?;
+        result.verify(statement, trusted_key, &self.environment)?;
+        Ok(result)
+    }
     pub async fn attest_cctp(
         &self,
         source: &crate::payout::Signed,
