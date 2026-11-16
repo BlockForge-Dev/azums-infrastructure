@@ -1,0 +1,13 @@
+{
+  "milestone": "V2 M16",
+  "checked_at_utc": "2026-11-16T14:35:05.549103+00:00",
+  "status": "PASS",
+  "actual_fixture_events_validated": 200,
+  "actual_raw_event_envelopes_validated": 200,
+  "actual_delivery_records_validated": 201,
+  "actual_consumer_receipts_validated": 201,
+  "negative_type_credit_signature_environment_and_numeric_amount_cases": 5,
+  "strict_request_schemas": 5,
+  "financial_credits": 0,
+  "formal_contract_approval": false
+}

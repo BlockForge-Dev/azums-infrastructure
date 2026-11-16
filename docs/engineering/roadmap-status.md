@@ -2,7 +2,7 @@
 
 Updated: 16 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M27 Proof receipts, reconciliation exports and evidence verifier](../v2/m27/README.md), locally verified issuer/fixture slice. Native chain verification, actual ERP/vendor integration, independent/hosted acceptance and full M27 remain open.
+Active: [V2 M28 Recovery engine and Financial Failure Lab](../v2/m28/README.md), locally verified recovery/fixture slice. Native/provider/ERP, independent/hosted acceptance and full M28 remain open.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Active: [V2 M27 Proof receipts, reconciliation exports and evidence verifier](..
 | M25 | USDC CCTP transfer orchestration on Solana and Base | LOCAL FIXTURE BOUNDARY VERIFIED - 68 Rust tests; 197 selected API/browser groups. Separate burn/attestation/mint states, two customer authorizations, immutable nonce/dispatch identities and recovery without reburn. Circle/native/independent/full acceptance open. |
 | M26 | Verified Outcomes: orders, invoices, payout obligations | LOCAL FIXTURE BOUNDARY VERIFIED - 71 Rust tests; 158 selected API/browser groups. Conserved 1:N/N:1 allocations, separate movement/business truth, exact customer assertions, disputes and changed-evidence withdrawal. Native/ERP/customer/finance/full acceptance open. |
 | M27 | Proof receipts, reconciliation exports and evidence verifier | LOCAL ISSUER/FIXTURE BOUNDARY VERIFIED - 74 Rust tests; 113 selected API/browser groups; 30 regular-auditor API reconstructions. Separate Ed25519 as-of issuer statements, original protocol/source checks, trust labels and exact JSON/CSV exports. Native/ERP/vendor/independent/hosted/full acceptance open. |
-| M28 | Recovery engine and Financial Failure Lab | NOT STARTED UNDER V2 |
+| M28 | Recovery engine and Financial Failure Lab | LOCAL RECOVERY/FIXTURE BOUNDARY VERIFIED - 77 Rust tests; 136 selected API/browser groups; 18 repeatable fault scripts. Assigned immutable evidence cases, revision-fenced actions, original-identity lookup, safe outbox replay and unknown-preserving escalation. Native/provider/ERP/independent/hosted/full acceptance open. |
 | M29 | Subscriptions, metering and full billing ledger | NOT STARTED UNDER V2 |
 | M30 | Dashboard, API docs, SDK, website and customer support | NOT STARTED UNDER V2 |
 | M31 | Independent signing, treasury, product and billing security assessment | NOT STARTED UNDER V2 |

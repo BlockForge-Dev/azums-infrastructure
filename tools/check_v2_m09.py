@@ -60,7 +60,7 @@ def main():
     wait_ready(LOCAL);wait_ready(SANDBOX)
     for env in [LOCAL,SANDBOX]:
         system=iam.Client(base='http://127.0.0.1:'+env['AZUMS_API_PORT']).call('/v1/system')
-        assert system['milestone'] in ['V2 M09','V2 M10','V2 M11','V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27'] and system['environment']==env['AZUMS_ENVIRONMENT'] and not system['mainnet_enabled']
+        assert system['milestone'] in ['V2 M09','V2 M10','V2 M11','V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28'] and system['environment']==env['AZUMS_ENVIRONMENT'] and not system['mainnet_enabled']
     a=signup('m09-owner-a');b=signup('m09-owner-b');ca=a['client'];cb=b['client']
     orga=ca.call('/v1/organizations',{'name':'M09 Cedar Payments'},expected=201)['organization']['id']
     orgb=cb.call('/v1/organizations',{'name':'M09 Other Payments'},expected=201)['organization']['id']

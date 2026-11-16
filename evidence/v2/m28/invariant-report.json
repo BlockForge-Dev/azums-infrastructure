@@ -1,0 +1,98 @@
+{
+  "milestone": "V2 M28",
+  "checked_at_utc": "2026-11-16T14:28:00.881803+00:00",
+  "checks": [
+    {
+      "name": "strict case scope, no financial overrides, revision fencing and concurrent immutable case admission",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_ack_loss",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_absent",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_worker_crash",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_pending",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_failed",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab payout_reorg",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab signer_rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab sponsor_denial",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab cctp_delayed_attestation",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab sweep_unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab webhook_ack_loss",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab outbox_replay",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab indexer_gap",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab rpc_outage",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab receipt_ack_loss",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab receipt_absent",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab manual_exception",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure Lab resolved_source_changes",
+      "status": "PASS"
+    },
+    {
+      "name": "all roles retain isolated evidence reads, writes require MFA humans, assignment is authorized and original evidence is immutable",
+      "status": "PASS"
+    },
+    {
+      "name": "separate sandbox recovers its own USDT intent without local tenant crossover",
+      "status": "PASS"
+    }
+  ],
+  "fault_scenarios": 18,
+  "duplicate_external_economic_actions": 0,
+  "native_chain_verified": false,
+  "full_m28_done": false,
+  "status": "LOCAL_FIXTURE_INVARIANTS_VERIFIED",
+  "unknown_never_declared_failed": true,
+  "case_actions_release_financial_holds": false,
+  "external_or_independent_acceptance": false
+}

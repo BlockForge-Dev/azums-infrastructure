@@ -1,4 +1,6 @@
 mod evidence;
+mod recovery;
+mod recovery_model;
 pub use evidence::tick as evidence_tick;
 mod outcome_model;
 mod outcomes;
@@ -845,6 +847,20 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route(
             "/v1/organizations/{org}/obligations/{obligation}/evaluate",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/recovery/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/recovery/cases",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/recovery/cases/{case}", get(handle))
+        .route(
+            "/v1/organizations/{org}/recovery/cases/{case}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/recovery/cases/{case}/actions",
             post(handle),
         )
         .route("/v1/organizations/{org}/evidence/capabilities", get(handle))

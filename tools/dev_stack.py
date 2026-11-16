@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def environment(name, image='v2-m27'):
+def environment(name, image='v2-m28'):
     if name not in {'local', 'sandbox'} or not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,100}', image):
         raise ValueError('unsupported development environment or image tag')
     sandbox = name == 'sandbox'
@@ -48,7 +48,7 @@ def backup(env):
     folder.mkdir(parents=True, exist_ok=True)
     folder.chmod(0o700)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    target = folder / f"{env['AZUMS_ENVIRONMENT']}-before-v2-m27-{stamp}.dump"
+    target = folder / f"{env['AZUMS_ENVIRONMENT']}-before-v2-m28-{stamp}.dump"
     with target.open('xb') as output:
         result = subprocess.run(['docker', 'compose', 'exec', '-T', 'postgres', 'pg_dump', '-U', 'azums_local', '-d', 'azums_local', '-Fc'], cwd=ROOT, env=env, stdout=output, stderr=subprocess.PIPE)
     if result.returncode != 0:
@@ -84,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['up', 'down'])
     parser.add_argument('--environment', choices=['local', 'sandbox'], default='local')
-    parser.add_argument('--image', default='v2-m27')
+    parser.add_argument('--image', default='v2-m28')
     parser.add_argument('--no-build', action='store_true')
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--vendor-directory', default='.local/vendor-m07')

@@ -7,3 +7,6 @@
 migrations/*.sql -text
 # Signed reconciliation exports bind exact CRLF bytes.
 evidence/v2/m27/**/*.csv -text
+
+# Preserve original signed exports from M28 regression and recovery evidence.
+evidence/v2/m28/**/*.csv -text

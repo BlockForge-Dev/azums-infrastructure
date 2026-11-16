@@ -23,7 +23,7 @@ def main():
  name='m13_'+uuid.uuid4().hex[:12];pub=signer.init(LOCAL,name)['public_key'];bindings={};created=[];destinations=[];events=[]
  registry=c.call('/v1/organizations/'+org+'/registry')['registry'];assets={a['asset_id']:{**a,'version':a['asset_version']} for a in registry['assets']}
  def capabilities():
-  assert c.call('/v1/system')['milestone'] in ['V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27']
+  assert c.call('/v1/system')['milestone'] in ['V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28']
   caps=c.call(base(org)+'/capabilities');assert caps['supported_models']==['fixture_wallet_asset'] and caps['receiving_address'] is None and caps['rent_lamports'] is None
   assert not any(caps[k] for k in ['address_derivation','token_accounts_created','live_deposits_enabled','key_control_certified','ledger_credits'])
   for network in ['solana-mainnet','base-mainnet']:bindings[network]=wallets.connect(c,org,pub,name,network=network)

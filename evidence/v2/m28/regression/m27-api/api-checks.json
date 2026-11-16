@@ -1,0 +1,60 @@
+{
+  "milestone": "V2 M27",
+  "checked_at_utc": "2026-11-16T20:30:19.480776+00:00",
+  "checks": [
+    {
+      "name": "separate issuer key, explicit as-of trust boundary, revision checks and strict receipt requests",
+      "status": "PASS"
+    },
+    {
+      "name": "all three asset paths issue signatures, independently check customer/provider proofs and export exact uint256 and formula-safe CSV",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent request replay keeps one immutable receipt; explicit later statements do not create payment dispatches",
+      "status": "PASS"
+    },
+    {
+      "name": "offline verifier rejects amount, chain, transaction, signer evidence, trust, CSV, context and anchor tampering, including a re-signed invalid source",
+      "status": "PASS"
+    },
+    {
+      "name": "later disputes mark prior receipts stale without changing their signed bytes; fresh statements retain the disputed outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "lost signing acknowledgement recovers the original signature; unissued and actual worker-crash outcomes remain unknown with lookup only",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles can inspect exports, auditors cannot issue, tenants are isolated and revoked queued integration authority blocks signing",
+      "status": "PASS"
+    },
+    {
+      "name": "unallocated, expired, partial, excess, late, wrong-recipient and unsigned pending evidence remains incomplete or reviewable in independently checked receipts",
+      "status": "PASS"
+    },
+    {
+      "name": "complete evidence over the history bound fails atomically without signing a silently truncated bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "enabled risk snapshots retain original digests and internal simulation provenance without becoming vendor or compliance attestations",
+      "status": "PASS"
+    },
+    {
+      "name": "a regular auditor reconstructs thirty signed order, payout and sweep outcomes with original source traces, exact money and three distinct business states",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards preserve signed statements, source facts and decision events; each retained event digest matches its bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "sandbox issuer, environment, tenant and externally pinned key remain separate",
+      "status": "PASS"
+    }
+  ],
+  "native_chain_verified": false,
+  "actual_erp_delivery_verified": false
+}

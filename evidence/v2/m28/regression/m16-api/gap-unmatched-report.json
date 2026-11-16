@@ -1,0 +1,10 @@
+{
+  "simulated_gap_seconds": 3600,
+  "actual_hour_elapsed": false,
+  "indexed_while_matching_paused": 200,
+  "recovered_retained_movements": 200,
+  "immutable_events": 200,
+  "missing_movements": 0,
+  "duplicate_logical_events": 0,
+  "live_indexer_gap_certified": false
+}

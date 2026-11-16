@@ -1,0 +1,18 @@
+# The test stage refreshes every workspace input after COPY and compiles it.
+# Build normal service binaries from that exact checked source and vendor tree.
+FROM azums-m28-tests:local AS build
+WORKDIR /build
+RUN cargo build --release --workspace --locked --offline -j 1
+
+FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+RUN useradd --uid 10001 --create-home azums
+COPY --from=build /build/target/release/azums-api /usr/local/bin/azums-api
+COPY --from=build /build/target/release/azums-worker /usr/local/bin/azums-worker
+COPY --from=build /build/target/release/azums-simulator /usr/local/bin/azums-simulator
+COPY --from=build /build/target/release/azums-lab /usr/local/bin/azums-lab
+COPY --from=build /build/target/release/azums-indexer /usr/local/bin/azums-indexer
+COPY --from=build /build/target/release/azums-signer-fixture /usr/local/bin/azums-signer-fixture
+RUN mkdir -p /var/lib/azums-signer && chown 10001:10001 /var/lib/azums-signer
+USER 10001
+EXPOSE 8080
+CMD ["azums-api"]
