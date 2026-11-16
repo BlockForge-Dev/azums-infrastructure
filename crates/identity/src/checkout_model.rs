@@ -42,7 +42,7 @@ pub(super) fn add(a: &str, b: &str) -> Result<String, &'static str> {
     out.reverse();
     String::from_utf8(out).map_err(|_| "decimal encoding failed")
 }
-fn subtract(a: &str, b: &str) -> Result<String, &'static str> {
+pub(super) fn subtract(a: &str, b: &str) -> Result<String, &'static str> {
     canonical(a)?;
     canonical(b)?;
     if cmp(a, b).is_lt() {

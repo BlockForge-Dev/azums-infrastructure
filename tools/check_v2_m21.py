@@ -22,7 +22,7 @@ def usage(c,o):return c.call(root(o)+'/usage')
 def main():
  wait_ready(LOCAL);wait_ready(SANDBOX);owner=signup('m21-owner');c=pay.pace(owner['client']);o=c.call('/v1/organizations',{'name':'M21 Solana Fee Sandbox'},expected=201)['organization']['id'];r=pay.root(o);customer='m21_'+uuid.uuid4().hex[:12];pub=pay.signer.init(LOCAL,customer)['public_key'];bindings={};ids=[];roles={'owner':owner};records={};race={};samples=[];packets={}
  def sources():
-  assert c.call('/v1/system')['milestone'] in ['V2 M21','V2 M22','V2 M23','V2 M24','V2 M25'];caps=c.call(root(o)+'/capabilities');assert caps['assets']==['USDC_SOL','USDT_SOL'] and caps['customer_token_signature_required'] and caps['separate_company_fee_signature_required'] and not caps['actual_sol_spend_verified'] and not caps['base_sponsorship'];assert c.call(root(o)+'/control')['control']['halted']
+  assert c.call('/v1/system')['milestone'] in ['V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26'];caps=c.call(root(o)+'/capabilities');assert caps['assets']==['USDC_SOL','USDT_SOL'] and caps['customer_token_signature_required'] and caps['separate_company_fee_signature_required'] and not caps['actual_sol_spend_verified'] and not caps['base_sponsorship'];assert c.call(root(o)+'/control')['control']['halted']
   for n in ['solana-mainnet','base-mainnet']:bindings[n]=pay.wallets.connect(c,o,pub,customer,network=n)
   def make(i):return pay.wallets.create(c,o,bindings['solana-mainnet'],customer='sponsor_source_'+str(i))['wallet_id']
   c.fixture_budget(120)

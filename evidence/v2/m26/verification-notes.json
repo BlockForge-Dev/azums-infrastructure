@@ -1,0 +1,31 @@
+{
+  "milestone": "V2 M26",
+  "recorded_at_utc": "2026-11-16T10:57:39.940867+00:00",
+  "status": "LOCAL_OUTCOME_FIXTURE_BOUNDARY_VERIFIED",
+  "rust_tests": 71,
+  "runtime_browser_groups": {
+    "api-checks.json": 18,
+    "browser/browser-checks.json": 6,
+    "regression/foundation-regression/runtime-checks.json": 15,
+    "regression/m06-regression/runtime-checks.json": 12,
+    "regression/m09-api/api-checks.json": 11,
+    "regression/m16-api/api-checks.json": 18,
+    "regression/m17-api/api-checks.json": 22,
+    "regression/m18-api/api-checks.json": 18,
+    "regression/m23-api/api-checks.json": 22,
+    "regression/m25-api/api-checks.json": 16
+  },
+  "total_runtime_browser_groups": 158,
+  "contract_paths": 166,
+  "contract_operations": 206,
+  "fixture_cases_only": true,
+  "native_chain_verified": false,
+  "actual_erp_integration": false,
+  "actual_customer_sample_accepted": false,
+  "finance_semantics_formally_approved": false,
+  "customer_assertions_are_independent_proof": false,
+  "full_m26_done": false,
+  "hosted_execution": false,
+  "production_enabled": false,
+  "next_engineering_milestone": "V2 M27 proof receipts, reconciliation exports and evidence verifier"
+}

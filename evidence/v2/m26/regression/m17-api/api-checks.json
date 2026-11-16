@@ -1,0 +1,107 @@
+{
+  "milestone": "V2 M17",
+  "checked_at_utc": "2026-11-16T10:38:43.812330+00:00",
+  "checks": [
+    {
+      "name": "exact three-asset checkout capabilities, unverified merchant identity and revision-fenced branding expose no real address, wallet, credit or FX",
+      "status": "PASS"
+    },
+    {
+      "name": "three fresh immutable customer collection claims create read-only public checkout links with minimal payer data",
+      "status": "PASS"
+    },
+    {
+      "name": "existing orders retain merchant and complete asset metadata snapshots after branding changes",
+      "status": "PASS"
+    },
+    {
+      "name": "Solana USDC/USDT and Base USDC move from observed/pending to paid_fixture only after exact registered fixture finality; Base safe is insufficient",
+      "status": "PASS"
+    },
+    {
+      "name": "two distinct partial transfers add exactly once; a pending second part never prematurely completes the order",
+      "status": "PASS"
+    },
+    {
+      "name": "overpayment exposes the exact excess and requires review without automatic refund or invoice settlement",
+      "status": "PASS"
+    },
+    {
+      "name": "Base checkout preserves uint256-scale requested amounts and a cumulative sum above uint256 without floating-point conversion",
+      "status": "PASS"
+    },
+    {
+      "name": "actual link expiry remains distinct from late retained funds; late amounts remain visible and never silently mark an order paid",
+      "status": "PASS"
+    },
+    {
+      "name": "a transfer first retained before expiry may finalize afterward under the explicit timing policy, with expiry still visible as a separate fact",
+      "status": "PASS"
+    },
+    {
+      "name": "an allowlisted wrong Solana token enters its own review state and is never converted into requested USDC",
+      "status": "PASS"
+    },
+    {
+      "name": "already indexed history cannot be claimed even while matching is paused; dedicated accounts and references remain reserved after use",
+      "status": "PASS"
+    },
+    {
+      "name": "100 concurrent exact admissions return one order/link/deadline; changed economics, reused accounts, floats, precision loss and address/key injection fail",
+      "status": "PASS"
+    },
+    {
+      "name": "retained chain history survives an actual collection/checkout worker disconnect and resumes into one exact allocation",
+      "status": "PASS"
+    },
+    {
+      "name": "independent Python HMAC and snapshot SHA-256 verify signed order events; M16 envelopes migrate byte-for-byte without changing old IDs or payloads",
+      "status": "PASS"
+    },
+    {
+      "name": "100 actual duplicate order-webhook requests keep one inbox effect and unchanged order totals/revision; a real checkout.paid claim is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "signed checkout notification outages retain bounded retries/dead-letter history and recover the same immutable event on replay",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles, explicit orders scopes and immediate API-key revocation protect merchant configuration, order creation and rescan",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign order/collection/evidence identifiers remain tenant-isolated; a public link grants only its minimal read view and cannot cross physical environments",
+      "status": "PASS"
+    },
+    {
+      "name": "the independently isolated sandbox completes its own order/collection/checkout flow without sharing local public links or tenant records",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting later source evidence moves the checkout to review while preserving earlier immutable signed state and allocation snapshots",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain order economics, asset/merchant snapshots, public link identity and signed history; even direct credit/production claims remain blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "attributable state audit and credential-free telemetry cover the complete fixture checkout flow without enabling real payments or settlement",
+      "status": "PASS"
+    }
+  ],
+  "source_mode": "rpc_shaped_fixture",
+  "actual_deposits_verified": 0,
+  "financial_credits": 0,
+  "wallet_connections": 0,
+  "merchant_invoice_settlement": false,
+  "live_payments_enabled": false,
+  "public_checkout_privacy": "minimal read-only capability; no customer identity, organization/collection IDs or observed account",
+  "timing_policy": "first_retained_fixture_movement",
+  "actual_worker_gap": {
+    "actual_worker_disconnect": true,
+    "retained_source_recovered": true,
+    "actual_hour_gap_elapsed": false
+  }
+}

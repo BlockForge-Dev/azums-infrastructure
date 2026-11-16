@@ -1,0 +1,78 @@
+{
+  "milestone": "V2 M08",
+  "checked_at_utc": "2026-11-16T10:55:39.751120+00:00",
+  "scope": "local/sandbox fixture engineering foundation",
+  "checks": [
+    {
+      "name": "local and sandbox API/worker/lab/indexer ready; non-root image and explicit simulation mode",
+      "status": "PASS"
+    },
+    {
+      "name": "all three scoped fixture pairs authorize, broadcast and index; Base USDT rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "separate credential, strict JSON, private-field, real-address, amount and cursor guards",
+      "status": "PASS"
+    },
+    {
+      "name": "fixture authorization bound to immutable fields and environment; no real asset signing",
+      "status": "PASS"
+    },
+    {
+      "name": "60 concurrent fixture retries create one durable identity; changed input conflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "25 concurrent distinct broadcasts index all phases without skipping out-of-order commits",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout stays unknown, failure stays failed and simulated reorg invalidates without false finality",
+      "status": "PASS"
+    },
+    {
+      "name": "durable cursor resumes backlog across restart; two indexers commit observations and cursor atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid source page leaves cursor and observations unchanged; corrected page resumes safely",
+      "status": "PASS"
+    },
+    {
+      "name": "fake signer/chain restart preserves authorization behavior and durable idempotent history",
+      "status": "PASS"
+    },
+    {
+      "name": "separate sandbox database/secrets and both-direction credential, intent and proof isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "staging/production fail closed and fixture lab requires explicit development enablement",
+      "status": "PASS"
+    },
+    {
+      "name": "applied migration checksums match immutable source; pre-activation backup retained",
+      "status": "PASS"
+    },
+    {
+      "name": "compatible same-build image switch and rollback preserve readiness and data; no down-migration",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed inputs have correlated telemetry; bodies and credentials absent from logs",
+      "status": "PASS"
+    }
+  ],
+  "runtime_image": "sha256:6c3ce33b465c1976b4a1f60dd5ed5703f817654959795b76d05ed6e199f17571",
+  "evidence_mode": "simulated",
+  "asset_signing": false,
+  "mainnet_enabled": false,
+  "limitations": [
+    "No real signer, token registry, RPC/indexer finality or financial transfer certification",
+    "Staging/production deployment and hosted isolation not provisioned",
+    "Rollback used compatible same-build tags; historical binaries cannot read migration 3",
+    "Backup catalog checked, restoration not exercised",
+    "Hosted CI, independent review and deployment video remain separate acceptance"
+  ]
+}

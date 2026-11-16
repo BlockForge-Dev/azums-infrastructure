@@ -181,6 +181,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0020_v2_m25_cctp.sql")),
                 false,
             ),
+            Migration::new(
+                21,
+                Cow::Borrowed("v2 m26 outcomes"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0021_v2_m26_outcomes.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

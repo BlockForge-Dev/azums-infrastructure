@@ -624,6 +624,15 @@ async fn org_route(
             }
         }
         Some(treasury::evaluation_gate(org).await)
+    } else if parts.get(3) == Some(&"obligations") {
+        {
+            let mut conn = state.pool.acquire().await?;
+            let principal =
+                authenticate_org(&mut conn, headers, org, &state.config.environment).await?;
+            require(&principal, "organization:read", false)?;
+            require(&principal, "outcomes:read", false)?;
+        }
+        Some(treasury::evaluation_gate(org).await)
     } else {
         None
     };
@@ -843,6 +852,32 @@ async fn org_route(
                 )
                 .await?
             }
+        }
+        ["obligations", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "outcomes:read", false)?;
+            if method != Method::GET
+                && !matches!(rest.get(2).copied(), Some("acknowledgements" | "disputes"))
+            {
+                require(&principal, "outcomes:write", false)?;
+            }
+            outcomes::route(
+                &mut tx,
+                &state.config,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
         }
         ["checkout", ..] | ["payment-orders", ..] => {
             require(&principal, "organization:read", false)?;

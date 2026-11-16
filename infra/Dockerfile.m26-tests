@@ -1,0 +1,8 @@
+FROM azums-m25-tests:local
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+# Refresh all workspace inputs before reusing only external dependency artifacts.
+RUN find crates apps migrations -type f -exec touch {} + && touch Cargo.toml Cargo.lock && cargo test --release --workspace --locked --offline -j 1

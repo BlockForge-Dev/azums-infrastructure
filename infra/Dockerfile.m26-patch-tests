@@ -1,0 +1,10 @@
+# Prior full M26 build compiled all packages and passed 71 tests.
+# Exactly one source file differs; hash comparison is retained in rust-tests.json.
+FROM azums-m26-tests:local@sha256:a1dc2746dd64f2cb0f8433037007878c567abd8cbdd98677beb0ccd77d9ffa53
+WORKDIR /build
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+# Force the changed crate newer than all cached artifacts. Cargo rebuilds dependents.
+RUN touch crates/identity/src/lib.rs crates/identity/src/outcomes.rs && cargo test --release --workspace --locked --offline -j 1

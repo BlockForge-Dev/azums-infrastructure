@@ -1,3 +1,6 @@
+mod outcome_model;
+mod outcomes;
+pub use outcomes::tick as outcome_tick;
 mod base;
 mod base_sponsorship;
 mod batch_model;
@@ -143,6 +146,7 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "base:read",
         "collections:read",
         "orders:read",
+        "outcomes:read",
         "payouts:read",
         "webhooks:read",
     ];
@@ -196,9 +200,17 @@ fn permissions(role: &str) -> Vec<&'static str> {
     if matches!(role, "owner" | "admin") {
         result.push("payouts:approve");
     }
+    if matches!(
+        role,
+        "owner" | "admin" | "developer" | "operator" | "finance"
+    ) {
+        result.push("outcomes:write");
+    }
     result
 }
-const KEY_SCOPES: [&str; 23] = [
+const KEY_SCOPES: [&str; 25] = [
+    "outcomes:read",
+    "outcomes:write",
     "payouts:read",
     "payouts:write",
     "organization:read",
@@ -797,6 +809,42 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/treasury/events", get(handle))
         .route("/v1/checkout/{token}", get(handle))
+        .route(
+            "/v1/organizations/{org}/obligations",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/allocations",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/acknowledgements",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/disputes",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/disputes/{dispute}/resolve",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/obligations/{obligation}/evaluate",
+            post(handle),
+        )
         .route("/v1/organizations/{org}/checkout/capabilities", get(handle))
         .route(
             "/v1/organizations/{org}/checkout/settings",

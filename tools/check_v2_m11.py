@@ -33,7 +33,7 @@ def main():
     orga=ca.call('/v1/organizations',{'name':'M11 Cedar Control'},expected=201)['organization']['id'];orgb=cb.call('/v1/organizations',{'name':'M11 Birch Control'},expected=201)['organization']['id']
     customer='m11-'+uuid.uuid4().hex[:12];pub=init(LOCAL,customer)['public_key'];shared={}
     def boundary():
-        assert ca.call('/v1/system')['milestone'] in ['V2 M11','V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25']
+        assert ca.call('/v1/system')['milestone'] in ['V2 M11','V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26']
         for container in ['azums-m06-api-1','azums-m06-worker-1','azums-m06-lab-1','azums-v2-sandbox-api-1']:
             info=json.loads(subprocess.run(['docker','inspect',container],capture_output=True,check=True).stdout)[0]
             assert all('private.pk8' not in m['Source'] and 'signer_fixture_state' not in m.get('Name','') for m in info['Mounts'])
