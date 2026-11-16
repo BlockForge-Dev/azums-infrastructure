@@ -5,3 +5,5 @@
 *.webm binary
 # SQLx checksums bind exact applied bytes. Never normalize migration line endings.
 migrations/*.sql -text
+# Signed reconciliation exports bind exact CRLF bytes.
+evidence/v2/m27/**/*.csv -text
