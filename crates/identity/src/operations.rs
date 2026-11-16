@@ -716,6 +716,42 @@ async fn org_route(
             )
             .await?
         }
+        ["crosschain-intents", ..] => {
+            require(&principal, "organization:read", false)?;
+            require(&principal, "payouts:read", false)?;
+            if method != Method::GET {
+                require(
+                    &principal,
+                    if matches!(rest.get(2), Some(&"mint-approve") | Some(&"mint-signed")) {
+                        "payouts:approve"
+                    } else {
+                        "payouts:write"
+                    },
+                    method == Method::PATCH
+                        || matches!(
+                            rest.get(2),
+                            Some(&"mint-approve") | Some(&"mint-signed") | Some(&"cancel")
+                        ),
+                )?;
+            }
+            crosschain::route(
+                &mut tx,
+                &state.config,
+                signers::Actor {
+                    org,
+                    user: principal.user,
+                    key: principal.key,
+                    role: &principal.role,
+                    request,
+                    environment: &state.config.environment,
+                },
+                method,
+                rest,
+                headers,
+                body,
+            )
+            .await?
+        }
         ["risk", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "payouts:read", false)?;

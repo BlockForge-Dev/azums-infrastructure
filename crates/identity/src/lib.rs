@@ -2,7 +2,9 @@ mod base;
 mod base_sponsorship;
 mod batch_model;
 mod batches;
+mod crosschain;
 mod financial;
+pub use crosschain::tick as crosschain_tick;
 mod risk;
 mod treasury;
 pub use treasury::tick as treasury_tick;
@@ -704,6 +706,50 @@ pub fn router(state: IdentityState) -> Router {
         .route(
             "/v1/organizations/{org}/base-sponsorship/accounts/{account}",
             patch(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/capabilities",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/control",
+            get(handle).patch(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/quotes",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/attestation",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/mint-approve",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/mint-signed",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/crosschain-intents/{intent}/reconcile",
+            post(handle),
         )
         .route("/v1/organizations/{org}/risk/capabilities", get(handle))
         .route(

@@ -305,6 +305,25 @@ fn read_key(path: &FsPath) -> Result<Ed25519KeyPair, &'static str> {
     let raw = std::fs::read(path).map_err(|_| "fixture protocol key unavailable")?;
     Ed25519KeyPair::from_pkcs8(&raw).map_err(|_| "invalid fixture protocol key")
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CctpSource {
+    source_payout_id: Uuid,
+}
+async fn attest_cctp(
+    State(s): State<Arc<Signer>>,
+    body: std::result::Result<Json<CctpSource>, JsonRejection>,
+) -> Result<Json<protocol::cctp::Attestation>, Error> {
+    let Json(v) = body.map_err(|_| invalid("strict CCTP source required"))?;
+    let journal = s.journal.lock().await;
+    let source = journal
+        .payouts
+        .get(&v.source_payout_id)
+        .ok_or_else(|| reject("retained signed source required"))?;
+    Ok(Json(
+        protocol::cctp::Attestation::issue(source, &s.key).map_err(invalid)?,
+    ))
+}
 async fn sign_payout(
     State(s): State<Arc<Signer>>,
     body: std::result::Result<Json<protocol::payout::Proof>, JsonRejection>,
@@ -448,6 +467,31 @@ async fn main() -> Result<(), &'static str> {
     {
         return Err("signer fixture restricted to explicitly enabled development");
     }
+    if command == "approve-cctp-mint-offline" {
+        let mut raw = Vec::new();
+        std::io::stdin()
+            .take(4097)
+            .read_to_end(&mut raw)
+            .map_err(|_| "mint input unavailable")?;
+        if raw.len() > 4096 {
+            return Err("mint input exceeds limit");
+        }
+        let template: protocol::cctp::Mint =
+            serde_json::from_slice(&raw).map_err(|_| "strict CCTP mint template required")?;
+        let path = std::env::var("AZUMS_CUSTOMER_PROTOCOL_KEY_FILE")
+            .unwrap_or_else(|_| "/run/customer.pk8".into());
+        let proof = protocol::cctp::approve_mint(
+            template,
+            &read_key(FsPath::new(&path))?,
+            &environment,
+            protocol::now(),
+        )?;
+        println!(
+            "{}",
+            serde_json::to_string(&proof).map_err(|_| "mint proof serialization")?
+        );
+        return Ok(());
+    }
     if command == "approve-treasury-offline" {
         let mut raw = Vec::new();
         std::io::stdin()
@@ -493,7 +537,10 @@ async fn main() -> Result<(), &'static str> {
             let template: protocol::payout::Template =
                 serde_json::from_slice(&raw).map_err(|_| "strict payout template required")?;
             template.validate(&environment, protocol::now())?;
-            let key = read_key(FsPath::new("/run/customer.pk8"))?;
+            let key = read_key(FsPath::new(
+                &std::env::var("AZUMS_CUSTOMER_PROTOCOL_KEY_FILE")
+                    .unwrap_or_else(|_| "/run/customer.pk8".into()),
+            ))?;
             if template.customer_public_key != protocol::public(&key) {
                 return Err("payout belongs to another customer");
             }
@@ -513,7 +560,10 @@ async fn main() -> Result<(), &'static str> {
         let approval: Approval =
             serde_json::from_slice(&raw).map_err(|_| "strict approval package required")?;
         approval.validate(&environment, protocol::now())?;
-        let key = read_key(FsPath::new("/run/customer.pk8"))?;
+        let key = read_key(FsPath::new(
+            &std::env::var("AZUMS_CUSTOMER_PROTOCOL_KEY_FILE")
+                .unwrap_or_else(|_| "/run/customer.pk8".into()),
+        ))?;
         if approval.customer_public_key != protocol::public(&key) {
             return Err("approval does not belong to this customer fixture key");
         }
@@ -543,7 +593,10 @@ async fn main() -> Result<(), &'static str> {
     )
     .map_err(|_| "fixture credential unavailable")?;
     protocol::decode(token.trim(), 32)?;
-    let path = PathBuf::from("/var/lib/azums-signer/journal.json");
+    let path = PathBuf::from(
+        std::env::var("AZUMS_SIGNER_JOURNAL_FILE")
+            .unwrap_or_else(|_| "/var/lib/azums-signer/journal.json".into()),
+    );
     let journal = if path.exists() {
         serde_json::from_slice::<Journal>(
             &std::fs::read(&path).map_err(|_| "fixture journal unavailable")?,
@@ -583,15 +636,18 @@ async fn main() -> Result<(), &'static str> {
         .route("/v1/wallets/provision", post(provision_wallet))
         .route("/v1/wallets/{id}", get(lookup_wallet))
         .route("/v1/payouts/sign", post(sign_payout))
+        .route("/v1/cctp/attest", post(attest_cctp))
         .route_layer(middleware::from_fn_with_state(state.clone(), guard));
     let app = Router::new()
         .route("/health/ready", get(health))
         .merge(protected)
         .with_state(state)
         .layer(DefaultBodyLimit::max(4096));
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:8082")
-        .await
-        .map_err(|_| "fixture bind failed")?;
+    let listener = tokio::net::TcpListener::bind(
+        std::env::var("AZUMS_SIGNER_BIND").unwrap_or_else(|_| "0.0.0.0:8082".into()),
+    )
+    .await
+    .map_err(|_| "fixture bind failed")?;
     axum::serve(listener, app)
         .await
         .map_err(|_| "fixture server failed")

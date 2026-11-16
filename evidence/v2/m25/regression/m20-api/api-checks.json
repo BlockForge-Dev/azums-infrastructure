@@ -1,0 +1,107 @@
+{
+  "milestone": "V2 M20",
+  "checked_at_utc": "2026-11-16T08:31:49.828715+00:00",
+  "checks": [
+    {
+      "name": "all three asset paths retain monitor-only external signer disclosure and 53 independently provisioned fixture sources",
+      "status": "PASS"
+    },
+    {
+      "name": "strict typed policy input and irreversible gate activation reject keys, real recipients, invalid limits and foreign sources",
+      "status": "PASS"
+    },
+    {
+      "name": "missing policy, denied asset or beneficiary and above-limit approval fail before any template, reservation or signer submission",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable policy digests bind tenant, absolute expiry and normalized rules; revision fencing rejects stale updates",
+      "status": "PASS"
+    },
+    {
+      "name": "50 actual simultaneous approved requests reserve exactly seven ten-token items against a seventy-token cap with 43 atomic denials",
+      "status": "PASS"
+    },
+    {
+      "name": "independent signatures bind every authorization field and repeated signed requests consume one reservation and one dispatch only",
+      "status": "PASS"
+    },
+    {
+      "name": "Base budget arithmetic retains two full uint256 principals exactly and denies the next raw unit without float conversion",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown outcomes retain canonical budget after lookup and never become permission to consume or dispatch again",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker crash after durable dispatch retains one consumed authorization and holds its budget through lease recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "unsigned undispatched expiry releases its exact reservation while retaining the immutable authorization history",
+      "status": "PASS"
+    },
+    {
+      "name": "expired signed authority with zero dispatch remains held for review instead of automatically recycling its budget",
+      "status": "PASS"
+    },
+    {
+      "name": "policy replacement invalidates old signed proposals and lowering or replacing a policy cannot reset retained daily usage",
+      "status": "PASS"
+    },
+    {
+      "name": "halt immediately fences queued dispatch and resuming cannot restore an older one-use authorization",
+      "status": "PASS"
+    },
+    {
+      "name": "per-asset authorization rate includes released attempts and survives policy revisions instead of refunding an abuse allowance",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles can inspect policies while only owner/admin MFA changes them; service keys and excluded approver roles cannot substitute authority",
+      "status": "PASS"
+    },
+    {
+      "name": "policy, budget, authorization and immutable event identities remain isolated from actual foreign tenants",
+      "status": "PASS"
+    },
+    {
+      "name": "physically isolated sandbox completes its own policy-bound Base child without sharing local controls, keys or budget ledger",
+      "status": "PASS"
+    },
+    {
+      "name": "batch parents grant no spending authority and each child passes the same allowlist, budget and independent approval gate",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain policy economics, consumed identities, complete event digests and irreversible enabled control",
+      "status": "PASS"
+    },
+    {
+      "name": "audit and credential-free telemetry preserve explicit monitor-only, zero verified funds, zero billing and disabled production boundaries",
+      "status": "PASS"
+    }
+  ],
+  "concurrent_requests": 50,
+  "race": {
+    "requests": 50,
+    "approved": 7,
+    "denied": 43,
+    "payout_ids": [
+      "7bd9c1be-6984-451b-a57d-fbe3ef6176ac",
+      "3c71c4b5-1b75-481a-82a8-4d14610a153b",
+      "72566116-007d-4307-ba37-33abcd305175",
+      "f98f1aea-ad45-4c91-99d3-00fa05169af9",
+      "5eb14139-7a13-4291-9cbe-52b01381a9ab",
+      "0cf4d76c-5517-49d3-90ff-229d729a1053",
+      "cd57f4fb-5b90-453e-95bd-47866fd83389"
+    ]
+  },
+  "actual_worker_crash": true,
+  "certified_signer_routes": 0,
+  "actual_funds_reserved": false,
+  "actual_payouts_verified": 0,
+  "billing_enabled": false,
+  "live_broadcast": false
+}

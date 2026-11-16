@@ -86,9 +86,14 @@ pub struct Template {
     pub sponsorship: Option<Sponsorship>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub base_sponsorship: Option<crate::base_sponsor::Grant>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub crosschain_authorization: Option<crate::cctp::Burn>,
 }
 impl Template {
     pub fn validate(&self, environment: &str, time: i64) -> Result<(), &'static str> {
+        if let Some(g) = &self.crosschain_authorization {
+            g.validate(self)?;
+        }
         if let Some(g) = &self.base_sponsorship {
             crate::base_sponsor::validate(self, g, time)?;
         }
@@ -343,6 +348,7 @@ mod tests {
             financial_authorization: None,
             sponsorship: None,
             base_sponsorship: None,
+            crosschain_authorization: None,
         };
         assert!(
             serde_json::to_value(&t)

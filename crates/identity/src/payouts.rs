@@ -101,6 +101,7 @@ async fn transition(
 async fn authorized(conn: &mut PgConnection, org: Uuid, id: Uuid) -> Result<bool> {
     let base:bool=db::query_scalar("SELECT o.status='active' AND NOT c.paused AND c.revision=p.control_revision AND b.status='connected' AND b.mode='fixture_protocol_signing' AND b.revision=p.binding_revision AND EXISTS(SELECT 1 FROM iam_memberships m WHERE m.organization_id=p.organization_id AND m.user_id=p.created_by AND m.active AND m.role IN ('owner','admin','developer','operator')) AND EXISTS(SELECT 1 FROM iam_memberships m WHERE m.organization_id=p.organization_id AND m.user_id=p.approved_by AND m.active AND m.role IN ('owner','admin','approver')) AND (p.actor_key_id IS NULL OR EXISTS(SELECT 1 FROM iam_api_keys k WHERE k.id=p.actor_key_id AND k.organization_id=p.organization_id AND k.created_by=p.created_by AND k.revoked_at IS NULL AND k.expires_at>now() AND k.scopes @> ARRAY['organization:read','payouts:read','payouts:write'])) FROM payouts p JOIN organizations o ON o.id=p.organization_id JOIN signer_bindings b ON b.organization_id=p.organization_id AND b.id=p.binding_id JOIN payout_controls c ON c.organization_id=p.organization_id WHERE p.organization_id=$1 AND p.id=$2").bind(org).bind(id).fetch_one(&mut *conn).await?;
     Ok(base
+        && crosschain::permitted(conn, org, id).await?
         && risk::permitted(conn, org, id).await?
         && treasury::permitted(conn, org, id).await?
         && financial::permitted(conn, org, id).await?
@@ -331,7 +332,9 @@ pub(super) async fn route(
                 financial_authorization: None,
                 sponsorship: None,
                 base_sponsorship: None,
+                crosschain_authorization: None,
             };
+            crosschain::prepare(conn, a.org, &mut template).await?;
             sponsorship::reserve(conn, &a, &mut template).await?;
             base_sponsorship::reserve(conn, &a, &mut template).await?;
             financial::reserve(conn, &a, &mut template).await?;

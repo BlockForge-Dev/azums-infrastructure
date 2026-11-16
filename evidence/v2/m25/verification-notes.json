@@ -1,0 +1,32 @@
+{
+  "milestone": "V2 M25",
+  "recorded_at_utc": "2026-11-16T08:58:07.370535+00:00",
+  "status": "LOCAL_CCTP_FIXTURE_BOUNDARY_VERIFIED",
+  "rust_tests": 68,
+  "runtime_browser_groups": {
+    "api-checks.json": 16,
+    "browser/browser-checks.json": 6,
+    "regression/foundation-regression/runtime-checks.json": 15,
+    "regression/m06-regression/runtime-checks.json": 12,
+    "regression/m09-api/api-checks.json": 11,
+    "regression/m12-api/api-checks.json": 13,
+    "regression/m18-api/api-checks.json": 18,
+    "regression/m18-browser/browser-checks.json": 8,
+    "regression/m20-api/api-checks.json": 20,
+    "regression/m21-api/api-checks.json": 20,
+    "regression/m22-api/api-checks.json": 22,
+    "regression/m23-api/api-checks.json": 22,
+    "regression/m24-api/api-checks.json": 14
+  },
+  "total_runtime_browser_groups": 197,
+  "contract_paths": 157,
+  "contract_operations": 193,
+  "fixture_cases_only": true,
+  "circle_connected": false,
+  "circle_sandbox_verified": false,
+  "native_source_and_destination_independently_verified": false,
+  "full_m25_done": false,
+  "hosted_execution": false,
+  "production_enabled": false,
+  "next_engineering_milestone": "V2 M26 Verified Outcomes"
+}

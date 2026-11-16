@@ -26,6 +26,20 @@ pub fn origin(value: &str) -> Result<Url, &'static str> {
     Ok(u)
 }
 impl Adapter {
+    pub async fn attest_cctp(
+        &self,
+        source: &crate::payout::Signed,
+    ) -> Result<crate::cctp::Attestation, &'static str> {
+        let result: crate::cctp::Attestation = self
+            .response(
+                self.client
+                    .post(format!("{}v1/cctp/attest", self.origin))
+                    .json(&serde_json::json!({"source_payout_id":source.proof.template.payout_id})),
+            )
+            .await?;
+        result.verify(source, &self.public_key)?;
+        Ok(result)
+    }
     pub async fn sign_payout(
         &self,
         proof: crate::payout::Proof,

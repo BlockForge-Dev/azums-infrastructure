@@ -1,0 +1,1910 @@
+{
+  "treasuries": {
+    "limit": 200,
+    "request_id": "01f0bc76-33cd-4082-8a57-b0d65ccd0732",
+    "treasuries": [
+      {
+        "chain_ownership_verified": false,
+        "challenge": {
+          "binding_id": "c1c58af4-0577-4d96-84c8-c20ffc0975e2",
+          "binding_revision": 1,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "expires_at": 1794819797,
+          "network_id": "solana-mainnet",
+          "nonce": "4d544895430406581a48d88bd522ea90b2247836a8f4e2339b99d743eb9fe9a7",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "protocol": "azums-treasury-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_f2ba5226c36b44f7938df24647fdc597",
+          "treasury_id": "459e8f2b-08d3-4448-af63-7b61aa070bd3",
+          "wallet_id": "f2ba5226-c36b-44f7-938d-f24647fdc597"
+        },
+        "challenge_sha256": "4d510d85e88c49ef01d045386cc061c6485e4d2c91246319303b6aae18b72cbc",
+        "customer_signature": "a7bf0b553de4df616295e5143ae57c49b01c414211ed78bbb7e74115a2ad612499910659c60846af07c5da5d2d5c447969a3d209d4edea6ba4bb0e41dd51f204",
+        "id": "459e8f2b-08d3-4448-af63-7b61aa070bd3",
+        "network_id": "solana-mainnet",
+        "payout_compatible": true,
+        "recipient_reference": "fixture_wallet_tr_f2ba5226c36b44f7938df24647fdc597",
+        "revision": 1,
+        "status": "verified_fixture",
+        "wallet_id": "f2ba5226-c36b-44f7-938d-f24647fdc597"
+      },
+      {
+        "chain_ownership_verified": false,
+        "challenge": {
+          "binding_id": "c35430cd-3ee4-4321-be3c-4cd12065a67a",
+          "binding_revision": 1,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "expires_at": 1794819790,
+          "network_id": "base-mainnet",
+          "nonce": "d62eb2e5aad59db4b7402a83f63f7c5dcbe189ef408b574b295c9cf30159211c",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "protocol": "azums-treasury-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01",
+          "treasury_id": "7778670f-6273-41cd-bd11-e9759f2eb4ad",
+          "wallet_id": "fa886c8a-4a30-4438-914c-265674ab0d01"
+        },
+        "challenge_sha256": "9de72b385cc0e6f4e17109b333f714a0eb970dc7511fc6c0863d0e51c2515a91",
+        "customer_signature": "b689f285d0a441cee318b1d4365af451adab9a251b670c3225579e4592b82a15b3889f547c0fb01353e5a2183a4c89575c31ee6e4673779cf0a6ccea86570204",
+        "id": "7778670f-6273-41cd-bd11-e9759f2eb4ad",
+        "network_id": "base-mainnet",
+        "payout_compatible": true,
+        "recipient_reference": "fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01",
+        "revision": 1,
+        "status": "verified_fixture",
+        "wallet_id": "fa886c8a-4a30-4438-914c-265674ab0d01"
+      },
+      {
+        "chain_ownership_verified": false,
+        "challenge": {
+          "binding_id": "c1c58af4-0577-4d96-84c8-c20ffc0975e2",
+          "binding_revision": 1,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "expires_at": 1794819783,
+          "network_id": "solana-mainnet",
+          "nonce": "c0b9b037ce487167bf7033a3b0c37a6528fe62ad77519f141f879b10d4edc956",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "protocol": "azums-treasury-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_5486f9c3c17043648884f6217de4055b",
+          "treasury_id": "830c61dd-3a0d-4c88-bc90-82c4f6dd5076",
+          "wallet_id": "5486f9c3-c170-4364-8884-f6217de4055b"
+        },
+        "challenge_sha256": "3fb9852fd37dde2050c17f8e4feb71eca15ad2fc37a459358684bb8443c1b95d",
+        "customer_signature": "0d3fb2bf02a1c0b663b55ee4a9f33c0ad81816e8b763c6f79a1c2fa0c2d1b19f2e6337be5c9deb0083dc52c9594228845c97cb42ee7ffc3a317616ad3e8c4d05",
+        "id": "830c61dd-3a0d-4c88-bc90-82c4f6dd5076",
+        "network_id": "solana-mainnet",
+        "payout_compatible": true,
+        "recipient_reference": "fixture_wallet_tr_5486f9c3c17043648884f6217de4055b",
+        "revision": 2,
+        "status": "disabled",
+        "wallet_id": "5486f9c3-c170-4364-8884-f6217de4055b"
+      }
+    ]
+  },
+  "rules": {
+    "limit": 200,
+    "request_id": "2369cec6-cb43-4e83-8d20-b4e985de1a84",
+    "rules": [
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb",
+        "id": "937b4e39-d1a5-4f29-86a8-69dd7a61c20d",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"c1d5de59-8c12-4b3a-9fe5-3ec2587ad352\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":10,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "90bebe3e8804b582cb2814db8cf2423a090fa5ac3b5a71f0cf3d65d862ea9bce",
+        "id": "9ac62c57-438b-415c-a819-86044ab4fd1a",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "0e61bb3e-b451-4a31-a109-9cfed7af0748"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb",
+        "id": "7e887bef-95f2-48c2-841e-d8515dfd7f05",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"4e88888b-7e85-4ca0-bdde-1d2e4a3e2ac8\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"115792089237316195423570985008687907853269984665640564039457584007913129639935\",\"daily_cap_raw\":\"115792089237316195423570985008687907853269984665640564039457584007913129639935\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "747b877de1a84d0501958c8e5dcc6bc97569680fffba5076e6a62009f9a65bf4",
+        "id": "066151ce-c32a-4ded-9c11-4c765abe722c",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "b3bb2a2e-7f08-4d46-8589-77c8435a5589"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1\",\"daily_cap_raw\":\"1000001\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "6fb0cd7e04ab005533a7728cd12309ed9a67d148963f3946f1ef0bdff3d82229",
+        "id": "81592c2a-42c6-4ed7-93de-9ee16f2fae75",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "682091520cc9cc3a04ce53ff8211efe97da239c62eb225cf6c4f6e0023b06337",
+        "id": "4f4f890e-c71f-46ec-a783-9433c11a5505",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"18446744073709551615\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "d3be10e07dd2c9e43a110d8fb0494e4a48eba3fd4620ffea0cc00605f0bbe3f1",
+        "id": "174150e5-a6ad-4671-9052-bdd311513d68",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"0\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "7bad38c7be045fd14564a385a3597a44a36170ef84d96f05106629374a234b7b",
+        "id": "c1fdc095-6cca-4a32-a6e1-b280d3f17e41",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"4999\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "e66cd74acfdbb8f40e1c375ea14d0611a16bd5054ca94316f8b849229d63cbb6",
+        "id": "34ed1de4-35bc-406d-a748-556945429ad7",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      },
+      {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"c1d5de59-8c12-4b3a-9fe5-3ec2587ad352\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f",
+        "id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "0e61bb3e-b451-4a31-a109-9cfed7af0748"
+      },
+      {
+        "asset_id": "USDC_BASE",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"4e88888b-7e85-4ca0-bdde-1d2e4a3e2ac8\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "55a1b8b9a1b7af4717f9b0f5f3d345db83a9c84acca4fb2c2d5fa9e6c54f23f5",
+        "id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "b3bb2a2e-7f08-4d46-8589-77c8435a5589"
+      },
+      {
+        "asset_id": "USDT_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"cadc9d8a-e0be-4881-8f58-fe72b18940d2\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6",
+        "id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be",
+        "monitoring": false,
+        "revision": 0,
+        "wallet_id": "dbdd9bcb-c4f8-4259-a059-30b9c314eaa9"
+      },
+      {
+        "asset_id": "USDC_SOL",
+        "asset_version": "2026-11-12.1",
+        "auto_execution_enabled": false,
+        "document": "{\"collection_id\":\"72f8d7c6-51eb-49f5-b328-7fb7d5bf605b\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"min_confirmed_raw\":\"1\",\"token_residual_raw\":\"100\",\"max_sweep_raw\":\"1000000\",\"daily_cap_raw\":\"1000000000\",\"max_fee_raw\":\"100000000000000\",\"modeled_native_balance_raw\":\"1000000000000000000\",\"native_residual_raw\":\"10000\",\"interval_seconds\":10,\"proposal_ttl_seconds\":600,\"mode\":\"MANUAL_SWEEP_ONLY\"}",
+        "document_sha256": "69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb",
+        "id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "monitoring": false,
+        "revision": 1,
+        "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+      }
+    ]
+  },
+  "proposals": {
+    "limit": 200,
+    "proposals": [
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819679,
+        "id": "93112e63-2ca8-4d5f-98d2-59d7b9c5f3d6",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "b8c63d47-f7ba-441e-a917-c6717e00b8ae",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819679,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"93112e63-2ca8-4d5f-98d2-59d7b9c5f3d6\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"937b4e39-d1a5-4f29-86a8-69dd7a61c20d\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962735052000\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "b45121a98e5bc3e90d983e5cda6b9bc48a266b782e89c2e27e7ba9cef63c7724",
+        "rule_id": "937b4e39-d1a5-4f29-86a8-69dd7a61c20d",
+        "state": "held"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819679,
+        "id": "03c4c380-1bb2-403d-af1f-1d6a7ff78c8f",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819679,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"03c4c380-1bb2-403d-af1f-1d6a7ff78c8f\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"89339f90-791a-422c-89b1-a6522545a62a\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962735052000\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "7239525b931d98beaf891f36eb77a424d8f349116931e099f4854f9faf647a96",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819672,
+        "id": "5ad07057-9574-453b-8ba9-c73fd01c9481",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"04336404-8cea-4bf8-8e2d-0ba18f72c785\",\"payload_sha256\":\"4db42a7c6ef30e498e530d94f398e2194704cceb2829d81a38d1bc45d1078c08\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819672,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"5ad07057-9574-453b-8ba9-c73fd01c9481\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f\",\"rule_revision\":0,\"rule_sha256\":\"55a1b8b9a1b7af4717f9b0f5f3d345db83a9c84acca4fb2c2d5fa9e6c54f23f5\",\"source_available_raw\":\"115792089237316195423570985008687907858714502536375579454871874964396826478450\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"b3bb2a2e-7f08-4d46-8589-77c8435a5589\"}",
+        "plan_sha256": "934135612e6eb2797e1bf655662cc23d57501fe245c0a50443ee5c3c99f162b6",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819656,
+        "id": "d1a0e2a3-6f4e-4d15-bdf9-7afae4d093b6",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "6f3e5f0a-bedc-4be1-aaa4-0ac1ba3f14bb",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819656,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"d1a0e2a3-6f4e-4d15-bdf9-7afae4d093b6\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"a23c3da8-f6f3-4613-88b1-529942a5c3e2\",\"rule_revision\":0,\"rule_sha256\":\"cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f\",\"source_available_raw\":\"5784800237655953878877665563915465050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "250e6cdb99d7bc8f4e58ba5e9350baaf98f3e08fb6a6cf79a6ed2c5d272b9a0b",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2",
+        "state": "unknown"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819644,
+        "id": "bfada53b-27fd-4def-b4f6-24d41beba4dc",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "3267a604-0269-4c6e-b116-7729fa275018",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"05b08a15-86fe-4b97-b831-9ff256786e6f\",\"payload_sha256\":\"b076bd27d33e2b8558980522ce4cebfdd14579544289ad2425c5dcdbffa01be5\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDT_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819644,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"bfada53b-27fd-4def-b4f6-24d41beba4dc\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"0eb93386-8a52-48ae-9ab9-39ea0559f3be\",\"rule_revision\":0,\"rule_sha256\":\"b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6\",\"source_available_raw\":\"450359962735052150\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"dbdd9bcb-c4f8-4259-a059-30b9c314eaa9\"}",
+        "plan_sha256": "97abedcfba94b7f50a7f2f69d7932a5290a692227e31a7377230b68cccb82f08",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be",
+        "state": "held"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819635,
+        "id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "3b118cec-fadd-414d-b0aa-b585bebdef77",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"05b08a15-86fe-4b97-b831-9ff256786e6f\",\"payload_sha256\":\"b076bd27d33e2b8558980522ce4cebfdd14579544289ad2425c5dcdbffa01be5\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDT_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819635,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"5d1d0d96-22b1-42dd-aeae-2c12f2724442\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"0eb93386-8a52-48ae-9ab9-39ea0559f3be\",\"rule_revision\":0,\"rule_sha256\":\"b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6\",\"source_available_raw\":\"450359962736052150\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"dbdd9bcb-c4f8-4259-a059-30b9c314eaa9\"}",
+        "plan_sha256": "b5b4c2070533a56b6c86804ebd29393d723a71fbdd1968a599f274c5fe277887",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819045,
+        "id": "8afdce01-95e5-4c33-a372-f763d714df3a",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819045,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"8afdce01-95e5-4c33-a372-f763d714df3a\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"9ac62c57-438b-415c-a819-86044ab4fd1a\",\"rule_revision\":0,\"rule_sha256\":\"90bebe3e8804b582cb2814db8cf2423a090fa5ac3b5a71f0cf3d65d862ea9bce\",\"source_available_raw\":\"5784800237655953878877665563915465050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "c3f89e8b9f002e96f818a3cb549ff31cde87769b0a350806b95e2a27ee01feeb",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819034,
+        "id": "c295c1e1-0bdc-4e80-b8fc-a5619efa65c8",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819034,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"c295c1e1-0bdc-4e80-b8fc-a5619efa65c8\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"9ac62c57-438b-415c-a819-86044ab4fd1a\",\"rule_revision\":0,\"rule_sha256\":\"90bebe3e8804b582cb2814db8cf2423a090fa5ac3b5a71f0cf3d65d862ea9bce\",\"source_available_raw\":\"5784800237655953878877665563915465050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "62dd3809a4cdd64625124595fb8097adab52ded7cb3b0d9344731642d689c1dc",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819617,
+        "id": "55ec2709-2de2-4cab-a417-ce19edcce97f",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "6b29be8d-a2a7-4aee-8a83-19fb5ef44ee1",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819617,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"55ec2709-2de2-4cab-a417-ce19edcce97f\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"a23c3da8-f6f3-4613-88b1-529942a5c3e2\",\"rule_revision\":0,\"rule_sha256\":\"cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f\",\"source_available_raw\":\"5784800237655953878877665563915465050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "b2e3124446f4022d747b81954a02b596167508a01987287a4ba634d81075143c",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819608,
+        "id": "96f2b42d-aad3-499b-b93a-35907af1b383",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "c93072c1-b4bd-4a04-a62d-4b21ff0ddd50",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819608,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"96f2b42d-aad3-499b-b93a-35907af1b383\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"89339f90-791a-422c-89b1-a6522545a62a\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962736052000\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "53130f4b4f263c39e72dde445bb8fa22c1ae129014e81b60de90dac08be344cf",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819607,
+        "id": "6d74bb75-eb23-4f52-867c-11aa97b121e1",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819607,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"6d74bb75-eb23-4f52-867c-11aa97b121e1\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"7e887bef-95f2-48c2-841e-d8515dfd7f05\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962736052000\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "e11a77779d602a6e98a31670558ccfc0a2ae345316a8358bce1971d27d2545ec",
+        "rule_id": "7e887bef-95f2-48c2-841e-d8515dfd7f05",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "115792089237316195423570985008687907853269984665640564039457584007913127639935",
+        "expires_at": 1794819598,
+        "id": "82d721b6-05db-4802-9980-18218b378b43",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"340282366920938463463374607431767211546\",\"event_id\":\"04336404-8cea-4bf8-8e2d-0ba18f72c785\",\"payload_sha256\":\"4db42a7c6ef30e498e530d94f398e2194704cceb2829d81a38d1bc45d1078c08\"},{\"amount_raw\":\"9007199254741051\",\"event_id\":\"080f4218-83f3-478f-b1f4-60a74576c33d\",\"payload_sha256\":\"7ca9179fdf5be09dda6536fb0f3027eebf54464cdddb2593948db7f3b2c97990\"},{\"amount_raw\":\"9007199254741067\",\"event_id\":\"09ff07fc-8370-4c98-b843-c8a519615ba7\",\"payload_sha256\":\"4ffc0ea5109ce1e068a86889071bc753875bdea7e6c2a5557f17462390f3ff77\"},{\"amount_raw\":\"9007199254741009\",\"event_id\":\"125f167d-f75c-4c49-ab31-cd583d961414\",\"payload_sha256\":\"548843dc665606d8d7e2a63cc5be2f0f1961c098f54af133b5048c4853cfb2d6\"},{\"amount_raw\":\"340282366920938463463374607431768211504\",\"event_id\":\"151fd3c4-4ac0-4d2b-bddd-44ea08f2e14c\",\"payload_sha256\":\"63b6e7ecb573d4c387b44a4a8b5b23ea1aa61557d152fa3e7395e6e74c59f38f\"},{\"amount_raw\":\"340282366920938463463374607431768211468\",\"event_id\":\"186dcd96-0014-431a-895a-7312b3fe76cf\",\"payload_sha256\":\"e1cc4fb1c1ffdb02d66c8741503aa43aae84656ff0330a26da0c40e13f34bef7\"},{\"amount_raw\":\"9007199254741091\",\"event_id\":\"1d8eec67-c2eb-4a54-8b15-161941537742\",\"payload_sha256\":\"1d47bb40092229c149a8927486dcfe10beac3f897a0e1171801f3620aa863908\"},{\"amount_raw\":\"340282366920938463463374607431768211492\",\"event_id\":\"2023b127-3efd-46d9-89f4-0937e34e6829\",\"payload_sha256\":\"635ad9fff5dde5a97f5c2774aee91828e98fff933299ac453cbac33bcf932df0\"},{\"amount_raw\":\"9007199254741003\",\"event_id\":\"205ecfec-7abc-4a7d-aaa7-2bb6e287471c\",\"payload_sha256\":\"6d1423c12ebb528442ae54ed3c6008c1d46cf417727c93ef92d7a811602df192\"},{\"amount_raw\":\"9007199254740997\",\"event_id\":\"22e387f8-64b5-4cb7-9e9b-3c5ece8d9598\",\"payload_sha256\":\"f67b49ce8c4e03b7bf3133ee2b6cc708192d552952ae0f217bfe9064e295d731\"},{\"amount_raw\":\"340282366920938463463374607431768211462\",\"event_id\":\"2c7e6528-5fd9-4da3-a8e6-80ef2f7d4eb4\",\"payload_sha256\":\"a090e18789cb8466b540323f854af70c063aad7b829eb4dd5a92c5d56fde4506\"},{\"amount_raw\":\"9007199254741087\",\"event_id\":\"35925e93-004e-443d-839c-8e894eef0410\",\"payload_sha256\":\"afe6419877444d544161099b0c3e6035b84580e801e31f2ced37318e1fbdc7f8\"},{\"amount_raw\":\"340282366920938463463374607431768211480\",\"event_id\":\"38563f6b-1693-4aae-a751-1b3db817580e\",\"payload_sha256\":\"8ece8d7f83868bab9351960023353f3ffb9e210ab3963b01bfa06b28485d5614\"},{\"amount_raw\":\"9007199254741021\",\"event_id\":\"3900e79c-801a-4aa9-805a-c053aa88b910\",\"payload_sha256\":\"4eb1124d70f569f5b2521358d0e2da73f99f4a69f69a01814b5f931ec2dd2f27\"},{\"amount_raw\":\"9007199254741031\",\"event_id\":\"3c038a0d-eff1-4fda-aa48-41a4518a1f3a\",\"payload_sha256\":\"3d16176b6b54d0159cdf89b6c74bdc4ebfc2750cc616471a6e2ca3d426a38afe\"},{\"amount_raw\":\"9007199254741063\",\"event_id\":\"3e5d29a3-35cd-4255-929c-4f622e234dbd\",\"payload_sha256\":\"824671c1d2dc1484e091a50b24d362d20ff9fa998a8123a717ff311890662234\"},{\"amount_raw\":\"9007199254741001\",\"event_id\":\"4161f3ab-5259-4846-8881-094fd459c7a6\",\"payload_sha256\":\"1e8dd7c440465d7b699e0020c08bcd6c1d21d2b06db50cfc6db8e7b24acdd5ca\"},{\"amount_raw\":\"340282366920938463463374607431768211534\",\"event_id\":\"4affe8bc-4336-4ce5-94f0-b7f421b3c822\",\"payload_sha256\":\"751e8276d15a384ccc50ce401a61b1a31c48377ddb8e8f7fd61d2343e8176228\"},{\"amount_raw\":\"9007199254741033\",\"event_id\":\"50d0cc06-d1fd-4fff-8c77-e92884f6a3c8\",\"payload_sha256\":\"789eeae976f50f9cafd8ee559ef15f1c850663d0cfabf6de4632ea76dc6d0106\"},{\"amount_raw\":\"9007199254741049\",\"event_id\":\"5501bd99-47b8-4299-a91b-eea94ff82737\",\"payload_sha256\":\"fee7a642e6fd5f1cd4b2fcad6cec91558a21fcf95763abe3dd37aef9ce409f4b\"},{\"amount_raw\":\"9007199254741079\",\"event_id\":\"58a67f40-019b-4f68-9a88-9a2f4ff2b72f\",\"payload_sha256\":\"c490428e444b115a962a779fa0de589a713c293fc1ba256d483560d81801348b\"},{\"amount_raw\":\"9007199254740995\",\"event_id\":\"5ee5ecaf-196c-4bc1-b15b-a6abd2276992\",\"payload_sha256\":\"5c267d269733b48e3dba99ff3dbcbe2466293a95a593b778e06f22df42be4fa5\"},{\"amount_raw\":\"9007199254741013\",\"event_id\":\"66d62120-cce4-4308-815b-3e497a78fb54\",\"payload_sha256\":\"b974aa4ae3a9984c9fc0d9310d80f72f563156afabfb1e60a7a8ad0c2b2080e4\"},{\"amount_raw\":\"340282366920938463463374607431768211510\",\"event_id\":\"67997882-04a5-49b1-baad-cbe1930b0edb\",\"payload_sha256\":\"0edfbcbe98c60192c5c9ba2d9d3ccdb949097cd9c589a3ad174f4decc6d54d1f\"},{\"amount_raw\":\"9007199254741081\",\"event_id\":\"69c34448-0be4-4a27-8272-aad38c140610\",\"payload_sha256\":\"89cea45a0b62c708df6e430680aa17b2ed98508766b1cb74f3c8caf2e547d8da\"},{\"amount_raw\":\"340282366920938463463374607431768211474\",\"event_id\":\"6ddf53a9-b452-43a6-be95-c267280debf5\",\"payload_sha256\":\"ab1a252c3d5f49fdb108a86fc46068f14ca452e1d7b24992bc5445f935e4a373\"},{\"amount_raw\":\"9007199254741069\",\"event_id\":\"6eef3738-44ab-4267-9969-819664af8097\",\"payload_sha256\":\"2f4166bcfc94c7fc6653e20ccd0732f8bc45c606a94e3e992cf89f73f4478b52\"},{\"amount_raw\":\"9007199254741073\",\"event_id\":\"6efeb91f-96d5-4391-8be1-78a63118de15\",\"payload_sha256\":\"70b9c7d7917e528502c601422e5d310887dda334e933681e6aaa456bbdf0d0d9\"},{\"amount_raw\":\"9007199254741025\",\"event_id\":\"723ae908-bc45-4bf9-9836-c14b7caf7bd7\",\"payload_sha256\":\"1a5314d8472301694e9e02f41d47869889fa9711b5ab0feb839ed6311db61b35\"},{\"amount_raw\":\"340282366920938463463374607431768211522\",\"event_id\":\"814c3dbe-8bf8-4c7c-bd5b-65971c3dfec1\",\"payload_sha256\":\"9736146d9c00bf3890aa9b3cf77c6951e7901c196bbfc04cb18937aeffa3a11a\"},{\"amount_raw\":\"9007199254741085\",\"event_id\":\"81f3af09-9736-477e-b75a-28ac70c3cd28\",\"payload_sha256\":\"041791d046fadf27b7055045142bc3ac6c751fedd6c8d0941235dc958cd470f5\"},{\"amount_raw\":\"9007199254741043\",\"event_id\":\"8203de17-9be4-4c44-abda-b4361b5495fd\",\"payload_sha256\":\"69d9a542d595f9ed612e65727adee047a5b6d78dc3b30142e4695fd9e9835e2a\"},{\"amount_raw\":\"115792089237316195423570985008687907849867160996431179404823639775211842221977\",\"event_id\":\"94636402-b447-4472-bbec-8423a9aa2c77\",\"payload_sha256\":\"81bcb264cfd6a5d28814c518729d1d08fe96fdf27f094477aec41578f630f781\"}],\"amount_raw\":\"115792089237316195423570985008687907853269984665640564039457584007913127639935\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819598,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"82d721b6-05db-4802-9980-18218b378b43\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"066151ce-c32a-4ded-9c11-4c765abe722c\",\"rule_revision\":0,\"rule_sha256\":\"747b877de1a84d0501958c8e5dcc6bc97569680fffba5076e6a62009f9a65bf4\",\"source_available_raw\":\"115792089237316195423570985008687907858714502536375579454871874964396826478450\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"b3bb2a2e-7f08-4d46-8589-77c8435a5589\"}",
+        "plan_sha256": "95f325b97c358a5237e62f013c7374f466b288dbc3dec75a530e6d1b19857ecd",
+        "rule_id": "066151ce-c32a-4ded-9c11-4c765abe722c",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1",
+        "expires_at": 1794819598,
+        "id": "45e39e0e-a192-41fd-a22d-d9e5ad3abeed",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819598,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"45e39e0e-a192-41fd-a22d-d9e5ad3abeed\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"81592c2a-42c6-4ed7-93de-9ee16f2fae75\",\"rule_revision\":0,\"rule_sha256\":\"6fb0cd7e04ab005533a7728cd12309ed9a67d148963f3946f1ef0bdff3d82229\",\"source_available_raw\":\"450359962736052100\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "86a263c02ec6229c1277208cf90cc54550f5f79d2b7f8404aaf65367f61937d1",
+        "rule_id": "81592c2a-42c6-4ed7-93de-9ee16f2fae75",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819588,
+        "id": "854f1887-caea-4d37-b943-eb3e700b3581",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "99c73291-9a85-4a37-a6f3-e21d7f4c4900",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819588,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"854f1887-caea-4d37-b943-eb3e700b3581\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"a23c3da8-f6f3-4613-88b1-529942a5c3e2\",\"rule_revision\":0,\"rule_sha256\":\"cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f\",\"source_available_raw\":\"5784800237655953878877665563915466050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "416d0a3359d31b19bd70eb84623e067007090ea7db33df9d0723718035c41a8e",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819580,
+        "id": "8f4a3a63-2f44-460b-b6f2-1e57fcf9ddf8",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "cf5d1624-8646-4ceb-b8af-7f99d9755b26",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"04336404-8cea-4bf8-8e2d-0ba18f72c785\",\"payload_sha256\":\"4db42a7c6ef30e498e530d94f398e2194704cceb2829d81a38d1bc45d1078c08\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819580,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"8f4a3a63-2f44-460b-b6f2-1e57fcf9ddf8\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f\",\"rule_revision\":0,\"rule_sha256\":\"55a1b8b9a1b7af4717f9b0f5f3d345db83a9c84acca4fb2c2d5fa9e6c54f23f5\",\"source_available_raw\":\"115792089237316195423570985008687907858714502536375579454871874964396827478450\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"b3bb2a2e-7f08-4d46-8589-77c8435a5589\"}",
+        "plan_sha256": "52af16e0d49ee43085506c139aa9e604e34f87f8e0ab2e79a37e6d35aef09d03",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819570,
+        "id": "40300bb4-8a05-4a60-88da-b1e9382611de",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "e7913379-e606-4881-b2dd-cc94ba82fa76",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"05b08a15-86fe-4b97-b831-9ff256786e6f\",\"payload_sha256\":\"b076bd27d33e2b8558980522ce4cebfdd14579544289ad2425c5dcdbffa01be5\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDT_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819570,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"40300bb4-8a05-4a60-88da-b1e9382611de\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"0eb93386-8a52-48ae-9ab9-39ea0559f3be\",\"rule_revision\":0,\"rule_sha256\":\"b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6\",\"source_available_raw\":\"450359962737052150\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"dbdd9bcb-c4f8-4259-a059-30b9c314eaa9\"}",
+        "plan_sha256": "65cdad965863492d9c051ccdd19a6df731cc038aebc396f8d8b21902b5ae08f5",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819560,
+        "id": "be5deba2-bdea-4a7a-82f4-70653ec338cb",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "69b54290-ae43-4ad9-ae63-3361aa754ee4",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819560,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"be5deba2-bdea-4a7a-82f4-70653ec338cb\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"89339f90-791a-422c-89b1-a6522545a62a\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962737052100\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "557e45c385b2f0077af57a9189b0196a348ffaab96fee49e0497d851772352f9",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "state": "settled"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819552,
+        "id": "37c1dde2-044c-43b1-a59e-6d7c6998a4d8",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": "cff2ae00-2c4a-4c8a-9e9f-83abeabaeb62",
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819552,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"37c1dde2-044c-43b1-a59e-6d7c6998a4d8\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"89339f90-791a-422c-89b1-a6522545a62a\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962737052100\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "8f68ea6ad59252397fe328a3ab10fa6cae45214b5dfc397ab522ef3eee4bcd04",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819514,
+        "id": "692fd1af-2413-42d3-aa34-6b206ffff0bc",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"0081056d-8259-4d3d-a658-d25145a562b3\",\"payload_sha256\":\"471879c6bf71f9d848c911a5504b783091c5836a30d5929568a641a4e8e4cbe0\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819514,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"692fd1af-2413-42d3-aa34-6b206ffff0bc\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"a23c3da8-f6f3-4613-88b1-529942a5c3e2\",\"rule_revision\":0,\"rule_sha256\":\"cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f\",\"source_available_raw\":\"5784800237655953878877665563915466050021\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"0e61bb3e-b451-4a31-a109-9cfed7af0748\"}",
+        "plan_sha256": "23da93ce66dc8fcace9cae800baa2dc9308de42ad2966823f592108e1c99749b",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819514,
+        "id": "2a042b59-f067-4af8-bc83-0c0c4c68cef8",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"04336404-8cea-4bf8-8e2d-0ba18f72c785\",\"payload_sha256\":\"4db42a7c6ef30e498e530d94f398e2194704cceb2829d81a38d1bc45d1078c08\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_BASE\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819514,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"2a042b59-f067-4af8-bc83-0c0c4c68cef8\",\"quoted_fee_raw\":\"42000000000000\",\"recipient_reference\":\"fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01\",\"rule_id\":\"d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f\",\"rule_revision\":0,\"rule_sha256\":\"55a1b8b9a1b7af4717f9b0f5f3d345db83a9c84acca4fb2c2d5fa9e6c54f23f5\",\"source_available_raw\":\"115792089237316195423570985008687907858714502536375579454871874964396827478450\",\"token_residual_raw\":\"100\",\"treasury_id\":\"7778670f-6273-41cd-bd11-e9759f2eb4ad\",\"treasury_revision\":1,\"wallet_id\":\"b3bb2a2e-7f08-4d46-8589-77c8435a5589\"}",
+        "plan_sha256": "b44a698e81cd021f71c52d47496dd2db48aef06e78714e16a98ac9f6d3da5749",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819513,
+        "id": "c785cb48-0a93-469d-ad1b-34a3fd32a167",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"05b08a15-86fe-4b97-b831-9ff256786e6f\",\"payload_sha256\":\"b076bd27d33e2b8558980522ce4cebfdd14579544289ad2425c5dcdbffa01be5\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDT_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819513,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"c785cb48-0a93-469d-ad1b-34a3fd32a167\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"0eb93386-8a52-48ae-9ab9-39ea0559f3be\",\"rule_revision\":0,\"rule_sha256\":\"b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6\",\"source_available_raw\":\"450359962737052150\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"dbdd9bcb-c4f8-4259-a059-30b9c314eaa9\"}",
+        "plan_sha256": "1ed209af15e4f246c7234a2c7dae731724b82bc6748d61f6ed19607845ad8abe",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be",
+        "state": "released"
+      },
+      {
+        "actual_sweep_verified": false,
+        "amount_raw": "1000000",
+        "expires_at": 1794819512,
+        "id": "2b427ff3-ea25-4848-b1de-00c2b3763ceb",
+        "mode": "MANUAL_SWEEP_ONLY",
+        "payout_id": null,
+        "plan": "{\"actual_sweep_verified\":false,\"allocations\":[{\"amount_raw\":\"1000000\",\"event_id\":\"01abf21a-dfe0-42f3-80bc-580ffc41338e\",\"payload_sha256\":\"7d9160a4829c394586e8145061222f984a162385d5579065065b827eb3d3a58c\"}],\"amount_raw\":\"1000000\",\"asset_id\":\"USDC_SOL\",\"asset_version\":\"2026-11-12.1\",\"expires_at\":1794819512,\"max_fee_raw\":\"100000000000000\",\"mode\":\"MANUAL_SWEEP_ONLY\",\"native_balance_verified\":false,\"partial_sweep\":true,\"proposal_id\":\"2b427ff3-ea25-4848-b1de-00c2b3763ceb\",\"quoted_fee_raw\":\"5000\",\"recipient_reference\":\"fixture_wallet_tr_5486f9c3c17043648884f6217de4055b\",\"rule_id\":\"89339f90-791a-422c-89b1-a6522545a62a\",\"rule_revision\":0,\"rule_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\",\"source_available_raw\":\"450359962737052100\",\"token_residual_raw\":\"100\",\"treasury_id\":\"830c61dd-3a0d-4c88-bc90-82c4f6dd5076\",\"treasury_revision\":1,\"wallet_id\":\"f9a78b49-ecdf-4674-b3ce-855f3dbc8326\"}",
+        "plan_sha256": "118a8c5fd382af50dd79675762d1d5c27ec68a446239fd6ff047faa1e054dece",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a",
+        "state": "released"
+      }
+    ],
+    "request_id": "9ffaa93b-d9ef-4582-b05e-fead5c465fcd"
+  },
+  "events": {
+    "events": [
+      {
+        "id": "4ee20ca1-c36e-4a5e-967d-042eb09372e4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"authority_changed\"}",
+        "payload_sha256": "2a7112a4f61734a3aabaaede95ef41563b58470378768b34189bbf364150665a",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "ea0aa022-819b-48a5-8165-13550105b23b",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"b8c63d47-f7ba-441e-a917-c6717e00b8ae\"}",
+        "payload_sha256": "0842d1e9147204276537398a555f8c399f1cf07c408eed1a10a5a1feebad932c",
+        "proposal_id": "93112e63-2ca8-4d5f-98d2-59d7b9c5f3d6",
+        "rule_id": "937b4e39-d1a5-4f29-86a8-69dd7a61c20d"
+      },
+      {
+        "id": "cbcf792f-4ec9-42b4-952d-9ba9286f43a0",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"b45121a98e5bc3e90d983e5cda6b9bc48a266b782e89c2e27e7ba9cef63c7724\"}",
+        "payload_sha256": "8ff26c888ccf6d783ab2ecb4a0d59179de11286e33d3f88bd7fd31960489ba3a",
+        "proposal_id": "93112e63-2ca8-4d5f-98d2-59d7b9c5f3d6",
+        "rule_id": "937b4e39-d1a5-4f29-86a8-69dd7a61c20d"
+      },
+      {
+        "id": "ca74a880-0a8f-425e-96b9-68cd7bcdde87",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\"}",
+        "payload_sha256": "297984106bffb27b3f4227db408aa640fbd5894b76641a84d1b63b386cf8a20d",
+        "proposal_id": null,
+        "rule_id": "937b4e39-d1a5-4f29-86a8-69dd7a61c20d"
+      },
+      {
+        "id": "08e7a569-50c7-473a-bde8-eaf2e0fcea41",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "03c4c380-1bb2-403d-af1f-1d6a7ff78c8f",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "eab3dd47-bb07-4287-9f1a-caac413bf685",
+        "payload": "{\"action\":\"monitoring_changed\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"enabled\":false,\"revision\":1}",
+        "payload_sha256": "500f7cef8313a4d3eec6ec0930ab63499dc7fc8626599d565024872a0cc6788d",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9e5493c6-bbb4-480f-befb-6a49baa01908",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"7239525b931d98beaf891f36eb77a424d8f349116931e099f4854f9faf647a96\"}",
+        "payload_sha256": "fe41d815470d0749f2c18e0dc7aba60e2ff0d8691073bb723a1109616046a656",
+        "proposal_id": "03c4c380-1bb2-403d-af1f-1d6a7ff78c8f",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "917e3fd9-2135-4330-85c0-806cf0c45d08",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"deposit_evidence_requires_review\"}",
+        "payload_sha256": "e4a2db58ccd6aeca89ec3912608c8b91cb73f1e3526bcb12a75a22cdfbbd2037",
+        "proposal_id": null,
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "59c6954c-972f-409a-84ac-7a121e07eb67",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "5ad07057-9574-453b-8ba9-c73fd01c9481",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "b8cfc164-4a58-47a6-8e9d-1a30a5026299",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"934135612e6eb2797e1bf655662cc23d57501fe245c0a50443ee5c3c99f162b6\"}",
+        "payload_sha256": "09bb70d2ce064ac7c5b75959635c81e26c4d2a0d7fbc6b9dd4734c23761bc304",
+        "proposal_id": "5ad07057-9574-453b-8ba9-c73fd01c9481",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "d09905b4-17f1-45e5-a615-5c68249b8447",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "a323e299-73ad-4188-bf90-74f37d87a5e2",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"unknown\",\"payout_id\":\"6f3e5f0a-bedc-4be1-aaa4-0ac1ba3f14bb\",\"payout_state\":\"unknown_outcome\"}",
+        "payload_sha256": "88dc9613d18a3c561b5465bde614e52a48cd6395a6b1494e62cd589e0721d390",
+        "proposal_id": "d1a0e2a3-6f4e-4d15-bdf9-7afae4d093b6",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "548cc4f9-012d-442e-860a-bc1e7096e800",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"6f3e5f0a-bedc-4be1-aaa4-0ac1ba3f14bb\"}",
+        "payload_sha256": "5646a33275f46666abac3f8a2cb0b68d7aa48cc34c714b444190f9710d977da2",
+        "proposal_id": "d1a0e2a3-6f4e-4d15-bdf9-7afae4d093b6",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "ad34cfbb-0901-46cb-8c91-e23589b397df",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"250e6cdb99d7bc8f4e58ba5e9350baaf98f3e08fb6a6cf79a6ed2c5d272b9a0b\"}",
+        "payload_sha256": "63c46e210457aefffb2d3b899c99ec464a7a7e2b4db83c73d77eecfce53d4b75",
+        "proposal_id": "d1a0e2a3-6f4e-4d15-bdf9-7afae4d093b6",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "e05e4c8e-ed10-4c7b-aae1-4042885ff782",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "d2eb12f3-bbf8-4e1d-9c01-9297769e89ee",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"3267a604-0269-4c6e-b116-7729fa275018\"}",
+        "payload_sha256": "66f391631baa89429acaa27924ff7895d71f155b39439a85a9cede2a5559c3bb",
+        "proposal_id": "bfada53b-27fd-4def-b4f6-24d41beba4dc",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "4b69bef3-74a9-4670-95a2-23871ecd826a",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"97abedcfba94b7f50a7f2f69d7932a5290a692227e31a7377230b68cccb82f08\"}",
+        "payload_sha256": "5ffba52e71647f4eae102042f9a875ff851cbf8f8d974f087a9e4416bf6ef4d7",
+        "proposal_id": "bfada53b-27fd-4def-b4f6-24d41beba4dc",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "71bb5307-dd04-4be1-917a-0089a7f3ca54",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"3b118cec-fadd-414d-b0aa-b585bebdef77\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "499ae29958fe6637aeb35354f5ca638cf34d637fa5a64da5ce93caef96e5b952",
+        "proposal_id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "7ea2c152-1a0e-42d1-9dc7-3630e283ec0d",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"held\",\"payout_id\":\"3b118cec-fadd-414d-b0aa-b585bebdef77\",\"payout_state\":\"chain_confirmed_fixture\"}",
+        "payload_sha256": "b3d09ddf0fb279f6012f55a3e6e7a8f58ed313b640d7eeb101fc1668916ec777",
+        "proposal_id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "f1f4bc1f-5bde-430e-9125-3770d222f5b7",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "0366e4d1-37af-4057-a3b3-482dfaef226d",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"unknown\",\"payout_id\":\"3b118cec-fadd-414d-b0aa-b585bebdef77\",\"payout_state\":\"unknown_outcome\"}",
+        "payload_sha256": "d2e6a086da1174cde9b7187a8ae7c51ba4e07cb4a16621142298e4b79c789f47",
+        "proposal_id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "434ceba2-9625-407e-93ac-97c188fa3f0c",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"3b118cec-fadd-414d-b0aa-b585bebdef77\"}",
+        "payload_sha256": "d159dd851b837915026a07d4c9db32f281654020b5956b5e89654adeb1f53ed8",
+        "proposal_id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "37f86195-657b-4930-813d-0222426ce780",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"b5b4c2070533a56b6c86804ebd29393d723a71fbdd1968a599f274c5fe277887\"}",
+        "payload_sha256": "b2bdfa10792771edd648c77501ae11c0c8d00cfdb10d711b63b9f6a8f4119fb6",
+        "proposal_id": "5d1d0d96-22b1-42dd-aeae-2c12f2724442",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "d628f8f6-0325-43f7-a863-2816ce7887d0",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "8afdce01-95e5-4c33-a372-f763d714df3a",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a"
+      },
+      {
+        "id": "3547d4ab-2036-4bb5-b25f-17b44c35d297",
+        "payload": "{\"action\":\"unattached_proposal_expired\",\"allocation_state\":\"released\"}",
+        "payload_sha256": "029f975ceec420027ebb929e8b7e1cb7cbaa7df69a7e05f09aaaccfcfe5157fe",
+        "proposal_id": "c295c1e1-0bdc-4e80-b8fc-a5619efa65c8",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a"
+      },
+      {
+        "id": "bbfa3bde-8a62-4f28-aa56-44fcac9fb64a",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"c3f89e8b9f002e96f818a3cb549ff31cde87769b0a350806b95e2a27ee01feeb\"}",
+        "payload_sha256": "7e34ee100d69b45c6d83387365294e7f5b0b9d16686fd56508cc54609249807e",
+        "proposal_id": "8afdce01-95e5-4c33-a372-f763d714df3a",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a"
+      },
+      {
+        "id": "c951fda4-3f3a-4292-954c-aa69120181d6",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"62dd3809a4cdd64625124595fb8097adab52ded7cb3b0d9344731642d689c1dc\"}",
+        "payload_sha256": "259e2d52c37af64b40409d9384feb9b0c679518987d9627c16b4fd662f356b5b",
+        "proposal_id": "c295c1e1-0bdc-4e80-b8fc-a5619efa65c8",
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a"
+      },
+      {
+        "id": "1591ca84-f09a-4ec3-9e3d-fef90ac61094",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"90bebe3e8804b582cb2814db8cf2423a090fa5ac3b5a71f0cf3d65d862ea9bce\"}",
+        "payload_sha256": "6a648c7eb6791c4e2df41b96f3fd8bdc99521d83e05fb7028c10e4876486d65d",
+        "proposal_id": null,
+        "rule_id": "9ac62c57-438b-415c-a819-86044ab4fd1a"
+      },
+      {
+        "id": "3a4ac55a-b79c-4a9a-ba0b-73e0788dddc6",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"released\",\"payout_id\":\"6b29be8d-a2a7-4aee-8a83-19fb5ef44ee1\",\"payout_state\":\"failed_confirmed_fixture\"}",
+        "payload_sha256": "b196e40a8f3d69ace65d4a28a667508dfb79d076b3e9e3aca80a369953ba4cbe",
+        "proposal_id": "55ec2709-2de2-4cab-a417-ce19edcce97f",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "c4a36d57-e12d-4cb5-adcd-3d091056c4ce",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"6b29be8d-a2a7-4aee-8a83-19fb5ef44ee1\"}",
+        "payload_sha256": "041cdef222b0db7d00a9a304c08c1aa8bd7e9b2b6b5d8e8274220cd19cda2dd2",
+        "proposal_id": "55ec2709-2de2-4cab-a417-ce19edcce97f",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "6beac3ca-180d-4e61-b6a9-1be1d6875e15",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"b2e3124446f4022d747b81954a02b596167508a01987287a4ba634d81075143c\"}",
+        "payload_sha256": "72054464cb95ed070fc31982455ddda49f6439a0a649220033450b17fbf538d6",
+        "proposal_id": "55ec2709-2de2-4cab-a417-ce19edcce97f",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "04a18678-42c6-4909-9c60-5f9b6fb2f731",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"c93072c1-b4bd-4a04-a62d-4b21ff0ddd50\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "dbb401d3e8b1782bd6bd3b0e1faec1fa6d94f673fe14274bcc3cbfecb707f9cb",
+        "proposal_id": "96f2b42d-aad3-499b-b93a-35907af1b383",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "fbffda78-5d9a-419e-ae66-a3163a258a15",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"c93072c1-b4bd-4a04-a62d-4b21ff0ddd50\"}",
+        "payload_sha256": "b1ad8c1037d87f455b6fdb9b053e1623a6c047899b67f33e9d895a1f2c2d9c45",
+        "proposal_id": "96f2b42d-aad3-499b-b93a-35907af1b383",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "f40b255b-6710-47c7-9f56-d067e8c7a5a3",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"53130f4b4f263c39e72dde445bb8fa22c1ae129014e81b60de90dac08be344cf\"}",
+        "payload_sha256": "b18b0e667a85f2ca821bda3565de76db5488ae3ad422725ec3ff41bb97b0492d",
+        "proposal_id": "96f2b42d-aad3-499b-b93a-35907af1b383",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "38312521-0e70-42b2-ba30-d1e41694486e",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "6d74bb75-eb23-4f52-867c-11aa97b121e1",
+        "rule_id": "7e887bef-95f2-48c2-841e-d8515dfd7f05"
+      },
+      {
+        "id": "c2f00526-79ca-4060-af25-51d061b803ac",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"e11a77779d602a6e98a31670558ccfc0a2ae345316a8358bce1971d27d2545ec\"}",
+        "payload_sha256": "ee50fad34741b1b85cd65332b09245c5df97528fa9f44abb31be6f61c344d6b7",
+        "proposal_id": "6d74bb75-eb23-4f52-867c-11aa97b121e1",
+        "rule_id": "7e887bef-95f2-48c2-841e-d8515dfd7f05"
+      },
+      {
+        "id": "72aab3f4-8fa1-454b-9320-119158c8b097",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\"}",
+        "payload_sha256": "297984106bffb27b3f4227db408aa640fbd5894b76641a84d1b63b386cf8a20d",
+        "proposal_id": null,
+        "rule_id": "7e887bef-95f2-48c2-841e-d8515dfd7f05"
+      },
+      {
+        "id": "fd67ac77-c4ea-4fff-915b-af233b559eba",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "82d721b6-05db-4802-9980-18218b378b43",
+        "rule_id": "066151ce-c32a-4ded-9c11-4c765abe722c"
+      },
+      {
+        "id": "b29d2737-4694-4671-9be7-01196d579fda",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"95f325b97c358a5237e62f013c7374f466b288dbc3dec75a530e6d1b19857ecd\"}",
+        "payload_sha256": "21fedab1e9329f0a22374776cf17397b3216e961907a14530326100a1ea7851c",
+        "proposal_id": "82d721b6-05db-4802-9980-18218b378b43",
+        "rule_id": "066151ce-c32a-4ded-9c11-4c765abe722c"
+      },
+      {
+        "id": "7252f7d7-292a-4ccf-a594-83966b0801d9",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"747b877de1a84d0501958c8e5dcc6bc97569680fffba5076e6a62009f9a65bf4\"}",
+        "payload_sha256": "be5cb31d0accbb3e57832d325e4d257f961543b5adad9da8fb3f7122358340af",
+        "proposal_id": null,
+        "rule_id": "066151ce-c32a-4ded-9c11-4c765abe722c"
+      },
+      {
+        "id": "10444b1e-d5ce-4b6f-9876-8cd836247e71",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "45e39e0e-a192-41fd-a22d-d9e5ad3abeed",
+        "rule_id": "81592c2a-42c6-4ed7-93de-9ee16f2fae75"
+      },
+      {
+        "id": "a5c38811-b7a4-424a-9dc8-d57e582a5721",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"86a263c02ec6229c1277208cf90cc54550f5f79d2b7f8404aaf65367f61937d1\"}",
+        "payload_sha256": "5cd61fd4d6ef974b736ff259e074f57e6fe37c90260543ade474a26b434d41e3",
+        "proposal_id": "45e39e0e-a192-41fd-a22d-d9e5ad3abeed",
+        "rule_id": "81592c2a-42c6-4ed7-93de-9ee16f2fae75"
+      },
+      {
+        "id": "363fa519-7d64-467f-b12b-0805a37ec180",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"6fb0cd7e04ab005533a7728cd12309ed9a67d148963f3946f1ef0bdff3d82229\"}",
+        "payload_sha256": "2e40f10f95c6e65241f833aebb283fd41eabc071ba58ca3c9f1eed44d125d7f7",
+        "proposal_id": null,
+        "rule_id": "81592c2a-42c6-4ed7-93de-9ee16f2fae75"
+      },
+      {
+        "id": "e01e3b6b-c4d2-4c91-98aa-b64d147e59bd",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"daily_cap_or_token_residual_exhausted\"}",
+        "payload_sha256": "d7341fc28949f0cbbaff388cf1d293187d2044b1d60dc54da25b24a4c5ad557a",
+        "proposal_id": null,
+        "rule_id": "4f4f890e-c71f-46ec-a783-9433c11a5505"
+      },
+      {
+        "id": "010b11ab-d9db-4f4f-a10f-2fff74aaf499",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"682091520cc9cc3a04ce53ff8211efe97da239c62eb225cf6c4f6e0023b06337\"}",
+        "payload_sha256": "65b2e9139f2d6703117ff75b9137658a96fafcfefabc59f5c76225d3ad20f1ea",
+        "proposal_id": null,
+        "rule_id": "4f4f890e-c71f-46ec-a783-9433c11a5505"
+      },
+      {
+        "id": "ebf9b82c-393b-4644-99e0-2b831bf017dc",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"99c73291-9a85-4a37-a6f3-e21d7f4c4900\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "1b7acd1f7431467eacb52ba5b8edff61e6311959ea144495d24fe21b2a38cec2",
+        "proposal_id": "854f1887-caea-4d37-b943-eb3e700b3581",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "bb74898d-8eec-49cc-b1e3-e036af5b1a77",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"99c73291-9a85-4a37-a6f3-e21d7f4c4900\"}",
+        "payload_sha256": "2d5a4b9556ba9b4a9652e7459e9a0273303d5ca38f169da4df7b0dd9d545234d",
+        "proposal_id": "854f1887-caea-4d37-b943-eb3e700b3581",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "5b09c3a4-876f-439c-af47-20b1380ffebf",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"416d0a3359d31b19bd70eb84623e067007090ea7db33df9d0723718035c41a8e\"}",
+        "payload_sha256": "91205a2b349af18dbe0a45f2a388e910967a1abf2a5e87405c118923e5d8be46",
+        "proposal_id": "854f1887-caea-4d37-b943-eb3e700b3581",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "23b38bce-0ee3-410c-8de4-f4c6122d220e",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"cf5d1624-8646-4ceb-b8af-7f99d9755b26\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "3747d698fde7148bf8e68fa237544cd8e8cd4017fc6e04ae0e1166a2f7a3abf0",
+        "proposal_id": "8f4a3a63-2f44-460b-b6f2-1e57fcf9ddf8",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "a7850cf3-0e18-4f40-af5d-4f6acd9d6a01",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"cf5d1624-8646-4ceb-b8af-7f99d9755b26\"}",
+        "payload_sha256": "36795e5c7d928b07727bee6ec3c1a88e8b6ace8d756386c2bbb49f7fc7a3a311",
+        "proposal_id": "8f4a3a63-2f44-460b-b6f2-1e57fcf9ddf8",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "ce736a97-90b9-4580-a89c-798ae73b5215",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"52af16e0d49ee43085506c139aa9e604e34f87f8e0ab2e79a37e6d35aef09d03\"}",
+        "payload_sha256": "93825e9d8ce8a5b1e3ce61a283bf3df53164e5a12b51b4010c9e6ed89fe733c9",
+        "proposal_id": "8f4a3a63-2f44-460b-b6f2-1e57fcf9ddf8",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "cf713c3d-665e-4b41-a781-6a9a083601c9",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"e7913379-e606-4881-b2dd-cc94ba82fa76\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "d9813cca3653f5837a7a966af3667e5c45cfe8fa1a07830edd7dfeab3238dcf4",
+        "proposal_id": "40300bb4-8a05-4a60-88da-b1e9382611de",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "6d060f78-c5e7-4585-8217-5ab1c4b9799d",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"e7913379-e606-4881-b2dd-cc94ba82fa76\"}",
+        "payload_sha256": "e2bbaa35654def39ce1808767a2ba1d3e39768fcb868fae826bb962aa2e0045c",
+        "proposal_id": "40300bb4-8a05-4a60-88da-b1e9382611de",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "efeb0ef8-d943-4093-ae44-8934a041366c",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"65cdad965863492d9c051ccdd19a6df731cc038aebc396f8d8b21902b5ae08f5\"}",
+        "payload_sha256": "135e263ae48f8a181f95875ed77ad8de1aa02de35f1fde5a68a5d53c1b6782ba",
+        "proposal_id": "40300bb4-8a05-4a60-88da-b1e9382611de",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "2601d2b9-0b68-44e7-8f44-bbf25f7a929c",
+        "payload": "{\"action\":\"payout_reconciled\",\"actual_sweep_verified\":false,\"allocation_state\":\"settled\",\"payout_id\":\"69b54290-ae43-4ad9-ae63-3361aa754ee4\",\"payout_state\":\"chain_finalized_fixture\"}",
+        "payload_sha256": "c696294b6f161dc04fb948f5d40746f098ad6a22fd2f2e888f712e7b0390f025",
+        "proposal_id": "be5deba2-bdea-4a7a-82f4-70653ec338cb",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "ece7aa31-95bf-4591-9158-f498b63cefd5",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"69b54290-ae43-4ad9-ae63-3361aa754ee4\"}",
+        "payload_sha256": "1459957c07c97261a0365b741d555f779531705efd1deaff3825b9d360cc8ec2",
+        "proposal_id": "be5deba2-bdea-4a7a-82f4-70653ec338cb",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9c5c1bb8-aa2b-49c5-9109-ec7afa531f4d",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"557e45c385b2f0077af57a9189b0196a348ffaab96fee49e0497d851772352f9\"}",
+        "payload_sha256": "e75d6b19f1abab9ff0469a79661f040cec6900239588b138d6425bef82fd1e6f",
+        "proposal_id": "be5deba2-bdea-4a7a-82f4-70653ec338cb",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "cefe9ced-3622-42e1-950a-a46872738d68",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "37c1dde2-044c-43b1-a59e-6d7c6998a4d8",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "ecf3f9ad-a483-4e4e-8025-8c0e4c0629fc",
+        "payload": "{\"action\":\"manual_payout_attached\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"payout_id\":\"cff2ae00-2c4a-4c8a-9e9f-83abeabaeb62\"}",
+        "payload_sha256": "fc98701bfd6a8f3b48ed6d288900314e6c50f8bbbaa47a9868e85418e2ed0e65",
+        "proposal_id": "37c1dde2-044c-43b1-a59e-6d7c6998a4d8",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6bb97905-dad7-4615-80e2-55f08201deeb",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "bf240cce-c69c-4a1e-b029-8bae90aa1ce4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1a8e9baf-9395-4743-b110-fd7526fd8bdf",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "2489cfab-caa3-4ade-83f0-18b93b1d8363",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6068548e-70aa-4368-80cf-030fca6a84ae",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "d97fd292-d334-43e5-a576-dbae2ad837e1",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6e7a4fb1-fc2d-4d03-a976-6cad6df00425",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "55f24a01-916c-462b-ac15-90d74a9ba53b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "4ed3ddb6-e095-4f22-8774-eb7101c55f13",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9d8a110f-9648-49b5-9fd8-be265ca087ac",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "e81718dd-00d5-4de7-8074-3b21b3759658",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "98d0ecbc-b1a1-4d33-a71a-45e6791b083b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "36527949-9494-435a-b4f1-36c116ff6e70",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "8993f745-799c-4e60-b61b-1b2f1a01d806",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "0b6a6902-1765-4372-93de-163c1e125f34",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "0220b259-0279-4706-9d24-9858b9e784f4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9e2fce5e-ad23-4d86-a9be-6039ebdf54b8",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1c8df328-dc07-44e1-bf67-6fde6bf989cf",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "edbb3a91-246d-41c9-9966-b24f89b0c4cc",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "38237e29-1a69-4cb8-b6e1-9c1ecdfb57d3",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "c0e285e8-7a1c-4c13-aab9-825a297d5535",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "75878642-8281-426c-8074-4d68215626fc",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6b56b1a6-f364-470f-bf91-cd14a407a753",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "062b401d-55bf-4416-b568-24cadda6dc94",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1516eb0e-080e-4ee2-b806-400ded734758",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "85ea94c8-fa14-4bef-813e-c8a714e21366",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1f97e730-ffd7-432e-93a7-e4d7cf5ee65e",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "479a3afa-2be0-4792-8964-ff0e6661e7ee",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "f74f3d6b-6de6-4201-b789-8ce7f5b20433",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "60958fd6-b08e-4c27-9f56-9bac010fd6ec",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "0dd746ee-7237-4f23-b53d-a9221f576f12",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "72a2c643-5539-4d72-a76c-6ffd50ed4639",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "f14fc57a-d929-4756-8be4-dbbb9fbb155e",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "a2f3724a-81e3-4d62-8d14-74114eb75cee",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "8108ab6c-1331-41fe-8384-4e429d84c5f4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "d43e4851-13ca-4e6c-8950-d6cc63666aaa",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "f090d0bd-72da-4803-80c0-bdce567b5369",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "82cd3ce5-275a-4cbc-9c93-a7dbd6384536",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "3b1d9294-4e6f-4ce8-94a5-10dfce31ce74",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "2b4d4661-f9fc-4416-996d-cee82299743b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "38b0752d-032b-4c35-b4ab-692acb46cc87",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9c7d650b-546d-4eb4-a33c-27aa20b86a01",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6290e706-d8bb-4ad8-9173-096912adc13b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "d80a1b0c-aad9-4fc8-a849-c57dc07c99d4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "eb8ad0fe-439f-4bc9-b187-d9abdb6e292b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "5220efcf-98fb-4623-8167-854a13d8214a",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6765dfae-6f3f-437e-be84-48435f7b5c30",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "c3299bb3-acd8-46eb-b225-b9c9180b9ece",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "4197ad81-0acc-4d2c-a59d-3fde7780973d",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "4490f821-fcee-43a5-95db-0115bff6eb07",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "99862d3d-afaf-4b6a-8d16-e1542cf3f2e9",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "2648633c-d768-4a22-931e-bc7d16b0a4c9",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "685385a4-b9bf-4ef3-8fbf-c12997f04eec",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "dc79a8d4-952c-4ec2-802b-cb65c3f9e9a0",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "8a5df6c4-e8da-4c1f-bdcf-4e7db5fbb1a1",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "7ed5f998-bc68-49f3-93e6-5b54553c96af",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "05eb9e2d-d4f4-4163-a176-6c50cd129df7",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "e9cb1713-bf72-4275-8c74-594ad52b7b3a",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "b9f5bce2-3d16-447e-b4dd-b3df4ac54b70",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "deff577f-14c3-4829-94cf-442fba9d334f",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "000ff50d-f5e1-4ae9-8964-d0a2915871dc",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "30b80256-3d3b-4b9f-adde-f8928d69cd56",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "c65ecee8-8418-4d46-b768-121559da7e3f",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "59795216-b744-495b-8fff-cc562e49032f",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "53aad4ef-463a-4508-a093-560bdf5a8c04",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "13f1734c-ba60-4055-888d-0d4b886537ad",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "49e2e93d-d046-4bfa-9260-31e8d55c4c16",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "8b7626e4-b3dd-4326-8736-8b999aa22c3c",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "dd74d22b-af4f-4d06-bea8-39f95f55babd",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "91a18ad0-bc97-4049-914c-1128f47172a2",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "fa9d42d4-b415-441c-a11c-605e024ec6c7",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "b49988a9-ff35-4ab9-b89f-6bceb0d41092",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "26f2338f-7fc0-4fc7-9d44-7e2b9d4ede7e",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1227d79c-b0f3-41c5-8114-113d1d05fd55",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "38915f33-2d63-4a1c-899c-9f0e4e365d98",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "fb2b983d-031b-40c3-9fad-08aff4de1f05",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "4720709c-5161-4a76-bd8d-38a439e3cde6",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "addce7d0-d82b-4ebe-a9a6-86461a15e759",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "fdf56a56-b81b-4e9f-aafa-93a80abb151b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "ee070632-4d8e-40f8-a0fa-15414e893c1b",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "60ca7571-0019-4f2c-9293-8a3b6c83cdb4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "b5ede62e-f27f-4843-91f1-1187b361afb8",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "5943f807-0566-4f4f-aa4a-dfc75178b43e",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6a8432ee-62a0-4af8-848f-0aca4693bb3c",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "8f3c8cca-ba0a-46a9-8424-b16128be25c4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "b46156d9-9402-421a-bd6f-4a1f28591ae0",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9410e9a0-4687-49c6-95c4-f2b8fe429817",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "c4b2cb45-e14a-4b6e-8f70-ff4aede82e27",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "1538d2e0-9c2b-47c9-a5f7-01877d482d32",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "e3084ec9-c054-45e2-8528-f0439b366bd7",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "aac5d418-0fd1-429c-9fdb-d9430565e571",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "30eea1bd-eeed-4c8f-80d3-df97d1323ae8",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "b04c66a6-43c5-4f19-9e4a-76fa3715de02",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "6f7f1428-deda-40b4-9f39-55a6f0626b26",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "9f994070-7656-45c7-aa33-9882c5b3bf92",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "466a1c1a-8da3-425e-8e3f-2f3de2d4d5b9",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "efd403bd-76e2-46e8-89d7-1940f447eff6",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "a8c97b0e-780a-4cb6-a977-ebca3e1f54cd",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "bc365317-af5d-493a-a27f-a7cc45870c24",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"source_reserved_or_unknown\"}",
+        "payload_sha256": "e33b71a9dc13b0e9d92ffd0043202d4dc48bdce572693a9b9a7be2cd4cd06d58",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "2f848dfe-d6e8-4e16-aed9-c1d5570f7cde",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"8f68ea6ad59252397fe328a3ab10fa6cae45214b5dfc397ab522ef3eee4bcd04\"}",
+        "payload_sha256": "83374540e9fa681c7a6e889fd716c76bbc2b844e15e83e59fa33d2bf117f5838",
+        "proposal_id": "37c1dde2-044c-43b1-a59e-6d7c6998a4d8",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "2f3a7d55-876c-4863-8645-e33206e3cbd4",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"daily_cap_or_token_residual_exhausted\"}",
+        "payload_sha256": "d7341fc28949f0cbbaff388cf1d293187d2044b1d60dc54da25b24a4c5ad557a",
+        "proposal_id": null,
+        "rule_id": "174150e5-a6ad-4671-9052-bdd311513d68"
+      },
+      {
+        "id": "e0d419fb-0241-425a-ba7b-d4426d5fc518",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"d3be10e07dd2c9e43a110d8fb0494e4a48eba3fd4620ffea0cc00605f0bbe3f1\"}",
+        "payload_sha256": "72fcfc91a4ab7fc31d2c3b4447296260add7c04f7aba830acda9c020854b688c",
+        "proposal_id": null,
+        "rule_id": "174150e5-a6ad-4671-9052-bdd311513d68"
+      },
+      {
+        "id": "662bd5b4-05e8-42b5-9922-916871e7d359",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"insufficient_modeled_native_gas_or_residual\"}",
+        "payload_sha256": "43996f0fc1c317873ad60df9fa38c01da58d3bc415b4b799826a30f6f7b43621",
+        "proposal_id": null,
+        "rule_id": "c1fdc095-6cca-4a32-a6e1-b280d3f17e41"
+      },
+      {
+        "id": "5c99ba5c-9106-47b0-8c9f-b50489b11c75",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"7bad38c7be045fd14564a385a3597a44a36170ef84d96f05106629374a234b7b\"}",
+        "payload_sha256": "0bcedb6d5e308195aa4de9b07c80b44ced07307bba09a9a6e5bb54e3be8159cc",
+        "proposal_id": null,
+        "rule_id": "c1fdc095-6cca-4a32-a6e1-b280d3f17e41"
+      },
+      {
+        "id": "a976ab22-0237-45b7-b19a-3a6a5ca5b54e",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"fee_threshold_exceeded\"}",
+        "payload_sha256": "5dfbc4b540eab8b8f60ab9e9fccb9c701f9eef1f6bf08054e8b16ffafb39d426",
+        "proposal_id": null,
+        "rule_id": "34ed1de4-35bc-406d-a748-556945429ad7"
+      },
+      {
+        "id": "996d25d0-1fd0-4aa1-8eb5-ffbe702a3963",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"e66cd74acfdbb8f40e1c375ea14d0611a16bd5054ca94316f8b849229d63cbb6\"}",
+        "payload_sha256": "c4cc03f472149173fc5141b5c24c0e223431a214deec70eba15ef59d91fa4987",
+        "proposal_id": null,
+        "rule_id": "34ed1de4-35bc-406d-a748-556945429ad7"
+      },
+      {
+        "id": "c7401ae9-3521-4867-8a63-a2de7169bb41",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "692fd1af-2413-42d3-aa34-6b206ffff0bc",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "a4b2aa3f-90c1-48b4-a04d-01b320d0547d",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"23da93ce66dc8fcace9cae800baa2dc9308de42ad2966823f592108e1c99749b\"}",
+        "payload_sha256": "ad33bb95cdcf719162c171096b0a592ff09159ccdea9d070bc6327b4f7936ca3",
+        "proposal_id": "692fd1af-2413-42d3-aa34-6b206ffff0bc",
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "c68d4c88-5460-4746-8e52-c7aab69f06e6",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "2a042b59-f067-4af8-bc83-0c0c4c68cef8",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "557d16b6-a6e2-41b4-bcd9-8d44230832ab",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"b44a698e81cd021f71c52d47496dd2db48aef06e78714e16a98ac9f6d3da5749\"}",
+        "payload_sha256": "d6b3c8a93d458f15af0e6dcc7c0c685899be2ef39ebd76916e86d9ab254988d6",
+        "proposal_id": "2a042b59-f067-4af8-bc83-0c0c4c68cef8",
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "dce5dbcd-573d-4259-9e4d-a10d7cb6f883",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "c785cb48-0a93-469d-ad1b-34a3fd32a167",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "af9845f0-ce85-4d0f-8d69-93ce43cf9857",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"1ed209af15e4f246c7234a2c7dae731724b82bc6748d61f6ed19607845ad8abe\"}",
+        "payload_sha256": "9cb486420873b886ad4cfbc5274fc35782b24158abe242139bd6f32ec95b0326",
+        "proposal_id": "c785cb48-0a93-469d-ad1b-34a3fd32a167",
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "afc9e9b6-082a-4cdc-95b4-76e096abca93",
+        "payload": "{\"action\":\"safe_unsigned_proposal_released\",\"actor\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\"}",
+        "payload_sha256": "fa0d6ce7e45f07bf3e0e15fa1f747a59ddf894d547e3a7b29a3fa4dbbc353c32",
+        "proposal_id": "2b427ff3-ea25-4848-b1de-00c2b3763ceb",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "f687f3ec-bd00-4629-801c-b7f16be96b57",
+        "payload": "{\"action\":\"proposal_created\",\"manual_review_required\":true,\"plan_sha256\":\"118a8c5fd382af50dd79675762d1d5c27ec68a446239fd6ff047faa1e054dece\"}",
+        "payload_sha256": "25a31c43cf935b35d352733c2c89f2e67262dae5b3b9ddecb5e00eb5d8026789",
+        "proposal_id": "2b427ff3-ea25-4848-b1de-00c2b3763ceb",
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "4d125701-71d0-4c5d-ad21-fcfe3ea1f2bd",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"confirmed_balance_below_threshold_or_pending_finality\"}",
+        "payload_sha256": "652218058cfeb06cced2d54d9b6e9b483e7c61774ee06ce27c7cff8492cffe8d",
+        "proposal_id": null,
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "4c94ce67-663d-49a7-b240-9231ba7fa895",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"confirmed_balance_below_threshold_or_pending_finality\"}",
+        "payload_sha256": "652218058cfeb06cced2d54d9b6e9b483e7c61774ee06ce27c7cff8492cffe8d",
+        "proposal_id": null,
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "65446ca8-aef1-45e4-bafa-25fe1eaa892f",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"confirmed_balance_below_threshold_or_pending_finality\"}",
+        "payload_sha256": "652218058cfeb06cced2d54d9b6e9b483e7c61774ee06ce27c7cff8492cffe8d",
+        "proposal_id": null,
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "b88ff080-deb8-476a-ac6c-a2c23b07a8e9",
+        "payload": "{\"action_required\":true,\"mode\":\"MANUAL_SWEEP_ONLY\",\"proposal\":null,\"reason\":\"confirmed_balance_below_threshold_or_pending_finality\"}",
+        "payload_sha256": "652218058cfeb06cced2d54d9b6e9b483e7c61774ee06ce27c7cff8492cffe8d",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      },
+      {
+        "id": "016cac0c-255c-409a-8e84-1b91ddd5b470",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"cc2c057c7071d85cc44acfb0fdbb3d68a3725b12fa8b67a16c5a757e8101482f\"}",
+        "payload_sha256": "aefb7556975a2a457911348d1315254943323c5afca6226e423d3a008e8a8838",
+        "proposal_id": null,
+        "rule_id": "a23c3da8-f6f3-4613-88b1-529942a5c3e2"
+      },
+      {
+        "id": "ec6f1e0d-1763-49e6-8d23-3c83fcda0444",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"55a1b8b9a1b7af4717f9b0f5f3d345db83a9c84acca4fb2c2d5fa9e6c54f23f5\"}",
+        "payload_sha256": "cffb948161d84a2536fc5b324251796131921b18849a9833335e2064d6e0ebe8",
+        "proposal_id": null,
+        "rule_id": "d06dd737-3ffc-4e66-8dc0-cd1ae8a6fd8f"
+      },
+      {
+        "id": "5d6240de-8f50-483b-b147-13e4b8a7536c",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"b699cc5e1f063d6626581656811c7eb8d032f8188166a06030a9d68c1cb78eb6\"}",
+        "payload_sha256": "a664c9fe5b09ba52d8dc554a11ab6e5700163eb9642aabfc382f80676dfdd151",
+        "proposal_id": null,
+        "rule_id": "0eb93386-8a52-48ae-9ab9-39ea0559f3be"
+      },
+      {
+        "id": "75f7e3f3-d2e4-496d-8f01-59bc7a3c396e",
+        "payload": "{\"action\":\"rule_created\",\"created_by\":\"50892b84-b81d-430d-87a4-51b0ddc1e9b5\",\"document_sha256\":\"69850fa15ba4241e24b74a1ee077c5e966e9cb83c532c81f96e4a9ff1b5163bb\"}",
+        "payload_sha256": "297984106bffb27b3f4227db408aa640fbd5894b76641a84d1b63b386cf8a20d",
+        "proposal_id": null,
+        "rule_id": "89339f90-791a-422c-89b1-a6522545a62a"
+      }
+    ],
+    "limit": 200,
+    "request_id": "0b3d2585-62e4-4a78-badc-4f684bfd5c29"
+  },
+  "signed_packets": {
+    "72f8d7c6-51eb-49f5-b328-7fb7d5bf605b": {
+      "proof": {
+        "customer_signature": "c6c89f7e77fdbab71095fbe672aa607b8e68ad50627a713c5c2f9915f837f5d5dd23f504ed032131e5916b3b699e53c8679878ec7f2bce0d096cf7f279453e07",
+        "template": {
+          "amount_raw": "1000000",
+          "asset_id": "USDC_SOL",
+          "asset_version": "2026-11-12.1",
+          "binding_id": "c1c58af4-0577-4d96-84c8-c20ffc0975e2",
+          "binding_revision": 1,
+          "control_revision": 2,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "estimated_fee_raw": "5000",
+          "expires_at": 1794819260,
+          "fee_unit": "lamports",
+          "fixture_blockhash": "a92fe0acded42b198c15c82f022a42d9929b6a05bbf9ea7abf4344096791fdaf",
+          "max_fee_raw": "100000000000000",
+          "network_id": "solana-mainnet",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "payout_id": "69b54290-ae43-4ad9-ae63-3361aa754ee4",
+          "protocol": "azums-payout-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_5486f9c3c17043648884f6217de4055b",
+          "scenario": "success",
+          "sequence": 0,
+          "source_reference": "fixture_provisioned_f9a78b49ecdf4674b3ce855f3dbc8326",
+          "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "wallet_id": "f9a78b49-ecdf-4674-b3ce-855f3dbc8326"
+        }
+      },
+      "provider_signature": "60310606f0b1418cd484d9328b09a375f64cc1273ff39808e3c6f4c0738fa9ae79291a11a198956eafe4024ec811e3e841688db06e27baf7037c3e53beea8504"
+    },
+    "cadc9d8a-e0be-4881-8f58-fe72b18940d2": {
+      "proof": {
+        "customer_signature": "0bf84f641df8833ed68bec609285555686aca38d7c66b4835a85f468f5363a63ef33e9f81067496efc7a1c822a543862dc0e30767f8781e7508670c15948390e",
+        "template": {
+          "amount_raw": "1000000",
+          "asset_id": "USDT_SOL",
+          "asset_version": "2026-11-12.1",
+          "binding_id": "c1c58af4-0577-4d96-84c8-c20ffc0975e2",
+          "binding_revision": 1,
+          "control_revision": 2,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "estimated_fee_raw": "5000",
+          "expires_at": 1794819270,
+          "fee_unit": "lamports",
+          "fixture_blockhash": "54988053297bdd09494b581ab45818eee1f9ac58ed16f6ff258fc80fbead3981",
+          "max_fee_raw": "100000000000000",
+          "network_id": "solana-mainnet",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "payout_id": "e7913379-e606-4881-b2dd-cc94ba82fa76",
+          "protocol": "azums-payout-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_5486f9c3c17043648884f6217de4055b",
+          "scenario": "success",
+          "sequence": 0,
+          "source_reference": "fixture_provisioned_dbdd9bcbc4f84259a05930b9c314eaa9",
+          "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "wallet_id": "dbdd9bcb-c4f8-4259-a059-30b9c314eaa9"
+        }
+      },
+      "provider_signature": "ccb6097987400a8b654b2f540b334776d396cea1a9e491efa433e78d1901595616f024c9eab16b4eb63488b88deeb7958ac8682a7de986c90fc696e2cb4fc208"
+    },
+    "4e88888b-7e85-4ca0-bdde-1d2e4a3e2ac8": {
+      "proof": {
+        "customer_signature": "980a9c80058fa61ba74989b20da95fb2e68112590ee4010362a9088014054f31c6c9b31fe446402d2da09844f9a66455e2f06f407f4c2797196cc143415e3d06",
+        "template": {
+          "amount_raw": "1000000",
+          "asset_id": "USDC_BASE",
+          "asset_version": "2026-11-12.1",
+          "binding_id": "c35430cd-3ee4-4321-be3c-4cd12065a67a",
+          "binding_revision": 1,
+          "control_revision": 2,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "estimated_fee_raw": "42000000000000",
+          "expires_at": 1794819280,
+          "fee_unit": "wei",
+          "fixture_blockhash": null,
+          "max_fee_raw": "100000000000000",
+          "network_id": "base-mainnet",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "payout_id": "cf5d1624-8646-4ceb-b8af-7f99d9755b26",
+          "protocol": "azums-payout-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01",
+          "scenario": "success",
+          "sequence": 0,
+          "source_reference": "fixture_provisioned_b3bb2a2e7f084d46858977c8435a5589",
+          "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "wallet_id": "b3bb2a2e-7f08-4d46-8589-77c8435a5589"
+        }
+      },
+      "provider_signature": "02a13b23692982afd90ca0530c44ef7b19a6815b8377086589ba16fa5d2e0ffd80dadbd1390b0403588082aee94076f862d6195fee2a03caab3ebfdfea43120a"
+    },
+    "c1d5de59-8c12-4b3a-9fe5-3ec2587ad352": {
+      "proof": {
+        "customer_signature": "8bde7db53b7da1b5ea6d6ce396eeebf8717e191d9e61729b540f21415fde08b365a78d725b1721e605d415214f4d9725fdeb8d65f75f1bf8ddf330883ac50c0a",
+        "template": {
+          "amount_raw": "1000000",
+          "asset_id": "USDC_BASE",
+          "asset_version": "2026-11-12.1",
+          "binding_id": "c35430cd-3ee4-4321-be3c-4cd12065a67a",
+          "binding_revision": 1,
+          "control_revision": 2,
+          "customer_public_key": "ac3bad9ded9ad50298e7c4528317ce8e4c25e811feca3e1a804be8242991edcf",
+          "environment": "local",
+          "estimated_fee_raw": "42000000000000",
+          "expires_at": 1794819288,
+          "fee_unit": "wei",
+          "fixture_blockhash": null,
+          "max_fee_raw": "100000000000000",
+          "network_id": "base-mainnet",
+          "organization_id": "03f0633b-db2f-4ab8-b978-bf52b7efd2ae",
+          "payout_id": "99c73291-9a85-4a37-a6f3-e21d7f4c4900",
+          "protocol": "azums-payout-fixture-v1",
+          "recipient_reference": "fixture_wallet_tr_fa886c8a4a304438914c265674ab0d01",
+          "scenario": "success",
+          "sequence": 0,
+          "source_reference": "fixture_provisioned_0e61bb3eb4514a31a1099cfed7af0748",
+          "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "wallet_id": "0e61bb3e-b451-4a31-a109-9cfed7af0748"
+        }
+      },
+      "provider_signature": "564334a4eac9361a7a24a29474a60b4579a8b4aacb6340b8bdb9715928ae162857abefc702c4809b32b7407a31d2b304652301ad0050f66fe91a89b40fd55803"
+    }
+  },
+  "race": {
+    "actual_http_requests": 100,
+    "proposals": 1,
+    "held_denials": 99,
+    "workers": 2
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "milestone": "V2 M23",
+  "checked_at_utc": "2026-11-16T08:52:11.046454+00:00",
+  "checks": [
+    {
+      "name": "three assets and explicit manual-only capability boundary with independently verified treasury protocol possession",
+      "status": "PASS"
+    },
+    {
+      "name": "forged, replayed, cross-tenant, wrong-environment, substituted and expired treasury proofs cannot change registered destinations",
+      "status": "PASS"
+    },
+    {
+      "name": "unfinalized Solana and Base observations produce explicit action-required decisions and no sweep or payout",
+      "status": "PASS"
+    },
+    {
+      "name": "stopped-matcher finality creates exact deposit allocations and current fingerprints still fan out 200 immutable collection events after restart",
+      "status": "PASS"
+    },
+    {
+      "name": "fee thresholds, modeled native gas and rent reserve, token residuals, exact numbers, immutable destinations and unsupported automatic execution fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "a real later allocation-insert fault rolls back the proposal, daily-cap hold, allocation rows and decision transaction together",
+      "status": "PASS"
+    },
+    {
+      "name": "100 simultaneous evaluations under two workers reserve one source; ordinary competing payouts, destination edits and changed attachment replay are denied",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewed USDC and USDT Solana and USDC Base sweeps use external customer/provider signatures and reconcile one payout to retained deposits",
+      "status": "PASS"
+    },
+    {
+      "name": "new rules and policy versions cannot reset the canonical daily sweep spend ledger; exact remaining cap supports a partial final unit",
+      "status": "PASS"
+    },
+    {
+      "name": "uint256-wide Base caps and above-uint256 retained deposit aggregates remain exact decimal strings with precise cross-source daily deductions",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary finalized payouts conservatively reduce sweepable source funds instead of reusing deposits as a fictitious balance",
+      "status": "PASS"
+    },
+    {
+      "name": "strict principal authorization rejects the treasury until explicitly allowlisted, rolling back template and financial reservation atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed modeled failure releases the deposit allocation while retaining the attempted payout and modeled native fee cost",
+      "status": "PASS"
+    },
+    {
+      "name": "unattached proposal expiry releases only safe unsigned allocations and records why; expired proposals cannot become payouts",
+      "status": "PASS"
+    },
+    {
+      "name": "network commit followed by HTTP timeout holds original deposit and cap liabilities until original-identity lookup confirms one dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "modeled orphaned finality remains action-required with source and deposit allocations held, instead of creating another sweep",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker exit after durable dispatch preserves one unknown sweep and blocks new source proposals or manual release",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting retained RPC evidence blocks even a previously prepared sweep and rolls back its attempted payout attachment",
+      "status": "PASS"
+    },
+    {
+      "name": "rule revision and treasury disabling fence pending plans permanently without permitting destination substitution",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles preserve treasury reading and owner/admin MFA management; API keys cannot register or authorize treasury sweeps",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign resource identities fail tenant checks and the isolated sandbox performs its own separately signed USDT treasury sweep",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards preserve treasury destination, immutable rule/plan economics, original deposit allocations and retained decision history",
+      "status": "PASS"
+    }
+  ],
+  "race": {
+    "actual_http_requests": 100,
+    "proposals": 1,
+    "held_denials": 99,
+    "workers": 2
+  },
+  "actual_worker_crash": true,
+  "mode": "MANUAL_SWEEP_ONLY",
+  "delegation_enforced": false,
+  "chain_ownership_verified": false,
+  "native_balance_verified": false,
+  "native_transactions_signed": 0,
+  "actual_sweeps_verified": 0,
+  "live_broadcast": false
+}

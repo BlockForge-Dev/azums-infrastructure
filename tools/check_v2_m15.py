@@ -39,7 +39,7 @@ def main():
  outsider=signup('m15-outsider');f=outsider['client'];other=f.call('/v1/organizations',{'name':'M15 Foreign Fixture'},expected=201)['organization']['id']
  streams={};samples={};case_results=[]
  def capabilities():
-  assert c.call('/v1/system')['milestone'] in ['V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24']
+  assert c.call('/v1/system')['milestone'] in ['V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25']
   caps=c.call(base(org)+'/capabilities');assert caps['assets']==['USDC_BASE'] and len(caps['formats'])==3
   assert not any(caps[k] for k in ['transaction_signature_verified','independent_rpc_providers','live_ingestion','customer_address_ownership_verified','deposit_credited','live_deposits_enabled'])
   examples=c.call(base(org)+'/examples');assert examples['stream']['watch_addresses']==PACK['watch_addresses'] and examples['finalize_backfill_page']==PACK['finalize_backfill_page']

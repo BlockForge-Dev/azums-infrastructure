@@ -88,7 +88,7 @@ async fn context(c: &mut PgConnection, org: Uuid, s: &Screen) -> Result<String> 
         _ => Err(bad("bounded same-tenant risk subject required")),
     }
 }
-async fn snapshot(
+pub(super) async fn snapshot(
     c: &mut PgConnection,
     org: Uuid,
     wallet: Option<Uuid>,

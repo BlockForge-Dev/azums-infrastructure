@@ -1,0 +1,85 @@
+{
+  "milestone": "V2 M18",
+  "checked_at_utc": "2026-11-16T08:23:20.875876+00:00",
+  "checks": [
+    {
+      "name": "exact three-asset scope, paused-by-default revisioned controls and separate customer-approved provisioned source wallets",
+      "status": "PASS"
+    },
+    {
+      "name": "strict integer amounts, native fee caps, token versions, wallet/network matches and fixture-only references reject ambiguous or live inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "100 simultaneous actual HTTP admissions retain one immutable economic instruction and conflicting economics/reference reuse fail",
+      "status": "PASS"
+    },
+    {
+      "name": "revision-locked operator approval prepares an expiring immutable template and holds one source wallet without signing or submission",
+      "status": "PASS"
+    },
+    {
+      "name": "independent Node/OpenSSL verifies customer/provider signatures and byte identity; economic, fee, sequence, environment and authority mutations fail",
+      "status": "PASS"
+    },
+    {
+      "name": "all three eligible assets reach modeled fixture finality with full u64/uint256 precision and explicit Solana blockhash versus Base sequence context",
+      "status": "PASS"
+    },
+    {
+      "name": "insufficient native fee cap remains a distinct non-signable instruction without silently reducing principal or sponsoring gas",
+      "status": "PASS"
+    },
+    {
+      "name": "actual short approval expiry blocks external protocol signing and releases only an undispatched fixture reservation",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP timeout after fixture network commit stays unknown with reservation held until original-identity lookup resolves one submission",
+      "status": "PASS"
+    },
+    {
+      "name": "missing network record never proves failure or authorizes another submission; unresolved outcome keeps source reservation",
+      "status": "PASS"
+    },
+    {
+      "name": "pending, confirmed failure and unfinalized reorg remain distinct with truthful reservation and recovery behavior",
+      "status": "PASS"
+    },
+    {
+      "name": "actual worker exit after durable dispatch is fenced; lease recovery keeps one dispatch identity and never blindly submits again",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles, separate human approval authority, scoped keys and immediate key revocation protect the payout flow",
+      "status": "PASS"
+    },
+    {
+      "name": "revoked creator API key is rechecked before durable dispatch and queued authority cannot become a network submission",
+      "status": "PASS"
+    },
+    {
+      "name": "actual payout, wallet and event identifiers remain tenant-scoped; isolated sandbox completes its own customer-signed fixture flow",
+      "status": "PASS"
+    },
+    {
+      "name": "pause/control revisions invalidate prepared authority even after resuming; a stale signed envelope cannot bypass the new control revision",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable economics, approved templates, signed bytes, dispatches and event digests survive negative retention and production-bypass checks",
+      "status": "PASS"
+    },
+    {
+      "name": "separate operator/signature audit attribution and credential-free service telemetry retain explicit fixture-only financial boundaries",
+      "status": "PASS"
+    }
+  ],
+  "actual_native_transactions": 0,
+  "actual_payouts_verified": 0,
+  "financial_credits": 0,
+  "live_broadcast": false,
+  "actual_worker_exit_after_dispatch": true,
+  "actual_http_timeout_after_network_commit": true,
+  "duplicate_admission_requests": 100
+}

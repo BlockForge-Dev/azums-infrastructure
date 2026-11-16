@@ -1,0 +1,47 @@
+{
+  "version": "circle-cctp-v2-reference-2026-11-16",
+  "checked_on": "2026-11-16",
+  "purpose": "Reference data only; no deployment or call target is enabled.",
+  "cctp_major_version": 2,
+  "native_message_header_version": 1,
+  "supported_fixture_domains": {
+    "solana": 5,
+    "base": 6
+  },
+  "standard_finality_threshold": 2000,
+  "references": {
+    "evm": "https://developers.circle.com/cctp/references/contract-addresses",
+    "solana": "https://developers.circle.com/cctp/references/solana-programs",
+    "messages": "https://developers.circle.com/cctp/references/technical-guide",
+    "fees": "https://developers.circle.com/cctp/concepts/fees"
+  },
+  "published_reference_addresses": {
+    "solana_mainnet_and_devnet": {
+      "message_transmitter_v2": "CCTPV2Sm4AdWt5296sk4P66VBZ7bEhcARwFaaS9YPbeC",
+      "token_messenger_minter_v2": "CCTPV2vPZJS2u2BBsUoscuikbYjnpFmbFsvVuJdgUMQe"
+    },
+    "base_mainnet": {
+      "token_messenger_v2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "message_transmitter_v2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64"
+    },
+    "base_sepolia": {
+      "token_messenger_v2": "0x8FE6B999Dc680CcFDD5Bf7EB0974218be2542DAA",
+      "message_transmitter_v2": "0xE737e5cEBEEBa77EFE34D4aa090756590b1CE275"
+    }
+  },
+  "fixture_fee_assumption": {
+    "mode": "standard_only",
+    "protocol_fee_raw": "0",
+    "live_fee_api_called": false,
+    "forwarder": "unsupported",
+    "source_native_gas": "customer modeled separately",
+    "destination_native_gas": "customer modeled separately"
+  },
+  "circle_attestation_codec_implemented": false,
+  "native_transaction_encoding": false,
+  "deployed_bytecode_or_program_data_verified": false,
+  "attester_set_verified": false,
+  "testnet_release_approved": false,
+  "production_release_approved": false,
+  "native_route_enabled": false
+}

@@ -174,6 +174,13 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0019_v2_m24_risk.sql")),
                 false,
             ),
+            Migration::new(
+                20,
+                Cow::Borrowed("v2 m25 cctp"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0020_v2_m25_cctp.sql")),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

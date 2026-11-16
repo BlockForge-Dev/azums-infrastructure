@@ -30,7 +30,7 @@ def main():
  other=signup('m12-foreign');foreign=other['client'];other_org=foreign.call('/v1/organizations',{'name':'M12 Isolated Tenant'},expected=201)['organization']['id']
  customer='m12_'+uuid.uuid4().hex[:12];public=signer.init(LOCAL,customer)['public_key'];bindings={}
  def capabilities():
-  assert client.call('/v1/system')['milestone'] in ['V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24']
+  assert client.call('/v1/system')['milestone'] in ['V2 M12','V2 M13','V2 M14','V2 M15','V2 M16','V2 M17','V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25']
   caps=client.call(endpoint(org)+'/capabilities');assert caps['mode']=='fixture_only'
   assert all(caps[k] is False for k in ['live_wallet_creation','deposit_addresses','key_control_certified','token_accounts_created'])
   for net in ['solana-mainnet','base-mainnet']:bindings[net]=connect(client,org,public,customer,network=net)

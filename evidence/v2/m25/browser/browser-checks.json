@@ -1,0 +1,34 @@
+{
+  "milestone": "V2 M25",
+  "checked_at_utc": "2026-11-16T08:20:29.387Z",
+  "checks": [
+    {
+      "name": "console labels internal CCTP, separate gas, USDC-only routes and permanently unavailable native/Circle/forwarder claims",
+      "status": "PASS"
+    },
+    {
+      "name": "Solana to Base completes through quote, source approval, external source envelope and separate customer mint form with exact decimal units",
+      "status": "PASS"
+    },
+    {
+      "name": "Base to Solana rejects a substituted source recipient in the form and then independently verifies one exact source and mint",
+      "status": "PASS"
+    },
+    {
+      "name": "missing attestation stays IN_TRANSIT with no mint approval, and original-identity lookup cannot add a source dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor reads evidence without mutation controls, and switching tenants clears quote, selected transfer and decision state",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile expanded evidence has no overflow, CSP or JavaScript errors, credential capture, outside requests or weakened quotas",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "circle_connected": false,
+  "native_source_or_destination_verified": false,
+  "rate_limited_responses": []
+}

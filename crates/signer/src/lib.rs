@@ -1,5 +1,6 @@
 //! Fixture approval protocol, not a blockchain transaction signer or custody certificate.
 pub mod base_sponsor;
+pub mod cctp;
 pub mod client;
 pub mod payout;
 pub mod treasury;
