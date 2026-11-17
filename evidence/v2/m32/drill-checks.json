@@ -1,0 +1,139 @@
+{
+  "milestone": "V2 M32",
+  "checked_at_utc": "2026-11-17T04:47:06.435664+00:00",
+  "status": "LOCAL_OPERATIONS_PREPARATION_VERIFIED",
+  "harness_git_text_sha256": "ce156b0d565c59b68ba80bdef485a964278b21571f8202f80d3a23575e36c0d2",
+  "operations_tool_git_text_sha256": "9f274962bd05dfef9fc26bfa62c6c7dd834b0c3ccb3bf0529500dfccc59d3b59",
+  "checks": [
+    {
+      "name": "six operational queries read retained local state and fixture provider health",
+      "status": "PASS",
+      "observation": {
+        "snapshot": {
+          "environment": "local",
+          "observed_at_utc": "2026-11-17T04:42:26.485214+00:00",
+          "counts": {
+            "stuck_order": 0,
+            "sweep_failure": 28,
+            "webhook_dlq": 6,
+            "invoice_mismatch": 0,
+            "fee_sponsor_overrun": 0,
+            "provider_outage": 0
+          },
+          "mode": "local_canonical_state_and_fixture_health",
+          "live_provider_verified": false
+        },
+        "alerts": [
+          {
+            "code": "sweep_failure",
+            "count": 28,
+            "severity": "warning",
+            "fingerprint": "fe0c1f607a05ac8bab7a763ea2f1b99ed79ac2a87b40eccddc35c91e71d2242a"
+          },
+          {
+            "code": "webhook_dlq",
+            "count": 6,
+            "severity": "warning",
+            "fingerprint": "301d678da900a5e20dbde9d8725a2184a1c0c73e64c524261c6d114185dab23e"
+          }
+        ],
+        "messages_sent": 0
+      }
+    },
+    {
+      "name": "acknowledged local dispatch quarantine preserves API/recovery reads and zero new queued payout effects",
+      "status": "PASS",
+      "observation": {
+        "stopped_producers": 5,
+        "api_and_database_running": true,
+        "queued_payout_id": "17283906-5a7c-4d3f-8c52-9c30da60ba89",
+        "dispatch_attempts": 0,
+        "recovery_case_id": "7bf4472e-04ba-429c-adee-1f2161f295d2",
+        "provider_outage_alert": true,
+        "api_financial_writes_blocked": false,
+        "already_inflight_effects_cannot_be_recalled": true,
+        "global_application_kill_switch_verified": false
+      }
+    },
+    {
+      "name": "consistent exported database snapshot plus identity roots, protocol keys and stopped signer journal captured privately",
+      "status": "PASS",
+      "observation": {
+        "tables": 119,
+        "rows": 354078,
+        "snapshot_captured_at_utc": "2026-11-17T04:43:44.933848+00:00",
+        "bundle_manifest_sha256": "7f70bfb929edaf6bbd96bf3dbf90a78ed71c9a57588aa5e1d2b102988c9c888d",
+        "database_dump_sha256": "c110c0abf778264a8e7844c467522a83374f2ef5d895f25aac433579a4c8aa88",
+        "private_backup_directory": ".local/m32/backup-local-2b9d6042595d",
+        "private_payload_files": 19,
+        "encrypted": false,
+        "offsite": false,
+        "pitr": false
+      }
+    },
+    {
+      "name": "original local producers resumed without changing images, volumes, source reservations or migration bytes",
+      "status": "PASS",
+      "observation": {
+        "producers_running": true,
+        "original_stack_ready": true
+      }
+    },
+    {
+      "name": "actual isolated restore matches every public table count and complete row-content hash at the exported snapshot",
+      "status": "PASS",
+      "observation": {
+        "container": "azums-m32-restore-4f5603c43289",
+        "volume": "azums_m32_restore_4f5603c43289",
+        "drill_id": "4f5603c43289",
+        "tables_matched": 119,
+        "rows_matched": 354078,
+        "snapshot_table_commitment": "6de99552d9dc58196f776c6e3c271f5bd9d59e14f5db936ce95afef216058004",
+        "database_restore_and_verify_seconds": 93.374,
+        "snapshot_rows_lost": 0,
+        "pitr_proven": false,
+        "production_rpo_rto_proven": false,
+        "network_mode": "none",
+        "published_ports": {}
+      }
+    },
+    {
+      "name": "incompatible candidate fails and compatible API returns with unchanged restored rows and authenticated recovery reads",
+      "status": "PASS",
+      "observation": {
+        "incompatible_candidate_image_id": "sha256:75634a83ecffd7a43421fd7c46a0ae07c315bcac85625f5140de09b149bd07cf",
+        "compatible_return_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+        "incompatible_candidate_rejected": true,
+        "schema_downgraded": false,
+        "full_snapshot_rows_unchanged_before_authenticated_reads": true,
+        "authenticated_payout_and_recovery_reads": 2,
+        "unknown_reservation_and_single_dispatch_retained": true,
+        "isolated_reactivation_and_reads_seconds": 28.0,
+        "production_deploy_rollback_proven": false,
+        "responder_verified": false
+      }
+    },
+    {
+      "name": "separate restored signer loads all key purposes and original journal without networking or financial workers",
+      "status": "PASS",
+      "observation": {
+        "provider_and_three_separate_issuer_keys_restored": true,
+        "journal_loaded_without_rewrite": true,
+        "network_mode": "none",
+        "published_ports": 0,
+        "native_custody_or_live_signing_verified": false
+      }
+    }
+  ],
+  "snapshot_rows_lost": 0,
+  "point_in_time_restore_proven": false,
+  "production_rpo_rto_proven": false,
+  "provider_redundancy_verified": false,
+  "global_application_kill_switch_verified": false,
+  "actual_operator_response_verified": false,
+  "independent_security_review": false,
+  "hosted_execution": false,
+  "production_enabled": false,
+  "full_m32_done": false,
+  "messages_sent": 0
+}

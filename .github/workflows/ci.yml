@@ -13,6 +13,13 @@ jobs:
         run: git fetch --no-tags --depth=1 origin d1270845c42b3a37b0bf8ac538bbc20272779888
       - name: M31 offline assessor packet tamper and authority checks
         run: python3 tools/check_v2_m31_review.py
+      - name: M32 offline backup integrity, alerts and incident checks
+        run: python3 tools/check_v2_m32_operations.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m32-operations-tool-checks
+          path: evidence/v2/m32/tool-checks.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "milestone": "V2 M32",
+  "runtime_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "runtime_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+  "active_migration_count": 25,
+  "scope": "local_operational_recovery_preparation",
+  "full_m32_done": false,
+  "production_enabled": false,
+  "gates": [
+    {
+      "id": "HOSTED_INFRASTRUCTURE",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Configured isolated VPS/origin/TLS/secrets and independently verified deployment"
+    },
+    {
+      "id": "ENCRYPTED_OFFSITE_PITR",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Encrypted offsite copies, WAL/PITR, retention and host-loss restore with approved RPO/RTO"
+    },
+    {
+      "id": "PROVIDER_REDUNDANCY",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Two real providers per approved path with disagreement/finality and failover drills"
+    },
+    {
+      "id": "GLOBAL_MONEY_FENCE",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Persistent server-enforced halt of new financial writes/dispatches with queued/inflight uncertainty preserved"
+    },
+    {
+      "id": "ACTUAL_OPERATOR_RESPONSE",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Named tested primary/backup responder and actual six-class alert response"
+    },
+    {
+      "id": "HOSTED_ROLLBACK",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Actual compatible production deploy rollback with canonical event reconciliation"
+    },
+    {
+      "id": "CUSTOMER_SUPPORT",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "Approved channel, consent enforcement, rota, escalation and customer incident communication"
+    },
+    {
+      "id": "INDEPENDENT_ACCEPTANCE",
+      "status": "OPEN",
+      "accepted_by": null,
+      "required": "M31 signed review and native/provider/finance/legal approvals for exact enabled paths"
+    }
+  ],
+  "on_call": {
+    "primary": null,
+    "backup": null,
+    "coverage_verified": false,
+    "pager_configured": false,
+    "external_messages_sent": 0
+  },
+  "recovery_objectives": {
+    "approved_production_rpo_seconds": null,
+    "approved_production_rto_seconds": null,
+    "local_snapshot_comparison_only": true
+  }
+}

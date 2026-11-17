@@ -1,5 +1,7 @@
 # Local build, run and rollback — V2 M11 signer adapter / M10 registry / M09 onboarding
 
+Current operational recovery: see the [M32 guide](../v2/m32/README.md) and [M32 runbook](../v2/m32/runbook.md). M32 verified an isolated local snapshot restore and compatible activation; the earlier untested-restore statements below describe their historical milestone evidence. Hosted PITR, production RPO/RTO, provider failover and actual responders remain open.
+
 Prerequisites: Rust 1.94.1 with rustfmt/Clippy, Python 3, Git, Docker Engine and Compose. Commands below run from the repository root. This is a local/simulated deployment runbook, not a production deployment authorization.
 
 ## Clean setup

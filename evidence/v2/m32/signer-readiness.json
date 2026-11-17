@@ -1,0 +1,14 @@
+{
+  "milestone": "V2 M32",
+  "checked_at_utc": "2026-11-17T04:47:10.083792+00:00",
+  "status": "PASS",
+  "drill_id": "4f5603c43289",
+  "isolated_signer_http_readiness": 200,
+  "seconds_to_readiness": 2.601,
+  "health_response_sha256": "7d6e662ca5ba8e1d2f816a3d42ee428466e3848dadf7f49b9242747d73cffa84",
+  "source_git_text_sha256": "3eefac6ed784fa1f36ac20d5ca8b529ce3ec842a9720e0f1375557352a253a32",
+  "network_mode": "none",
+  "published_ports": 0,
+  "signing_requests_sent": 0,
+  "native_custody_verified": false
+}
