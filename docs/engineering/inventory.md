@@ -1,4 +1,4 @@
-# V2 engineering inventory through M33
+# V2 engineering inventory through M34
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -86,3 +86,7 @@ Local CLI tooling captures a consistent database snapshot plus service identity/
 ## M33 pilot and benchmark preparation
 
 The local runner measures two scripted complete workflows per asset, including separate company-sponsored payout/sweep obligations, receipt/export, original-identity timeout recovery and authenticated fixture invoice collection. Exact reporting keeps nanoseconds, lamports and wei separate, preserves incomplete denominators and emits no comparator improvement without matching evidence. A recorded MFA sandbox demo, unassigned pilot slots and real-company feedback protocol prepare later trials. No customer is recruited, contacted or accepted; no real PSP payment, price approval, independent baseline or paid pilot is recorded. See [M33 guide](../v2/m33/README.md).
+
+## M34 finance and readiness preparation
+
+Read-only Python tooling reconstructs the retained M33 synthetic cohort: six invoices, 62 canonical usage events, 11 journals and 28 postings, with 708/708 USD minor units and zero receivable. The 354 minor units of fixture collections are simulated. Lamports/wei, illustrative headroom and expired fee policies remain separate from actual funding, vendor liabilities and cash, which are unknown. A strict 17-product readiness policy and nine open gates block live release; counsel/data/communications/company checklists prepare external review. No service, dependency, migration, key, deployment or public message is added. Both seven-service environments and M30 runtime bytes remain unchanged. See [M34 guide](../v2/m34/README.md).

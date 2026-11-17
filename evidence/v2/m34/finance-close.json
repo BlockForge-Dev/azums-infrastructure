@@ -1,0 +1,128 @@
+{
+  "format": "azums-m34-close-report-v1",
+  "scope": "INTERNAL_FIXTURE_BILLING",
+  "input_canonical_sha256": "18e83bbc7b6f314526c382b43bc6f80ff5c9fbd7551eb9c55a7e721264ae8bec",
+  "organization_id": "2886a419-057f-4172-a00b-b19e0457ae92",
+  "snapshot_at_utc": "2026-11-17T07:24:28.995367+00:00",
+  "status": "LOCAL_BOOKS_RECONCILED",
+  "invoice_count": 6,
+  "canonical_usage_events": 62,
+  "allocated_usage_events": 62,
+  "unbilled_usage_events": 0,
+  "invoice_checks": [
+    {
+      "invoice_id": "50c38242-9068-42bd-a014-bf81fed32400",
+      "total_minor": "0",
+      "tax_minor": "0",
+      "state": "NO_PAYMENT_DUE",
+      "original_sha256": "86d3f53dd150b953696dfc93e1b8d6c91fe28f141a47f97e4a9abb175d760919",
+      "status": "RECOMPUTED"
+    },
+    {
+      "invoice_id": "d5129b0a-f711-4a87-8ef2-01dbb179b90a",
+      "total_minor": "1",
+      "tax_minor": "0",
+      "state": "PAID_FIXTURE",
+      "original_sha256": "d65e7f51f661245fbebea4e34b9c0d16fa6553c39fc4c87b2626d69b9fd09923",
+      "status": "RECOMPUTED"
+    },
+    {
+      "invoice_id": "97679cfd-07e9-46c2-aad9-bc4f6524f1f9",
+      "total_minor": "42",
+      "tax_minor": "0",
+      "state": "PAID_FIXTURE",
+      "original_sha256": "d35554a5a366eb1cca5559b9aa43aa6fcb068a3f0628768d3eb5783e82d8eb18",
+      "status": "RECOMPUTED"
+    },
+    {
+      "invoice_id": "3b5bf250-e242-4764-827a-345bbb5fd23a",
+      "total_minor": "84",
+      "tax_minor": "0",
+      "state": "PAID_FIXTURE",
+      "original_sha256": "469fc33d15ab96ce7217a88ffe1560a0d990d5511d302143b52f57e709b3deb6",
+      "status": "RECOMPUTED"
+    },
+    {
+      "invoice_id": "ad1581ca-cb92-456a-9d29-3013d0aa61f1",
+      "total_minor": "85",
+      "tax_minor": "0",
+      "state": "PAID_FIXTURE",
+      "original_sha256": "988a4d44211e605cbfef184bb73a066563f3fe42804594c81f1381900ff9d8a6",
+      "status": "RECOMPUTED"
+    },
+    {
+      "invoice_id": "cdc9a4b7-c2a8-4515-8807-aa73efa6bf5f",
+      "total_minor": "142",
+      "tax_minor": "0",
+      "state": "PAID_FIXTURE",
+      "original_sha256": "8fd505ada792ed68da9bdf28e804895e56bd768199c20fc3156a33ceb3b3cd1d",
+      "status": "RECOMPUTED"
+    }
+  ],
+  "journal_count": 11,
+  "entry_count": 28,
+  "currency": "USD",
+  "debits_minor": "708",
+  "credits_minor": "708",
+  "fixture_collections_minor": "354",
+  "fixture_invoiced_minor": "354",
+  "fixture_credit_notes_minor": "0",
+  "accounts_receivable_minor": "0",
+  "trial_balance": [
+    {
+      "account": "accounts_receivable",
+      "net_debit_minor": "0"
+    },
+    {
+      "account": "product_revenue",
+      "net_debit_minor": "-354"
+    },
+    {
+      "account": "tax_payable",
+      "net_debit_minor": "0"
+    },
+    {
+      "account": "fixture_cash",
+      "net_debit_minor": "354"
+    }
+  ],
+  "native_reserve_models": [
+    {
+      "network": "solana",
+      "unit": "lamports",
+      "modeled_spent_raw": "40000",
+      "modeled_held_ceiling_raw": "0",
+      "modeled_balance_raw": "1000000000",
+      "modeled_low_water_raw": "1000",
+      "modeled_headroom_raw": "999959000",
+      "policy_expires_epoch": 1794895542,
+      "policy_expired_at_snapshot": true,
+      "actual_balance_raw": null,
+      "funded_reserve_verified": false
+    },
+    {
+      "network": "base",
+      "unit": "wei",
+      "modeled_spent_raw": "168000000000000",
+      "modeled_held_ceiling_raw": "0",
+      "modeled_balance_raw": "1000000000000000000000000000000",
+      "modeled_low_water_raw": "1000",
+      "modeled_headroom_raw": "999999999999999831999999999000",
+      "policy_expires_epoch": 1794895652,
+      "policy_expired_at_snapshot": true,
+      "actual_balance_raw": null,
+      "funded_reserve_verified": false
+    }
+  ],
+  "real_cash_collected_minor": null,
+  "real_vendor_liabilities_minor": null,
+  "actual_psp_verified": false,
+  "provider_authentication_reperformed": false,
+  "finance_policy_approved": false,
+  "tax_treatment_approved": false,
+  "commercial_prices_approved": false,
+  "funded_reserve_verified": false,
+  "customer_principal_used": false,
+  "production_invoicing_enabled": false,
+  "full_m34_done": false
+}

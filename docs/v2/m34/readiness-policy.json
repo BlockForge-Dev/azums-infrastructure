@@ -1,0 +1,132 @@
+{
+  "format": "azums-m34-readiness-policy-v1",
+  "mode": "LOCAL_SANDBOX_PREVIEW",
+  "product_manifest_git_text_sha256": "1b058d9dd5e78665fd020735a6f3538f4e17fcf123f02eda0729cf6f5698b1af",
+  "features": [
+    {
+      "id": "P01",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P02",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P03",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P04",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P05",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P06",
+      "status": "LOCAL_MONITOR_ONLY",
+      "native_certified": false
+    },
+    {
+      "id": "P07",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P08",
+      "status": "MANUAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P09",
+      "status": "LOCAL_SIMULATION",
+      "native_certified": false
+    },
+    {
+      "id": "P10",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P11",
+      "status": "SEPARATELY_GATED",
+      "native_certified": false
+    },
+    {
+      "id": "P12",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P13",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P14",
+      "status": "LOCAL_FIXTURE",
+      "native_certified": false
+    },
+    {
+      "id": "P15",
+      "status": "PLANNED",
+      "native_certified": false
+    },
+    {
+      "id": "P16",
+      "status": "PLANNED",
+      "native_certified": false
+    },
+    {
+      "id": "P17",
+      "status": "EXCLUDED",
+      "native_certified": false
+    }
+  ],
+  "assets": [
+    "USDC_SOL",
+    "USDT_SOL",
+    "USDC_BASE"
+  ],
+  "cctp_assets": [
+    "USDC_SOL",
+    "USDC_BASE"
+  ],
+  "base_eoa_gasless": false,
+  "restricted_auto_sweep_live": false,
+  "noncustodial_model_certified": false,
+  "vendor_screening_is_legal_clearance": false,
+  "actual_psp_connected": false,
+  "commercial_prices_approved": false,
+  "actual_sponsor_wallets_funded": false,
+  "status_page": {
+    "publicly_deployed": false,
+    "url": null,
+    "uptime_sla": null
+  },
+  "support": {
+    "external_channel": null,
+    "smtp_configured": false,
+    "actual_responder": null,
+    "sla_approved": false,
+    "impersonation_enabled": false
+  },
+  "legal": {
+    "registered_entity": null,
+    "incorporation_country": null,
+    "approved_service_geographies": [],
+    "verified_counsel_record": null,
+    "executed_terms": null,
+    "privacy_dpa_approved": false,
+    "tax_treatment_approved": false
+  },
+  "external_approvals": [],
+  "production_enabled": false,
+  "full_m34_done": false
+}

@@ -1,0 +1,21 @@
+{
+  "milestone": "V2 M34",
+  "checked_at_utc": "2026-11-17T07:24:29.444930+00:00",
+  "status": "PASS",
+  "source_git_text_sha256": {
+    "tools/finance_m34.py": "d5d104f166f031b8cf9e453ed13e0bade2d13da6543fbf9ca85731fa260ae230",
+    "tools/check_v2_m34_finance.py": "15daf488d0b27534022014f90c668cd7beb5f481e0a727ea59f6c42b0e7d75bf"
+  },
+  "invoice_count": 6,
+  "canonical_usage_events": 62,
+  "journal_count": 11,
+  "entry_count": 28,
+  "fixture_collections_minor": "354",
+  "debits_minor": "708",
+  "credits_minor": "708",
+  "accounts_receivable_minor": "0",
+  "actual_psp_verified": false,
+  "funded_reserve_verified": false,
+  "finance_policy_approved": false,
+  "full_m34_done": false
+}

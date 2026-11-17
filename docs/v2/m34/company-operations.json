@@ -1,0 +1,87 @@
+{
+  "format": "azums-m34-company-operations-v1",
+  "founder_planning_name": "Obinna Victor",
+  "solo_founder": true,
+  "entity_verified": false,
+  "counsel_appointed": false,
+  "finance_approver_appointed": false,
+  "production_signatory_authority_verified": false,
+  "items": [
+    {
+      "id": "COMPANY_AND_SERVICE_SCOPE",
+      "owner_role": "Founder / qualified counsel",
+      "status": "OPEN",
+      "required_evidence": "Verified entity and exact jurisdiction/service/customer permissions",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "CUSTOMER_AND_PRIVACY_DOCUMENTS",
+      "owner_role": "Qualified counsel",
+      "status": "OPEN",
+      "required_evidence": "Executed terms, liability allocation, privacy/DPA, KYB responsibilities and retention",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "FINANCE_TAX_AND_PRICING",
+      "owner_role": "Finance / qualified counsel",
+      "status": "OPEN",
+      "required_evidence": "Approved accounting/tax treatment, commercial tariffs and actual PSP reconciliation",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "VENDOR_AND_FUNDED_RESERVES",
+      "owner_role": "Finance / treasury owner",
+      "status": "OPEN",
+      "required_evidence": "Actual vendor invoices/liabilities, independently observed sponsor funds and reserve policy",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "NATIVE_PROVIDER_AND_RISK",
+      "owner_role": "Engineering / security / risk",
+      "status": "OPEN",
+      "required_evidence": "Exact signer/chain/asset/gas/delegation/provider and risk certification",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "RESPONDER_AND_HOSTED_STATUS",
+      "owner_role": "SRE / support owner",
+      "status": "OPEN",
+      "required_evidence": "Actual responder, hosted operations/status, approved SLA and incident channel",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "CUSTOMER_COMMERCIAL_PROOF",
+      "owner_role": "Founder / product",
+      "status": "OPEN",
+      "required_evidence": "Two real company trials, attributable feedback and commercial decision",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    },
+    {
+      "id": "INDEPENDENT_RELEASE_AUTHORITY",
+      "owner_role": "Founder / external security",
+      "status": "OPEN",
+      "required_evidence": "M31 signed assessment and verified release authority for enabled paths",
+      "private_record_reference": null,
+      "verified_by": null,
+      "signed_at_utc": null
+    }
+  ],
+  "specialist_signoffs": [],
+  "publication_authorized": false,
+  "external_messages_sent": 0,
+  "full_m34_done": false
+}

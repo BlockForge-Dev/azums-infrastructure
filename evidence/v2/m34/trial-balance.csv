@@ -1,0 +1,5 @@
+account,currency,net_debit_minor,scope
+accounts_receivable,USD,0,INTERNAL_FIXTURE_BILLING
+product_revenue,USD,-354,INTERNAL_FIXTURE_BILLING
+tax_payable,USD,0,INTERNAL_FIXTURE_BILLING
+fixture_cash,USD,354,INTERNAL_FIXTURE_BILLING

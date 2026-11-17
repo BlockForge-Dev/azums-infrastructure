@@ -1,0 +1,104 @@
+{
+  "format": "azums-m34-readiness-report-v1",
+  "policy_canonical_sha256": "f110fd3b278923ca6a1518379694b6beac1194521378f8449b7185a1f6a00a66",
+  "finance_canonical_sha256": "2fbd863624803a975835d84ec6cb01dceb050fb31d91d876cd3ca990016b7f26",
+  "local_checks": {
+    "fixture_books_reconciled": true,
+    "structured_product_claims_consistent": true,
+    "public_copy_observed": true
+  },
+  "feature_count": 17,
+  "release_decision": "DO_NOT_ENABLE_LIVE",
+  "allowed_review_copy_scope": "LOCAL_SANDBOX_PREVIEW",
+  "approved_to_publish": false,
+  "blockers": [
+    {
+      "id": "COMPANY_AND_SERVICE_SCOPE",
+      "owner_role": "Founder / qualified counsel",
+      "required": "Verified entity and exact jurisdiction/service/customer permissions",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "CUSTOMER_AND_PRIVACY_DOCUMENTS",
+      "owner_role": "Qualified counsel",
+      "required": "Executed terms, liability allocation, privacy/DPA, KYB responsibilities and retention",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "FINANCE_TAX_AND_PRICING",
+      "owner_role": "Finance / qualified counsel",
+      "required": "Approved accounting/tax treatment, commercial tariffs and actual PSP reconciliation",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "VENDOR_AND_FUNDED_RESERVES",
+      "owner_role": "Finance / treasury owner",
+      "required": "Actual vendor invoices/liabilities, independently observed sponsor funds and reserve policy",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "NATIVE_PROVIDER_AND_RISK",
+      "owner_role": "Engineering / security / risk",
+      "required": "Exact signer/chain/asset/gas/delegation/provider and risk certification",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "RESPONDER_AND_HOSTED_STATUS",
+      "owner_role": "SRE / support owner",
+      "required": "Actual responder, hosted operations/status, approved SLA and incident channel",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "CUSTOMER_COMMERCIAL_PROOF",
+      "owner_role": "Founder / product",
+      "required": "Two real company trials, attributable feedback and commercial decision",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "INDEPENDENT_RELEASE_AUTHORITY",
+      "owner_role": "Founder / external security",
+      "required": "M31 signed assessment and verified release authority for enabled paths",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "EXPIRED_FIXTURE_FEE_POLICIES",
+      "owner_role": "Authorized fixture operator",
+      "required": "Review expired modeled policies before another synthetic sponsored operation; no automatic renewal or real funding implied",
+      "status": "OPEN",
+      "accepted_by": null
+    }
+  ],
+  "expired_fixture_policy_networks": [
+    "solana",
+    "base"
+  ],
+  "public_copy_observation": {
+    "served_local_sha256": {
+      "/site": "84faedaa0e0a6f136ba602276c30103e5aa1c57bcb95ea53666834509bb4566b",
+      "/assets/website.js": "6b532ed9b90a2237933dddde1aa9d763b43ee98f3c2316717e8c7c6501a7c19b",
+      "/developers": "5b688bc07eecf34fdfb8a9ba47ac2bbf5c2e2ddbf44b7e5c2011a22ba231862a"
+    },
+    "scope": "EXACT_LOCAL_COPY_AND_SELECTED_EXPLICIT_DISCLOSURES",
+    "comprehensive_legal_or_marketing_approval": false,
+    "hosted_status_page_verified": false
+  },
+  "actual_legal_signoffs": 0,
+  "actual_finance_signoffs": 0,
+  "actual_customer_acceptances": 0,
+  "actual_vendor_reserves_verified": false,
+  "status_page_published": false,
+  "support_sla_promised": false,
+  "external_messages_sent": 0,
+  "full_m34_done": false,
+  "production_enabled": false,
+  "checked_at_utc": "2026-11-17T07:24:31.116068+00:00",
+  "source_git_text_sha256": "2d3f71f177a36dfb492fdac9fd024101df0404a5ff9a28ded5c32505b7089e6e"
+}

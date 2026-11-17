@@ -2,7 +2,7 @@
 
 Updated: 17 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M33 Pilot and benchmark preparation](../v2/m33/README.md). Six scripted trials / 54 phases, 24 benchmark tests, six canonical reconstructions and six recorded demo checks pass. Timings/native-unit samples are fixture-only; comparator evidence is absent. Actual companies, independent measurements, real pricing feedback/commitments and full M33 remain open; earlier deferred gates are preserved.
+Active: [V2 M34 Finance, legal and go-to-market readiness preparation](../v2/m34/README.md). Local preparation verified: 36 offline tests; six invoices, 62 usage events, 11 journals and 28 postings reconstruct exactly to 708/708 USD minor units, 354 simulated collections and zero receivable. Seventeen product claims and nine open gates return DO_NOT_ENABLE_LIVE. Both modeled fee policies are expired; actual reserves and vendor liabilities remain unknown. Earlier deferred gates and full M34 remain open; runtime remains M30.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Active: [V2 M33 Pilot and benchmark preparation](../v2/m33/README.md). Six scrip
 | M31 | Independent signing, treasury, product and billing security assessment | LOCAL SECURITY PREPARATION VERIFIED - 14 internal attack groups and 24 offline packet tests. Six required attack classes, exact source/image/asset scope and bounded offline assessor packet; M30 runtime unchanged. Signed independent report, critical/high findings assessment and formal acceptance remain open. |
 | M32 | Production SRE, provider redundancy, backup/restore and customer support | LOCAL OPERATIONS PREPARATION VERIFIED - 7 integration groups, 19 offline tests and signer readiness; 119 restored tables / 354,078 matching snapshot rows, 93.374s DB restore+verify and separate 28.000s compatible-return/read rehearsal. Fixture quarantine, six-class monitor and incident records verified. Hosted/PITR/provider/responder/global financial-write/full acceptance open. |
 | M33 | Pilot customers, comparator benchmark and pricing feedback | LOCAL PILOT PREPARATION VERIFIED - 6 scripted trials / 54 phases, 24 offline tests, 6 canonical reconstructions and 6 demo checks. Separate exact native-unit samples, bounded comparisons, recorded MFA demo and real-trial protocol; actual companies 0, comparator absent. Actual companies, independent comparison, real pricing feedback, commercial commitment and full acceptance remain open. |
-| M34 | Full finance, legal and go-to-market launch readiness | NOT STARTED UNDER V2 |
+| M34 | Full finance, legal and go-to-market launch readiness | LOCAL READINESS PREPARATION VERIFIED - 36 offline tests; read-only six-invoice / 62-usage / 11-journal / 28-posting reconstruction. Exact 708/708 minor-unit books; 354 simulated collections, zero receivable. Seventeen feature claims and nine open gates; DO_NOT_ENABLE_LIVE. Company/counsel/finance/funded reserves/customer/hosted/full acceptance open. |
 | M35 | Founder launch certificate and gated private beta | NOT STARTED UNDER V2 |
 
 ## Historical implementation mapping

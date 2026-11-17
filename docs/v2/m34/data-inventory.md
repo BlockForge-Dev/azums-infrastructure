@@ -1,0 +1,17 @@
+# Implementation inventory for privacy review
+
+Scope: observed local M30 implementation and synthetic fixture operation. This is a review aid, not a privacy notice, DPA, complete discovery of future production data or compliance certification. Retention/legal basis, controller/processor allocation, cross-border handling, subprocessors and request/incident deadlines require counsel/operations approval.
+
+| Data area | Observed implementation / boundary | Remaining decision or proof |
+| --- | --- | --- |
+| Account and team identity | Email/display name, organization and role/membership records; opaque sessions/keys and MFA. `crates/identity/src/crypto.rs` uses Argon2id password hashing, SHA-256 token hashes and AES-256-GCM sealing with context. | Actual hosted secrets/access review, privacy purposes, approved retention and incident procedure |
+| Business onboarding | Declared business profile, country/use case and local fixture KYB/plan review; current packet does not collect real identity/ownership documents. | Approved customer class, document/vendor scope, risk responsibilities and privacy notice |
+| Wallet/payment metadata | Customer references, fixture wallet/destination mapping, registry identities, public protocol proofs, amounts, source/finality histories, orders and beneficiaries. | Exact actual provider data flow, customer ownership and approved minimization/retention |
+| Infrastructure billing | Versioned illustrative prices, canonical usage/cost events, invoice/credit documents, fixture callbacks and balanced postings. The current fixture protocol does not request card PAN or real bank credentials. | Approved tax/accounting/collection data scope and retention; real PSP/banking evidence |
+| Support | Tenant-bound short notes/source snapshots; case-specific owner/admin MFA consent, expiry/revocation and immutable exports. No staff impersonation or attachment upload is enabled. | Approved channel, actual responders, access audits and handling of customer-sensitive free text; common credential rejection is not comprehensive DLP |
+| Operational logs | API observation middleware intentionally records server request ID, method/status/timing without raw URI, authorization headers or body. | Full hosted logging/redaction, access, retention and independent review |
+| Service authority and recovery | Ignored local service encryption/transport roots, company/provider/receipt protocol key purposes and signer journal. M32 private backups also contain these roots and are unencrypted/on-host. Customer helper keys are separate and excluded from service recovery bundles. | Production secret-manager/HSM/key-control certification, encrypted offsite custody, recovery authority and retention |
+
+The immutable financial/evidence triggers are engineering retention controls. They do not themselves resolve lawful deletion, access, correction or retention obligations. A future approved workflow must reconcile required record preservation with privacy requests and customer contract scope; no compliant deletion promise or retention period is declared here. Previously downloaded consent exports cannot be recalled by revocation.
+
+No customer private key, seed phrase, provider token or backup should be sent through a support note or attached to this packet. Current synthetic datasets are retained separately from actual legal/company/customer records. The M34 tools query only the declared M33 synthetic organization and leave production activation disabled.

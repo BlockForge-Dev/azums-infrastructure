@@ -19,3 +19,6 @@ evidence/v2/m30/**/*.csv -text
 
 # M33 measured report exports retain the exact generated CRLF bytes.
 evidence/v2/m33/**/*.csv -text
+
+# M34 exact accounting-close exports retain their generated CRLF bytes.
+evidence/v2/m34/**/*.csv -text

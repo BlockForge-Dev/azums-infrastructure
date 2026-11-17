@@ -17,6 +17,13 @@ jobs:
         run: python3 tools/check_v2_m32_operations.py
       - name: M33 exact benchmark units, denominators and claim gates
         run: python3 tools/check_v2_m33_benchmark.py
+      - name: M34 fixture close, source provenance and readiness claim gates
+        run: python3 tools/check_v2_m34.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m34-finance-readiness-tool-checks
+          path: evidence/v2/m34/tool-checks.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
