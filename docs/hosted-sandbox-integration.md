@@ -45,6 +45,10 @@ The mailer claims the existing encrypted outbox transactionally, retains origina
 
 Backend/renderer release: sandbox_20261117T142929Z_9d584098. Archive SHA-256: 3351dbe917746c723ffea83f72e09f6c1cdb4f9d22f7b6ca3f52ba7b0312c2c3. Ingress release: ingress_20261117T144921Z. Resolved image identities and private verification reports remain on the VPS and are summarized in repository evidence.
 
+The public site now links to the verified sandbox. Its release is website_20261117T150256Z_83801ffd, archive SHA-256 607f5209a69b144e2db96c279dcf6033ec6262f2cb452943f62713bf7efe7a08. Rebuild it with the public-site builder and the explicit --sandbox-url https://app.getazums.com/app option, validated against the owned domain. The public origin still rejects private /app and /v1 routes; its sign-in link goes to the separate app hostname.
+
+For code commit 9c559ae63d8e3f2eb5cb09ec67049b0d00a706a8, [frontend CI passed](https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44111375454) and [hosted SMTP/identity CI passed](https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44111375596). The [broader engineering run](https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44111375452) was still running at this observation. Later documentation-only commits can start additional runs. Synthetic test sessions and remaining test keys were revoked after verification; financial state was retained.
+
 The existing azums-website Caddy owns ports 80/443 and its original certificate volumes. Its active override is /opt/azums/ingress/ingress_20261117T144921Z/website-ingress.override.yaml. **Include that override when operating Caddy**; an old standalone website Compose definition would remove app routing. Root/www website services were preserved while extending Caddy. Only the app A-record address changed in this follow-up; all other DNS values, including mail records, matched the previous snapshot. Cloudflare remains Proxied, Auto TTL, Full (strict).
 
 The azums-hosted-sandbox project has its own PostgreSQL and fixture-signer volumes. Secrets are generated/provisioned under /opt/azums/sandbox/, outside releases. Only the mailer mounts the Zoho password. Include /opt/azums/sandbox/owner-test.override.yaml when recreating API/mailer if retaining the owner test address. Preserve that directory and both volumes. Never delete volumes or restore a database to roll back a renderer.
@@ -59,6 +63,9 @@ For rollback, switch ingress to the retained setup-only 503 configuration or ver
 - [x] Isolated TLS mail concurrency, expiry, duplicate, crash and uncertainty checks.
 - [x] Original migration bytes/financial modules preserved; separate backup restore.
 - [x] Restricted pilot; no mainnet, real-money, real receiving address or payable QR claim.
-- [ ] Hosted CI for final published source is separately tracked; local checks do not mark it green.
+- [x] Frontend and hosted SMTP/identity CI passed for the recorded code commit.
+- [ ] The broader engineering run remains separately tracked; its pending result is not treated as green.
 - [ ] All hosted roles/cross-user journeys, independent review, real chain/provider/PSP acceptance, offsite recovery and commercial launch approval remain separate gates.
+
+Provider references: [Zoho SMTP sender requirements](https://www.zoho.com/mail/help/zoho-smtp.html) and [Caddy trusted-proxy configuration](https://caddyserver.com/docs/caddyfile/options#trusted-proxies). Actual account authorization and deployment results above were checked directly.
 

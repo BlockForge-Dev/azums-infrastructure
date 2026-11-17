@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-17T15:04:24.974193+00:00",
+  "verified_at": "2026-11-17T15:31:47.592232+00:00",
   "status": "VERIFIED_HOSTED_RESTRICTED_SANDBOX",
   "application_origin": "https://app.getazums.com",
   "website_origin": "https://getazums.com",
@@ -183,7 +183,107 @@
     "backup_restored_to_separate_database": true,
     "offsite_automated_backups_configured": false,
     "source_database_replaced": false,
-    "founder_application_account_precreated": false
+    "founder_application_account_precreated": false,
+    "runtime_deployment": {
+      "verified_at": "2026-11-17T15:15:09.662021+00:00",
+      "backend_release": "sandbox_20261117T142929Z_9d584098",
+      "website_release": "website_20261117T150256Z_83801ffd",
+      "ingress_release": "ingress_20261117T144921Z",
+      "source_commit": "9c559ae63d8e3f2eb5cb09ec67049b0d00a706a8",
+      "services": [
+        {
+          "name": "azums-website-caddy-1",
+          "image_id": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+          "running": true,
+          "published_ports": {
+            "443/tcp": [
+              {
+                "HostIp": "",
+                "HostPort": "443"
+              }
+            ],
+            "80/tcp": [
+              {
+                "HostIp": "",
+                "HostPort": "80"
+              }
+            ]
+          }
+        },
+        {
+          "name": "azums-website-web-1",
+          "image_id": "sha256:b9affa22ee41f768e60354397b0c27d22b8c21d634c7410cd2cf825e76e70ab5",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-website-website-1",
+          "image_id": "sha256:b9affa22ee41f768e60354397b0c27d22b8c21d634c7410cd2cf825e76e70ab5",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-api-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-mailer-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-worker-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-indexer-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-lab-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-signer-fixture-1",
+          "image_id": "sha256:213c5d46391634167e47500f605e48c2c356d51243f27d9fe17d831cc04acc16",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-web-1",
+          "image_id": "sha256:9a117bb9104390c2340dd616af9059930ff0d38b2b59701b1f0826ed8bbdfc8e",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-presentation-1",
+          "image_id": "sha256:9a117bb9104390c2340dd616af9059930ff0d38b2b59701b1f0826ed8bbdfc8e",
+          "running": true,
+          "published_ports": {}
+        },
+        {
+          "name": "azums-hosted-sandbox-postgres-1",
+          "image_id": "sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+          "running": true,
+          "published_ports": {}
+        }
+      ],
+      "production_enabled": false,
+      "smtp_password_mounted_only_in_mailer": true,
+      "cloudflare_full_strict": true
+    },
+    "website_release": "website_20261117T150256Z_83801ffd",
+    "website_archive_sha256": "607f5209a69b144e2db96c279dcf6033ec6262f2cb452943f62713bf7efe7a08",
+    "website_sandbox_signin_link": "https://app.getazums.com/app"
   },
   "limits": [
     "Founder-owned private pilot addresses only",
@@ -191,6 +291,79 @@
     "Cross-user seven-role hosted acceptance and independent provider/commercial approval are not inferred from these tests",
     "Historical M30 OpenAPI and SDK retain their local/sandbox contract metadata",
     "Support From address still needs its own Zoho sender authorization",
-    "Hosted CI for this source is pending publication"
-  ]
+    "Frontend and hosted SMTP CI passed for code commit 9c559ae; broader engineering CI remained in progress at this observation."
+  ],
+  "hosted_validation": {
+    "https": {
+      "status": "PASS",
+      "scope": "ACTUAL_CLOUDFLARE_HTTPS_SANDBOX",
+      "checks": [
+        "Authenticated HTTPS session works through Cloudflare and fixed trusted Caddy hop",
+        "Wallet list comes from original Rust tenant API",
+        "Actual HTTPS ingress preserves Origin and enforces CSRF boundary",
+        "Operator, health, diagnostic, fixture mailbox and billing-callback routes unavailable publicly",
+        "React HTML has CSP and no-store response headers",
+        "Public system response explicitly disables mainnet"
+      ],
+      "production_enabled": false
+    },
+    "proxy": {
+      "status": "PASS",
+      "scope": "ACTUAL_CADDY_AND_RUST_PROXY_BOUNDARY",
+      "checks": [
+        "Direct-origin visitor CF-Connecting-IP, X-Forwarded-For and internal client-IP cannot spoof rate buckets",
+        "Direct Rust ingress rejects a valid session when the socket peer is not the fixed Caddy proxy"
+      ],
+      "production_enabled": false
+    },
+    "authorization": {
+      "status": "PASS",
+      "scope": "PRIVATE_HOSTED_TENANCY_AND_AUTHORIZATION",
+      "checks": [
+        "Wrong or missing Origin, missing CSRF and production selection rejected",
+        "API key is restricted to its issuing tenant",
+        "Organization-read key cannot read wallet balances or authorize transfers",
+        "Revoked key immediately loses access",
+        "Hosted runtime remains sandbox with mainnet disabled"
+      ]
+    },
+    "browser": {
+      "status": "PASS",
+      "scope": "ACTUAL_HTTPS_CHROMIUM_DESKTOP_AND_MOBILE",
+      "checks": [
+        "Trusted HTTPS login page and private-pilot notice render",
+        "Actual browser password sign-in and authenticator MFA passed",
+        "Overview settles with real backend data",
+        "Browser enforces secure host-only HttpOnly SameSite cookie",
+        "Wallet UI loads actual Rust data",
+        "Authenticated mobile screen fits viewport",
+        "Browser logout revokes session",
+        "No JavaScript, CSP or hydration errors"
+      ],
+      "production_enabled": false
+    }
+  },
+  "security_cleanup": {
+    "synthetic_qa_sessions_revoked": 2,
+    "remaining_qa_key_revoked": true,
+    "founder_account_precreated": false,
+    "financial_state_rewound": false
+  },
+  "workflow_observation": {
+    "source_commit": "9c559ae63d8e3f2eb5cb09ec67049b0d00a706a8",
+    "frontend": {
+      "run_id": 44111375454,
+      "conclusion": "success"
+    },
+    "hosted_smtp_identity": {
+      "run_id": 44111375596,
+      "conclusion": "success"
+    },
+    "engineering": {
+      "run_id": 44111375452,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    "note": "Observed separately from local and live deployment checks. Later documentation-only commits may start additional runs."
+  }
 }
