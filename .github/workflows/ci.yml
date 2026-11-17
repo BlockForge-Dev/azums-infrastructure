@@ -53,6 +53,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pull the exact pinned PostgreSQL prerequisite
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          images = re.findall(r'^\s*image:\s*(postgres:\S+@sha256:[0-9a-f]{64})\s*$', Path('compose.yaml').read_text(), re.MULTILINE)
+          if len(images) != 1:
+              raise SystemExit('Expected one immutable PostgreSQL image in compose.yaml')
+          subprocess.run(['docker', 'pull', images[0]], check=True)
+          PY
       - name: Local engineering stack
         run: python3 tools/dev_stack.py up
       - name: Isolated sandbox stack
