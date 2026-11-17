@@ -1,4 +1,4 @@
-# V2 engineering inventory through M30
+# V2 engineering inventory through M31
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -74,3 +74,7 @@ M28 adds an administrative Recovery workspace, five API paths, migration 23 and 
 M29 adds migration 24 and the Billing & usage console, canonical source/price-linked usage and separate native-cost records, prospective subscription versions, exact cumulative proration/discount/tax, immutable invoice/credit documents, balanced company journals and authenticated local PSP callbacks. Transactional admission quotas and billing dunning preserve original recovery and exports; unknown collection attempts cannot be resent. One read-only service-key scope brings the total to 26. Both environments retain seven services and applied migrations 1-23 remain byte-identical. No dependency, paid provider, real cash, production invoice, token fee deduction or hosted deployment is added. See [M29 scope and recovery](../v2/m29/README.md).
 
 M30 adds buildless public capability/developer/help pages embedded by Rust, a private unpublished TypeScript SDK with 148 scoped operations, and migration 25 with three tenant support/consent/event tables. Developer reads link original payouts, modeled native costs, treasury proposals and recovery cases. Owner/admin MFA consent enables immutable case-specific exports for at most one hour; no staff impersonation, external email, private-key intake or financial authority is added. API-key scopes total 27, with support writes remaining human-only. SDK runtime dependencies are zero; TypeScript 5.9.3 is a pinned development compiler. Both environments retain seven services; migrations 1-24 remain byte-identical. No Site registration, paid provider or hosted deployment is performed. Three independent developer sessions and actual production support remain open. See [M30 scope and help](../v2/m30/README.md).
+
+## M31 security assessment preparation
+
+The M31 loopback attack runner tests the retained M30 image without deployment, migration or financial-table edits. The offline review packet contains allowlisted committed source and scoped evidence, with separate expected-digest verification. No external assessor, signature validation, risk acceptance, paid provider, production access or remote publication is configured. The exact review scope and open blockers are in [M31](../v2/m31/README.md). CI adds the offline packet tamper tests; hosted execution remains unverified.

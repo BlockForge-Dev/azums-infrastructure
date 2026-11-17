@@ -1,0 +1,39 @@
+{
+  "milestone": "V2 M31",
+  "checked_at_utc": "2026-11-17T03:50:19.110119+00:00",
+  "status": "PASS",
+  "tests": 24,
+  "checks": [
+    "test_01_reproducible_build_and_false_authority",
+    "test_02_standalone_verify_needs_no_repository_or_runtime",
+    "test_03_expected_outer_digest_is_required",
+    "test_04_source_tamper_rejected_without_new_member_digest",
+    "test_05_source_tamper_rejected_even_with_rehashed_manifest",
+    "test_06_missing_member",
+    "test_07_extra_member",
+    "test_08_zip_traversal_absolute_backslash_and_private_paths",
+    "test_09_duplicate_and_case_alias_members",
+    "test_10_symlink_member",
+    "test_11_per_entry_and_total_decompression_bounds",
+    "test_12_changed_runtime_image",
+    "test_13_wrong_asset_or_provider_scope",
+    "test_14_incomplete_asset_lane_or_attack_class",
+    "test_15_internal_pass_cannot_claim_independence",
+    "test_16_failed_missing_or_wrong_asset_attack",
+    "test_17_duplicate_economic_effect_rejected",
+    "test_18_stale_baseline_commitment_or_source",
+    "test_19_unknown_findings_are_not_zero",
+    "test_20_unverified_report_or_risk_acceptance",
+    "test_21_changed_gate_or_manifest_target",
+    "test_22_ambiguous_json_rejected",
+    "test_23_full_source_commit_and_new_output_required",
+    "test_24_ignore_private_working_tree_and_non_source"
+  ],
+  "tool_git_text_sha256": {
+    "tools/security_review.py": "ff19fcbf369e504ec11e12c883739bbeb0d09e76dae922ec1333924a66d8bd0d",
+    "tools/check_v2_m31_review.py": "4ac8f89563a34530b7c66bbd41a82b9b94bddd56c0359da1f46fb3f04e4a97da"
+  },
+  "trust_scope": "internal_offline_packet_integrity_and_fail_closed_claim_validation",
+  "independent_review": false,
+  "live_authorization": false
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "assessment_status": "NOT_INDEPENDENTLY_ASSESSED",
+  "critical_findings_count": null,
+  "high_findings_count": null,
+  "findings": [],
+  "risk_acceptances": [],
+  "remediation_commits": [],
+  "interpretation": "Empty records mean not assessed, never zero vulnerabilities. Existing certification blockers are tracked separately in review-target.json. No runtime remediation has been made by M31 preparation."
+}

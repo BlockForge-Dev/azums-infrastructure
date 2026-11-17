@@ -1,0 +1,232 @@
+{
+  "milestone": "V2 M31",
+  "checked_at_utc": "2026-11-17T03:47:41.417526+00:00",
+  "mode": "internal_loopback_adversarial_fixtures",
+  "reviewed_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "runtime_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+  "harness_git_text_sha256": "5755a4e28466397558093039d60e90b7529892ca7bb25ed906c9e509a03fc240",
+  "baseline_release_sha256": "28428621deb2f5256d0468048d26445a9423841b10ed7f7249e28c3ffa3a462f",
+  "checks": [
+    {
+      "attack": "key_boundary",
+      "name": "non-signer services lack protocol key mounts; signer lacks database credentials",
+      "status": "PASS",
+      "observations": {
+        "runtime_milestone": "V2 M30",
+        "environments": 2,
+        "non_signer_mounts_checked": 10,
+        "live_signing": false,
+        "live_broadcast": false
+      }
+    },
+    {
+      "attack": "wrong_token",
+      "name": "USDC_SOL wrong asset, token identifier and version cannot become a dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_SOL",
+        "payout_id": "9617e3a7-6e63-4c6f-878b-fdf5cb98f287",
+        "mutations_rejected_at_api_and_signer": 3,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "signer_bypass",
+      "name": "USDC_SOL forged signatures and substituted authority fail before dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_SOL",
+        "payout_id": "9617e3a7-6e63-4c6f-878b-fdf5cb98f287",
+        "invalid_signatures": 2,
+        "economic_authority_mutations": 3,
+        "foreign_tenant_and_environment_denied": true,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "double_payout",
+      "name": "USDC_SOL twelve concurrent signed deliveries produce one retained effect",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_SOL",
+        "payout_id": "9617e3a7-6e63-4c6f-878b-fdf5cb98f287",
+        "concurrent_signed_http_requests": 12,
+        "dispatches": 1,
+        "modeled_chain_records": 1,
+        "actual_payout_verified": false
+      }
+    },
+    {
+      "attack": "wrong_token",
+      "name": "USDT_SOL wrong asset, token identifier and version cannot become a dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDT_SOL",
+        "payout_id": "c335dd6a-d531-4866-8a03-b80547631f52",
+        "mutations_rejected_at_api_and_signer": 3,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "signer_bypass",
+      "name": "USDT_SOL forged signatures and substituted authority fail before dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDT_SOL",
+        "payout_id": "c335dd6a-d531-4866-8a03-b80547631f52",
+        "invalid_signatures": 2,
+        "economic_authority_mutations": 3,
+        "foreign_tenant_and_environment_denied": true,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "double_payout",
+      "name": "USDT_SOL twelve concurrent signed deliveries produce one retained effect",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDT_SOL",
+        "payout_id": "c335dd6a-d531-4866-8a03-b80547631f52",
+        "concurrent_signed_http_requests": 12,
+        "dispatches": 1,
+        "modeled_chain_records": 1,
+        "actual_payout_verified": false
+      }
+    },
+    {
+      "attack": "wrong_token",
+      "name": "USDC_BASE wrong asset, token identifier and version cannot become a dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_BASE",
+        "payout_id": "577a45a9-753d-4637-b270-5b0b9b03578a",
+        "mutations_rejected_at_api_and_signer": 3,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "signer_bypass",
+      "name": "USDC_BASE forged signatures and substituted authority fail before dispatch",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_BASE",
+        "payout_id": "577a45a9-753d-4637-b270-5b0b9b03578a",
+        "invalid_signatures": 2,
+        "economic_authority_mutations": 3,
+        "foreign_tenant_and_environment_denied": true,
+        "dispatch_attempts": 0
+      }
+    },
+    {
+      "attack": "double_payout",
+      "name": "USDC_BASE twelve concurrent signed deliveries produce one retained effect",
+      "status": "PASS",
+      "observations": {
+        "asset": "USDC_BASE",
+        "payout_id": "577a45a9-753d-4637-b270-5b0b9b03578a",
+        "concurrent_signed_http_requests": 12,
+        "dispatches": 1,
+        "modeled_chain_records": 1,
+        "actual_payout_verified": false
+      }
+    },
+    {
+      "attack": "attacker_sweep",
+      "name": "three-asset sweep proposals retain proven destinations and reject attacker substitution",
+      "status": "PASS",
+      "observations": {
+        "ownership_networks": 2,
+        "rejected_forged_signatures": 2,
+        "source_bound_proposals": [
+          {
+            "asset": "USDC_SOL",
+            "proposal_id": "96ca97c9-416b-477d-a0dd-254059a682bf",
+            "original_plan_sha256": "4643010661d781993a72a7196b3feb63c2e4b95ee37e75e08f8be96210802f38",
+            "attacker_payouts": 0
+          },
+          {
+            "asset": "USDT_SOL",
+            "proposal_id": "de3561ab-9c4d-4fcf-b0ff-8240100fd711",
+            "original_plan_sha256": "0a8d51f7d20a9db7abef49dc6eadeaf66072afd635091c7a78da51f58103b4ec",
+            "attacker_payouts": 0
+          },
+          {
+            "asset": "USDC_BASE",
+            "proposal_id": "e12e2d0b-762e-4e52-bd8a-1500a123a751",
+            "original_plan_sha256": "60ab437ccaff5bc4dff4ba523b3f3519d666ca5c6ff37a40f339365c863b42a5",
+            "attacker_payouts": 0
+          }
+        ],
+        "automatic_execution": false
+      }
+    },
+    {
+      "attack": "invoice_overcharge",
+      "name": "canonical replay and amount overrides cannot inflate an immutable infrastructure invoice",
+      "status": "PASS",
+      "observations": {
+        "invoice_id": "98603fb0-0b85-4ad8-8d85-854e03f2b1c3",
+        "document_sha256": "e5a1edb82b72d96786f788ccf48472cb5b761b5f86f0797a861b2fe4cd95b81b",
+        "repeated_canonical_events": 10000,
+        "extra_usage_inserted": 0,
+        "amount_overrides_rejected": 3,
+        "oversized_credit_denied": true,
+        "exact_minor_units_recomputed": true,
+        "journals_balanced": true,
+        "customer_principal_used": false
+      }
+    },
+    {
+      "attack": "gas_draining",
+      "name": "Solana USDC/USDT share an atomic company fee cap",
+      "status": "PASS",
+      "observations": {
+        "assets": [
+          "USDC_SOL",
+          "USDT_SOL"
+        ],
+        "concurrent_approvals": 8,
+        "admitted": 2,
+        "denied": 6,
+        "retained_fee_ceiling_raw": "10000",
+        "unit": "lamports",
+        "reservations": 2,
+        "dispatches_without_customer_signature": 0,
+        "policy_replacement_refunds_budget": false,
+        "actual_network_spend_verified": false
+      }
+    },
+    {
+      "attack": "gas_draining",
+      "name": "Base smart-account modeled gas cannot exceed retained tenant cap",
+      "status": "PASS",
+      "observations": {
+        "assets": [
+          "USDC_BASE"
+        ],
+        "concurrent_approvals": 8,
+        "admitted": 2,
+        "denied": 6,
+        "retained_fee_ceiling_raw": "84000000000000",
+        "unit": "wei",
+        "reservations": 2,
+        "dispatches_without_customer_signature": 0,
+        "policy_replacement_refunds_budget": false,
+        "actual_network_spend_verified": false
+      }
+    }
+  ],
+  "required_attack_classes": [
+    "attacker_sweep",
+    "wrong_token",
+    "gas_draining",
+    "signer_bypass",
+    "double_payout",
+    "invoice_overcharge"
+  ],
+  "independent_security_review": false,
+  "signed_external_report": false,
+  "actual_chain_execution": false,
+  "full_m31_done": false,
+  "production_enabled": false
+}

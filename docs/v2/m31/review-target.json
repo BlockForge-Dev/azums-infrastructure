@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "milestone": "V2 M31",
+  "baseline_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "baseline_release_commit": "77ef38311816367a5328c47a9fa8d671e75fcb01",
+  "baseline_tag": "v2-m30-fixture-local-v0.1.0",
+  "runtime_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+  "independent_assessor": null,
+  "signed_report": null,
+  "scope": [
+    {
+      "asset_id": "USDC_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "provider_profile": "fixture_strict",
+      "execution_mode": "development_protocol_only",
+      "independent_review": "NOT_PERFORMED",
+      "native_execution_tested": false
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "provider_profile": "fixture_strict",
+      "execution_mode": "development_protocol_only",
+      "independent_review": "NOT_PERFORMED",
+      "native_execution_tested": false
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "asset_version": "2026-11-12.1",
+      "network_id": "base-mainnet",
+      "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "provider_profile": "fixture_strict",
+      "execution_mode": "development_protocol_only",
+      "independent_review": "NOT_PERFORMED",
+      "native_execution_tested": false
+    }
+  ],
+  "requested_external_scope": [
+    "signer and customer/provider/company key separation",
+    "wallet provisioning and deposit attribution/finality",
+    "checkout and tenant-scoped product/IAM/support",
+    "Solana sponsorship and Base transfer-only smart-account/paymaster",
+    "treasury ownership, manual sweep and restricted auto-sweep delegation",
+    "USDC CCTP Solana-to-Base and Base-to-Solana, excluding USDT",
+    "canonical financial state, payout duplication, evidence/recovery unknown states",
+    "infrastructure metering, tariffs, invoice collection, credits and ledger"
+  ],
+  "acceptance_blockers": [
+    {
+      "id": "ASSESSOR_AND_SIGNED_REPORT",
+      "reason": "No independent assessor report or signing identity has been verified",
+      "owner_role": "External security / founder",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "NATIVE_SIGNER_BOUNDARY",
+      "reason": "Native signing/key control and restricted delegation remain uncertified",
+      "owner_role": "External security / signer provider",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "NATIVE_CHAIN_AND_GAS",
+      "reason": "Actual receiving, finality, sponsorship, paymaster and fee keys require per-route review",
+      "owner_role": "External security / engineering",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "TREASURY_AND_CCTP",
+      "reason": "Native treasury ownership, sweep delegation and both CCTP directions require exact provider review",
+      "owner_role": "External security / engineering",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "CRITICAL_FINDINGS_UNKNOWN",
+      "reason": "Critical findings are unknown until independent assessment and retest",
+      "owner_role": "External security",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "HIGH_RISK_ACCEPTANCE",
+      "reason": "High findings require treatment and explicit authorized risk acceptance",
+      "owner_role": "Founder / security",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "BILLING_AND_FINANCE",
+      "reason": "Real PSP, accounting reconciliation and commercial/finance semantics remain unapproved",
+      "owner_role": "External security / finance",
+      "status": "OPEN",
+      "accepted_by": null
+    },
+    {
+      "id": "HOSTED_PRODUCT",
+      "reason": "Hosted IAM, tenant isolation, secrets, checkout, support and operational environment are unassessed",
+      "owner_role": "External security / engineering",
+      "status": "OPEN",
+      "accepted_by": null
+    }
+  ]
+}

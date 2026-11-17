@@ -9,6 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Frozen M30 source for offline M31 packet tests
+        run: git fetch --no-tags --depth=1 origin d1270845c42b3a37b0bf8ac538bbc20272779888
+      - name: M31 offline assessor packet tamper and authority checks
+        run: python3 tools/check_v2_m31_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m31-packet-tool-checks
+          path: evidence/v2/m31/tool-checks.json
       - name: Rust toolchain
         run: rustup show
       - run: cargo fmt --all -- --check
