@@ -1,7 +1,7 @@
 """Package exact committed source and credential-free app/site builds for the VPS."""
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, os, shutil, subprocess, uuid, zipfile
+import hashlib, io, json, os, shutil, subprocess, tarfile, zipfile
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
@@ -32,12 +32,15 @@ def main():
             for item in ['compose.yaml','Caddyfile']:shutil.copyfile(ROOT/'infra/website'/item,target/item)
             (target/'.env').write_text(f'AZUMS_DOMAIN=getazums.com\nAZUMS_ACME_EMAIL=support@getazums.com\nAZUMS_WEBSITE_IMAGE=azums-website:{name}\n')
     prefixes=('crates/','apps/api/','apps/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','apps/website/','apps/developer/','migrations/','docs/contracts/','sdk/typescript/')
-    files=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
-    for relative in files:
-        if relative not in ['Cargo.toml','Cargo.lock','infra/Dockerfile'] and not relative.startswith(prefixes):continue
-        source=ROOT/relative
-        assert source.is_file() and not source.is_symlink()
-        target=package/'source'/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+    paths=['Cargo.toml','Cargo.lock','infra/Dockerfile',*[p.rstrip('/') for p in prefixes]]
+    archive=subprocess.check_output(['git','archive','--format=tar',commit,*paths],cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as source:
+        for item in source:
+            if item.isdir():continue
+            assert item.isfile(),'Only committed regular source files are packaged'
+            target=(package/'source'/item.name).resolve();assert target.is_relative_to(package/'source')
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(source.extractfile(item).read())
     for item in ['compose.yaml','Caddyfile','paystack.override.yaml']:shutil.copyfile(ROOT/'infra/real'/item,package/item)
     manifest={p.relative_to(package).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(package.rglob('*')) if p.is_file()}
     report={'release':name,'source_commit':commit,'images':{'backend':'azums-real:'+name,'renderer':'azums-app:'+name,'website':'azums-website:'+name},'files_sha256':manifest,'paystack_enabled':False,'fixture_services':False}

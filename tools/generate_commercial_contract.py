@@ -72,4 +72,4 @@ if __name__=='__main__':
     output=ROOT/'docs/contracts/real-service.openapi.json'
     if '--check' in sys.argv:
         assert output.read_text()==generate(),'Real service contract needs regeneration'
-    else:output.write_text(generate())
+    else:output.write_text(generate(),encoding='utf-8',newline='\n')
