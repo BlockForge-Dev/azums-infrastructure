@@ -13,7 +13,9 @@ def main():
     package=folder/'release';package.mkdir()
     allowed={'PATH','SYSTEMROOT','WINDIR','TEMP','TMP','COMSPEC','PATHEXT','LOCALAPPDATA','APPDATA','USERPROFILE'}
     for kind in ['renderer','website']:
-        output=folder/(kind+'-output');env={k:v for k,v in os.environ.items() if k.upper() in allowed}
+        output=ROOT/'.local/website-builds'/(name+'_'+kind)/'output'
+        output.parent.mkdir(parents=True)
+        env={k:v for k,v in os.environ.items() if k.upper() in allowed}
         env.update(CI='true',AZUMS_WEB_OUTPUT_DIR=str(output),VITE_AZUMS_WEBSITE_ONLY=str(kind=='website').lower(),VITE_AZUMS_HOSTED_PILOT='false',VITE_AZUMS_PILOT_EMAIL='support@getazums.com',VITE_AZUMS_SANDBOX_URL='https://app.getazums.com/app')
         app=ROOT/'apps/web'
         with (folder/(kind+'-build.log')).open('w',encoding='utf-8') as log:
