@@ -261,7 +261,9 @@ export function ModuleScreen({ name }: { name: ModuleName }) {
   return org.environment === "sandbox" ? (
     <FixtureScreen name={name} />
   ) : (
-    <RealScreen name={name} />
+    <div className="real-screen">
+      <RealScreen name={name} />
+    </div>
   );
 }
 function FixtureScreen({ name }: { name: ModuleName }) {
