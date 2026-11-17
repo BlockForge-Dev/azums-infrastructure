@@ -1,0 +1,64 @@
+﻿# Hosted Azums sandbox
+
+17 November 2026. The redesigned React application is connected to the existing Rust/Axum backend and PostgreSQL at **https://app.getazums.com/app**. The public site is **https://getazums.com**. This is a restricted, founder-owned sandbox. Mainnet, real-money execution and production onboarding remain disabled. This deployment does not satisfy the deferred M35 commercial, provider or independent-review gates.
+
+## Verified behavior
+
+- Actual Zoho SMTP submission and receipt in the connected owner's Gmail inbox passed, including SPF, DKIM and DMARC. The received original verification code passed the Rust verification handler and could not be used twice.
+- Actual HTTPS browser password login, authenticator MFA, session rotation, logout, wallet loading and desktop/mobile rendering passed through Cloudflare. The browser enforced __Host-azums_sandbox_session, Secure, HttpOnly, Path=/, no Domain and SameSite=Strict.
+- Wrong/missing browser Origin, missing CSRF, production selection, cross-tenant API-key use, insufficient wallet scope and revoked keys were rejected. Hosted tenant-isolation evidence here covers an API key across two owned organizations; it does not claim every user/role combination.
+- Direct-origin forged CF-Connecting-IP, X-Forwarded-For and internal client-IP headers could not select the rate-limit bucket. A valid session sent directly to Rust was rejected because the socket peer was not the fixed proxy.
+- The original 25 migration files remain byte-for-byte unchanged. Additive migration 0026_hosted_mail_delivery.sql tracks only identity-mail dispatch. Financial modules, custody/signing protocols and the 255 existing OpenAPI operations are preserved. A fresh, separate hosted sandbox database was provisioned; existing local fixture books and volumes were not copied, reset or replaced.
+- A private hosted backup restored into a separate verification database with 26 migrations and matching recorded account/mail/financial counts. Automated offsite backups, production RPO/RTO and full recovery of a lost VPS are not certified by that rehearsal.
+- Public administrative, health, diagnostic, fixture-mailbox and billing-provider-callback paths return 404. API, PostgreSQL, renderer, workers, lab and fixture signer have no published application ports.
+
+Local source checks passed: **95 Rust tests**, format and strict Clippy, **31 frontend tests**, types/build/lint, presentation isolation, and 12 scenarios against the actual API, fresh PostgreSQL and authenticated TLS SMTP fixture. Existing frontend lint has eight warnings and no errors. See [hosted-sandbox.json](../evidence/frontend-integration/hosted-sandbox.json) for scoped evidence. The earlier hosted-boundary.json is the 91-test pre-SMTP foundation snapshot, not the final source inventory.
+
+## Deployment and authority
+
+~~~text
+Browser HTTPS -> Cloudflare Full (strict) -> existing VPS Caddy :443
+  getazums.com -> public gateway -> public TanStack Start renderer
+  app.getazums.com /v1/* -> original Rust API -> isolated sandbox PostgreSQL
+  app.getazums.com screens -> presentation filter -> application renderer
+  private Rust workers / indexer / lab / fixture signer -> sandbox protocols
+  private Rust mail worker -> Zoho verified TLS SMTP -> approved owner inboxes
+~~~
+
+The sandbox uses the same backend engine and migration lineage, with its existing database-owned tenancy, sessions, MFA, permissions, billing and financial state machines. There is no replacement authentication provider or frontend database. Gmail was used only as the owner's receiving inbox for verification.
+
+Caddy is the only trusted application hop, fixed at 172.29.45.10 on azums_hosted_ingress (172.29.45.0/24). It trusts only the captured published Cloudflare proxy ranges, uses strict parsing, and overwrites X-Azums-Client-IP. Node receives screen GET/HEAD requests with credentials and query strings removed; it has no API upstream, signing key or SMTP credential. Rust requests retain their real Origin, cookie, CSRF and environment. Previous loopback HTTP behavior and cookie names remain the local default.
+
+Hosted startup requires sandbox, exact browser/approved HTTPS origins, one private proxy IP, SMTP mode and explicit pilot addresses. Production/staging fail closed. Browser mutations require exact Origin and CSRF; existing scoped API-key authority remains separate. The authenticated billing callback retains its original signature authority privately and is blocked on public ingress.
+
+Historical M30 OpenAPI/SDK downloads retain their existing local/sandbox metadata and exact contracts. This addendum records the HTTPS base URL and hosted cookie transport; it does not relabel the old SDK or fixture financial evidence as production acceptance.
+
+## Email and access
+
+The Zoho credential belongs to **founder@getazums.com**. Actual DATA submission as **support@getazums.com** returned 550 5.7.1 Sender is not allowed to relay emails, despite the earlier MAIL/RCPT envelope check succeeding. The deployed mailer uses **founder@getazums.com** as From and **support@getazums.com** as Reply-To. Direct support From requires its own Zoho authorization. No account password was used, no IMAP access was enabled, and no provider secrets entered Git, browser code or renderer images.
+
+Approved pilot addresses are founder@getazums.com and support@getazums.com, with a deployment-test override for the verified connected owner blockforgelabs@gmail.com. Registration and invitations are restricted; this is not open signup. The founder application account was left uncreated so the founder can choose a password and enroll a personal authenticator at /app. Deployment QA accounts/organizations are synthetic sandbox data, not customers or platform administrators. Generated test credentials remain private and are not normal founder credentials.
+
+The mailer claims the existing encrypted outbox transactionally, retains original token and Message-ID, checks expiry/consumption, fences concurrent dispatch and commits the dispatch claim before SMTP. Explicit temporary refusals have bounded retries. Lost acknowledgements, timeouts and expired dispatch leases remain unknown without automatic retry. SMTP acceptance is separate from inbox delivery. The explicitly 550-rejected test message was repaired once after fixing its sender, preserving its original identity. No uncertain submission was requeued. The fixture mailbox is disabled in SMTP mode.
+
+## Operating the deployment
+
+Backend/renderer release: sandbox_20261117T142929Z_9d584098. Archive SHA-256: 3351dbe917746c723ffea83f72e09f6c1cdb4f9d22f7b6ca3f52ba7b0312c2c3. Ingress release: ingress_20261117T144921Z. Resolved image identities and private verification reports remain on the VPS and are summarized in repository evidence.
+
+The existing azums-website Caddy owns ports 80/443 and its original certificate volumes. Its active override is /opt/azums/ingress/ingress_20261117T144921Z/website-ingress.override.yaml. **Include that override when operating Caddy**; an old standalone website Compose definition would remove app routing. Root/www website services were preserved while extending Caddy. Only the app A-record address changed in this follow-up; all other DNS values, including mail records, matched the previous snapshot. Cloudflare remains Proxied, Auto TTL, Full (strict).
+
+The azums-hosted-sandbox project has its own PostgreSQL and fixture-signer volumes. Secrets are generated/provisioned under /opt/azums/sandbox/, outside releases. Only the mailer mounts the Zoho password. Include /opt/azums/sandbox/owner-test.override.yaml when recreating API/mailer if retaining the owner test address. Preserve that directory and both volumes. Never delete volumes or restore a database to roll back a renderer.
+
+For rollback, switch ingress to the retained setup-only 503 configuration or verified prior renderer/API images. Keep certificates, secrets and financial state. Migration 26 is additive; do not remove its table or rewrite historical migrations. The original public-only release is retained. App DNS previously pointed to 34.31.118.38, Proxied, Auto TTL; that server's application health was not established.
+
+## Acceptance boundaries
+
+- [x] Public website, exact downloads and separately verified application HTTPS.
+- [x] Actual owner-inbox email receipt, verification, MFA, secure session and logout.
+- [x] Tenant-scoped API key, wallet scope, revocation, CSRF and proxy-spoof checks.
+- [x] Isolated TLS mail concurrency, expiry, duplicate, crash and uncertainty checks.
+- [x] Original migration bytes/financial modules preserved; separate backup restore.
+- [x] Restricted pilot; no mainnet, real-money, real receiving address or payable QR claim.
+- [ ] Hosted CI for final published source is separately tracked; local checks do not mark it green.
+- [ ] All hosted roles/cross-user journeys, independent review, real chain/provider/PSP acceptance, offsite recovery and commercial launch approval remain separate gates.
+

@@ -39,8 +39,11 @@ def main():
     parser.add_argument('--domain', required=True)
     parser.add_argument('--contact-email', required=True)
     parser.add_argument('--preview', action='store_true')
+    parser.add_argument('--sandbox-url', default='', help='Optional already verified HTTPS sandbox sign-in URL')
     args = parser.parse_args()
     validate_settings(args.domain, args.contact_email, args.preview)
+    if args.sandbox_url and args.sandbox_url != 'https://app.' + args.domain + '/app':
+        raise ValueError('Sandbox link must be the exact owned HTTPS application URL')
     release = 'website_' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '_' + uuid.uuid4().hex[:8]
     folder = ROOT/'.local/website-builds'/release
     folder.mkdir(parents=True, exist_ok=False)
@@ -49,6 +52,8 @@ def main():
     allowed = {'PATH','SYSTEMROOT','WINDIR','TEMP','TMP','COMSPEC','PATHEXT','LOCALAPPDATA','APPDATA','USERPROFILE'}
     env = {k:v for k,v in os.environ.items() if k.upper() in allowed}
     env.update(CI='true', AZUMS_WEB_OUTPUT_DIR=str(output), VITE_AZUMS_WEBSITE_ONLY='true', VITE_AZUMS_PILOT_EMAIL=args.contact_email)
+    if args.sandbox_url:
+        env['VITE_AZUMS_SANDBOX_URL'] = args.sandbox_url
     app = ROOT/'apps/web'
     with (folder/'build.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(['node', str(app/'node_modules/vite/bin/vite.js'), 'build'], cwd=app, env=env, stdout=log, stderr=log)
@@ -70,7 +75,7 @@ def main():
     image = 'azums-website:' + release.lower()
     (package/'.env').write_text(f'AZUMS_DOMAIN={args.domain}\nAZUMS_ACME_EMAIL={args.contact_email}\nAZUMS_WEBSITE_IMAGE={image}\n', encoding='utf-8')
     manifest = {p.relative_to(package).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(package.rglob('*')) if p.is_file()}
-    report = {'release': release, 'preview_only': args.preview, 'domain': args.domain, 'contact_email': args.contact_email, 'deployed': False, 'financial_api_exposed': False, 'files_sha256': manifest}
+    report = {'release': release, 'preview_only': args.preview, 'domain': args.domain, 'contact_email': args.contact_email, 'sandbox_url': args.sandbox_url, 'deployed': False, 'financial_api_exposed': False, 'files_sha256': manifest}
     (package/'release.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     if args.preview:
         (package/'PREVIEW_ONLY_DO_NOT_DEPLOY').write_text('Local QA with example-domain contact details. Build a real owned-domain release before deployment.\n')

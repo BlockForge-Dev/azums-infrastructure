@@ -1,5 +1,7 @@
 # Azums public website launch
 
+Historical public-only launch record. The subsequent restricted sandbox is now at https://app.getazums.com/app; see [hosted-sandbox-integration.md](hosted-sandbox-integration.md) for current transport, email, pilot limits and the required Caddy Compose override. Retain that override when updating Caddy.
+
 17 November 2026. The user authorized connecting the existing Hostinger VPS, Cloudflare domain and Zoho mail. The first public release is the landing page and developer reference. This is not public customer onboarding, a hosted financial API, or real-money acceptance.
 
 ## Verified deployment

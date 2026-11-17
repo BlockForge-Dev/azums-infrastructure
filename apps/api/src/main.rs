@@ -376,6 +376,10 @@ async fn main() -> Result<(), &'static str> {
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
     azums_registry::install(&pool).await?;
+    if std::env::args().nth(1).as_deref() == Some("mail-worker") {
+        azums_identity::run_mail_worker(&pool, &config).await?;
+        return Ok(());
+    }
     if std::env::args().nth(1).as_deref() == Some("local-mailbox") {
         let recipient = std::env::args().nth(2).ok_or("recipient required")?;
         let value = azums_identity::local_mailbox(&pool, &config, &recipient).await?;
@@ -420,14 +424,31 @@ mod tests {
     use tower::ServiceExt;
 
     fn app() -> Router {
+        app_with_boundary(azums_platform::browser::BrowserBoundary::default())
+    }
+
+    fn app_with_boundary(browser_boundary: azums_platform::browser::BrowserBoundary) -> Router {
+        let hosted = browser_boundary.hosted;
         let config = Config {
-            environment: "local".into(),
+            environment: if hosted { "sandbox" } else { "local" }.into(),
             database_url: "postgres://unused".into(),
             sandbox_token: "x".repeat(64),
             api_bind: ([127, 0, 0, 1], 8080).into(),
             faults_enabled: false,
             identity_key: [0; 32],
-            browser_origin: "http://127.0.0.1:18080".into(),
+            browser_origin: if hosted {
+                "https://app.getazums.com"
+            } else {
+                "http://127.0.0.1:18080"
+            }
+            .into(),
+            browser_boundary,
+            smtp_delivery: hosted,
+            pilot_emails: if hosted {
+                vec!["founder@getazums.com".into()]
+            } else {
+                vec![]
+            },
         };
         let pool = sqlx::postgres::PgPoolOptions::new().connect_lazy("postgres://unused/azums");
         let pool = match pool {
@@ -438,6 +459,127 @@ mod tests {
             config: Arc::new(config),
             pool,
         })
+    }
+
+    fn hosted_app() -> Router {
+        let boundary = azums_platform::browser::BrowserBoundary::configure(
+            "sandbox",
+            "https://app.getazums.com",
+            Some("https://app.getazums.com"),
+            Some("172.29.45.10"),
+        );
+        match boundary {
+            Ok(boundary) => app_with_boundary(boundary),
+            Err(_) => panic!("valid test boundary rejected"),
+        }
+    }
+
+    #[tokio::test]
+    async fn hosted_identity_rejects_spoofed_ingress_before_database_access() {
+        for peer in [None, Some("127.0.0.1:12000"), Some("172.29.45.11:12000")] {
+            let request = Request::builder()
+                .uri("/v1/auth/me")
+                .header("x-azums-client-ip", "198.51.100.1")
+                .body(Body::empty());
+            let Ok(mut request) = request else {
+                panic!("invalid request fixture")
+            };
+            if let Some(peer) = peer {
+                let Ok(peer) = peer.parse::<std::net::SocketAddr>() else {
+                    panic!("invalid peer fixture")
+                };
+                request
+                    .extensions_mut()
+                    .insert(axum::extract::ConnectInfo(peer));
+            }
+            let response = match hosted_app().oneshot(request).await {
+                Ok(response) => response,
+                Err(_) => panic!("router failed"),
+            };
+            assert_eq!(response.status(), StatusCode::FORBIDDEN);
+        }
+    }
+
+    #[tokio::test]
+    async fn trusted_ingress_still_requires_exact_origin_and_single_client_header() {
+        for duplicate in [false, true] {
+            let origin = if duplicate {
+                "https://app.getazums.com"
+            } else {
+                "https://other.getazums.com"
+            };
+            let request = Request::builder()
+                .method("POST")
+                .uri("/v1/auth/login")
+                .header("origin", origin)
+                .header("x-azums-csrf", "1")
+                .header("x-azums-client-ip", "198.51.100.1")
+                .body(Body::empty());
+            let Ok(mut request) = request else {
+                panic!("invalid request fixture")
+            };
+            if duplicate {
+                request.headers_mut().append(
+                    "x-azums-client-ip",
+                    axum::http::HeaderValue::from_static("198.51.100.2"),
+                );
+            }
+            let Ok(peer) = "172.29.45.10:12000".parse::<std::net::SocketAddr>() else {
+                panic!("invalid peer fixture")
+            };
+            request
+                .extensions_mut()
+                .insert(axum::extract::ConnectInfo(peer));
+            let response = match hosted_app().oneshot(request).await {
+                Ok(response) => response,
+                Err(_) => panic!("router failed"),
+            };
+            assert_eq!(response.status(), StatusCode::FORBIDDEN);
+        }
+    }
+
+    #[tokio::test]
+    async fn valid_trusted_ingress_reaches_the_existing_router() {
+        let request = Request::builder()
+            .uri("/v1/auth/not-an-operation")
+            .header("x-azums-client-ip", "198.51.100.1")
+            .body(Body::empty());
+        let Ok(mut request) = request else {
+            panic!("invalid request fixture")
+        };
+        let Ok(peer) = "172.29.45.10:12000".parse::<std::net::SocketAddr>() else {
+            panic!("invalid peer fixture")
+        };
+        request
+            .extensions_mut()
+            .insert(axum::extract::ConnectInfo(peer));
+        let response = match hosted_app().oneshot(request).await {
+            Ok(response) => response,
+            Err(_) => panic!("router failed"),
+        };
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[tokio::test]
+    async fn hosted_missing_origin_rejects_before_account_creation() {
+        let builder = Request::builder()
+            .method("POST")
+            .uri("/v1/auth/register")
+            .header("x-azums-csrf", "1")
+            .header("x-azums-client-ip", "198.51.100.12")
+            .header("content-type", "application/json");
+        let Ok(mut request) = builder.body(Body::from(r#"{"email":"outside@getazums.com","password":"private-fixture-password","display_name":"Pilot"}"#)) else { panic!("invalid fixture") };
+        let Ok(peer) = "172.29.45.10:12000".parse::<std::net::SocketAddr>() else {
+            panic!("invalid peer")
+        };
+        request
+            .extensions_mut()
+            .insert(axum::extract::ConnectInfo(peer));
+        let response = match hosted_app().oneshot(request).await {
+            Ok(response) => response,
+            Err(_) => panic!("router failed"),
+        };
+        assert_eq!(response.status(), StatusCode::FORBIDDEN);
     }
 
     #[tokio::test]

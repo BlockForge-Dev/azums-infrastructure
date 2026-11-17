@@ -38,7 +38,9 @@ mod destinations;
 mod onboarding;
 mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
+mod mail_delivery;
 mod operations;
+pub use mail_delivery::run as run_mail_worker;
 mod registry;
 mod signers;
 mod solana;
@@ -284,17 +286,25 @@ fn created(body: Value) -> Reply {
         cookie: None,
     }
 }
-fn session_cookie_name(environment: &str) -> &'static str {
+fn session_cookie_name(environment: &str, hosted: bool) -> &'static str {
     match environment {
+        "sandbox" if hosted => "__Host-azums_sandbox_session",
         "local" => "azums_session",
         "sandbox" => "azums_sandbox_session",
         _ => "azums_disabled_session",
     }
 }
-fn with_cookie(mut reply: Reply, token: &str, environment: &str) -> Reply {
-    let name = session_cookie_name(environment);
-    reply.cookie = Some(format!(
-        "{name}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+fn session_cookie_value(environment: &str, token: &str, max_age: u32, secure: bool) -> String {
+    let name = session_cookie_name(environment, secure);
+    let secure = if secure { "; Secure" } else { "" };
+    format!("{name}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={max_age}{secure}")
+}
+fn with_cookie(mut reply: Reply, token: &str, config: &Config) -> Reply {
+    reply.cookie = Some(session_cookie_value(
+        &config.environment,
+        token,
+        28800,
+        config.browser_boundary.hosted,
     ));
     reply
 }
@@ -307,8 +317,8 @@ struct Session {
     mfa_enabled: bool,
     mfa_verified: bool,
 }
-fn cookie_token<'a>(headers: &'a HeaderMap, environment: &str) -> Result<&'a str> {
-    let prefix = format!("{}=", session_cookie_name(environment));
+fn cookie_token<'a>(headers: &'a HeaderMap, environment: &str, hosted: bool) -> Result<&'a str> {
+    let prefix = format!("{}=", session_cookie_name(environment, hosted));
     headers
         .get("cookie")
         .and_then(|v| v.to_str().ok())
@@ -324,9 +334,13 @@ async fn session(
     conn: &mut PgConnection,
     headers: &HeaderMap,
     require_mfa: bool,
-    environment: &str,
+    config: &Config,
 ) -> Result<Session> {
-    let hash = crypto::hash(cookie_token(headers, environment)?);
+    let hash = crypto::hash(cookie_token(
+        headers,
+        &config.environment,
+        config.browser_boundary.hosted,
+    )?);
     let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,u.email_verified,u.mfa_cipher IS NOT NULL AS mfa_enabled FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now()")
         .bind(hash).fetch_optional(conn).await?.ok_or_else(unauthorized)?;
     let result = Session {
@@ -395,8 +409,14 @@ async fn mail(
         .bind(recipient)
         .bind(kind)
         .bind(cipher)
-        .execute(conn)
+        .execute(&mut *conn)
         .await?;
+    if config.smtp_delivery {
+        db::query("INSERT INTO iam_mail_delivery(outbox_id) VALUES($1)")
+            .bind(id)
+            .execute(conn)
+            .await?;
+    }
     Ok(())
 }
 pub async fn local_mailbox(
@@ -404,7 +424,10 @@ pub async fn local_mailbox(
     config: &Config,
     recipient: &str,
 ) -> std::result::Result<Value, &'static str> {
-    if !matches!(config.environment.as_str(), "local" | "sandbox") || !config.faults_enabled {
+    if !matches!(config.environment.as_str(), "local" | "sandbox")
+        || !config.faults_enabled
+        || config.smtp_delivery
+    {
         return Err("local delivery fixture is disabled");
     }
     let recipient = email(recipient).map_err(|_| "valid recipient required")?;
@@ -1078,7 +1101,7 @@ async fn handle(
     let peer = request
         .extensions()
         .get::<ConnectInfo<SocketAddr>>()
-        .map_or("local".to_owned(), |c| c.0.ip().to_string());
+        .map(|c| c.0.ip());
     let result: Result<Reply> = async {
         if headers
             .get("x-azums-environment")
@@ -1095,6 +1118,19 @@ async fn handle(
                 .await
                 .map(ok);
         }
+        // Provider callbacks above retain their separate signature boundary.
+        // Browser/tenant ingress is restricted to the explicit fixed proxy.
+        let peer = state
+            .config
+            .browser_boundary
+            .client_identity(
+                peer,
+                headers
+                    .get("x-azums-client-ip")
+                    .and_then(|v| v.to_str().ok()),
+                headers.get_all("x-azums-client-ip").iter().count() == 1,
+            )
+            .map_err(denied)?;
         if method != Method::GET {
             if headers
                 .get("origin")
@@ -1113,6 +1149,9 @@ async fn handle(
                 .get("authorization")
                 .and_then(|h| h.to_str().ok())
                 .is_some_and(|v| v.starts_with("Bearer azums_test_"));
+            if state.config.browser_boundary.hosted && !api_key && !headers.contains_key("origin") {
+                return Err(denied("exact browser origin required"));
+            }
             if !api_key && headers.get("x-azums-csrf").and_then(|h| h.to_str().ok()) != Some("1") {
                 return Err(denied("CSRF header required"));
             }
@@ -1206,6 +1245,45 @@ async fn handle(
 mod tests {
     use super::*;
     #[test]
+    fn hosted_session_issuance_and_logout_are_secure_and_host_only() {
+        for max_age in [0, 28800] {
+            let cookie = session_cookie_value("sandbox", "test-token", max_age, true);
+            assert!(cookie.starts_with("__Host-azums_sandbox_session=test-token;"));
+            assert!(cookie.contains("; HttpOnly; SameSite=Strict; Path=/;"));
+            assert!(cookie.ends_with("; Secure"));
+            assert!(!cookie.contains("Domain="));
+        }
+        assert_eq!(
+            session_cookie_value("local", "test-token", 28800, false),
+            "azums_session=test-token; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+        );
+    }
+    #[test]
+    fn hosted_sessions_do_not_accept_a_legacy_or_sibling_domain_cookie() {
+        let legacy = "a".repeat(64);
+        let hosted = "b".repeat(64);
+        let mut headers = HeaderMap::new();
+        let Ok(value) = HeaderValue::from_str(&format!(
+            "azums_sandbox_session={legacy}; __Host-azums_sandbox_session={hosted}"
+        )) else {
+            panic!("invalid cookie fixture")
+        };
+        headers.insert("cookie", value);
+        assert_eq!(
+            cookie_token(&headers, "sandbox", true).ok(),
+            Some(hosted.as_str())
+        );
+        assert_eq!(
+            cookie_token(&headers, "sandbox", false).ok(),
+            Some(legacy.as_str())
+        );
+        let Ok(value) = HeaderValue::from_str(&format!("azums_sandbox_session={legacy}")) else {
+            panic!("invalid cookie fixture")
+        };
+        headers.insert("cookie", value);
+        assert!(cookie_token(&headers, "sandbox", true).is_err());
+    }
+    #[test]
     fn physical_environments_select_different_browser_cookies() {
         let local = "a".repeat(64);
         let sandbox = "b".repeat(64);
@@ -1218,12 +1296,15 @@ mod tests {
         } else {
             panic!("invalid cookie test header");
         }
-        assert_eq!(cookie_token(&headers, "local").ok(), Some(local.as_str()));
         assert_eq!(
-            cookie_token(&headers, "sandbox").ok(),
+            cookie_token(&headers, "local", false).ok(),
+            Some(local.as_str())
+        );
+        assert_eq!(
+            cookie_token(&headers, "sandbox", false).ok(),
             Some(sandbox.as_str())
         );
-        assert!(cookie_token(&headers, "production").is_err());
+        assert!(cookie_token(&headers, "production", false).is_err());
     }
     #[test]
     fn all_roles_have_explicit_restricted_permissions() {

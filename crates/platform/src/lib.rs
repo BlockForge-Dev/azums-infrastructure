@@ -5,6 +5,7 @@ use sqlx::{PgPool, postgres::PgPoolOptions};
 use std::{env, net::SocketAddr, time::Duration};
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
+pub mod browser;
 
 // Depend only on PostgreSQL/core, avoiding unused MySQL/SQLite packages in the lockfile.
 pub mod db {
@@ -218,6 +219,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                26,
+                Cow::Borrowed("hosted identity mail delivery"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0026_hosted_mail_delivery.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -237,6 +247,9 @@ pub struct Config {
     pub faults_enabled: bool,
     pub identity_key: [u8; 32],
     pub browser_origin: String,
+    pub browser_boundary: browser::BrowserBoundary,
+    pub smtp_delivery: bool,
+    pub pilot_emails: Vec<String>,
 }
 
 fn secret(name: &str) -> Result<String, &'static str> {
@@ -291,16 +304,49 @@ impl Config {
         }
         let browser_origin =
             env::var("AZUMS_BROWSER_ORIGIN").unwrap_or_else(|_| "http://127.0.0.1:18080".into());
-        let port = browser_origin
-            .strip_prefix("http://127.0.0.1:")
-            .or_else(|| browser_origin.strip_prefix("http://localhost:"))
-            .and_then(|p| p.parse::<u16>().ok())
-            .filter(|p| *p > 0);
-        if port.is_none() {
-            return Err("local browser origin must be an explicit loopback HTTP port");
+        let browser_boundary = browser::BrowserBoundary::configure(
+            &environment,
+            &browser_origin,
+            env::var("AZUMS_HOSTED_SANDBOX_ORIGIN").ok().as_deref(),
+            env::var("AZUMS_TRUSTED_PROXY_IP").ok().as_deref(),
+        )?;
+        let smtp_delivery = match env::var("AZUMS_MAIL_DELIVERY").as_deref() {
+            Ok("smtp") => true,
+            Ok("local_fixture") | Err(_) => false,
+            _ => return Err("unsupported identity mail delivery mode"),
+        };
+        if browser_boundary.hosted && !smtp_delivery {
+            return Err("hosted sandbox requires explicit SMTP delivery");
         }
+        let pilot_emails = if browser_boundary.hosted {
+            let configured = env::var("AZUMS_MAIL_RECIPIENTS")
+                .map_err(|_| "hosted sandbox requires explicit pilot recipients")?;
+            let addresses: Vec<String> =
+                configured.split(',').map(|s| s.trim().to_owned()).collect();
+            if addresses.is_empty()
+                || addresses.len() > 20
+                || addresses.iter().any(|s| {
+                    s.len() > 254
+                        || !s.is_ascii()
+                        || s.contains(char::is_whitespace)
+                        || s.bytes().any(|b| b.is_ascii_control())
+                        || s.to_lowercase() != *s
+                        || s.split('@').count() != 2
+                        || s.starts_with('@')
+                        || s.ends_with('@')
+                })
+            {
+                return Err("invalid hosted pilot recipients");
+            }
+            addresses
+        } else {
+            Vec::new()
+        };
         Ok(Self {
             browser_origin,
+            browser_boundary,
+            smtp_delivery,
+            pilot_emails,
             identity_key,
             environment,
             database_url,
@@ -314,6 +360,14 @@ impl Config {
         Sha256::digest(bearer.as_bytes())
             .ct_eq(&Sha256::digest(self.sandbox_token.as_bytes()))
             .into()
+    }
+
+    pub fn mail_delivery_mode(&self) -> &'static str {
+        if self.smtp_delivery {
+            "smtp"
+        } else {
+            "local_fixture"
+        }
     }
 }
 

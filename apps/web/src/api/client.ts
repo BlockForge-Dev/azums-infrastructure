@@ -174,6 +174,7 @@ export const sessionSchema = z.object({
     email: z.string(),
     display_name: z.string(),
     email_verified: z.boolean(),
+    email_verification_mode: z.enum(["local_fixture", "smtp"]).optional(),
     mfa_enabled: z.boolean(),
     mfa_verified: z.boolean(),
   }),

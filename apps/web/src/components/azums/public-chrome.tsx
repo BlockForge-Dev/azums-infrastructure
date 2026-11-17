@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BrandMark } from "../brand";
-import { pilotHref, websiteOnly } from "@/lib/public-site";
+import { pilotHref, sandboxHref, websiteOnly } from "@/lib/public-site";
 
 export function PublicHeader({ right }: { right?: ReactNode }) {
   return (
@@ -32,10 +32,10 @@ export function PublicHeader({ right }: { right?: ReactNode }) {
           {right ??
             (websiteOnly ? (
               <a
-                href={pilotHref}
+                href={sandboxHref || pilotHref}
                 className="rounded-md bg-primary px-3 py-2 font-medium text-primary-foreground"
               >
-                Private pilot
+                {sandboxHref ? "Sandbox sign in" : "Private pilot"}
               </a>
             ) : (
               <Link
@@ -61,8 +61,11 @@ export function PublicFooter() {
             Developers
           </Link>
           {websiteOnly ? (
-            <a href={pilotHref} className="hover:text-foreground">
-              Private pilot
+            <a
+              href={sandboxHref || pilotHref}
+              className="hover:text-foreground"
+            >
+              {sandboxHref ? "Sandbox sign in" : "Private pilot"}
             </a>
           ) : (
             <Link to="/app" className="hover:text-foreground">

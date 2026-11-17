@@ -1,0 +1,190 @@
+name: azums-hosted-sandbox
+x-service: &service
+  image: ${AZUMS_BACKEND_IMAGE:?Exact tested sandbox image required}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [backend]
+  depends_on:
+    postgres:
+      condition: service_healthy
+x-environment: &environment
+  AZUMS_ENV: sandbox
+  AZUMS_API_BIND: 0.0.0.0:8080
+  AZUMS_BROWSER_ORIGIN: https://app.getazums.com
+  AZUMS_HOSTED_SANDBOX_ORIGIN: https://app.getazums.com
+  AZUMS_TRUSTED_PROXY_IP: 172.29.45.10
+  AZUMS_MAIL_DELIVERY: smtp
+  AZUMS_FAULTS_ENABLED: "false"
+  AZUMS_MAIL_RECIPIENTS: founder@getazums.com,support@getazums.com
+  AZUMS_LAB_ENABLED: "true"
+  AZUMS_LAB_URL: http://lab:8081/
+  AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
+  AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
+  AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
+  AZUMS_LAB_TOKEN_FILE: /run/secrets/lab_token
+  AZUMS_SIGNER_FIXTURE_ENABLED: "true"
+  AZUMS_SIGNER_URL: http://signer-fixture:8082/
+  AZUMS_SIGNER_TRANSPORT_TOKEN_FILE: /run/secrets/signer_transport_token
+  AZUMS_SIGNER_PUBLIC_KEY_FILE: /run/secrets/signer_public_key
+  AZUMS_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/sponsor_public_key
+  AZUMS_BASE_SPONSOR_PUBLIC_KEY_FILE: /run/secrets/base_sponsor_public_key
+  AZUMS_RECEIPT_PUBLIC_KEY_FILE: /run/secrets/receipt_public_key
+  AZUMS_BILLING_PSP_KEY_FILE: /run/secrets/billing_psp_key
+  AZUMS_BILLING_CALLBACK_URL: http://api:8080/v1/billing/provider-callback
+x-secrets: &app-secrets
+  - database_url
+  - identity_key
+  - sandbox_token
+  - lab_token
+  - signer_transport_token
+  - signer_public_key
+  - sponsor_public_key
+  - base_sponsor_public_key
+  - receipt_public_key
+  - billing_psp_key
+services:
+  postgres:
+    image: postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675
+    environment:
+      POSTGRES_USER: azums_sandbox
+      POSTGRES_DB: azums_sandbox
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: ["postgres_sandbox:/var/lib/postgresql/data"]
+    networks: [backend]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azums_sandbox -d azums_sandbox"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  api:
+    <<: *service
+    command: [azums-api]
+    environment: *environment
+    secrets: *app-secrets
+    networks:
+      backend: {}
+      ingress:
+        ipv4_address: 172.29.45.20
+  worker:
+    <<: *service
+    command: [azums-worker]
+    environment: *environment
+    secrets: *app-secrets
+  lab:
+    <<: *service
+    command: [azums-lab]
+    environment:
+      <<: *environment
+      AZUMS_LAB_ENABLED: "true"
+      AZUMS_LAB_BIND: 0.0.0.0:8081
+    secrets: *app-secrets
+  indexer:
+    <<: *service
+    command: [azums-indexer]
+    environment:
+      <<: *environment
+      AZUMS_LAB_ENABLED: "true"
+      AZUMS_LAB_URL: http://lab:8081/
+    secrets: *app-secrets
+  mailer:
+    <<: *service
+    command: [azums-api, mail-worker]
+    environment:
+      <<: *environment
+      AZUMS_SMTP_HOST: smtppro.zoho.com
+      AZUMS_SMTP_PORT: "465"
+      AZUMS_SMTP_USERNAME: founder@getazums.com
+      # This authenticated mailbox passed actual DATA submission. Support's
+      # envelope was accepted but Zoho rejected DATA; do not claim alias approval.
+      AZUMS_SMTP_FROM: founder@getazums.com
+      AZUMS_SMTP_PASSWORD_FILE: /run/secrets/zoho_smtp_password
+      # Controlled founder-only pilot. Expansion requires deliberate configuration.
+      AZUMS_MAIL_RECIPIENTS: founder@getazums.com,support@getazums.com
+    secrets: [database_url, identity_key, sandbox_token, zoho_smtp_password]
+    networks: [backend, mail-egress]
+  signer-fixture:
+    <<: *service
+    command: [azums-signer-fixture]
+    environment:
+      AZUMS_ENV: sandbox
+      AZUMS_SIGNER_FIXTURE_ENABLED: "true"
+      AZUMS_SIGNER_PRIVATE_KEY_FILE: /run/secrets/signer_private_key
+      AZUMS_SPONSOR_PRIVATE_KEY_FILE: /run/secrets/sponsor_private_key
+      AZUMS_BASE_SPONSOR_PRIVATE_KEY_FILE: /run/secrets/base_sponsor_private_key
+      AZUMS_RECEIPT_PRIVATE_KEY_FILE: /run/secrets/receipt_private_key
+      AZUMS_SIGNER_TRANSPORT_TOKEN_FILE: /run/secrets/signer_transport_token
+    secrets: [signer_private_key, sponsor_private_key, base_sponsor_private_key, receipt_private_key, signer_transport_token]
+    volumes: ["signer_fixture:/var/lib/azums-signer"]
+  web:
+    image: ${AZUMS_APP_IMAGE:?Exact prepared renderer image required}
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [renderer]
+    restart: unless-stopped
+  presentation:
+    image: ${AZUMS_APP_IMAGE:?Exact prepared renderer image required}
+    command: [node, tools/hosted-renderer.mjs]
+    environment:
+      AZUMS_HOSTED_SANDBOX_ORIGIN: https://app.getazums.com
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    depends_on: [web]
+    networks:
+      renderer: {}
+      ingress:
+        ipv4_address: 172.29.45.30
+secrets:
+  postgres_password:
+    file: /opt/azums/sandbox/secrets/postgres_password
+  database_url:
+    file: /opt/azums/sandbox/secrets/database_url
+  identity_key:
+    file: /opt/azums/sandbox/secrets/identity_key
+  sandbox_token:
+    file: /opt/azums/sandbox/secrets/sandbox_token
+  lab_token:
+    file: /opt/azums/sandbox/secrets/lab_token
+  signer_transport_token:
+    file: /opt/azums/sandbox/secrets/signer_transport_token
+  billing_psp_key:
+    file: /opt/azums/sandbox/secrets/billing_psp_key
+  zoho_smtp_password:
+    file: /opt/azums/sandbox/secrets/zoho_smtp_password
+  signer_private_key:
+    file: /opt/azums/sandbox/signer-fixture/provider_private.pk8
+  signer_public_key:
+    file: /opt/azums/sandbox/signer-fixture/provider_public.hex
+  sponsor_private_key:
+    file: /opt/azums/sandbox/signer-fixture/sponsor_private.pk8
+  sponsor_public_key:
+    file: /opt/azums/sandbox/signer-fixture/sponsor_public.hex
+  base_sponsor_private_key:
+    file: /opt/azums/sandbox/signer-fixture/base_sponsor_private.pk8
+  base_sponsor_public_key:
+    file: /opt/azums/sandbox/signer-fixture/base_sponsor_public.hex
+  receipt_private_key:
+    file: /opt/azums/sandbox/signer-fixture/receipt_private.pk8
+  receipt_public_key:
+    file: /opt/azums/sandbox/signer-fixture/receipt_public.hex
+volumes:
+  postgres_sandbox:
+  signer_fixture:
+networks:
+  backend:
+    internal: true
+  renderer:
+    internal: true
+  mail-egress: {}
+  ingress:
+    external: true
+    name: azums_hosted_ingress

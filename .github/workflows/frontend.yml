@@ -1,7 +1,7 @@
 name: frontend-contract-and-build
 on:
   push:
-    paths: ['apps/web/**', 'infra/website/**', 'tools/*frontend*', 'tools/*website*', 'tools/secret_scan.py', 'docs/contracts/v2-m30.openapi.json', '.github/workflows/frontend.yml']
+    paths: ['apps/web/**', 'infra/website/**', 'infra/hosted/**', 'tools/*frontend*', 'tools/*website*', 'tools/*hosted*', 'tools/secret_scan.py', 'docs/contracts/v2-m30.openapi.json', '.github/workflows/frontend.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -28,4 +28,4 @@ jobs:
         working-directory: apps/web
       - run: bun run lint
         working-directory: apps/web
-      - run: node --test tools/check_frontend_gateway.test.mjs tools/check_website_server.test.mjs
+      - run: node --test tools/check_frontend_gateway.test.mjs tools/check_website_server.test.mjs tools/hosted-renderer.test.mjs

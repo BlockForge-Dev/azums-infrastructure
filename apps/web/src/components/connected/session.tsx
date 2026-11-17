@@ -250,6 +250,13 @@ function AuthFlow({
       {!session ? (
         <>
           <p>Sign in with your existing Azums account.</p>
+          {import.meta.env["VITE_AZUMS_HOSTED_PILOT"] === "true" && (
+            <p>
+              This private sandbox is open to approved pilot addresses. Contact
+              support@getazums.com to request access. Live transfers are
+              disabled.
+            </p>
+          )}
           <ActionForm
             key={String(register)}
             operation={
@@ -274,8 +281,9 @@ function AuthFlow({
       ) : !session.user.email_verified ? (
         <>
           <p>
-            Enter the verification token from the configured local delivery
-            channel. Live email delivery is not configured.
+            {session.user.email_verification_mode === "smtp"
+              ? "Enter the verification code sent to your email. Check your spam folder if needed."
+              : "Enter the verification token from the configured local delivery channel. Live email delivery is not configured."}
           </p>
           <ActionForm
             operation="post_v1_auth_verify-email"

@@ -11,6 +11,7 @@ azums-solana.workspace = true
 azums-base.workspace = true
 azums-fixtures.workspace = true
 reqwest.workspace = true
+lettre.workspace = true
 azums-registry.workspace = true
 azums-platform.workspace = true
 azums-domain.workspace = true

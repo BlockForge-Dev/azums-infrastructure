@@ -50,7 +50,8 @@ jobs:
           cargo install cargo-audit --version 0.22.2 --locked
           cargo audit
   stack:
-    runs-on: ubuntu-latest
+    # The pinned browser toolchain supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Pull the exact pinned PostgreSQL prerequisite

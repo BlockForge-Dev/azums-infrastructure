@@ -192,6 +192,8 @@ Do not wrap operator shell/SQL commands as web endpoints. Existing CLI process a
 
 ## Release, test and rollback gates
 
+The audit above records the pre-integration plan. Subsequent implementation and restricted hosted-sandbox evidence are documented in [hosted-sandbox-integration.md](hosted-sandbox-integration.md). Keep executed checks, historical fixture evidence and remaining provider/commercial launch gates distinct.
+
 After review, use dedicated synthetic test identities/cohorts and approved fixture endpoints, without resetting existing volumes. Run Rust tests, generated-contract checks, frontend type/build/lint, endpoint/body/permission tests, browser isolation tests, exact-unit tests and sandbox scenarios per slice. Current baselines are in the audit; new integrated scenarios are **not yet executed**.
 
 The reviewer should see explicit proof for two tenants, all seven roles, both physical environments, revoked/expired credentials, original-identity unknown recovery, exact token/billing amounts, partial checkout and invoice totals. Do not certify absent balances or payable checkout with mocks. Existing 259 formatting errors/eight warnings require an approved frontend-only cleanup before the new gate is green.

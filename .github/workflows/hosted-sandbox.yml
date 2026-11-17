@@ -1,0 +1,33 @@
+name: hosted-sandbox-boundaries
+on:
+  push:
+    paths: ['Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/api/**', 'migrations/**', 'infra/hosted/**', 'tools/check_hosted_mail.py', '.github/workflows/hosted-sandbox.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smtp-and-identity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.94.1
+      - name: Compile the actual API and SMTP worker
+        run: cargo build --bin azums-api --locked
+      - name: Pull the immutable PostgreSQL test prerequisite
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          images = re.findall(r'^\s*image:\s*(postgres:\S+@sha256:[0-9a-f]{64})\s*$', Path('compose.yaml').read_text(), re.MULTILINE)
+          assert len(images) == 1
+          subprocess.run(['docker', 'pull', images[0]], check=True)
+          PY
+      - name: Actual API, database and isolated authenticated TLS SMTP scenarios
+        run: python3 tools/check_hosted_mail.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-smtp-summary
+          path: .local/launch/hosted-mail-qa-latest.json
+          include-hidden-files: true
