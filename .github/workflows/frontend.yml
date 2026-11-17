@@ -1,0 +1,30 @@
+name: frontend-contract-and-build
+on:
+  push:
+    paths: ['apps/web/**', 'infra/website/**', 'tools/*frontend*', 'tools/*website*', 'tools/secret_scan.py', 'docs/contracts/v2-m30.openapi.json', '.github/workflows/frontend.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global bun@1.4.4
+      - run: bun install --frozen-lockfile --ignore-scripts
+        working-directory: apps/web
+      - run: python3 tools/generate_frontend_contract.py --check
+      - run: python3 tools/secret_scan.py
+      - run: bun run build
+        working-directory: apps/web
+      - run: bun run typecheck
+        working-directory: apps/web
+      - run: bun run test
+        working-directory: apps/web
+      - run: bun run lint
+        working-directory: apps/web
+      - run: node --test tools/check_frontend_gateway.test.mjs tools/check_website_server.test.mjs

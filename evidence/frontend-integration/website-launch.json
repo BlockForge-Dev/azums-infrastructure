@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_PUBLIC_WEBSITE_ONLY",
+  "verified_at": "2026-11-17T12:42:11.657177+00:00",
+  "base_git_head": "7382b394fef1a5375b1d04d7d2815fed6530edf5",
+  "branch": "frontend/lovable-rust-integration",
+  "origin": "https://getazums.com",
+  "release": "website_20261117T123647Z_58022210",
+  "archive_sha256": "8c4db252dcf1dab0589da4ec97dbfa4bbb459c81e30ceb000057e2f2f9946583",
+  "contact_email": "support@getazums.com",
+  "cloudflare_proxy_verified": true,
+  "cloudflare_ssl_mode": "Full (strict)",
+  "dns_preservation": {
+    "records_before": 16,
+    "records_after": 16,
+    "web_records_changed": [
+      "getazums.com",
+      "www.getazums.com"
+    ],
+    "other_14_records_unchanged": true,
+    "mail_records_unchanged": true,
+    "web_proxy": "Proxied",
+    "ssl_mode": "Full (strict)",
+    "ssl_mode_before": "Automatic / Full"
+  },
+  "http_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "81b95286ea39f92ff3d9d623f438613dcffd79b557be3d51fee5147e7ee0546b",
+      "cloudflare_proxy_verified": true,
+      "hashed_script_csp": true,
+      "contact_verified": true
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "sha256": "2072649a620a1bfe9d65c2b98813959365e1606368fcfb56359ad2389e038c57",
+      "cloudflare_proxy_verified": true,
+      "hashed_script_csp": true
+    },
+    {
+      "path": "/azums-mark.svg",
+      "status": 200,
+      "sha256": "633b54752b9209f174c99bce16ba831a95aa3bcc9b854917de30816324c75a7c",
+      "cloudflare_proxy_verified": true
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200,
+      "sha256": "60078774cb2f6a60c7f8f29ffd81fd9b62c5e771596fad2cf3e4a53c9bfad2b0",
+      "cloudflare_proxy_verified": true,
+      "matches_repository_bytes": true
+    },
+    {
+      "path": "/sdk/azums-sdk.zip",
+      "status": 200,
+      "sha256": "c43003b0b6344592772622e09441ba04c9263760e19ef1f0109faca58915f7dd",
+      "cloudflare_proxy_verified": true,
+      "matches_repository_bytes": true
+    },
+    {
+      "path": "/app",
+      "status": 404,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
+      "cloudflare_proxy_verified": true
+    },
+    {
+      "path": "/v1/auth/me",
+      "status": 404,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
+      "cloudflare_proxy_verified": true
+    },
+    {
+      "path": "/checkout/example",
+      "status": 404,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
+      "cloudflare_proxy_verified": true
+    },
+    {
+      "path": "/admin",
+      "status": 404,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
+      "cloudflare_proxy_verified": true
+    },
+    {
+      "origin": "http://getazums.com",
+      "status": 308,
+      "location": "https://getazums.com/"
+    },
+    {
+      "origin": "https://www.getazums.com",
+      "status": 301,
+      "location": "https://getazums.com/"
+    }
+  ],
+  "browser_checks": [
+    "landing renders",
+    "approved Zoho contact",
+    "USDT scope interactive",
+    "no public console link",
+    "desktop screenshot",
+    "mobile screenshot without overflow",
+    "docs search hydrates",
+    "no browser errors"
+  ],
+  "runtime_images": [
+    {
+      "id": "sha256:b58c4b2d97b0209b99885f914bf10dcbbf37893bc94264993faf17e0878f7bd1",
+      "repo_digests": [
+        "azums-website@sha256:b58c4b2d97b0209b99885f914bf10dcbbf37893bc94264993faf17e0878f7bd1"
+      ]
+    },
+    {
+      "id": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "repo_digests": [
+        "caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0"
+      ]
+    }
+  ],
+  "frontend_tests_passed": 31,
+  "gateway_tests_passed": 4,
+  "build_and_typecheck": "PASS",
+  "lint_errors": 0,
+  "lint_fast_refresh_warnings": 8,
+  "original_rust_and_contract_sources_unchanged": true,
+  "authenticated_application_public": false,
+  "verification_email_transport": "local_fixture_only",
+  "financial_api_exposed": false,
+  "real_money_enabled": false,
+  "source_sha256": {
+    "apps/web/.gitignore": "eec63b77dcd9ccfef2b8de9944269a694b72be7abd952eff18aaaf91b9d47911",
+    "apps/web/.prettierignore": "51bbe3278c48fbf137d9103430e81aa0270f3dec4fc6e51a9f17d025e5984eaa",
+    "apps/web/README.md": "961b232942d53f7300010bc1e3c5f2f1fbaaf406691b5351b01b1f0e96b97689",
+    "apps/web/bun.lock": "ee6f2bb970795a3cdb54ad34798d7ee9b87a1fa3f8ff291de5a2122bf1bf2516",
+    "apps/web/components.json": "37c484818824d2521eee3367e7aa2c2abbd19635d8103d19734b6e24603d0292",
+    "apps/web/eslint.config.js": "cd15cdb3a038ae4546c972d1903c55d71c1391fe637fa712a8d00145f76cab48",
+    "apps/web/package.json": "92cfde64185c63cbe0b5f299aaaa2964c137dc39a31a41d8f0d228518486c9af",
+    "apps/web/public/azums-mark.svg": "633b54752b9209f174c99bce16ba831a95aa3bcc9b854917de30816324c75a7c",
+    "apps/web/public/favicon.ico": "dd821076a9b03adc2173c93956226aea3d92482d7578fc4339c5d3a2e9c24586",
+    "apps/web/public/robots.txt": "a3d27b3ca5ce32341fa9f96f01169b521b1657c05d1860c45d1e53a6258e9e8b",
+    "apps/web/src/api/amounts.ts": "21ff1dfc4c157f7e73005befcfd2304fecba5a34cf2044dee5c0085a93f918ea",
+    "apps/web/src/api/client.test.ts": "247fe77fe1ffdee2d093c70f45cc8bfab9ff074f0138eccfadb49b8e9c0336e3",
+    "apps/web/src/api/client.ts": "c364205a0a2378a3773962fd60da8df9b8c84b1663813e8cc2e95438b85422de",
+    "apps/web/src/api/contract.json": "bf30da1e1c71e1f3865ea6eba7d03ae854d6d717e0e0ede2d1c663b2b552dec4",
+    "apps/web/src/api/contract.ts": "d05032935b3a90f411a7b0242ca10c121c2606eeafce9c4835828190fad688a5",
+    "apps/web/src/api/generated.ts": "3931c031114e35accc8816193f14b3a31a4e5f8573f10c2e659afa96edf9c420",
+    "apps/web/src/api/pending.test.ts": "e7e58657ad192514f24ff5cd51b271866af3982bcf59e5e0e808b0b9564cfa9d",
+    "apps/web/src/api/pending.ts": "7fe368e9d2b61fbdcc15a48b4084af42f313a60e6bdae1768ffb792214812ee0",
+    "apps/web/src/api/retained-contract.test.ts": "e428448627008720bec6f0361a83ede6cc996875ad83f74033f9c0bfb621ed42",
+    "apps/web/src/components/azums/public-chrome.tsx": "45adeb7ab5a68f1a2b03b917647bdd29d359c9acdb3685762de34663efb32822",
+    "apps/web/src/components/brand.tsx": "c2ec80c5573374a4f0257fd7351ba585d1cdd12a90cf232ee98f7acef6b3c86a",
+    "apps/web/src/components/connected/checkout.tsx": "0140fba76fca770cced5b89fdfda9fac7832e55499116385fe7975760f61a879",
+    "apps/web/src/components/connected/isolation.test.tsx": "036150f2d8e9f3358c7faef5d9b0a390525c544f8d7446ab25f6402cd2f03cf5",
+    "apps/web/src/components/connected/module-screen.tsx": "19ae3c4aa71c0af75c1cd9760fff80f47bbb410fc610b4a26eb07b9beab95c5f",
+    "apps/web/src/components/connected/modules.ts": "22a806bf8796806bafb35c3593e2effcca991d27e58e0d67266662c1e6447b5d",
+    "apps/web/src/components/connected/session.tsx": "2302814386d0ae5e6ff3cf4cdb05e63a2a4e9a6ee6accc4f426e9684c5756724",
+    "apps/web/src/components/connected/shell.tsx": "9267deb27cc4e216cbe831de6f13ebb82c702ad5574d71e18760bf0e14f46e9f",
+    "apps/web/src/components/marketing/landing-page.test.tsx": "89f58774f69842db9dd4237cc4f8e7f1c0b61abe76f632c35b5d26d061542c24",
+    "apps/web/src/components/marketing/landing-page.tsx": "1ad16d041f86ff0e84f413bc57a579f4e45c1bfbc1829405379c157a9a360b23",
+    "apps/web/src/components/ui/accordion.tsx": "d00e650d02fa1ca6d2324ee60ecd39a56501434c2d0ad97b7e2426c42f9fef1c",
+    "apps/web/src/components/ui/alert-dialog.tsx": "4202ad273d17203d4a38e20dc61e256bf09f5f2228cb19167b6c86dc86d1751a",
+    "apps/web/src/components/ui/alert.tsx": "68a1e91ae6bbe02a7066a050b81184d93ac56435ae995529695066e20d510895",
+    "apps/web/src/components/ui/aspect-ratio.tsx": "d72c73d629e37995a0a71647d851d68d6fdcd7ec120797f36ab83a8ee89f2cab",
+    "apps/web/src/components/ui/avatar.tsx": "e2b6f731d970cee67cd7ce2b03872c2b6d2e63b7390a62e5384afe14cffa36ff",
+    "apps/web/src/components/ui/badge.tsx": "ea5e50e70e1065ade5e58e727d3dfb0298b08fa6b44131fe9498791f13c51115",
+    "apps/web/src/components/ui/breadcrumb.tsx": "ff3f734333ea49c0c605bf24d2f977adb835e8ed4c88e158ac557468224ac485",
+    "apps/web/src/components/ui/button.tsx": "d6215bb35d51c2940045244408457e2a2ed88c82cf1bc00334dbae6e822723b0",
+    "apps/web/src/components/ui/calendar.tsx": "8f2f2cfccc40fef6ec1c40d396f6c2a8c2367a53c442ed7f18d5b116dca448b2",
+    "apps/web/src/components/ui/card.tsx": "e78fcf14aff878d9aee58eb974bcb2b66cad3ab26da14b152dc459f9bc5b3008",
+    "apps/web/src/components/ui/carousel.tsx": "668007dd3c85202cd10bdd5f54882c9d69f5037a1e0d9fe67d03be7a2bd3a387",
+    "apps/web/src/components/ui/chart.tsx": "0287cf99c257b1e921cefc8d4af03963504a54110f07d25b609c775927d8b7b4",
+    "apps/web/src/components/ui/checkbox.tsx": "854564ab37f23114d40c4bd8c138b99f4682f21bf9e6cb457233d79505ec7b78",
+    "apps/web/src/components/ui/collapsible.tsx": "5f0a45d8f6ca72d37ed10bf0a85306158b67d7cbc386319186ce013ead9bc0a6",
+    "apps/web/src/components/ui/command.tsx": "7efadea03bb2e28c6bb805b5127bad703c6cc8c8f0097d6bbbd90dc23de229a9",
+    "apps/web/src/components/ui/context-menu.tsx": "23109afe2d998f8f4566cdb1c4bc4633e8373141706c68de649f0a329fbe713e",
+    "apps/web/src/components/ui/dialog.tsx": "6885e2c7534328ab0e9d0edceaa6d943d22021a7002d70520c220bbfff618ee9",
+    "apps/web/src/components/ui/drawer.tsx": "4aa0c46d31a16691240ff23b412219b7834bd95ccc8ffa918d9a00f36847b3fc",
+    "apps/web/src/components/ui/dropdown-menu.tsx": "b999224c278499e4ece8cc96dfddd89af9216d85c1c1df775c3a0b70988c0fee",
+    "apps/web/src/components/ui/form.tsx": "e01872d77ce393b196e4b7ee57185926ed513f55f58274b6164565f79c19db9c",
+    "apps/web/src/components/ui/hover-card.tsx": "69dc172ece56ac77bf3a044a1cd60ed601b0041945d16b5da4c6cc4f42116988",
+    "apps/web/src/components/ui/input-otp.tsx": "45b7c4fd518616f76dd611b9da13bc60bece1352e050878bf943e1cc6a4ed678",
+    "apps/web/src/components/ui/input.tsx": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85",
+    "apps/web/src/components/ui/label.tsx": "969f8597a2b03f89461728c6e271fd3b6c0d3e781c2e615552e73b0db3d0a2cc",
+    "apps/web/src/components/ui/menubar.tsx": "c538470fcfa840839a1106deb58ad8e49283c27d28dc085bc962396e2a39c1d6",
+    "apps/web/src/components/ui/navigation-menu.tsx": "946fe9a1ec7eee06e19508b574500bff6411a86e749f7ed13fb95e02f7dee9fe",
+    "apps/web/src/components/ui/pagination.tsx": "c2afbc631a6cc273de2ee3deaf2aba68466e04064e37ed5c6b1a75f37e227b1b",
+    "apps/web/src/components/ui/popover.tsx": "861c18577ea5988c6f5ca00d1c677200319fd427cf8b424e59a5cca6ff24f830",
+    "apps/web/src/components/ui/progress.tsx": "23975b77c3d237ef1706a3618975208a24c56f21c70016dbf872af2c078d9d2e",
+    "apps/web/src/components/ui/radio-group.tsx": "e8aab8a4c3d995ed5351933d3a3491471632e28dbd3d1b772d9f5c2fa94b6d45",
+    "apps/web/src/components/ui/resizable.tsx": "c2f311dd7f5c4d68fd6d783202f9f8e6028ceba9a86b6c0c08871685db939e21",
+    "apps/web/src/components/ui/scroll-area.tsx": "55190fb3d0243c6108ff57b5235c29e86ffb1a0879a74c872a91d568ee441671",
+    "apps/web/src/components/ui/select.tsx": "ae125d4b12f2449ee74523c687ba71359de64419deff988553c1d02e0876ccaa",
+    "apps/web/src/components/ui/separator.tsx": "687c8b7e2f53672eb3aca4389916a03bbe2c95441719e6c46e7c5143713fc41d",
+    "apps/web/src/components/ui/sheet.tsx": "b69511cbf65db99337ef3e47ec7a179441397c5ecaa6ccb472855b92a4f1dee2",
+    "apps/web/src/components/ui/sidebar.tsx": "be25a1fc1ba451996e60ea86aca05eadefca51395d481cb0b63b1ab3831a0239",
+    "apps/web/src/components/ui/skeleton.tsx": "f442b258d40b3cff3cb0eac117886e70680e37c77f20afee08646c1ace6f6ed8",
+    "apps/web/src/components/ui/slider.tsx": "50312ed5a820351919d07ebfcea6d01af47a9292f8021426644f3e78e3e89b6c",
+    "apps/web/src/components/ui/sonner.tsx": "5d5a8abcc2c7b31381e502e221922f9063c350b7916542244f03273d79028d61",
+    "apps/web/src/components/ui/switch.tsx": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107",
+    "apps/web/src/components/ui/table.tsx": "12c09299ba7411b59a36a98e6e93541878d12467d407471c98bab45291243865",
+    "apps/web/src/components/ui/tabs.tsx": "e9b454d2f987c83b36cc8870bba47d9355db4e8f5c733b310dbc1119a7d27654",
+    "apps/web/src/components/ui/textarea.tsx": "1f13a5b9055d43961be4d006ef49996e4747e217d21e5c314c72242cb185967c",
+    "apps/web/src/components/ui/toggle-group.tsx": "32684694dc9170b982c45da768889289b28561c1a76794ee7c27b71159726fe3",
+    "apps/web/src/components/ui/toggle.tsx": "39a23d17db6de0916e45e4c733304c43af42cb7ea6fb5bdc229da1aa19458f9d",
+    "apps/web/src/components/ui/tooltip.tsx": "9682690fc3755d0f4b8684f2d7b1f77945876d41a45b723d0761b26804ad5010",
+    "apps/web/src/hooks/use-mobile.tsx": "738d8e4520edeca7caa2ca56a4923839e30be14a00fc32b5a770f5d5b451a63e",
+    "apps/web/src/lib/public-site.ts": "6a531ed88fd567987824859e16c9bf32b3da68e03a02bd6515bb2005006a201c",
+    "apps/web/src/lib/utils.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+    "apps/web/src/routeTree.gen.ts": "bd5ac2bdac545b5ed6d266755e21e1adbc8d72d1a2235f4a35c3d5d0bab93a99",
+    "apps/web/src/router.tsx": "79a63a7c27e8569c54e8ec6a2bdeb830871fe398fa1eca5e57f6e3e0f109dcb6",
+    "apps/web/src/routes/__root.tsx": "60c5672ce2c637cc08ac5b1e9c1be3331f6e4e868cd8f274d9b9ea2a12999bc7",
+    "apps/web/src/routes/app.$module.tsx": "9d4afc9d6ae023ac7ac046bb609dfe4aaef1c50934a2fdffb398519f6d342aaa",
+    "apps/web/src/routes/app.index.tsx": "7c923486c060d723438e414dbe380d8c9b84fce0d3580ae6f6df55043bb0be93",
+    "apps/web/src/routes/app.tsx": "f0c4b1f2e13bbb519aa93d242d361d2fb510783fda64fcb439e7dc39889027f1",
+    "apps/web/src/routes/checkout.$token.tsx": "889532298730de1cf84714d6e75dee3cd637f5b3060bdd4b418781b8a3380993",
+    "apps/web/src/routes/developers.tsx": "d6071cbe1ae638c7873cd7dafa9dd472b1061c3198b00d0093825a06f4bf0656",
+    "apps/web/src/routes/docs.tsx": "a0abd8d97cd541ffea871418fc1f01908c0cbb11548e9febae33eeef0b78bea4",
+    "apps/web/src/routes/index.tsx": "07950108b9e0fe3fcb24197561a47933b2bc3964779bad8940a3af38b5548e9b",
+    "apps/web/src/routes/pay.$token.tsx": "f0a9162f4f8d0865b6aa89863252f69bbcaf2dacc2ed78fb4e362d99567d9a31",
+    "apps/web/src/routes/site.tsx": "4880459879ad28c2c83171952a03196c92d7a0736e17b06863a2e7c1a84e8f10",
+    "apps/web/src/server.ts": "3cc0fa0337019908fbb80ee8b5ab223717ab7bce67c1977ab07b7043b5e44e49",
+    "apps/web/src/start.ts": "3de0d6addd0877e53d4ac51e03938098ecccb2466c3e19d7e743ba1b7e8fd5bb",
+    "apps/web/src/styles.css": "15987ec154a2603db46d81aec04a4b219e197a1a98c36c5e9c2d1f2476ceb6bf",
+    "apps/web/src/test/setup.ts": "049fd55d8c3bf8742482f5684ecf15407eadd752bad5e86907032112dc05a558",
+    "apps/web/tsconfig.json": "e86f30fcb44f4fe5aaa1138e6f432f0fc3c094d4d7ad36bcabfaf1db8ca96a0e",
+    "apps/web/vite.config.ts": "a50dbd0c39a9993b2a9a86a49865077a3c4de9ffbbf3dc83189790767c53195d",
+    "apps/web/vitest.config.ts": "0158325852b8c6c2c4c9e2ae02196430b432a7f40772eb546e227ce16b9da97b",
+    "infra/website/Caddyfile": "efd4a56b686184ff71be795f927f1ff8defdf1c0b32dfe28da1a9c2f6ecd59f3",
+    "infra/website/Dockerfile": "eb7287a80181acb0013a275d0c6dca0f7dd8fafffaa4eb36851396bb0e49e0d6",
+    "infra/website/compose.yaml": "5006fc19ee8a63712e10897d4066f577b73da414097c7d2460b602623758a0c5",
+    "tools/check_public_website.py": "bec72ea4ce0fcba3ba4e14edd890262c35b1f4b82edade4e98de1f015315a1fb",
+    "tools/check_website_server.test.mjs": "884378cf212be02179907afd2f7fbe407517b42936364ed2fcbbb231fb609843",
+    "tools/frontend-html-policy.mjs": "7da83640f0d1aa17760ec5477f0d7a39cdfbc831243aa57e73c54b3fed28e92c",
+    "tools/prepare_public_website.py": "c27da64608fed5b27364defa0f04d3378c24f1b751e8225881c9092a533e5544",
+    "tools/website-server.mjs": "40a07964aa38e0e96edd8e7114f5f05f82779fe181d297b4f1eebc08fd543c3a"
+  },
+  "limits": [
+    "Public website and documentation only; authenticated sandbox still requires reviewed HTTPS identity and actual email delivery.",
+    "Earlier Rust and financial integration evidence is a separate historical snapshot; this launch does not establish live provider or independent acceptance."
+  ]
+}

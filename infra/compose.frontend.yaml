@@ -1,0 +1,5 @@
+# Local-only presentation integration. Existing DB, secrets, images and internal ports stay intact.
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:${AZUMS_FRONTEND_API_PORT:-18083}:8080"

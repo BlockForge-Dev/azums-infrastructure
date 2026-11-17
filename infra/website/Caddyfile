@@ -1,0 +1,15 @@
+{
+    email {$AZUMS_ACME_EMAIL}
+    admin off
+}
+
+{$AZUMS_DOMAIN}, www.{$AZUMS_DOMAIN} {
+    @www host www.{$AZUMS_DOMAIN}
+    redir @www https://{$AZUMS_DOMAIN}{uri} permanent
+    encode zstd gzip
+    reverse_proxy website:8080 {
+        header_up Host {$AZUMS_DOMAIN}
+        header_up -Cookie
+        header_up -Authorization
+    }
+}

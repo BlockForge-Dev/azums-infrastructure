@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "FRONTEND_BRANDING_ONLY",
+  "based_on": "local-validation.json",
+  "original_integration_snapshot_retained": true,
+  "build": "PASS",
+  "typecheck": "PASS",
+  "browser": {
+    "status": "PASS",
+    "routes": 3,
+    "favicon": "PASS",
+    "script_csp_errors": 0,
+    "financial_mutations": 0
+  },
+  "source_sha256": {
+    "apps/web/public/azums-mark.svg": "633b54752b9209f174c99bce16ba831a95aa3bcc9b854917de30816324c75a7c",
+    "apps/web/src/components/brand.tsx": "c2ec80c5573374a4f0257fd7351ba585d1cdd12a90cf232ee98f7acef6b3c86a",
+    "apps/web/src/components/connected/shell.tsx": "9267deb27cc4e216cbe831de6f13ebb82c702ad5574d71e18760bf0e14f46e9f",
+    "apps/web/src/components/connected/session.tsx": "2302814386d0ae5e6ff3cf4cdb05e63a2a4e9a6ee6accc4f426e9684c5756724",
+    "apps/web/src/components/connected/checkout.tsx": "0140fba76fca770cced5b89fdfda9fac7832e55499116385fe7975760f61a879",
+    "apps/web/src/components/azums/public-chrome.tsx": "14892cc24ba97614483e3ee517a5a5ed3a166d51f1bbd36c28002e531118433c",
+    "apps/web/src/routes/__root.tsx": "60c5672ce2c637cc08ac5b1e9c1be3331f6e4e868cd8f274d9b9ea2a12999bc7",
+    "apps/web/src/styles.css": "decd7fca35f0275fd3b1033546deecbd8a3513523c55ae041c3d522fde5485e2"
+  },
+  "financial_mutations": 0,
+  "rust_backend_changes": false
+}

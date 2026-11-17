@@ -1,0 +1,46 @@
+name: azums-website
+services:
+  web:
+    image: ${AZUMS_WEBSITE_IMAGE:?Set the prepared website image tag}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [website]
+  website:
+    image: ${AZUMS_WEBSITE_IMAGE:?Set the prepared website image tag}
+    command: ["node", "tools/website-server.mjs"]
+    environment:
+      AZUMS_WEBSITE_ORIGIN: https://${AZUMS_DOMAIN:?Set your actual domain}
+      AZUMS_WEBSITE_PORT: "8080"
+      AZUMS_RENDERER_HOST: web
+      AZUMS_RENDERER_PORT: "3000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [web]
+    networks: [website]
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      AZUMS_DOMAIN: ${AZUMS_DOMAIN:?Set your actual domain}
+      AZUMS_ACME_EMAIL: ${AZUMS_ACME_EMAIL:?Set your certificate contact email}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on: [website]
+    networks: [website]
+volumes:
+  caddy_data:
+  caddy_config:
+networks:
+  website:

@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_REACT_GATEWAY_RUST_FIXTURE_INTEGRATION",
+  "base_git_head": "7382b394fef1a5375b1d04d7d2815fed6530edf5",
+  "branch": "frontend/lovable-rust-integration",
+  "frontend_tests_passed": 29,
+  "rust_tests_passed": 84,
+  "gateway_tests_passed": 2,
+  "browser_checks_passed": 17,
+  "connected_module_views": 15,
+  "retained_http_wires_decoded": 66,
+  "operation_count": 255,
+  "build_and_typecheck": "PASS",
+  "lint_errors": 0,
+  "lint_fast_refresh_warnings": 8,
+  "original_export_files_unchanged": 114,
+  "rust_test_image": "sha256:3123ec11eafcbe1b6a713af3dfc55b5b154a9f0d55ee31c1ce89b936a578a31b",
+  "original_financial_preservation": {
+    "invoice_count": 6,
+    "canonical_usage_events": 62,
+    "journal_count": 11,
+    "entry_count": 28,
+    "debits_minor": "708",
+    "credits_minor": "708",
+    "fixture_collections_minor": "354",
+    "accounts_receivable_minor": "0",
+    "status": "PASS",
+    "original_m33_finance_unchanged": true,
+    "migrations_per_environment": 25,
+    "tracked_application_files_unchanged": true
+  },
+  "credential_scan": "PASS",
+  "browser": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "public website and searchable 255-operation documentation use no external assets",
+        "status": "PASS"
+      },
+      {
+        "name": "unknown APIs retain Rust errors and admin surfaces remain unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "Rust MFA cookies authenticate the console with no browser tokens or saved credentials",
+        "status": "PASS"
+      },
+      {
+        "name": "all 15 connected modules decode real tenant-scoped backend resources",
+        "status": "PASS"
+      },
+      {
+        "name": "wallet provisioning uses the real contract and duplicate requests retain one original wallet",
+        "status": "PASS"
+      },
+      {
+        "name": "lost acknowledgment locks the original request and reopening cannot silently create a fresh attempt",
+        "status": "PASS"
+      },
+      {
+        "name": "six-decimal payout entry produces exactly 1000001 raw USDT with no browser signing",
+        "status": "PASS"
+      },
+      {
+        "name": "public payer shows exact six-decimal amounts, backend expiry and partial status without addresses or fake QR",
+        "status": "PASS"
+      },
+      {
+        "name": "billing totals render exact minor units and the original unknown payout remains financially unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "tenant switch clears selected records and no prior tenant response appears in an empty workspace",
+        "status": "PASS"
+      },
+      {
+        "name": "webhook replay retains the original event and cannot create another collection movement",
+        "status": "PASS"
+      },
+      {
+        "name": "auditor is read-only and direct requests cannot bypass backend role or tenant authorization",
+        "status": "PASS"
+      },
+      {
+        "name": "tenant invitations are issued and accepted through the connected UI without granting access to another tenant",
+        "status": "PASS"
+      },
+      {
+        "name": "same-origin gateway preserves CSRF, Origin and disabled-production checks",
+        "status": "PASS"
+      },
+      {
+        "name": "desktop/mobile UI has no script/CSP errors, cross-origin calls or stored credentials",
+        "status": "PASS"
+      },
+      {
+        "name": "new account registration, email verification, MFA enrollment and workspace creation use Rust end to end",
+        "status": "PASS"
+      },
+      {
+        "name": "logout removes private data and the backend session cannot be reused",
+        "status": "PASS"
+      }
+    ],
+    "modules": 15,
+    "real_backend": true,
+    "hosted": false,
+    "real_money": false,
+    "native_settlement_verified": false
+  },
+  "hosted_deployment": false,
+  "hosted_ci_verified": false,
+  "native_chain_verified": false,
+  "real_money_enabled": false,
+  "staff_admin_implemented": false,
+  "source_sha256": {
+    ".github/workflows/frontend.yml": "793f1f8cb57e9859b1ef53394824ecb821329dcf8304f45c7ba1fb2545e0a661",
+    "apps/web/.gitignore": "eec63b77dcd9ccfef2b8de9944269a694b72be7abd952eff18aaaf91b9d47911",
+    "apps/web/.prettierignore": "51bbe3278c48fbf137d9103430e81aa0270f3dec4fc6e51a9f17d025e5984eaa",
+    "apps/web/bun.lock": "ee6f2bb970795a3cdb54ad34798d7ee9b87a1fa3f8ff291de5a2122bf1bf2516",
+    "apps/web/components.json": "37c484818824d2521eee3367e7aa2c2abbd19635d8103d19734b6e24603d0292",
+    "apps/web/eslint.config.js": "cd15cdb3a038ae4546c972d1903c55d71c1391fe637fa712a8d00145f76cab48",
+    "apps/web/package.json": "92cfde64185c63cbe0b5f299aaaa2964c137dc39a31a41d8f0d228518486c9af",
+    "apps/web/public/favicon.ico": "dd821076a9b03adc2173c93956226aea3d92482d7578fc4339c5d3a2e9c24586",
+    "apps/web/public/robots.txt": "a3d27b3ca5ce32341fa9f96f01169b521b1657c05d1860c45d1e53a6258e9e8b",
+    "apps/web/README.md": "bd5548bd4aa6f5d3e1c1409ef0a026e7830db95e671829fef85a204bdb08ffff",
+    "apps/web/src/api/amounts.ts": "21ff1dfc4c157f7e73005befcfd2304fecba5a34cf2044dee5c0085a93f918ea",
+    "apps/web/src/api/client.test.ts": "247fe77fe1ffdee2d093c70f45cc8bfab9ff074f0138eccfadb49b8e9c0336e3",
+    "apps/web/src/api/client.ts": "c364205a0a2378a3773962fd60da8df9b8c84b1663813e8cc2e95438b85422de",
+    "apps/web/src/api/contract.json": "bf30da1e1c71e1f3865ea6eba7d03ae854d6d717e0e0ede2d1c663b2b552dec4",
+    "apps/web/src/api/contract.ts": "d05032935b3a90f411a7b0242ca10c121c2606eeafce9c4835828190fad688a5",
+    "apps/web/src/api/generated.ts": "3931c031114e35accc8816193f14b3a31a4e5f8573f10c2e659afa96edf9c420",
+    "apps/web/src/api/pending.test.ts": "e7e58657ad192514f24ff5cd51b271866af3982bcf59e5e0e808b0b9564cfa9d",
+    "apps/web/src/api/pending.ts": "7fe368e9d2b61fbdcc15a48b4084af42f313a60e6bdae1768ffb792214812ee0",
+    "apps/web/src/api/retained-contract.test.ts": "e428448627008720bec6f0361a83ede6cc996875ad83f74033f9c0bfb621ed42",
+    "apps/web/src/components/azums/public-chrome.tsx": "afc1fe8f1d0164d4061836825fd2db7394af15599b637728d716e9248500c92e",
+    "apps/web/src/components/connected/checkout.tsx": "903c00a4adac90c6e5c2420a31c891f8d5e40e029e189bb311a30f56fbd02ebb",
+    "apps/web/src/components/connected/isolation.test.tsx": "036150f2d8e9f3358c7faef5d9b0a390525c544f8d7446ab25f6402cd2f03cf5",
+    "apps/web/src/components/connected/module-screen.tsx": "19ae3c4aa71c0af75c1cd9760fff80f47bbb410fc610b4a26eb07b9beab95c5f",
+    "apps/web/src/components/connected/modules.ts": "22a806bf8796806bafb35c3593e2effcca991d27e58e0d67266662c1e6447b5d",
+    "apps/web/src/components/connected/session.tsx": "307eeb7e4223b7c4517309f8d82ceecaf1b2159c62efaf80c2371d1590c095d9",
+    "apps/web/src/components/connected/shell.tsx": "a8939e3b91e5653d5a839e3c60e19dfe3a002ced9b8b95c021db78247dbded69",
+    "apps/web/src/components/ui/accordion.tsx": "d00e650d02fa1ca6d2324ee60ecd39a56501434c2d0ad97b7e2426c42f9fef1c",
+    "apps/web/src/components/ui/alert-dialog.tsx": "4202ad273d17203d4a38e20dc61e256bf09f5f2228cb19167b6c86dc86d1751a",
+    "apps/web/src/components/ui/alert.tsx": "68a1e91ae6bbe02a7066a050b81184d93ac56435ae995529695066e20d510895",
+    "apps/web/src/components/ui/aspect-ratio.tsx": "d72c73d629e37995a0a71647d851d68d6fdcd7ec120797f36ab83a8ee89f2cab",
+    "apps/web/src/components/ui/avatar.tsx": "e2b6f731d970cee67cd7ce2b03872c2b6d2e63b7390a62e5384afe14cffa36ff",
+    "apps/web/src/components/ui/badge.tsx": "ea5e50e70e1065ade5e58e727d3dfb0298b08fa6b44131fe9498791f13c51115",
+    "apps/web/src/components/ui/breadcrumb.tsx": "ff3f734333ea49c0c605bf24d2f977adb835e8ed4c88e158ac557468224ac485",
+    "apps/web/src/components/ui/button.tsx": "d6215bb35d51c2940045244408457e2a2ed88c82cf1bc00334dbae6e822723b0",
+    "apps/web/src/components/ui/calendar.tsx": "8f2f2cfccc40fef6ec1c40d396f6c2a8c2367a53c442ed7f18d5b116dca448b2",
+    "apps/web/src/components/ui/card.tsx": "e78fcf14aff878d9aee58eb974bcb2b66cad3ab26da14b152dc459f9bc5b3008",
+    "apps/web/src/components/ui/carousel.tsx": "668007dd3c85202cd10bdd5f54882c9d69f5037a1e0d9fe67d03be7a2bd3a387",
+    "apps/web/src/components/ui/chart.tsx": "0287cf99c257b1e921cefc8d4af03963504a54110f07d25b609c775927d8b7b4",
+    "apps/web/src/components/ui/checkbox.tsx": "854564ab37f23114d40c4bd8c138b99f4682f21bf9e6cb457233d79505ec7b78",
+    "apps/web/src/components/ui/collapsible.tsx": "5f0a45d8f6ca72d37ed10bf0a85306158b67d7cbc386319186ce013ead9bc0a6",
+    "apps/web/src/components/ui/command.tsx": "7efadea03bb2e28c6bb805b5127bad703c6cc8c8f0097d6bbbd90dc23de229a9",
+    "apps/web/src/components/ui/context-menu.tsx": "23109afe2d998f8f4566cdb1c4bc4633e8373141706c68de649f0a329fbe713e",
+    "apps/web/src/components/ui/dialog.tsx": "6885e2c7534328ab0e9d0edceaa6d943d22021a7002d70520c220bbfff618ee9",
+    "apps/web/src/components/ui/drawer.tsx": "4aa0c46d31a16691240ff23b412219b7834bd95ccc8ffa918d9a00f36847b3fc",
+    "apps/web/src/components/ui/dropdown-menu.tsx": "b999224c278499e4ece8cc96dfddd89af9216d85c1c1df775c3a0b70988c0fee",
+    "apps/web/src/components/ui/form.tsx": "e01872d77ce393b196e4b7ee57185926ed513f55f58274b6164565f79c19db9c",
+    "apps/web/src/components/ui/hover-card.tsx": "69dc172ece56ac77bf3a044a1cd60ed601b0041945d16b5da4c6cc4f42116988",
+    "apps/web/src/components/ui/input-otp.tsx": "45b7c4fd518616f76dd611b9da13bc60bece1352e050878bf943e1cc6a4ed678",
+    "apps/web/src/components/ui/input.tsx": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85",
+    "apps/web/src/components/ui/label.tsx": "969f8597a2b03f89461728c6e271fd3b6c0d3e781c2e615552e73b0db3d0a2cc",
+    "apps/web/src/components/ui/menubar.tsx": "c538470fcfa840839a1106deb58ad8e49283c27d28dc085bc962396e2a39c1d6",
+    "apps/web/src/components/ui/navigation-menu.tsx": "946fe9a1ec7eee06e19508b574500bff6411a86e749f7ed13fb95e02f7dee9fe",
+    "apps/web/src/components/ui/pagination.tsx": "c2afbc631a6cc273de2ee3deaf2aba68466e04064e37ed5c6b1a75f37e227b1b",
+    "apps/web/src/components/ui/popover.tsx": "861c18577ea5988c6f5ca00d1c677200319fd427cf8b424e59a5cca6ff24f830",
+    "apps/web/src/components/ui/progress.tsx": "23975b77c3d237ef1706a3618975208a24c56f21c70016dbf872af2c078d9d2e",
+    "apps/web/src/components/ui/radio-group.tsx": "e8aab8a4c3d995ed5351933d3a3491471632e28dbd3d1b772d9f5c2fa94b6d45",
+    "apps/web/src/components/ui/resizable.tsx": "c2f311dd7f5c4d68fd6d783202f9f8e6028ceba9a86b6c0c08871685db939e21",
+    "apps/web/src/components/ui/scroll-area.tsx": "55190fb3d0243c6108ff57b5235c29e86ffb1a0879a74c872a91d568ee441671",
+    "apps/web/src/components/ui/select.tsx": "ae125d4b12f2449ee74523c687ba71359de64419deff988553c1d02e0876ccaa",
+    "apps/web/src/components/ui/separator.tsx": "687c8b7e2f53672eb3aca4389916a03bbe2c95441719e6c46e7c5143713fc41d",
+    "apps/web/src/components/ui/sheet.tsx": "b69511cbf65db99337ef3e47ec7a179441397c5ecaa6ccb472855b92a4f1dee2",
+    "apps/web/src/components/ui/sidebar.tsx": "be25a1fc1ba451996e60ea86aca05eadefca51395d481cb0b63b1ab3831a0239",
+    "apps/web/src/components/ui/skeleton.tsx": "f442b258d40b3cff3cb0eac117886e70680e37c77f20afee08646c1ace6f6ed8",
+    "apps/web/src/components/ui/slider.tsx": "50312ed5a820351919d07ebfcea6d01af47a9292f8021426644f3e78e3e89b6c",
+    "apps/web/src/components/ui/sonner.tsx": "5d5a8abcc2c7b31381e502e221922f9063c350b7916542244f03273d79028d61",
+    "apps/web/src/components/ui/switch.tsx": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107",
+    "apps/web/src/components/ui/table.tsx": "12c09299ba7411b59a36a98e6e93541878d12467d407471c98bab45291243865",
+    "apps/web/src/components/ui/tabs.tsx": "e9b454d2f987c83b36cc8870bba47d9355db4e8f5c733b310dbc1119a7d27654",
+    "apps/web/src/components/ui/textarea.tsx": "1f13a5b9055d43961be4d006ef49996e4747e217d21e5c314c72242cb185967c",
+    "apps/web/src/components/ui/toggle-group.tsx": "32684694dc9170b982c45da768889289b28561c1a76794ee7c27b71159726fe3",
+    "apps/web/src/components/ui/toggle.tsx": "39a23d17db6de0916e45e4c733304c43af42cb7ea6fb5bdc229da1aa19458f9d",
+    "apps/web/src/components/ui/tooltip.tsx": "9682690fc3755d0f4b8684f2d7b1f77945876d41a45b723d0761b26804ad5010",
+    "apps/web/src/hooks/use-mobile.tsx": "738d8e4520edeca7caa2ca56a4923839e30be14a00fc32b5a770f5d5b451a63e",
+    "apps/web/src/lib/utils.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+    "apps/web/src/router.tsx": "79a63a7c27e8569c54e8ec6a2bdeb830871fe398fa1eca5e57f6e3e0f109dcb6",
+    "apps/web/src/routes/__root.tsx": "78e94350ed72243dbc20c198cd63dec7252eb7206c4e794444c1bfe04fe83e8c",
+    "apps/web/src/routes/app.$module.tsx": "9d4afc9d6ae023ac7ac046bb609dfe4aaef1c50934a2fdffb398519f6d342aaa",
+    "apps/web/src/routes/app.index.tsx": "7c923486c060d723438e414dbe380d8c9b84fce0d3580ae6f6df55043bb0be93",
+    "apps/web/src/routes/app.tsx": "f0c4b1f2e13bbb519aa93d242d361d2fb510783fda64fcb439e7dc39889027f1",
+    "apps/web/src/routes/checkout.$token.tsx": "889532298730de1cf84714d6e75dee3cd637f5b3060bdd4b418781b8a3380993",
+    "apps/web/src/routes/developers.tsx": "d6071cbe1ae638c7873cd7dafa9dd472b1061c3198b00d0093825a06f4bf0656",
+    "apps/web/src/routes/docs.tsx": "a0abd8d97cd541ffea871418fc1f01908c0cbb11548e9febae33eeef0b78bea4",
+    "apps/web/src/routes/index.tsx": "bb4374dffcf417bc15c532612a13f0f1bd5d569d39261fcaa24d43c0a355bd50",
+    "apps/web/src/routes/pay.$token.tsx": "f0a9162f4f8d0865b6aa89863252f69bbcaf2dacc2ed78fb4e362d99567d9a31",
+    "apps/web/src/routes/site.tsx": "ff5827ec5d8792a5fb2d19887db617eb30a21ded6219efd796b4c2f1bca2e27c",
+    "apps/web/src/routeTree.gen.ts": "bd5ac2bdac545b5ed6d266755e21e1adbc8d72d1a2235f4a35c3d5d0bab93a99",
+    "apps/web/src/server.ts": "3cc0fa0337019908fbb80ee8b5ab223717ab7bce67c1977ab07b7043b5e44e49",
+    "apps/web/src/start.ts": "3de0d6addd0877e53d4ac51e03938098ecccb2466c3e19d7e743ba1b7e8fd5bb",
+    "apps/web/src/styles.css": "07e60063e1c2a5eece27ec087880f57dcb4728daed2a8019d251d22438a2afee",
+    "apps/web/src/test/setup.ts": "049fd55d8c3bf8742482f5684ecf15407eadd752bad5e86907032112dc05a558",
+    "apps/web/tsconfig.json": "e86f30fcb44f4fe5aaa1138e6f432f0fc3c094d4d7ad36bcabfaf1db8ca96a0e",
+    "apps/web/vite.config.ts": "694191a64c53e8d984b59e5bcf55ad86f87ebf3725984280b238acb66ae17af8",
+    "apps/web/vitest.config.ts": "0158325852b8c6c2c4c9e2ae02196430b432a7f40772eb546e227ce16b9da97b",
+    "docs/frontend-api-mapping.md": "ef44c7fbf2634c35a9a82b93ce0102841b066b6a3f25cea6dc420a6e3bfa3894",
+    "docs/frontend-integration-audit.md": "95101655ab6433e133deda1e00ad55e8ee6a56a4a06048a29f0a4e7634ab4601",
+    "docs/frontend-integration-plan.md": "0ecc9b6cf6d11a8fd2d936e24ae7a2b921622cfde6b8db2958a0e0f50129da83",
+    "docs/frontend-integration-status.md": "1887f33df4c67633ca38137336f6d3ff981360601376c8182305512230a36041",
+    "docs/frontend-security-risks.md": "9df4790de2caecb80df6dec9a21a10c91bebaf7c5b9d93cb29eb9691cb992b6d",
+    "infra/compose.frontend.yaml": "720f22857fc473884a0e414c34a400164163eb6195a8d9a38577edcb9c2cd9de",
+    "tools/check_frontend_gateway.test.mjs": "d9a3801b3b82cb22330fbfb25763868b946af6220a27bb4d7769d9e03516d39e",
+    "tools/check_frontend_integration.cjs": "86a6b4551df1d1212c054ffd5a6c0a3e27a008ee2392795f6310258a838df82f",
+    "tools/frontend-gateway.mjs": "c0a30c3d27591344a3a0d953ae9626d675bdea926fe64f78042acba73a91839f",
+    "tools/frontend.py": "641fb9cd2dcbe45879b5d46da2d6c95cc405d54b8df0dabc541c1bc87b81811c",
+    "tools/generate_frontend_contract.py": "79edec5422522c4a7e0e7141ff1c0cd3f35f3d57151d8d1a2a39ed3a952930e5",
+    "tools/prepare_frontend_integration.py": "4cfe84c56e4bef39b4d9f30356b61e9ebdd76142230469ea8d60592685b8acd7",
+    "tools/prepare_frontend_webhook.py": "84f3a5b43dfb5173276b300b899a3e990746b7fbb05fb578d9ae517ade34c27c"
+  }
+}
