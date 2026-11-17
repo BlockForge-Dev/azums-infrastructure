@@ -57,7 +57,7 @@ services:
     networks: [backend]
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U azums_sandbox -d azums_sandbox"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U azums_sandbox -d azums_sandbox"]
       interval: 3s
       timeout: 2s
       retries: 30

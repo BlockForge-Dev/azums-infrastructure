@@ -291,7 +291,7 @@
     "Cross-user seven-role hosted acceptance and independent provider/commercial approval are not inferred from these tests",
     "Historical M30 OpenAPI and SDK retain their local/sandbox contract metadata",
     "Support From address still needs its own Zoho sender authorization",
-    "Frontend and hosted SMTP CI passed for code commit 9c559ae; broader engineering CI remained in progress at this observation."
+    "Frontend and hosted SMTP CI passed. The earlier engineering run passed Rust but failed legacy M13 browser; test-harness isolation/pacing verification is still tracked separately."
   ],
   "hosted_validation": {
     "https": {
@@ -361,9 +361,50 @@
     },
     "engineering": {
       "run_id": 44111375452,
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_step": "V2 M13 destination console",
+      "rust_job": "success"
     },
     "note": "Observed separately from local and live deployment checks. Later documentation-only commits may start additional runs."
+  },
+  "legacy_browser_quota_reproduction": {
+    "status": "PASS",
+    "scope": "ISOLATED_LEGACY_BROWSER_QUOTA_REPRODUCTION",
+    "results": {
+      "busy": {
+        "workspace_heading": false,
+        "onboarding_statuses": [
+          429
+        ]
+      },
+      "fresh": {
+        "workspace_heading": true,
+        "onboarding_statuses": [
+          200
+        ]
+      }
+    },
+    "backend_limits_changed": false,
+    "financial_mutations": 0,
+    "original_databases_touched": false
+  },
+  "legacy_browser_harness_fix": {
+    "commit": "437d7e6192cef3cd96c7f5c56b70ce79d556d933",
+    "run_id": 44118086330,
+    "status": "blocked_before_browser_tests",
+    "backend_or_financial_code_changed": false,
+    "engineering_result": "failure",
+    "failed_step": "Local engineering stack",
+    "rust_job": "success"
+  },
+  "postgres_readiness_reproduction": {
+    "status": "PASS",
+    "scope": "ISOLATED_POSTGRES_INITIALIZATION_READINESS",
+    "temporary_unix_server_observed_before_tcp": true,
+    "final_tcp_listener_ready": true,
+    "backup_archive_verified_after_tcp_ready": true,
+    "published_ports": false,
+    "existing_databases_touched": false
   }
 }

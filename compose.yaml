@@ -13,7 +13,9 @@ services:
     volumes:
       - postgres_local:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U azums_local -d azums_local"]
+      # initdb briefly runs a Unix-socket-only server. Wait for the final TCP
+      # listener before a backup or application migration can start.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U azums_local -d azums_local"]
       interval: 2s
       timeout: 2s
       retries: 30

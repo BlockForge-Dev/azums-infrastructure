@@ -129,7 +129,8 @@ async def main():
     try:
         for attempt in range(40):
             try:
-                if await asyncio.to_thread(sql, 'SELECT 1') == '1':
+                ready = await asyncio.to_thread(subprocess.run, ['docker', 'exec', container, 'pg_isready', '-h', '127.0.0.1', '-U', 'azums_mail_qa', '-d', 'azums_mail_qa'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if ready.returncode == 0 and await asyncio.to_thread(sql, 'SELECT 1') == '1':
                     break
             except subprocess.CalledProcessError:
                 pass

@@ -122,7 +122,7 @@ def main():
     compose(env, 'up', '-d', '--no-build', '--pull', 'never', 'postgres')
     for _ in range(40):
         try:
-            compose(env, 'exec', '-T', 'postgres', 'pg_isready', '-U', 'azums_local', '-d', 'azums_local', capture=True)
+            compose(env, 'exec', '-T', 'postgres', 'pg_isready', '-h', '127.0.0.1', '-U', 'azums_local', '-d', 'azums_local', capture=True)
             break
         except subprocess.CalledProcessError:
             pass
