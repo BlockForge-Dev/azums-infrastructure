@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def environment(name, image='v2-m29'):
+def environment(name, image='v2-m30'):
     if name not in {'local', 'sandbox'} or not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,100}', image):
         raise ValueError('unsupported development environment or image tag')
     sandbox = name == 'sandbox'

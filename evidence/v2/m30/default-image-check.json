@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "default_image": "v2-m30",
+  "current_image_customer_cli_payout": {
+    "asset_id": "USDT_SOL",
+    "amount_raw": "11",
+    "state": "chain_finalized_fixture",
+    "dispatch_attempts": 1,
+    "actual_payout_verified": false
+  },
+  "test_scope": "One additional current-image tooling smoke; original 77 selected groups remain unchanged",
+  "environments": [
+    "local",
+    "sandbox"
+  ]
+}
