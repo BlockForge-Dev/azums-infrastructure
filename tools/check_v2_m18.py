@@ -51,7 +51,7 @@ def main():
  outsider=signup('m18-foreign');f=outsider['client'];other=f.call('/v1/organizations',{'name':'M18 Foreign Tenant'},expected=201)['organization']['id']
  customer='m18_'+uuid.uuid4().hex[:12];public=signer.init(LOCAL,customer)['public_key'];bindings={};sources={};records={};packets={};roles={'owner':owner}
  def boundaries():
-  assert c.call('/v1/system')['milestone'] in ['V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28','V2 M29'];caps=c.call(r+'/payouts/capabilities');assert caps['assets']==['USDC_SOL','USDT_SOL','USDC_BASE'];assert not any(caps[k] for k in ['live_signing','live_broadcast','risk_cleared','financial_policy_certified','gas_sponsorship'])
+  assert c.call('/v1/system')['milestone'] in ['V2 M18','V2 M19','V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28','V2 M29','V2 M30'];caps=c.call(r+'/payouts/capabilities');assert caps['assets']==['USDC_SOL','USDT_SOL','USDC_BASE'];assert not any(caps[k] for k in ['live_signing','live_broadcast','risk_cleared','financial_policy_certified','gas_sponsorship'])
   control=c.call(r+'/payouts/control')['control'];assert control['paused'];enabled(c,o);c.call(r+'/payouts/control',{'expected_revision':control['revision'],'paused':True},method='PATCH',expected=409)
   for n in ['solana-mainnet','base-mainnet']:bindings[n]=wallets.connect(c,o,public,customer,network=n);sources[n]=provision(c,o,bindings[n])
  check('exact three-asset scope, paused-by-default revisioned controls and separate customer-approved provisioned source wallets',boundaries)

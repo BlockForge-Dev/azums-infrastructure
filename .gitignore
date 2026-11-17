@@ -10,3 +10,6 @@ __pycache__/
 *.pem
 *.key
 /evidence/m06/raw/
+
+# SDK compiler dependencies stay local.
+**/node_modules/

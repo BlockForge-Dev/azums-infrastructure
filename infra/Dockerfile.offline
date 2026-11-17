@@ -16,6 +16,10 @@ COPY apps/lab ./apps/lab
 COPY apps/indexer ./apps/indexer
 COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
+COPY docs/contracts ./docs/contracts
+COPY sdk/typescript ./sdk/typescript
+COPY apps/website ./apps/website
+COPY apps/developer ./apps/developer
 RUN mkdir -p .cargo
 RUN printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "/opt/vendor"\n' > .cargo/config.toml
 # Cached stages can contain newer Cargo fingerprints than copied source mtimes.

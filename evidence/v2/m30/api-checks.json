@@ -1,0 +1,78 @@
+{
+  "milestone": "V2 M30",
+  "checks": [
+    {
+      "name": "public capability/docs/SDK bytes match the checkout, require no credential and expose no live activation",
+      "status": "PASS"
+    },
+    {
+      "name": "USDC_SOL SDK provisions, assigns, orders, receives and inspects an independently customer-approved fixture payout",
+      "status": "PASS"
+    },
+    {
+      "name": "USDT_SOL SDK provisions, assigns, orders, receives and inspects an independently customer-approved fixture payout",
+      "status": "PASS"
+    },
+    {
+      "name": "USDC_BASE SDK provisions, assigns, orders, receives and inspects an independently customer-approved fixture payout",
+      "status": "PASS"
+    },
+    {
+      "name": "SDK reads an immutable infrastructure invoice and complete exports; scripted timings cannot become independent usability evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "finance can trace a reviewed sweep through its original payout and treasury proposal without granting new execution authority",
+      "status": "PASS"
+    },
+    {
+      "name": "finance finds the exact retained sponsor fee on its original transaction without inventing actual spend or converting units",
+      "status": "PASS"
+    },
+    {
+      "name": "support admission is tenant-bound and idempotent, retains a minimal original snapshot and rejects common credential input",
+      "status": "PASS"
+    },
+    {
+      "name": "case-specific consent exports exact immutable bytes without credentials or financial authority; revocation immediately blocks downloads",
+      "status": "PASS"
+    },
+    {
+      "name": "actual consent expiry and the one-hour upper bound are enforced by the server",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles retain scoped reads; partial keys cannot infer cross-product counts, while writes and consent require their MFA roles",
+      "status": "PASS"
+    },
+    {
+      "name": "a grant cannot outlive its owner/admin grantor current membership authority",
+      "status": "PASS"
+    },
+    {
+      "name": "revision-fenced case closure preserves original source bytes and cannot change payout, reservation or payment truth",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign requests, transaction lookup and support source attachment cannot cross tenant boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards prevent original support evidence rewrites, consent extension and deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "all six documented support subject adapters retain only the tenant-bound minimal source snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "physical sandbox cannot read local support evidence",
+      "status": "PASS"
+    }
+  ],
+  "independent_developers": 0,
+  "scripted_asset_journeys": 3,
+  "full_m30_done": false,
+  "hosted": false,
+  "checked_at_utc": "2026-11-17T02:57:49.984976+00:00"
+}

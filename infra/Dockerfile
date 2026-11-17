@@ -11,6 +11,10 @@ COPY apps/lab ./apps/lab
 COPY apps/indexer ./apps/indexer
 COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
+COPY docs/contracts ./docs/contracts
+COPY sdk/typescript ./sdk/typescript
+COPY apps/website ./apps/website
+COPY apps/developer ./apps/developer
 RUN cargo build --locked --release --workspace
 
 FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 AS runtime

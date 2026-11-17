@@ -1,0 +1,33 @@
+"""Actual router/scope parity, local documentation links and deterministic SDK bindings."""
+from pathlib import Path
+import hashlib,json,re,subprocess,zipfile
+from jsonschema import Draft202012Validator
+R=Path(__file__).resolve().parents[1];spec=json.loads((R/'docs/contracts/v2-m30.openapi.json').read_text(encoding='utf-8'));source=(R/'crates/identity/src/lib.rs').read_text(encoding='utf-8')
+actual={}
+for block in source[source.index('pub fn router('):source.index('async fn handle(')].split('.route(')[1:]:actual[re.search(r'"([^"]+)"',block)[1]]=set(re.findall(r'\b(get|post|put|patch|delete)\(handle\)',block))
+assert actual=={p:set(v)&{'get','post','put','patch','delete'} for p,v in spec['paths'].items()}
+ids=[op['operationId'] for ops in spec['paths'].values() for op in ops.values()];assert len(actual)==209 and len(ids)==len(set(ids))==255
+scopes=set(re.findall(r'"([a-z:-]+)"',source[source.index('const KEY_SCOPES:'):source.index('const ROLES:')]));key=spec['components']['schemas']['KeyCreate']['properties']['scopes'];assert len(scopes)==27==key['maxItems'] and scopes==set(key['items']['enum']) and not {'support:write','payouts:approve','billing:write'}&scopes
+def walk(v):
+ if isinstance(v,dict):
+  if '$ref' in v:
+   assert v['$ref'].startswith('#/');node=spec
+   for part in v['$ref'][2:].split('/'):node=node[part]
+  for value in v.values():walk(value)
+ elif isinstance(v,list):
+  for value in v:walk(value)
+walk(spec)
+for schema in spec['components']['schemas'].values():Draft202012Validator.check_schema(schema)
+for p in ['/v1/organizations/{org}/support/requests/{id}/grants','/v1/organizations/{org}/support/requests/{id}/actions']:
+ assert not any('sandboxKey' in s for s in spec['paths'][p]['post']['security'])
+zip_path=R/'apps/developer/azums-sdk.zip';before=hashlib.sha256(zip_path.read_bytes()).hexdigest()
+with zipfile.ZipFile(zip_path) as z:
+ assert z.testzip() is None and len(z.namelist())==13
+ for name in z.namelist():
+  assert name.startswith('azums-sdk/') and '..' not in name.split('/') and 'typecheck_examples' not in name
+  path=R/'sdk/typescript'/name.removeprefix('azums-sdk/');assert z.read(name)==path.read_bytes().replace(b'\r\n',b'\n')
+subprocess.run(['python','tools/package_v2_m30_sdk.py'],cwd=R,check=True);assert hashlib.sha256(zip_path.read_bytes()).hexdigest()==before
+for name in ['apps/website/index.html','apps/developer/index.html']:
+ text=(R/name).read_text(encoding='utf-8');assert '<html lang="en">' in text and 'name="viewport"' in text and 'Skip to content' in text
+ assert not re.search(r'<script(?![^>]*\bsrc=)',text) and not re.search(r'\bonclick=',text)
+print('PASS M30: 209 router paths / 255 operations, 27 read/write scopes, resolved schemas and exact deterministic SDK package/source bindings.')

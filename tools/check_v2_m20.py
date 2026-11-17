@@ -27,7 +27,7 @@ def raw_approval(c,o,p):
 def main():
  wait_ready(LOCAL);wait_ready(SANDBOX);owner=signup('m20-owner');c=pay.pace(owner['client']);o=c.call('/v1/organizations',{'name':'M20 Financial Sandbox'},expected=201)['organization']['id'];r=pay.root(o);customer='m20_'+uuid.uuid4().hex[:12];public=pay.signer.init(LOCAL,customer)['public_key'];bindings={};wallet_ids=[];base_ids=[];records={};roles={'owner':owner};snapshots=[];race={}
  def provision():
-  assert c.call('/v1/system')['milestone'] in ['V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28','V2 M29'];caps=c.call(api(o)+'/capabilities');assert caps['external_signer_enforcement']=='monitor_only' and caps['certified_signer_routes']==0 and not caps['live_payments_enabled']
+  assert c.call('/v1/system')['milestone'] in ['V2 M20','V2 M21','V2 M22','V2 M23','V2 M24','V2 M25','V2 M26','V2 M27','V2 M28','V2 M29','V2 M30'];caps=c.call(api(o)+'/capabilities');assert caps['external_signer_enforcement']=='monitor_only' and caps['certified_signer_routes']==0 and not caps['live_payments_enabled']
   assert not c.call(api(o)+'/control')['control']['enabled'];pay.enabled(c,o)
   for net in ['solana-mainnet','base-mainnet']:bindings[net]=pay.wallets.connect(c,o,public,customer,network=net)
   def create(i):return pay.wallets.create(c,o,bindings['solana-mainnet' if i<50 else 'base-mainnet'],customer='policy_source_'+str(i))['wallet_id']

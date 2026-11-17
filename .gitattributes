@@ -13,3 +13,6 @@ evidence/v2/m28/**/*.csv -text
 
 # Fixture billing exports retain exact download bytes across platforms.
 evidence/v2/m29/**/*.csv -text
+
+# Preserve raw billing regression exports in the M30 release.
+evidence/v2/m30/**/*.csv -text

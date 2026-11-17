@@ -209,6 +209,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0024_v2_m29_billing.sql")),
                 false,
             ),
+            Migration::new(
+                25,
+                Cow::Borrowed("v2 m30 developer support"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0025_v2_m30_developer_support.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

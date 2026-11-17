@@ -1,0 +1,50 @@
+{
+  "milestone": "V2 M30",
+  "checked_at_utc": "2026-11-17T02:59:09.609Z",
+  "checks": [
+    {
+      "name": "public website marks every route fixture-only, distinguishes USDT from USDC CCTP and stays responsive",
+      "status": "PASS"
+    },
+    {
+      "name": "searchable reference exposes the actual 255-operation snapshot, strict request fields and MFA/tenant security without credential entry",
+      "status": "PASS"
+    },
+    {
+      "name": "SDK download preserves the exact repository-built ZIP bytes and has no dependency on a published package",
+      "status": "PASS"
+    },
+    {
+      "name": "help and public navigation use headings, labels, keyboard focus and explicit consent/support limits",
+      "status": "PASS"
+    },
+    {
+      "name": "developer workspace traces the original unknown payout and labels missing native costs as awaiting evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "MFA tenant support captures the minimal immutable original source and appends an administrative investigation note",
+      "status": "PASS"
+    },
+    {
+      "name": "owner consent downloads exact original package bytes and revocation/real expiry remove future download authority",
+      "status": "PASS"
+    },
+    {
+      "name": "closing a support case cannot resolve, resubmit or release the original uncertain payout",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor support stays read-only and tenant switching clears cases, selected source and developer transaction data",
+      "status": "PASS"
+    },
+    {
+      "name": "desktop/mobile support remains readable without captured credentials, script/CSP errors, external requests or quota changes",
+      "status": "PASS"
+    }
+  ],
+  "recording_begins_after_mfa": true,
+  "independent_developers": 0,
+  "hosted": false,
+  "full_m30_done": false
+}

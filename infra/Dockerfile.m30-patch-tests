@@ -1,0 +1,7 @@
+# Initial M30 source was tested with 84 passing tests. Close the overview scope gap
+# from that exact cache, refresh both affected inputs, and rerun the full workspace.
+FROM azums-m30-prepatch-tests:local@sha256:0251170a8bc1cc761fa09289db4464899ff7914ab2ce77862dc20e670851c420
+WORKDIR /build
+COPY crates/identity/src/operations.rs ./crates/identity/src/operations.rs
+COPY docs/contracts/v2-m30.openapi.json ./docs/contracts/v2-m30.openapi.json
+RUN touch crates/identity/src/operations.rs docs/contracts/v2-m30.openapi.json && cargo test --release --workspace --locked --offline -j 1

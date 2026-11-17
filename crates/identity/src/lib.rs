@@ -2,6 +2,8 @@ mod billing;
 mod billing_meter;
 mod billing_model;
 mod billing_psp;
+mod developer;
+mod support;
 pub use billing_meter::tick as billing_meter_tick;
 pub use billing_psp::{fixture as billing_fixture, tick as billing_collection_tick};
 mod evidence;
@@ -146,6 +148,7 @@ fn email(value: &str) -> Result<String> {
 }
 fn permissions(role: &str) -> Vec<&'static str> {
     let mut result = vec![
+        "support:read",
         "billing:read",
         "organization:read",
         "members:read",
@@ -216,13 +219,15 @@ fn permissions(role: &str) -> Vec<&'static str> {
         "owner" | "admin" | "developer" | "operator" | "finance"
     ) {
         result.push("outcomes:write");
+        result.push("support:write");
     }
     if matches!(role, "owner" | "admin" | "finance") {
         result.push("billing:write");
     }
     result
 }
-const KEY_SCOPES: [&str; 26] = [
+const KEY_SCOPES: [&str; 27] = [
+    "support:read",
     "billing:read",
     "outcomes:read",
     "outcomes:write",
@@ -442,6 +447,37 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
+        .route("/v1/organizations/{org}/developer/overview", get(handle))
+        .route(
+            "/v1/organizations/{org}/developer/transactions/{id}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/support/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/support/requests",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/support/requests/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/support/requests/{id}/events",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/support/requests/{id}/actions",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/support/requests/{id}/grants",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/support/requests/{id}/grants/{grant}/revoke",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/support/requests/{id}/grants/{grant}/export",
+            get(handle),
+        )
         .route("/v1/organizations/{org}/billing/exports", get(handle))
         .route(
             "/v1/organizations/{org}/billing/preview/{month}",

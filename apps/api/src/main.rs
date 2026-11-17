@@ -113,10 +113,10 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
     Json(
-        json!({"name":"Azums","milestone":"V2 M29","version":env!("CARGO_PKG_VERSION"),
+        json!({"name":"Azums","milestone":"V2 M30","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
         "asset_scope":[{"network":"solana","assets":["USDC","USDT"]},{"network":"base","assets":["USDC"]}],
-        "cctp":"not_implemented_usdc_only_in_plan","request_id":id.0}),
+        "cctp":"local_fixture_usdc_only_no_circle_or_live_verification","request_id":id.0}),
     )
 }
 
@@ -270,6 +270,70 @@ async fn checkout_css() -> impl IntoResponse {
         include_str!("../../dashboard/checkout.css"),
     )
 }
+async fn public_site() -> axum::response::Html<&'static str> {
+    axum::response::Html(include_str!("../../website/index.html"))
+}
+async fn developer_site() -> axum::response::Html<&'static str> {
+    axum::response::Html(include_str!("../../developer/index.html"))
+}
+async fn openapi_document() -> impl IntoResponse {
+    (
+        [("content-type", "application/json; charset=utf-8")],
+        include_str!("../../../docs/contracts/v2-m30.openapi.json"),
+    )
+}
+async fn public_asset(Path(name): Path<String>) -> Response {
+    let (mime, data): (&str, &'static [u8]) = match name.as_str() {
+        "public.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../website/public.css"),
+        ),
+        "website.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../website/website.js"),
+        ),
+        "developer.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../developer/developer.js"),
+        ),
+        _ => return StatusCode::NOT_FOUND.into_response(),
+    };
+    ([("content-type", mime)], data).into_response()
+}
+async fn sdk_asset(Path(name): Path<String>) -> Response {
+    let (mime, data): (&str, &'static [u8]) = match name.as_str() {
+        "index.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/index.js"),
+        ),
+        "operations.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/operations.js"),
+        ),
+        "generated.js" => (
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/generated.js"),
+        ),
+        "index.d.ts" => (
+            "text/plain; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/index.d.ts"),
+        ),
+        "generated.d.ts" => (
+            "text/plain; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/generated.d.ts"),
+        ),
+        "operations.d.ts" => (
+            "text/plain; charset=utf-8",
+            include_bytes!("../../../sdk/typescript/dist/operations.d.ts"),
+        ),
+        "azums-sdk.zip" => (
+            "application/zip",
+            include_bytes!("../../developer/azums-sdk.zip"),
+        ),
+        _ => return StatusCode::NOT_FOUND.into_response(),
+    };
+    ([("content-type", mime)], data).into_response()
+}
 fn router(state: AppState) -> Router {
     let diagnostics = Router::new()
         .route("/jobs", post(submit))
@@ -282,6 +346,11 @@ fn router(state: AppState) -> Router {
     });
     Router::new()
         .route("/", get(dashboard))
+        .route("/site", get(public_site))
+        .route("/developers", get(developer_site))
+        .route("/openapi.json", get(openapi_document))
+        .route("/assets/{name}", get(public_asset))
+        .route("/sdk/{name}", get(sdk_asset))
         .route("/assets/app.js", get(dashboard_js))
         .route("/assets/app.css", get(dashboard_css))
         .route("/checkout/{token}", get(checkout_page))

@@ -1,0 +1,36 @@
+{
+  "milestone": "V2 M30",
+  "checked_at_utc": "2026-11-17T02:54:38.417Z",
+  "checks": [
+    {
+      "name": "unsafe origins, credentials in URLs, invalid identities and browser construction are rejected before transport",
+      "status": "PASS"
+    },
+    {
+      "name": "serialization redacts credentials and missing idempotency/private material/imprecise numeric inputs cannot dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped transport binds one tenant, preserves raw-unit strings and sends exactly one explicit idempotency key",
+      "status": "PASS"
+    },
+    {
+      "name": "a lost write response is unknown with one send and no automatic economic retry",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout also covers response-body delivery, without silently waiting or resending",
+      "status": "PASS"
+    },
+    {
+      "name": "redirects cannot forward the API credential to another origin",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP failures expose only safe code/status/request ID and never the raw body or credential",
+      "status": "PASS"
+    }
+  ],
+  "transport_server_is_fixture": true,
+  "actual_provider_verified": false
+}

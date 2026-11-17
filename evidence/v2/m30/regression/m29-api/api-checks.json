@@ -1,0 +1,104 @@
+{
+  "milestone": "V2 M29",
+  "checked_at_utc": "2026-11-17T03:07:31.026760+00:00",
+  "checks": [
+    {
+      "name": "free sandbox, explicit illustrative versions, isolated receivable ledger and strict production/price boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical finalized payouts receive unique source IDs, exact policy snapshots and one shared monthly meter allowance",
+      "status": "PASS"
+    },
+    {
+      "name": "mid-cycle price/tax change affects future recognition only and does not reset earlier included units",
+      "status": "PASS"
+    },
+    {
+      "name": "10000 retained canonical event replays preserve identical usage, source prices and eligible charge count",
+      "status": "PASS"
+    },
+    {
+      "name": "incoming deposits, checkout, destinations, wallets and issuer evidence meter canonically while an unknown payout stays unbilled",
+      "status": "PASS"
+    },
+    {
+      "name": "invoice close freezes original line/source/price evidence, replays the same identity and independently recomputes each smallest currency unit",
+      "status": "PASS"
+    },
+    {
+      "name": "double-entry invoice journals balance exactly and usage/ledger CSV exports match their raw-byte commitments",
+      "status": "PASS"
+    },
+    {
+      "name": "credit notes and dispute decisions append history without rewriting issued invoices, token principal or prior tax",
+      "status": "PASS"
+    },
+    {
+      "name": "overdue pauses new intents even after downgrade, while original payout recovery, receipts, disputes and exports remain available",
+      "status": "PASS"
+    },
+    {
+      "name": "lost collection acknowledgement retains one original attempt and blocks recollection or credit races without marking the invoice paid",
+      "status": "PASS"
+    },
+    {
+      "name": "forged, stale, cross-environment, mismatched-amount and false-live callbacks fail, and an unpaid invoice cannot become paid without verified provider evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "lookup redelivers the original authenticated provider event; replay and late contradictory events cannot duplicate cash entries or rewrite paid history",
+      "status": "PASS"
+    },
+    {
+      "name": "a recovered late completion appears once on a supplemental invoice; cumulative base proration and HTTP success without callback never duplicate or invent payment",
+      "status": "PASS"
+    },
+    {
+      "name": "authoritative decline permits a new collection attempt while retaining both attempts and exactly one successful fixture effect",
+      "status": "PASS"
+    },
+    {
+      "name": "revoked queued finance authority blocks provider dispatch; an authorized replacement request retains the blocked attempt and one successful collection",
+      "status": "PASS"
+    },
+    {
+      "name": "absent, pending and crashed provider dispatch stays unknown without a paid invoice, blind retry or new economic collection",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical admission atomically enforces quota under concurrent distinct requests and 100 exact retries, with no plan-change reset",
+      "status": "PASS"
+    },
+    {
+      "name": "a settled treasury sweep meters its logical proposal once and excludes its underlying ordinary payout charge",
+      "status": "PASS"
+    },
+    {
+      "name": "completed CCTP meters the logical transfer once and excludes its original source burn from ordinary payout fees",
+      "status": "PASS"
+    },
+    {
+      "name": "sponsorship keeps exact modeled native cost units separate from contracted fixture fees and never invents FX or principal deductions",
+      "status": "PASS"
+    },
+    {
+      "name": "all seven roles and scoped read-only keys retain tenant-isolated billing reads; mutation requires owner/admin/finance MFA and revocation is immediate",
+      "status": "PASS"
+    },
+    {
+      "name": "database guards retain issued history, paid state and balanced journals and reject unbalanced or rewritten accounting evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "separate sandbox authenticates its own fixture PSP payment and rejects local invoice access and the local provider MAC key",
+      "status": "PASS"
+    }
+  ],
+  "replayed_events": 10000,
+  "production_invoices": false,
+  "actual_psp_verified": false,
+  "finance_sample_approved": false,
+  "customer_principal_used": false,
+  "full_m29_done": false
+}

@@ -682,6 +682,41 @@ async fn org_route(
     }
     let rest = &parts[3..];
     let response = match rest {
+        ["developer", ..] | ["support", ..] => {
+            require(&principal, "organization:read", false)?;
+            if rest[0] == "developer" {
+                require(&principal, "payouts:read", false)?;
+                if rest.get(1) == Some(&"overview") {
+                    for scope in [
+                        "wallets:read",
+                        "orders:read",
+                        "collections:read",
+                        "billing:read",
+                    ] {
+                        require(&principal, scope, false)?;
+                    }
+                }
+            } else {
+                require(&principal, "support:read", false)?;
+            }
+            if method != Method::GET {
+                require(&principal, "support:write", true)?;
+            }
+            let actor = signers::Actor {
+                org,
+                user: principal.user,
+                key: principal.key,
+                role: &principal.role,
+                request,
+                environment: &state.config.environment,
+            };
+            if rest[0] == "developer" {
+                developer::route(&mut tx, actor, rest).await?
+            } else {
+                support::route(&mut tx, actor, method, rest, headers, body).await?
+            }
+        }
+
         ["billing", ..] => {
             require(&principal, "organization:read", false)?;
             require(&principal, "billing:read", false)?;

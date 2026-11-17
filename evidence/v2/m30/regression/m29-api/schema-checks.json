@@ -1,0 +1,15 @@
+{
+  "milestone": "V2 M29",
+  "checked_at_utc": "2026-11-17T03:07:38.232434+00:00",
+  "status": "PASS",
+  "actual_wire_samples": 194,
+  "unique_invoice_documents": 8,
+  "independently_recomputed_invoices": 8,
+  "canonical_usage_documents": 243,
+  "authenticated_provider_event_documents": 11,
+  "event_replays": 10000,
+  "exact_money": "PASS",
+  "immutable_invoice_usage_request_and_credit_digests": "PASS",
+  "native_cost_unit_separation": "PASS",
+  "production_and_finance_approval": false
+}
