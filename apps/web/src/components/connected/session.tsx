@@ -69,7 +69,19 @@ export function SessionGate({ children }: { children: ReactNode }) {
     cache.clear();
     try {
       const value = await getSession();
-      if (current === epoch.current) setSession(value);
+      if (current === epoch.current) {
+        setSession(value);
+        // Paystack returns through a full-page navigation. Restore only a
+        // workspace still present in the newly authenticated membership list.
+        const remembered = sessionStorage.getItem(
+          `azums-workspace:${value.user.id}`,
+        );
+        if (
+          remembered &&
+          value.organizations.some((org) => org.id === remembered)
+        )
+          setOrgId(remembered);
+      }
     } catch (e) {
       if (current === epoch.current) {
         setSession(null);
@@ -171,6 +183,8 @@ export function SessionGate({ children }: { children: ReactNode }) {
         session,
         org,
         select: (id) => {
+          if (!session.organizations.some((org) => org.id === id)) return;
+          sessionStorage.setItem(`azums-workspace:${session.user.id}`, id);
           void cache.cancelQueries();
           cache.clear();
           setOrgId(id);
