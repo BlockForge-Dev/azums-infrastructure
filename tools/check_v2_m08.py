@@ -217,7 +217,7 @@ def run():
     def disabled():
         for value in ['staging', 'production']:
             result = subprocess.run(['docker', 'compose', 'run', '--rm', '--no-deps', '-e', 'AZUMS_ENV='+value, 'lab'], cwd=ROOT, env=LOCAL, capture_output=True)
-            assert result.returncode != 0 and b'only local and sandbox' in result.stderr+result.stdout
+            assert result.returncode != 0 and b'staging and production cannot enable fixture workers, faults or signing' in result.stderr+result.stdout
         result = subprocess.run(['docker', 'compose', 'run', '--rm', '--no-deps', '-e', 'AZUMS_LAB_ENABLED=false', 'lab'], cwd=ROOT, env=LOCAL, capture_output=True)
         assert result.returncode != 0 and b'fixture lab must be explicitly enabled' in result.stderr+result.stdout
     check('staging/production fail closed and fixture lab requires explicit development enablement', disabled)
