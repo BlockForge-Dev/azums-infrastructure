@@ -1,4 +1,4 @@
-# V2 engineering inventory through M32
+# V2 engineering inventory through M33
 
 The user reports an existing Zoho email account, Cloudflare account, and completed Hostinger VPS payment on 12 November 2026. Exact purchased plan/term and provisioning have not been independently checked. SMTP, DNS and VPS application deployment are not configured by these local milestones; real signer/RPC provider acceptance remains open.
 
@@ -82,3 +82,7 @@ The M31 loopback attack runner tests the retained M30 image without deployment, 
 ## M32 operational recovery preparation
 
 Local CLI tooling captures a consistent database snapshot plus service identity/signing roots and journal under ignored `.local/m32`, and restores only into new isolated Docker resources without ports or financial workers. It adds six-class read-only monitoring, unsigned revision-fenced local incident records and explicit fixture dispatch quarantine. Private copies remain unencrypted/on-host; hosted PITR, provider failover, actual responders, a persistent global financial-write fence and production acceptance remain open. See [M32 guide](../v2/m32/README.md). CI is configured for offline operation tests; hosted execution is unverified.
+
+## M33 pilot and benchmark preparation
+
+The local runner measures two scripted complete workflows per asset, including separate company-sponsored payout/sweep obligations, receipt/export, original-identity timeout recovery and authenticated fixture invoice collection. Exact reporting keeps nanoseconds, lamports and wei separate, preserves incomplete denominators and emits no comparator improvement without matching evidence. A recorded MFA sandbox demo, unassigned pilot slots and real-company feedback protocol prepare later trials. No customer is recruited, contacted or accepted; no real PSP payment, price approval, independent baseline or paid pilot is recorded. See [M33 guide](../v2/m33/README.md).

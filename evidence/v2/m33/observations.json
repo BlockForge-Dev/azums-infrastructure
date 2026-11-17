@@ -1,0 +1,586 @@
+{
+  "format": "azums-m33-observations-v1",
+  "run_id": "ef2830eb-f114-4b96-8efd-ecb09aeda6c0",
+  "organization_id": "2886a419-057f-4172-a00b-b19e0457ae92",
+  "workload_sha256": "4270e57d68b956f539b27b485bb7f0dcf4452516663bc0dec990aa5017b183bf",
+  "runtime_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "runtime_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+  "started_at_utc": "2026-11-17T05:02:23.551378+00:00",
+  "finished_at_utc": "2026-11-17T05:08:21.675054+00:00",
+  "scripted_bootstrap_ns": "13457601900",
+  "trials": [
+    {
+      "asset_id": "USDC_SOL",
+      "repetition": 1,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "482436200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "70879800",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "130350600",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "16602582800",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "11210671500",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "13720620100",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "1521019800",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "13667660200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "392555700",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "8e4ae228-732e-480e-965c-76946cd776fb",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "565b0587-32ee-42bd-9e99-ca1d0cdb4111",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "50c38242-9068-42bd-a014-bf81fed32400",
+        "document_sha256": "86d3f53dd150b953696dfc93e1b8d6c91fe28f141a47f97e4a9abb175d760919",
+        "currency": "USD",
+        "total_minor": "0",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "4327fcf0-3138-4634-888a-1e1905b16d67",
+        "destination_id": "867d5e4f-fe76-4e72-863c-7cd35bd94c76",
+        "collection_id": "e8d0a063-33b3-456c-82d1-cb659ca29857",
+        "order_id": "56e75c91-a91f-46b6-ae8b-20a1061fea73",
+        "payout_id": "8e4ae228-732e-480e-965c-76946cd776fb",
+        "sweep_proposal_id": "fe3319df-fc7c-4142-8932-100bdf3feb3d",
+        "sweep_payout_id": "565b0587-32ee-42bd-9e99-ca1d0cdb4111",
+        "receipt_id": "62e0926c-093e-49a7-8d67-2579b9f7139b",
+        "recovery_case_id": "931aa4bf-dada-437c-b5b7-8c3fa1a9c047",
+        "recovery_payout_id": "a3424daa-7fe7-4c88-b5a8-9bfd9a0dec6d",
+        "invoice_id": "50c38242-9068-42bd-a014-bf81fed32400"
+      }
+    },
+    {
+      "asset_id": "USDC_SOL",
+      "repetition": 2,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "482980200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "35911700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "107045500",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "17430447700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "11052397600",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "13247727700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "1474419600",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "13211627100",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "1104240300",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "15e1c1bf-3361-49ac-91bd-31a73db6c38d",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "9cd19e47-9112-4037-82a0-2c4c58919f0e",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "d5129b0a-f711-4a87-8ef2-01dbb179b90a",
+        "document_sha256": "d65e7f51f661245fbebea4e34b9c0d16fa6553c39fc4c87b2626d69b9fd09923",
+        "currency": "USD",
+        "total_minor": "1",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "1e8bf21f-07e0-4a20-a3d2-db88fc31b95d",
+        "destination_id": "776475a6-7374-4c4c-b1dc-ca97e609f034",
+        "collection_id": "946cf7e9-2c3f-4b34-99af-7ed496786361",
+        "order_id": "18b13d3a-82ba-4eb7-830a-a0083f968151",
+        "payout_id": "15e1c1bf-3361-49ac-91bd-31a73db6c38d",
+        "sweep_proposal_id": "a9344431-7965-4ab9-ba22-06912f7f4c04",
+        "sweep_payout_id": "9cd19e47-9112-4037-82a0-2c4c58919f0e",
+        "receipt_id": "809bcf6b-099f-4565-a426-877360cdf752",
+        "recovery_case_id": "42e53072-6077-4fed-bafd-aeac1fffe769",
+        "recovery_payout_id": "54db6a57-b1d8-4d28-9083-e283e88be609",
+        "invoice_id": "d5129b0a-f711-4a87-8ef2-01dbb179b90a"
+      }
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "repetition": 1,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "490141900",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "41946400",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "103640400",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "17861493200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "11289843000",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "13247135200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "2406092600",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "14655887500",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "1145561100",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "ff8b4bde-161d-47e0-9fec-e4b3e70adb16",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "4a5a9eac-19fe-4e65-b3a7-b4a8b8420033",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "97679cfd-07e9-46c2-aad9-bc4f6524f1f9",
+        "document_sha256": "d35554a5a366eb1cca5559b9aa43aa6fcb068a3f0628768d3eb5783e82d8eb18",
+        "currency": "USD",
+        "total_minor": "42",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "880f1e1e-839a-4b9e-ba3c-3e8fd5c9a321",
+        "destination_id": "5b3cc902-0942-48d5-a080-98b31ade132e",
+        "collection_id": "8fb4feb6-1339-4011-a71e-23cc192b1505",
+        "order_id": "c0561d5f-cd4f-4ef1-89c6-cd7c7f8a2514",
+        "payout_id": "ff8b4bde-161d-47e0-9fec-e4b3e70adb16",
+        "sweep_proposal_id": "c125e154-e4f0-4c6b-b28a-63cd539e4f86",
+        "sweep_payout_id": "4a5a9eac-19fe-4e65-b3a7-b4a8b8420033",
+        "receipt_id": "096091bc-54c3-42c2-ad1e-ee0046d17920",
+        "recovery_case_id": "645fcdec-3d6a-4b48-b2ef-f69be5b4e484",
+        "recovery_payout_id": "bb9d13d3-9a58-4f62-9eae-34c3dc4205ab",
+        "invoice_id": "97679cfd-07e9-46c2-aad9-bc4f6524f1f9"
+      }
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "repetition": 2,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "502602800",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "170099700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "106250300",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "13823813700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "12142351200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "16816982400",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "1941969300",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "13327077900",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "1583939300",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "c3319140-0c60-4f60-9793-bc31da45311a",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "b28edeeb-2d1b-42c0-b23d-8114cc7c6061",
+          "unit": "lamports",
+          "modeled_cost_raw": "5000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "3b5bf250-e242-4764-827a-345bbb5fd23a",
+        "document_sha256": "469fc33d15ab96ce7217a88ffe1560a0d990d5511d302143b52f57e709b3deb6",
+        "currency": "USD",
+        "total_minor": "84",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "267837ef-b7a1-4e14-9cf9-094b3c169a3d",
+        "destination_id": "b3aeb797-1d13-4bcc-b1e4-af1580d3febf",
+        "collection_id": "22d70025-4464-4bd0-8ade-fab5be5243ba",
+        "order_id": "6a6a7278-62b1-44e4-ae01-ffda9cafaa4c",
+        "payout_id": "c3319140-0c60-4f60-9793-bc31da45311a",
+        "sweep_proposal_id": "2d693d71-4ee0-40bc-99a0-2453e1f30861",
+        "sweep_payout_id": "b28edeeb-2d1b-42c0-b23d-8114cc7c6061",
+        "receipt_id": "1379aae4-3a54-4c72-b60f-92d10b1ae354",
+        "recovery_case_id": "5bd8cfe6-6b54-453a-a929-fb3b608c80f0",
+        "recovery_payout_id": "1235239e-f245-4852-a26a-be650e6125a7",
+        "invoice_id": "3b5bf250-e242-4764-827a-345bbb5fd23a"
+      }
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "repetition": 1,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "634605800",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "40481700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "116087100",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "13512235900",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "10615786100",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "9559249300",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "1217008700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "12412689700",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "1099255100",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "c3ea486b-0a28-413e-bce5-9b40f4f8c1b1",
+          "unit": "wei",
+          "modeled_cost_raw": "42000000000000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "60efb3be-a422-42ad-ac1f-80d873a7c56c",
+          "unit": "wei",
+          "modeled_cost_raw": "42000000000000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "ad1581ca-cb92-456a-9d29-3013d0aa61f1",
+        "document_sha256": "988a4d44211e605cbfef184bb73a066563f3fe42804594c81f1381900ff9d8a6",
+        "currency": "USD",
+        "total_minor": "85",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "5bb53dde-0d9d-4460-bf37-bb76dfedbef5",
+        "destination_id": "6bd84f6c-447c-4e40-b8e3-06770916e247",
+        "collection_id": "9de4e5e9-9430-46ef-9371-ceea2b345ae3",
+        "order_id": "7cc671f5-8e16-41c3-846e-8dd119d5ecd9",
+        "payout_id": "c3ea486b-0a28-413e-bce5-9b40f4f8c1b1",
+        "sweep_proposal_id": "843f618f-10a3-4189-81e5-f6afd9250c01",
+        "sweep_payout_id": "60efb3be-a422-42ad-ac1f-80d873a7c56c",
+        "receipt_id": "563b7c3f-35d2-4af2-99d1-a0ff4650f73e",
+        "recovery_case_id": "4fca65c1-54b6-48d3-9701-6dff8595471a",
+        "recovery_payout_id": "30af5680-b799-4e69-af3d-1bfbb34f0be5",
+        "invoice_id": "ad1581ca-cb92-456a-9d29-3013d0aa61f1"
+      }
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "repetition": 2,
+      "status": "SUCCEEDED",
+      "stages": [
+        {
+          "stage": "wallet_provision",
+          "elapsed_ns": "513130600",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_destination",
+          "elapsed_ns": "30690200",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "order_and_collection",
+          "elapsed_ns": "107225900",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "deposit_detection",
+          "elapsed_ns": "13545609500",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "sponsored_payout",
+          "elapsed_ns": "10042705300",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "manual_sweep",
+          "elapsed_ns": "11465327500",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "receipt_and_export",
+          "elapsed_ns": "1251591100",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "recovery_lookup",
+          "elapsed_ns": "11636228000",
+          "status": "SUCCEEDED"
+        },
+        {
+          "stage": "infrastructure_invoice",
+          "elapsed_ns": "1017333300",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "gas_samples": [
+        {
+          "stage": "sponsored_payout",
+          "payout_id": "1c30ac9d-4f90-4b35-9d9c-b5efa978e894",
+          "unit": "wei",
+          "modeled_cost_raw": "42000000000000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        },
+        {
+          "stage": "manual_sweep",
+          "payout_id": "e15b4843-3164-438e-a7e9-91e8f23420fb",
+          "unit": "wei",
+          "modeled_cost_raw": "42000000000000",
+          "actual_native_cost_verified": false,
+          "invoice_pass_through_minor": "0",
+          "conversion_approved": false
+        }
+      ],
+      "invoice": {
+        "id": "cdc9a4b7-c2a8-4515-8807-aa73efa6bf5f",
+        "document_sha256": "8fd505ada792ed68da9bdf28e804895e56bd768199c20fc3156a33ceb3b3cd1d",
+        "currency": "USD",
+        "total_minor": "142",
+        "production_invoice": false,
+        "commercial_prices_approved": false,
+        "customer_principal_used": false
+      },
+      "identifiers": {
+        "wallet_id": "7cba651b-f5bc-48b2-8aba-c0a5f2d8bb78",
+        "destination_id": "f0841d8d-16be-42a3-b87c-96bf9506f23b",
+        "collection_id": "73351199-7526-40fc-8a9e-8267369dca9e",
+        "order_id": "8a391c3c-49af-4550-ac4b-d84d68778229",
+        "payout_id": "1c30ac9d-4f90-4b35-9d9c-b5efa978e894",
+        "sweep_proposal_id": "0aca2d83-3fa6-4c59-bcd6-7c36ea05980f",
+        "sweep_payout_id": "e15b4843-3164-438e-a7e9-91e8f23420fb",
+        "receipt_id": "fb0d03b4-522b-4725-9c1d-ea88e866d2f2",
+        "recovery_case_id": "bd2ebb31-6dce-46e4-9c6a-832bcc6b40ee",
+        "recovery_payout_id": "d36dc56c-7c4a-46e9-a646-d5eb82074d43",
+        "invoice_id": "cdc9a4b7-c2a8-4515-8807-aa73efa6bf5f"
+      }
+    }
+  ],
+  "source_hashes": {
+    "tools/check_v2_m33.py": "df93909aebb744151fbd56a9eca7cb9ca3c3c1766096e8287d50178b51601506",
+    "tools/benchmark_m33.py": "c40862ae2342cc5e492262f44db983de6d2847b5b1e5cf507f7c0b67377dd580"
+  },
+  "live_enabled": false,
+  "actual_companies": 0,
+  "independent_developers": 0,
+  "signed_paid_pilots": 0,
+  "real_pricing_feedback_items": 0
+}

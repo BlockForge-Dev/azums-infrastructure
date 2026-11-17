@@ -1,0 +1,37 @@
+{
+  "format": "azums-m33-acceptance-v1",
+  "actual_companies": 0,
+  "independent_developers": 0,
+  "signed_paid_pilots": 0,
+  "real_pricing_feedback_items": 0,
+  "customer_reports": [],
+  "commercial_decision": "PENDING_REAL_CUSTOMER_FEEDBACK",
+  "full_m33_done": false,
+  "live_enabled": false,
+  "pilot_slots": [
+    {
+      "slot_id": "pilot-slot-1",
+      "company": null,
+      "status": "UNASSIGNED",
+      "written_acceptance": null
+    },
+    {
+      "slot_id": "pilot-slot-2",
+      "company": null,
+      "status": "UNASSIGNED",
+      "written_acceptance": null
+    },
+    {
+      "slot_id": "pilot-slot-3",
+      "company": null,
+      "status": "UNASSIGNED",
+      "written_acceptance": null
+    }
+  ],
+  "open_gates": [
+    "Two real companies complete the agreed baseline workflow and provide written acceptance/objections",
+    "Comparable independently observed baseline, developer setup, reliability and unit cost evidence",
+    "Signed paid or conditional pilot, or documented unwillingness to pay reflected in launch decision",
+    "M31 security/M32 operations and native/provider/finance/legal permissions for any proposed live route"
+  ]
+}

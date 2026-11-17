@@ -1,0 +1,50 @@
+{
+  "milestone": "V2 M33",
+  "checked_at_utc": "2026-11-17T05:13:05.356Z",
+  "checks": [
+    {
+      "name": "recording starts after MFA; synthetic workspace remains visibly sandbox-only",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet, checkout and collections panels show the retained three-asset workflow",
+      "status": "PASS"
+    },
+    {
+      "name": "payout and treasury panels expose retained final fixture results without new execution",
+      "status": "PASS"
+    },
+    {
+      "name": "developer transaction view retains modeled native costs and the original payout identity",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt, original recovery and illustrative billing panels are reachable in the same tenant",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile inspection avoids horizontal page overflow and no credentials or outside requests are recorded",
+      "status": "PASS"
+    }
+  ],
+  "source_git_text_sha256": "c6c99d8aaf2eb1e3f884b83216f9e5a2724d27e8cc74aec189ca7cff8ec39ac4",
+  "artifact_sha256": {
+    "checkout.png": "046da8ad3167a4dc0787c1bdb66cd65b0197a42cf7df24eb1d33b8bfef10424d",
+    "invoice-mobile.png": "3317fa05d760ff4167ca23ffffde446cdfce1a7933f3fc02ffbf07995e0970c9",
+    "invoice.png": "b8b2d2d39c71ca29cb6314da5d281f2c61e1e2a863985ce029127372a5a6bd8f",
+    "payouts.png": "2e370dc2680c30f8ee57aeb2ac6d9829a289230c7b16d0ff74c96b6216d66d5c",
+    "recovery.png": "9e538029c55b9bd49f412f40960a3a516fded0572292a28ec6ce0b393dc2acec",
+    "scripted-product-demo.webm": "9806e196b889827e2d16758204ec03a002d88d24dd48d811dabc492dd5e71bbd",
+    "transaction-costs.png": "41f8bbbf8c1009e81c2889ce5428d2033ff8c525a6a38a41a40c71beb4ca5b55",
+    "treasury.png": "2c1cedd9cdf91861d21caf754e88ac6c30fdf5489dfc4969204765da8e810eaf",
+    "wallets.png": "1f3c4ad74a62ae5efa3ec4c6ee573df5ed0bbfd962d78c9a87ffa5f5d0d5cd5e",
+    "workspace.png": "483512ce5fd2be989bd7c5b025ec564836f0bb2acbc4bcb8d16afa6570b99cd2"
+  },
+  "recording_begins_after_mfa": true,
+  "synthetic_disclaimer_in_recording": true,
+  "actual_companies": 0,
+  "independent_developers": 0,
+  "commercial_acceptance": false,
+  "live_enabled": false,
+  "full_m33_done": false
+}

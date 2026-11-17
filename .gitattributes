@@ -16,3 +16,6 @@ evidence/v2/m29/**/*.csv -text
 
 # Preserve raw billing regression exports in the M30 release.
 evidence/v2/m30/**/*.csv -text
+
+# M33 measured report exports retain the exact generated CRLF bytes.
+evidence/v2/m33/**/*.csv -text

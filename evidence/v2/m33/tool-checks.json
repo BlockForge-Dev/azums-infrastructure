@@ -1,0 +1,39 @@
+{
+  "milestone": "V2 M33",
+  "status": "PASS",
+  "tests": 24,
+  "checks": [
+    "test_01_complete_scripted_run_cannot_become_customer_proof",
+    "test_02_missing_trial_stays_in_denominator",
+    "test_03_failed_stage_stays_in_denominator",
+    "test_04_unknown_is_not_success_or_failure",
+    "test_05_duplicate_trial_and_unknown_asset_rejected",
+    "test_06_noncanonical_or_inexact_times_rejected",
+    "test_07_nanoseconds_above_float_precision_remain_exact",
+    "test_08_cross_chain_native_units_rejected",
+    "test_09_modeled_fee_cannot_become_actual_or_usd",
+    "test_10_illustrative_invoice_cannot_become_commercial",
+    "test_11_success_requires_full_evidence_and_ordered_stages",
+    "test_12_unknown_fields_and_live_claims_rejected",
+    "test_13_changed_workload_cannot_be_compared",
+    "test_14_time_window_requires_utc_and_order",
+    "test_15_runtime_and_source_identity_required",
+    "test_16_missing_comparator_does_not_create_improvement",
+    "test_17_same_run_is_not_comparator_evidence",
+    "test_18_matching_replays_produce_only_exact_internal_arithmetic",
+    "test_19_zero_baseline_has_no_ratio",
+    "test_20_incomplete_baseline_cannot_look_faster",
+    "test_21_cost_units_and_phase_samples_stay_separate",
+    "test_22_small_samples_have_no_p95_claim",
+    "test_23_duplicate_json_and_nonfinite_values_rejected",
+    "test_24_report_output_is_confined_new_and_exact_csv"
+  ],
+  "source_git_text_sha256": {
+    "tools/benchmark_m33.py": "c40862ae2342cc5e492262f44db983de6d2847b5b1e5cf507f7c0b67377dd580",
+    "tools/check_v2_m33_benchmark.py": "2685a987981f316608af25280d90b241b6492a8e8701e9bd5c5b2509969501ab"
+  },
+  "synthetic_unit_data_only": true,
+  "actual_companies": 0,
+  "independent_comparison_verified": false,
+  "full_m33_done": false
+}

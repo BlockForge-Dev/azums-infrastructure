@@ -2,7 +2,7 @@
 
 Updated: 17 November 2026. Source: [V2 roadmap](../source/v2/05_Milestone_Roadmap_and_Definitions_of_Done.pdf), version 2.0.
 
-Active: [V2 M32 Local operational recovery preparation](../v2/m32/README.md). Seven integration groups, 19 offline tests and restored-signer readiness pass. Isolated restore matched 119 tables / 354,078 snapshot rows; compatible activation, dispatch quarantine and local monitoring are verified. Hosted SRE/PITR, provider redundancy, global financial-write fencing, actual operator response and full M32 remain open. Earlier deferred gates are preserved.
+Active: [V2 M33 Pilot and benchmark preparation](../v2/m33/README.md). Six scripted trials / 54 phases, 24 benchmark tests, six canonical reconstructions and six recorded demo checks pass. Timings/native-unit samples are fixture-only; comparator evidence is absent. Actual companies, independent measurements, real pricing feedback/commitments and full M33 remain open; earlier deferred gates are preserved.
 
 | V2 milestone | Required result | Current state |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Active: [V2 M32 Local operational recovery preparation](../v2/m32/README.md). Se
 | M30 | Dashboard, API docs, SDK, website and customer support | LOCAL DX/SUPPORT SLICE VERIFIED - 84 Rust tests; 77 selected SDK/API/browser groups; three scripted asset journeys. 148-operation typed SDK, 255-operation reference, public availability/help pages, cross-product transaction tracing and revocable support exports. Independent developers 0; hosted/provider/full acceptance open. |
 | M31 | Independent signing, treasury, product and billing security assessment | LOCAL SECURITY PREPARATION VERIFIED - 14 internal attack groups and 24 offline packet tests. Six required attack classes, exact source/image/asset scope and bounded offline assessor packet; M30 runtime unchanged. Signed independent report, critical/high findings assessment and formal acceptance remain open. |
 | M32 | Production SRE, provider redundancy, backup/restore and customer support | LOCAL OPERATIONS PREPARATION VERIFIED - 7 integration groups, 19 offline tests and signer readiness; 119 restored tables / 354,078 matching snapshot rows, 93.374s DB restore+verify and separate 28.000s compatible-return/read rehearsal. Fixture quarantine, six-class monitor and incident records verified. Hosted/PITR/provider/responder/global financial-write/full acceptance open. |
-| M33 | Pilot customers, comparator benchmark and pricing feedback | NOT STARTED UNDER V2 |
+| M33 | Pilot customers, comparator benchmark and pricing feedback | LOCAL PILOT PREPARATION VERIFIED - 6 scripted trials / 54 phases, 24 offline tests, 6 canonical reconstructions and 6 demo checks. Separate exact native-unit samples, bounded comparisons, recorded MFA demo and real-trial protocol; actual companies 0, comparator absent. Actual companies, independent comparison, real pricing feedback, commercial commitment and full acceptance remain open. |
 | M34 | Full finance, legal and go-to-market launch readiness | NOT STARTED UNDER V2 |
 | M35 | Founder launch certificate and gated private beta | NOT STARTED UNDER V2 |
 

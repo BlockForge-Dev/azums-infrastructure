@@ -1,0 +1,78 @@
+{
+  "milestone": "V2 M33",
+  "checked_at_utc": "2026-11-17T05:10:33.689595+00:00",
+  "status": "PASS",
+  "observations_sha256": "8183fe78494d710496a7bebc19bd3956f56f77efea0c2642ca0ad1169e717ffd",
+  "checks": [
+    {
+      "asset_id": "USDC_SOL",
+      "repetition": 1,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "NO_PAYMENT_DUE",
+      "fixture_collection_effects": 0,
+      "actual_payment_verified": false
+    },
+    {
+      "asset_id": "USDC_SOL",
+      "repetition": 2,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "PAID_FIXTURE",
+      "fixture_collection_effects": 1,
+      "actual_payment_verified": false
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "repetition": 1,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "PAID_FIXTURE",
+      "fixture_collection_effects": 1,
+      "actual_payment_verified": false
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "repetition": 2,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "PAID_FIXTURE",
+      "fixture_collection_effects": 1,
+      "actual_payment_verified": false
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "repetition": 1,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "PAID_FIXTURE",
+      "fixture_collection_effects": 1,
+      "actual_payment_verified": false
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "repetition": 2,
+      "status": "PASS",
+      "canonical_workflow_states": 7,
+      "original_payout_dispatches": 3,
+      "company_modeled_costs": 2,
+      "invoice_state": "PAID_FIXTURE",
+      "fixture_collection_effects": 1,
+      "actual_payment_verified": false
+    }
+  ],
+  "source_git_text_sha256": "851367181bb66870f3a4b468350f5a8d31296ed7dd0f7f05415370feeaebfc40",
+  "actual_companies": 0,
+  "independent_verification": false,
+  "full_m33_done": false
+}

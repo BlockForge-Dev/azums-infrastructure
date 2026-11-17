@@ -1,0 +1,49 @@
+{
+  "format": "azums-m33-workload-v1",
+  "mode": "internal_loopback_fixture",
+  "actor": "automated_script",
+  "assets": [
+    {
+      "asset_id": "USDC_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "token_identifier": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    {
+      "asset_id": "USDT_SOL",
+      "asset_version": "2026-11-12.1",
+      "network_id": "solana-mainnet",
+      "token_identifier": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+    },
+    {
+      "asset_id": "USDC_BASE",
+      "asset_version": "2026-11-12.1",
+      "network_id": "base-mainnet",
+      "token_identifier": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+  ],
+  "repetitions_per_asset": 2,
+  "execution": "sequential",
+  "deposit_raw": "1000001",
+  "payout_raw": "100001",
+  "sweep_mode": "MANUAL_SWEEP_ONLY",
+  "company_fee_samples": "ordinary_payout_and_manual_sweep_separately",
+  "recovery": "separate_unsponsored_commit_then_timeout_original_identity_lookup",
+  "billing": "fixture_standard_v2_illustrative_with_authenticated_fixture_collection_not_real_payment",
+  "stages": [
+    "wallet_provision",
+    "deposit_destination",
+    "order_and_collection",
+    "deposit_detection",
+    "sponsored_payout",
+    "manual_sweep",
+    "receipt_and_export",
+    "recovery_lookup",
+    "infrastructure_invoice"
+  ],
+  "timing": "perf_counter_ns_includes_scripted_operator_customer_protocol_helpers_and_polling",
+  "region": "same_host_loopback",
+  "human_setup_time_measured": false,
+  "actual_payment_reliability_measured": false,
+  "actual_native_cost_verified": false
+}
