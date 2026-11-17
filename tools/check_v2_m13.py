@@ -112,6 +112,11 @@ def main():
   c.call(base(org)+'/'+d['id'],expected=404);s.call(base(o)+'/'+destinations[0]['id'],expected=404)
   sandbox.update(account,organization_id=o)
  check('separate sandbox completes Base mapping and attribution while isolating actual destination/event records from local',environment)
+ # The API cohort above approaches the normal per-user minute budget. Browser
+ # journeys create their own tenants; give them a separate normal MFA identity
+ # rather than inheriting that cohort's request history or resetting quotas.
+ browser_owner=signup('m13-browser-owner')
+ browser_owner['client'].call('/v1/organizations',{'name':'M13 Browser Initial Workspace'},expected=201)
  def no_money_or_secrets():
   c.call('/v1/organizations/'+org+'/production/activate',{},expected=403);assert sql('SELECT count(*) FROM organizations WHERE production_enabled')=='0'
   for env in [LOCAL,SANDBOX]:
@@ -120,7 +125,7 @@ def main():
   assert any(e['action']=='destination.fixture_observation' for e in c.call('/v1/organizations/'+org+'/audit')['events'])
  check('fixture attribution never enables production or credits funds; audit attribution and credential-free logs remain intact',no_money_or_secrets)
  def private(account):return {k:account[k] for k in ['email','password','seed','recovery','user_id']}
- (ROOT/'.local/m13-fixtures.json').write_text(json.dumps({'owner':private(owner),'auditor':private(roles['auditor']),'operator':private(operator),'organization_id':org,'other_organization_id':other,'customer':name,'customer_public_key':pub,'sandbox':{**private(sandbox),'organization_id':sandbox['organization_id']}},indent=2))
+ (ROOT/'.local/m13-fixtures.json').write_text(json.dumps({'owner':private(owner),'browser_owner':private(browser_owner),'auditor':private(roles['auditor']),'operator':private(operator),'organization_id':org,'other_organization_id':other,'customer':name,'customer_public_key':pub,'sandbox':{**private(sandbox),'organization_id':sandbox['organization_id']}},indent=2))
  out=(ROOT/os.environ.get('AZUMS_EVIDENCE_DIRECTORY','evidence/v2/m13')).resolve();assert out.is_relative_to(ROOT);out.mkdir(parents=True,exist_ok=True)
  (out/'api-checks.json').write_text(json.dumps({'milestone':'V2 M13','checked_at_utc':datetime.now(timezone.utc).isoformat(),'checks':CHECKS,'fixture_customer_deposits':100,'source_mode':'synthetic_fixture','actual_receiving_addresses':0,'token_accounts_created':0,'rent_verification':False,'actual_deposits_verified':0,'financial_credits':0,'live_deposits_enabled':False},indent=2)+'\n')
  (out/'attribution-samples.json').write_text(json.dumps({'source_mode':'synthetic_fixture','live_deposits_enabled':False,'samples':[{'destination':d,'input':e[0],'attribution':e[1]} for d,e in zip(destinations[:3],events[:3])]},indent=2)+'\n')
