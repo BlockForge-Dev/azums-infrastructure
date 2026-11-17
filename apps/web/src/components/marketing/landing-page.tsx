@@ -61,7 +61,8 @@ export function LandingPage() {
               </Link>
             </div>
             <p className="marketing-availability">
-              Account access available - Financial providers not connected
+              Account access available - Financial product integration in
+              progress
             </p>
           </div>
           <div

@@ -18,10 +18,22 @@ getazums.com, www.getazums.com {
     @www host www.getazums.com
     redir @www https://getazums.com{uri} permanent
     encode zstd gzip
-    reverse_proxy website:8080 {
-        header_up Host getazums.com
-        header_up -Cookie
-        header_up -Authorization
+    @public_pricing {
+        path /v1/pricing
+        method GET HEAD
+    }
+    handle @public_pricing {
+        reverse_proxy production-api:8080 {
+            header_up -Cookie
+            header_up -Authorization
+        }
+    }
+    handle {
+        reverse_proxy website:8080 {
+            header_up Host getazums.com
+            header_up -Cookie
+            header_up -Authorization
+        }
     }
 }
 

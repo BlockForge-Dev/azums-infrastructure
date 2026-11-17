@@ -2789,6 +2789,173 @@
         }
       }
     },
+    "/v1/pricing": {
+      "get": {
+        "operationId": "get_v1_pricing",
+        "summary": "Read the proposed Rust-owned USD pricing catalog; does not authorize purchases",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Versioned founder proposal. Production purchases disabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": "founder-proposed-v1-2026-11-17"
+                    },
+                    "status": {
+                      "const": "proposed"
+                    },
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "minor_units": {
+                      "const": 2
+                    },
+                    "production_purchases_enabled": {
+                      "const": false
+                    },
+                    "founder_approved": {
+                      "const": false
+                    },
+                    "cost_validated": {
+                      "const": false
+                    },
+                    "provider_approved": {
+                      "const": false
+                    },
+                    "plans": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "monthly_minor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Exact USD minor units; null means custom or not applicable. Never floating point."
+                          },
+                          "annual_minor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Exact USD minor units; null means custom or not applicable. Never floating point."
+                          },
+                          "monthly_completed_operations": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "Monthly allowance. Null is unspecified/custom, never unlimited paid usage."
+                          },
+                          "monthly_active_wallets": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "Monthly allowance. Null is unspecified/custom, never unlimited paid usage."
+                          },
+                          "team_seats": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "Monthly allowance. Null is unspecified/custom, never unlimited paid usage."
+                          },
+                          "testnet_only": {
+                            "type": "boolean"
+                          },
+                          "operation_overage_minor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Exact USD minor units; null means custom or not applicable. Never floating point."
+                          },
+                          "active_wallet_overage_minor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Exact USD minor units; null means custom or not applicable. Never floating point."
+                          },
+                          "cctp_surcharge_minor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Exact USD minor units; null means custom or not applicable. Never floating point."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "monthly_minor",
+                          "annual_minor",
+                          "monthly_completed_operations",
+                          "monthly_active_wallets",
+                          "team_seats",
+                          "testnet_only",
+                          "operation_overage_minor",
+                          "active_wallet_overage_minor",
+                          "cctp_surcharge_minor"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "terms": {
+                      "type": "object",
+                      "required": [
+                        "failed_renewal_grace_days"
+                      ],
+                      "properties": {
+                        "failed_renewal_grace_days": {
+                          "const": 7
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "status",
+                    "currency",
+                    "minor_units",
+                    "production_purchases_enabled",
+                    "founder_approved",
+                    "cost_validated",
+                    "provider_approved",
+                    "plans",
+                    "terms"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Catalog unavailable; no substituted pricing"
+          }
+        }
+      }
+    },
     "/v1/billing/paystack/webhook": {
       "post": {
         "operationId": "post_v1_billing_paystack_webhook",

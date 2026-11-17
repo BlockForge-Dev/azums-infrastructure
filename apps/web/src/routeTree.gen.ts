@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SiteRouteImport } from './routes/site'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppModuleRouteImport } from './routes/app.$module'
@@ -37,6 +38,11 @@ const DevelopersRoute = DevelopersRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SiteRoute = SiteRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/site': typeof SiteRoute
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/site': typeof SiteRoute
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/site': typeof SiteRoute
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/developers'
     | '/docs'
+    | '/pricing'
     | '/site'
     | '/app/$module'
     | '/checkout/$token'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
     | '/'
     | '/developers'
     | '/docs'
+    | '/pricing'
     | '/site'
     | '/app/$module'
     | '/checkout/$token'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/developers'
     | '/docs'
+    | '/pricing'
     | '/site'
     | '/app/$module'
     | '/checkout/$token'
@@ -138,6 +150,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   DevelopersRoute: typeof DevelopersRoute
   DocsRoute: typeof DocsRoute
+  PricingRoute: typeof PricingRoute
   SiteRoute: typeof SiteRoute
   CheckoutTokenRoute: typeof CheckoutTokenRoute
   PayTokenRoute: typeof PayTokenRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/site': {
@@ -228,6 +248,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   DevelopersRoute: DevelopersRoute,
   DocsRoute: DocsRoute,
+  PricingRoute: PricingRoute,
   SiteRoute: SiteRoute,
   CheckoutTokenRoute: CheckoutTokenRoute,
   PayTokenRoute: PayTokenRoute,

@@ -1,0 +1,397 @@
+//! Turnkey request stamping and customer-isolated test provisioning.
+//! Platform credentials cannot be used by the customer signing interface.
+use crate::{Result, bounded_json_body, client, native::hex, test_environment};
+use data_encoding::{BASE64, BASE64URL_NOPAD};
+use ring::{
+    rand::SystemRandom,
+    signature::{ECDSA_P256_SHA256_ASN1_SIGNING, EcdsaKeyPair, KeyPair},
+};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::{
+    fs::OpenOptions,
+    io::Write,
+    path::Path,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+// Turnkey's documented P256 X-Stamp protocol, using ring instead of the SDK's
+// vulnerable crypto-bigint dependency. No custom elliptic-curve arithmetic.
+struct TurnkeyP256ApiKey {
+    key: EcdsaKeyPair,
+}
+struct StampHeader {
+    name: &'static str,
+    value: String,
+}
+impl TurnkeyP256ApiKey {
+    fn from_credential(c: &Credential) -> Result<Self> {
+        let bytes = BASE64
+            .decode(c.private_key_pkcs8.as_bytes())
+            .map_err(|_| "invalid Turnkey private credential encoding")?;
+        let key = EcdsaKeyPair::from_pkcs8(
+            &ECDSA_P256_SHA256_ASN1_SIGNING,
+            &bytes,
+            &SystemRandom::new(),
+        )
+        .map_err(|_| "invalid Turnkey P256 credential")?;
+        let value = Self { key };
+        if hex(&value.compressed_public_key()) != c.public_key {
+            return Err("Turnkey public and private credential mismatch");
+        }
+        Ok(value)
+    }
+    fn compressed_public_key(&self) -> Vec<u8> {
+        let point = self.key.public_key().as_ref();
+        let mut out = vec![2 + (point[64] & 1)];
+        out.extend_from_slice(&point[1..33]);
+        out
+    }
+    fn stamp(&self, body: &[u8]) -> Result<StampHeader> {
+        let signature = self
+            .key
+            .sign(&SystemRandom::new(), body)
+            .map_err(|_| "Turnkey request stamping failed")?;
+        let stamp = json!({"publicKey":hex(&self.compressed_public_key()),"signature":hex(signature.as_ref()),"scheme":"SIGNATURE_SCHEME_TK_API_P256"});
+        let bytes = serde_json::to_vec(&stamp).map_err(|_| "Turnkey stamp encoding failed")?;
+        Ok(StampHeader {
+            name: "X-Stamp",
+            value: BASE64URL_NOPAD.encode(&bytes),
+        })
+    }
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Credential {
+    role: String,
+    organization_id: Option<uuid::Uuid>,
+    public_key: String,
+    private_key_pkcs8: String,
+}
+
+pub fn generate_key(path: &Path, role: &str) -> Result<()> {
+    if !matches!(role, "platform_staging" | "customer_local") {
+        return Err("explicit staging platform or local customer credential role required");
+    }
+    let document =
+        EcdsaKeyPair::generate_pkcs8(&ECDSA_P256_SHA256_ASN1_SIGNING, &SystemRandom::new())
+            .map_err(|_| "Turnkey local credential generation failed")?;
+    let key = EcdsaKeyPair::from_pkcs8(
+        &ECDSA_P256_SHA256_ASN1_SIGNING,
+        document.as_ref(),
+        &SystemRandom::new(),
+    )
+    .map_err(|_| "generated credential invalid")?;
+    let key = TurnkeyP256ApiKey { key };
+    let credential = Credential {
+        role: role.to_owned(),
+        organization_id: None,
+        public_key: hex(&key.compressed_public_key()),
+        private_key_pkcs8: BASE64.encode(document.as_ref()),
+    };
+    let raw = serde_json::to_vec(&credential).map_err(|_| "credential encoding failed")?;
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options
+        .open(path)
+        .map_err(|_| "private credential path must be new and accessible")?;
+    file.write_all(&raw)
+        .map_err(|_| "private credential could not be saved")?;
+    Ok(())
+}
+
+pub struct Turnkey {
+    http: reqwest::Client,
+    key: TurnkeyP256ApiKey,
+    pub organization: uuid::Uuid,
+    role: String,
+}
+impl Turnkey {
+    pub fn load(environment: &str, path: &Path) -> Result<Self> {
+        test_environment(environment)?;
+        let raw = std::fs::read(path).map_err(|_| "Turnkey credential unavailable")?;
+        if raw.len() > 8192 {
+            return Err("Turnkey configuration exceeds bound");
+        }
+        let c: Credential =
+            serde_json::from_slice(&raw).map_err(|_| "invalid Turnkey private configuration")?;
+        if !matches!(c.role.as_str(), "platform_staging" | "customer_local") {
+            return Err("unknown Turnkey credential role");
+        }
+        let key = TurnkeyP256ApiKey::from_credential(&c)
+            .map_err(|_| "Turnkey credential validation failed")?;
+        Ok(Self {
+            http: client()?,
+            key,
+            organization: c
+                .organization_id
+                .ok_or("Turnkey organization binding required")?,
+            role: c.role,
+        })
+    }
+    async fn request(&self, path: &str, body: Value) -> Result<Value> {
+        let bytes = serde_json::to_vec(&body).map_err(|_| "Turnkey request encoding failed")?;
+        if bytes.len() > 32768 {
+            return Err("Turnkey request exceeds bound");
+        }
+        let stamp = self
+            .key
+            .stamp(&bytes)
+            .map_err(|_| "Turnkey request authorization failed")?;
+        let response = self
+            .http
+            .post(format!("https://api.turnkey.com{path}"))
+            .header(stamp.name, stamp.value)
+            .header("content-type", "application/json")
+            .body(bytes)
+            .send()
+            .await
+            .map_err(|_| "Turnkey transport unavailable")?;
+        let status = response.status();
+        let value = bounded_json_body(response).await?;
+        if !status.is_success() {
+            if permission_rejection(status.as_u16(), &value) {
+                return Err("Turnkey operation denied for authenticated principal");
+            }
+            return Err("Turnkey request rejected without conclusive permission evidence");
+        }
+        Ok(value)
+    }
+    pub async fn whoami(&self) -> Result<Value> {
+        self.request(
+            "/public/v1/query/whoami",
+            json!({"organizationId":self.organization}),
+        )
+        .await
+    }
+    pub async fn users(&self, organization: uuid::Uuid) -> Result<Value> {
+        self.request(
+            "/public/v1/query/list_users",
+            json!({"organizationId":organization}),
+        )
+        .await
+    }
+    pub async fn configs(&self, organization: uuid::Uuid) -> Result<Value> {
+        self.request(
+            "/public/v1/query/get_organization_configs",
+            json!({"organizationId":organization}),
+        )
+        .await
+    }
+    pub async fn validate_platform_identity(&self) -> Result<Value> {
+        if self.role != "platform_staging" {
+            return Err("platform staging credential required");
+        }
+        let identity = self.whoami().await?;
+        if identity.get("organizationId").and_then(Value::as_str)
+            != Some(self.organization.to_string().as_str())
+        {
+            return Err("Turnkey organization identity mismatch");
+        }
+        let user = identity
+            .get("userId")
+            .and_then(Value::as_str)
+            .ok_or("Turnkey user identity missing")?;
+        let config = self.configs(self.organization).await?;
+        let roots = config
+            .pointer("/configs/quorum/userIds")
+            .and_then(Value::as_array)
+            .ok_or("Turnkey root quorum could not be verified")?;
+        if roots.iter().any(|v| v.as_str() == Some(user)) {
+            return Err("platform provisioning credential must not be a root user");
+        }
+        Ok(
+            json!({"authenticated":true,"platform_user_id":user,"platform_organization":self.organization,"platform_user_is_root":false,"source":"genuine_turnkey_api","production_approved":false}),
+        )
+    }
+    fn activity(organization: uuid::Uuid, kind: &str, params: Value) -> Result<Value> {
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_err(|_| "system clock unavailable")?
+            .as_millis();
+        Ok(
+            json!({"type":kind,"timestampMs":timestamp.to_string(),"organizationId":organization,"parameters":params}),
+        )
+    }
+    pub async fn create_customer(&self, name: &str, customer_public_key: &str) -> Result<Value> {
+        if self.role != "platform_staging" {
+            return Err("only restricted platform staging provisioning is allowed");
+        }
+        if name.is_empty()
+            || name.len() > 60
+            || !name
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"-_ ".contains(&b))
+        {
+            return Err("bounded customer label required");
+        }
+        self.validate_platform_identity().await?;
+        let public = crate::native::unhex(customer_public_key)?;
+        if public.len() != 33 || customer_public_key == hex(&self.key.compressed_public_key()) {
+            return Err("independent customer-held P256 credential required");
+        }
+        let params = json!({"subOrganizationName":name,"rootQuorumThreshold":1,"rootUsers":[{"userName":"Customer-held test authorization","apiKeys":[{"apiKeyName":"Customer local test credential","publicKey":customer_public_key,"curveType":"API_KEY_CURVE_P256"}],"authenticators":[],"oauthProviders":[]}],"disableEmailRecovery":true,"disableEmailAuth":true,"disableSmsAuth":true,"disableOtpEmailAuth":true,"wallet":{"walletName":"Customer Testnet Wallet","accounts":[{"curve":"CURVE_ED25519","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/501'/0'/0'","addressFormat":"ADDRESS_FORMAT_SOLANA"},{"curve":"CURVE_SECP256K1","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/60'/0'/0/0","addressFormat":"ADDRESS_FORMAT_ETHEREUM"}]}});
+        self.request(
+            "/public/v1/submit/create_sub_organization",
+            Self::activity(
+                self.organization,
+                "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8",
+                params,
+            )?,
+        )
+        .await
+    }
+    /// Only called by the device-local operator. No server route exposes this.
+    pub async fn customer_sign(
+        &self,
+        address: &str,
+        payload: &[u8],
+        keccak: bool,
+    ) -> Result<Value> {
+        if self.role != "customer_local" {
+            return Err("platform credentials cannot authorize customer signatures");
+        }
+        self.raw_sign(self.organization, address, payload, keccak)
+            .await
+    }
+    async fn raw_sign(
+        &self,
+        organization: uuid::Uuid,
+        address: &str,
+        payload: &[u8],
+        keccak: bool,
+    ) -> Result<Value> {
+        if payload.is_empty() || payload.len() > 2048 {
+            return Err("bounded native payload required");
+        }
+        let params = json!({"signWith":address,"payload":hex(payload),"encoding":"PAYLOAD_ENCODING_HEXADECIMAL","hashFunction":if keccak{"HASH_FUNCTION_KECCAK256"}else{"HASH_FUNCTION_NOT_APPLICABLE"}});
+        self.request(
+            "/public/v1/submit/sign_raw_payload",
+            Self::activity(organization, "ACTIVITY_TYPE_SIGN_RAW_PAYLOAD_V2", params)?,
+        )
+        .await
+    }
+    /// Genuine provider denial test, distinct from our local role guard.
+    pub async fn test_platform_signature_denial(
+        &self,
+        customer: uuid::Uuid,
+        address: &str,
+        payload: &[u8],
+        keccak: bool,
+    ) -> Result<Value> {
+        if self.role != "platform_staging" || customer == self.organization {
+            return Err("independent customer organization required for denial probe");
+        }
+        self.validate_platform_identity().await?;
+        self.users(customer).await?;
+        match self.raw_sign(customer, address, payload, keccak).await {
+            Err("Turnkey operation denied for authenticated principal") => Ok(
+                json!({"provider_rejected":true,"customer_organization":customer,"scope":"single_authenticated_signing_request_only","full_custody_certified":false,"production_approved":false}),
+            ),
+            _ => Err("denied customer signing was not conclusively demonstrated"),
+        }
+    }
+}
+
+fn permission_rejection(status: u16, value: &Value) -> bool {
+    value
+        .get("details")
+        .and_then(Value::as_array)
+        .is_some_and(|details| {
+            details.iter().any(|detail| {
+                match detail.get("turnkeyErrorCode").and_then(Value::as_str) {
+                    Some("REQUEST_NOT_AUTHORIZED" | "FORBIDDEN") => status == 403,
+                    Some("ORGANIZATION_MISMATCH") => status == 400,
+                    _ => false,
+                }
+            })
+        })
+}
+
+pub fn local_customer_public(path: &Path) -> Result<String> {
+    let raw = std::fs::read(path).map_err(|_| "local customer credential unavailable")?;
+    if raw.len() > 8192 {
+        return Err("customer credential exceeds bound");
+    }
+    let c: Credential =
+        serde_json::from_slice(&raw).map_err(|_| "invalid local customer credential")?;
+    if c.role != "customer_local" || c.organization_id.is_some() {
+        return Err("new independent customer-local credential required");
+    }
+    TurnkeyP256ApiKey::from_credential(&c).map_err(|_| "invalid customer public credential")?;
+    Ok(c.public_key)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn documented_p256_stamp_binds_exact_body_and_registered_public_key() {
+        let document =
+            EcdsaKeyPair::generate_pkcs8(&ECDSA_P256_SHA256_ASN1_SIGNING, &SystemRandom::new())
+                .unwrap_or_else(|_| panic!("isolated P256 credential"));
+        let key = EcdsaKeyPair::from_pkcs8(
+            &ECDSA_P256_SHA256_ASN1_SIGNING,
+            document.as_ref(),
+            &SystemRandom::new(),
+        )
+        .unwrap_or_else(|_| panic!("isolated P256 credential"));
+        let stamper = TurnkeyP256ApiKey { key };
+        let body = br#"{"organizationId":"original"}"#;
+        let stamp = stamper
+            .stamp(body)
+            .unwrap_or_else(|_| panic!("stamp failed"));
+        assert_eq!(stamp.name, "X-Stamp");
+        let raw = BASE64URL_NOPAD
+            .decode(stamp.value.as_bytes())
+            .unwrap_or_else(|_| panic!("stamp base64url"));
+        let value: Value = serde_json::from_slice(&raw).unwrap_or_else(|_| panic!("stamp JSON"));
+        assert_eq!(value["scheme"], "SIGNATURE_SCHEME_TK_API_P256");
+        assert_eq!(value["publicKey"], hex(&stamper.compressed_public_key()));
+        let signature = crate::native::unhex(value["signature"].as_str().unwrap_or(""))
+            .unwrap_or_else(|_| panic!("DER signature"));
+        let public = ring::signature::UnparsedPublicKey::new(
+            &ring::signature::ECDSA_P256_SHA256_ASN1,
+            stamper.key.public_key().as_ref(),
+        );
+        assert!(public.verify(body, &signature).is_ok());
+        assert!(
+            public
+                .verify(br#"{"organizationId":"changed"}"#, &signature)
+                .is_err()
+        );
+    }
+    #[test]
+    fn invalid_authentication_or_parameters_never_certify_custody_denial() {
+        for code in [
+            "SIGNATURE_INVALID",
+            "PUBLIC_KEY_NOT_FOUND",
+            "REQUEST_INVALID",
+            "SIGNING_QUOTA_EXCEEDED",
+            "RATE_LIMIT_EXCEEDED",
+        ] {
+            assert!(!permission_rejection(
+                403,
+                &json!({"details":[{"turnkeyErrorCode":code}]})
+            ));
+        }
+        assert!(permission_rejection(
+            403,
+            &json!({"details":[{"turnkeyErrorCode":"REQUEST_NOT_AUTHORIZED"}]})
+        ));
+        assert!(!permission_rejection(
+            401,
+            &json!({"details":[{"turnkeyErrorCode":"REQUEST_NOT_AUTHORIZED"}]})
+        ));
+        assert!(!permission_rejection(
+            403,
+            &json!({"message":"generic failure"})
+        ));
+    }
+}

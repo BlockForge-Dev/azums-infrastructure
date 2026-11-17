@@ -13,6 +13,8 @@ pub(super) struct Plan {
     pub amount_minor: String,
     pub interval: String,
     pub renewal: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provider_plan_code: Option<String>,
     pub features: Vec<String>,
 }
 
@@ -38,8 +40,8 @@ pub(super) fn amount(value: &str) -> Option<u64> {
 }
 
 impl Catalog {
-    pub fn validate(&self) -> Result<(), &'static str> {
-        if !self.approved
+    pub fn validate_for(&self, test: bool) -> Result<(), &'static str> {
+        if (!test && !self.approved)
             || !identifier(&self.version, 80)
             || self.plans.is_empty()
             || self.plans.len() > 20
@@ -60,7 +62,13 @@ impl Catalog {
                 )
                 || amount(&plan.amount_minor).is_none()
                 || !matches!(plan.interval.as_str(), "monthly" | "annually")
-                || plan.renewal != "manual"
+                || !matches!(plan.renewal.as_str(), "manual" | "automatic")
+                || (plan.renewal == "automatic"
+                    && (!test
+                        || !plan
+                            .provider_plan_code
+                            .as_ref()
+                            .is_some_and(|s| s.starts_with("PLN_") && identifier(s, 80))))
                 || plan.features.is_empty()
                 || plan.features.len() > 20
                 || plan
@@ -89,13 +97,21 @@ pub(super) struct VerifiedPayment {
     pub status: String,
 }
 
+#[cfg(test)]
 pub(super) fn verified_payment(response: &Value) -> Result<VerifiedPayment, &'static str> {
+    verified_payment_for(response, "live")
+}
+pub(super) fn verified_payment_for(
+    response: &Value,
+    mode: &str,
+) -> Result<VerifiedPayment, &'static str> {
     if response.get("status").and_then(Value::as_bool) != Some(true) {
         return Err("provider verification failed");
     }
     let data = response.get("data").ok_or("provider transaction missing")?;
-    if data.get("domain").and_then(Value::as_str) != Some("live") {
-        return Err("test-mode provider evidence cannot activate access");
+    if !matches!(mode, "live" | "test") || data.get("domain").and_then(Value::as_str) != Some(mode)
+    {
+        return Err("provider evidence mode does not match the configured realm");
     }
     let transaction_id = data
         .get("id")
@@ -197,7 +213,9 @@ pub(super) fn webhook_valid(
     api_secret: &str,
     now: u64,
 ) -> bool {
-    if raw.len() > 262144 || !api_secret.starts_with("sk_live_") {
+    if raw.len() > 262144
+        || !(api_secret.starts_with("sk_live_") || api_secret.starts_with("sk_test_"))
+    {
         return false;
     }
     // Once a dedicated signing secret is configured, never downgrade to the
@@ -361,7 +379,9 @@ mod tests {
         assert_eq!(value.metadata["purchase"], "original");
         input["data"]["domain"] = json!("test");
         assert!(verified_payment(&input).is_err());
+        assert!(verified_payment_for(&input, "test").is_ok());
         input["data"]["domain"] = json!("live");
+        assert!(verified_payment_for(&input, "test").is_err());
         input["data"]["amount"] = json!(1.1);
         assert!(verified_payment(&input).is_err());
         for value in ["01", "0", "1.0", "-1", "18446744073709551616"] {

@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "deployed_source_commit": "1994037a968790007b46ffebb0141885b282e15f",
+  "images": {
+    "backend": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40",
+    "renderer": "sha256:0726a67fea4bec9695b8640e4d751bfa914b7922f83b496d8158724a3d368e9c",
+    "website": "sha256:f58c58bc08d96b010ea2dfab74b95bf792996076793d02d0900961a4e2c02d17"
+  },
+  "backup_sha256": "5b2f0292118bb3413f9982ef77966678871d133128f3717ea62c4673f0943657",
+  "backup_catalog_verified": true,
+  "restore_rehearsal_performed_this_transition": false,
+  "original_iam_preserved": true,
+  "original_migration_checksums_preserved": true,
+  "old_fixture_project_running": false,
+  "runtime": [
+    {
+      "container": "azums-production-api-1",
+      "environment": "production",
+      "faults": false,
+      "fixture_lab": false,
+      "fixture_signing": false,
+      "paystack_enabled": false,
+      "state": "running",
+      "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40"
+    },
+    {
+      "container": "azums-staging-api-1",
+      "environment": "staging",
+      "faults": false,
+      "fixture_lab": false,
+      "fixture_signing": false,
+      "paystack_enabled": false,
+      "state": "running",
+      "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40"
+    },
+    {
+      "container": "azums-production-mailer-1",
+      "environment": "production",
+      "faults": false,
+      "fixture_lab": false,
+      "fixture_signing": false,
+      "paystack_enabled": false,
+      "state": "running",
+      "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40"
+    },
+    {
+      "container": "azums-staging-mailer-1",
+      "environment": "staging",
+      "faults": false,
+      "fixture_lab": false,
+      "fixture_signing": false,
+      "paystack_enabled": false,
+      "state": "running",
+      "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40"
+    }
+  ],
+  "commercial_counts": {
+    "active_sessions": 0,
+    "checkouts": 0,
+    "receipts": 0,
+    "grants": 0
+  },
+  "production_http": {
+    "status": "PASS",
+    "scope": "ACTUAL_PRODUCTION_HTTPS_AND_PRESERVED_DATABASE",
+    "source_commit": "1994037a968790007b46ffebb0141885b282e15f",
+    "checks": [
+      {
+        "path": "/app",
+        "status": 200
+      },
+      {
+        "path": "/v1/system",
+        "status": 200
+      },
+      {
+        "path": "/openapi.json",
+        "status": 200
+      },
+      {
+        "path": "/v1/auth/me",
+        "status": 401
+      },
+      {
+        "path": "/v1/checkout/sample",
+        "status": 503
+      },
+      {
+        "path": "/v1/organizations/00000000-0000-0000-0000-000000000001/wallets",
+        "status": 503
+      },
+      {
+        "path": "/v1/billing/provider-callback",
+        "status": 404
+      },
+      {
+        "path": "/v1/sandbox/jobs",
+        "status": 404
+      },
+      {
+        "path": "/admin",
+        "status": 404
+      },
+      {
+        "path": "/health/ready",
+        "status": 404
+      }
+    ],
+    "database": {
+      "environment": "production",
+      "users": 2,
+      "organizations": 2,
+      "migrations": 28
+    },
+    "financial_providers_connected": false,
+    "paystack_enabled": false
+  },
+  "staging_http": {
+    "status": "PASS",
+    "scope": "ACTUAL_STAGING_HTTPS_AND_EMPTY_ISOLATED_DATABASE",
+    "source_commit": "1994037a968790007b46ffebb0141885b282e15f",
+    "checks": [
+      {
+        "path": "/app",
+        "status": 200
+      },
+      {
+        "path": "/v1/system",
+        "status": 200
+      },
+      {
+        "path": "/openapi.json",
+        "status": 200
+      },
+      {
+        "path": "/v1/auth/me",
+        "status": 401
+      },
+      {
+        "path": "/v1/checkout/sample",
+        "status": 503
+      },
+      {
+        "path": "/v1/organizations/00000000-0000-0000-0000-000000000001/wallets",
+        "status": 503
+      },
+      {
+        "path": "/v1/billing/provider-callback",
+        "status": 404
+      },
+      {
+        "path": "/v1/sandbox/jobs",
+        "status": 404
+      },
+      {
+        "path": "/admin",
+        "status": 404
+      },
+      {
+        "path": "/health/ready",
+        "status": 404
+      }
+    ],
+    "database": {
+      "environment": "staging",
+      "users": 0,
+      "organizations": 0,
+      "migrations": 28
+    },
+    "financial_providers_connected": false,
+    "paystack_enabled": false
+  },
+  "production_browser": {
+    "status": "PASS",
+    "scope": "ACTUAL_PRODUCTION_BROWSER_PASSWORD_MFA_AND_READS",
+    "checks": [
+      "Actual HTTPS sign-in renders without sandbox or sample financial presentation",
+      "Preserved account password, authenticator MFA and production session work",
+      "Production cookie is secure host-only HttpOnly SameSite Strict",
+      "Unconnected financial modules expose no sample balances or simulated action buttons",
+      "Billing shows no invented prices or successful payments while live configuration is missing",
+      "Unconfigured billing cannot initialize any purchase",
+      "Production session does not authenticate on staging",
+      "Mobile page fits the viewport",
+      "No browser JavaScript, CSP or hydration failures"
+    ],
+    "paystack_enabled": false,
+    "financial_providers_connected": false
+  },
+  "staging_browser": {
+    "status": "PASS",
+    "scope": "ACTUAL_STAGING_BROWSER_SIGN_IN",
+    "checks": [
+      "Actual HTTPS sign-in renders without sandbox or sample financial presentation",
+      "Mobile page fits the viewport",
+      "No browser JavaScript, CSP or hydration failures"
+    ],
+    "paystack_enabled": false,
+    "financial_providers_connected": false
+  },
+  "presentation_source_commit": "504216d560c3b7da11e519938110b7f3070dccca",
+  "production_payments_enabled": false,
+  "provider_testnet_integration": "New founder-authorized scope; see docs/provider-readiness.md. Not yet claimed connected."
+}

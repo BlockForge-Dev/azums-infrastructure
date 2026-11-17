@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_CODE_AND_ISOLATED_DATABASE_CHECKS_ONLY",
+  "checks": {
+    "full_rust_workspace_before_final_webhook_only_guard": "passed",
+    "final_affected_rust_tests": {
+      "passed": 63,
+      "ignored": 1,
+      "ignored_case_run_separately": "isolated PostgreSQL passed"
+    },
+    "rustfmt": "passed",
+    "workspace_clippy_with_warnings_as_errors": "passed",
+    "frontend_tests": {
+      "passed": 36,
+      "failed": 0
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": {
+      "errors": 0,
+      "pre_existing_warnings": 8
+    },
+    "routing_and_csp_tests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "contract_generation_check": "passed",
+    "credential_pattern_scan": "passed",
+    "dependency_audit": {
+      "advisories": 0,
+      "exceptions": []
+    }
+  },
+  "exact_release_frontend_build": "required_by_packager_before_activation",
+  "real_provider_end_to_end_complete": false,
+  "real_money_execution_enabled": false,
+  "production_approved": false
+}

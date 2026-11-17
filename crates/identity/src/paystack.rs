@@ -8,7 +8,7 @@ use serde::Deserialize;
 fn unavailable() -> Error {
     Error(
         StatusCode::SERVICE_UNAVAILABLE,
-        "live billing is not configured",
+        "subscription billing is not ready",
     )
 }
 pub(super) fn path(path: &str) -> bool {
@@ -87,11 +87,11 @@ pub(super) async fn route(
     match parts {
         ["billing", "plans"] if method == Method::GET => {
             match Paystack::load(&state.config).map_err(|_| unavailable())? {
-                Some(p) => Ok(
+                Some(p) if !p.transport_only => Ok(
                     json!({"configured":true,"catalog_version":p.catalog.version,"plans":p.catalog.plans,"renewal":"manual","environment":state.config.environment}),
                 ),
-                None => Ok(
-                    json!({"configured":false,"plans":[],"environment":state.config.environment,"reason":"Paystack live credentials and approved prices required"}),
+                None | Some(_) => Ok(
+                    json!({"configured":false,"plans":[],"environment":state.config.environment,"reason":"Production purchases are closed; supported currencies, proposed tariff approval and recurring-lifecycle acceptance are outstanding"}),
                 ),
             }
         }
@@ -170,6 +170,9 @@ async fn initialize(
     }
     let input: Input = parse(body)?;
     let p = provider(&state.config)?;
+    if p.transport_only {
+        return Err(unavailable());
+    }
     if input.catalog_version != p.catalog.version {
         return Err(conflict("plan catalogue changed; review current prices"));
     }
@@ -179,6 +182,12 @@ async fn initialize(
         .iter()
         .find(|v| v.id == input.plan_id)
         .ok_or_else(|| bad("choose an available plan"))?;
+    if plan.renewal != "manual" {
+        return Err(Error(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "recurring checkout is disabled until explicit renewal consent subscription invoice cancellation and grace-period reconciliation are accepted",
+        ));
+    }
     let key = headers
         .get("idempotency-key")
         .and_then(|v| v.to_str().ok())
@@ -434,6 +443,21 @@ pub(super) async fn webhook(
             .map_err(|_| unavailable())?;
         return Ok(json!({"received":true}));
     }
+    let reference = payload
+        .pointer("/data/reference")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    if p.transport_only || !owns_reference(state, reference).await? {
+        // A shared provider account may emit events for other deployments or
+        // products. Authenticate and acknowledge them without copying their
+        // customer payloads into this deployment's inbox.
+        tracing::info!(
+            event = "paystack_authenticated_event_ignored",
+            mode = p.mode,
+            financial_effects = false
+        );
+        return Ok(json!({"received":true}));
+    }
     let hash = crypto::hash(std::str::from_utf8(raw).map_err(|_| bad("UTF-8 webhook required"))?);
     let id = Uuid::new_v4();
     let cipher = crypto::seal(
@@ -444,6 +468,10 @@ pub(super) async fn webhook(
     .map_err(|_| internal())?;
     db::query("INSERT INTO commercial_webhook_inbox(id,payload_sha256,payload_cipher,signature_scheme) VALUES($1,$2,$3,$4) ON CONFLICT(payload_sha256) DO NOTHING").bind(id).bind(hash).bind(cipher).bind(if modern.is_some(){"timestamped"}else{"legacy"}).execute(&state.pool).await?;
     Ok(json!({"received":true}))
+}
+
+async fn owns_reference(state: &IdentityState, reference: &str) -> Result<bool> {
+    Ok(db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_checkouts WHERE provider_reference=$1 AND environment=$2)").bind(reference).bind(&state.config.environment).fetch_one(&state.pool).await?)
 }
 
 pub async fn run_worker(pool: &PgPool, config: &Config) -> std::result::Result<(), &'static str> {
@@ -593,6 +621,11 @@ mod integration_tests {
         let mut config = (*stage.config).clone();
         config.environment = "staging".into();
         stage.config = Arc::new(config);
+        assert!(need(owns_reference(&state, &reference).await));
+        assert!(!need(owns_reference(&stage, &reference).await));
+        assert!(!need(
+            owns_reference(&state, "another-product-reference").await
+        ));
         assert!(
             apply_verified(&stage, &reference, valid.clone(), &digest)
                 .await

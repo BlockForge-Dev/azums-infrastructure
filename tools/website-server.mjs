@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { htmlCsp } from './frontend-html-policy.mjs';
 
 export function publicWebsitePath(path) {
-  return ['/', '/site', '/docs', '/developers', '/azums-mark.svg', '/favicon.ico', '/robots.txt', '/openapi.json', '/sdk/azums-sdk.zip'].includes(path)
+  return ['/', '/site', '/pricing', '/docs', '/developers', '/azums-mark.svg', '/favicon.ico', '/robots.txt', '/openapi.json', '/sdk/azums-sdk.zip'].includes(path)
     || /^\/assets\/[A-Za-z0-9_.+-]+\.(?:js|css|svg|png|webp|woff2?)$/.test(path);
 }
 export function createWebsiteServer({ origin, port, rendererPort, rendererHost = '127.0.0.1' }) {

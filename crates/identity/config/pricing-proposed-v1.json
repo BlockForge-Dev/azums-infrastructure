@@ -1,0 +1,32 @@
+{
+  "version": "founder-proposed-v1-2026-11-17",
+  "status": "proposed",
+  "currency": "USD",
+  "minor_units": 2,
+  "production_purchases_enabled": false,
+  "founder_approved": false,
+  "cost_validated": false,
+  "provider_approved": false,
+  "plans": [
+    {"id":"developer","name":"Developer","monthly_minor":"0","annual_minor":"0","monthly_completed_operations":null,"monthly_active_wallets":null,"team_seats":2,"testnet_only":true,"operation_overage_minor":null,"active_wallet_overage_minor":null,"cctp_surcharge_minor":null},
+    {"id":"launch","name":"Launch","monthly_minor":"9900","annual_minor":"99000","monthly_completed_operations":500,"monthly_active_wallets":1000,"team_seats":3,"testnet_only":false,"operation_overage_minor":"10","active_wallet_overage_minor":"2","cctp_surcharge_minor":"35"},
+    {"id":"growth","name":"Growth","monthly_minor":"29900","annual_minor":"299000","monthly_completed_operations":3000,"monthly_active_wallets":5000,"team_seats":10,"testnet_only":false,"operation_overage_minor":"7","active_wallet_overage_minor":"2","cctp_surcharge_minor":"25"},
+    {"id":"scale","name":"Scale","monthly_minor":"99900","annual_minor":"999000","monthly_completed_operations":15000,"monthly_active_wallets":25000,"team_seats":25,"testnet_only":false,"operation_overage_minor":"4","active_wallet_overage_minor":"1","cctp_surcharge_minor":"15"},
+    {"id":"enterprise","name":"Enterprise","monthly_minor":null,"annual_minor":null,"monthly_completed_operations":null,"monthly_active_wallets":null,"team_seats":null,"testnet_only":false,"operation_overage_minor":null,"active_wallet_overage_minor":null,"cctp_surcharge_minor":null}
+  ],
+  "terms": {
+    "annual_charged_upfront": true,
+    "allowances_reset": "monthly",
+    "annual_allowance_rollover": false,
+    "renewal": "automatic_fixed_fee_only_after_explicit_authorization_where_supported",
+    "variable_usage": "separately_invoiced_requires_separate_collection_authorization",
+    "cancellation": "disable_future_renewals_preserve_access_through_paid_term",
+    "failed_renewal_grace_days": 7,
+    "after_grace": "block_new_chargeable_operations_preserve_monitoring_recovery_records_exports",
+    "cross_chain": "one_completed_workflow_counts_as_one_operation_plus_explicit_surcharge_internal_legs_not_billed_separately",
+    "pass_through": "gas_screening_sponsorship_require_separately_disclosed_customer_approved_terms",
+    "settlement": "no_implicit_currency_conversion_explicit_quote_and_customer_confirmation_required",
+    "upgrade_downgrade": "pending_proration_and_effective_date_approval_no_automatic_charge",
+    "active_wallet_measurement": "pending_founder_approval_no_wallet_usage_charge_before_definition_approval"
+  }
+}

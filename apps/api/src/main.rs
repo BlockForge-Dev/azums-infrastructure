@@ -296,6 +296,13 @@ async fn real_openapi_document() -> impl IntoResponse {
         include_str!("../../../docs/contracts/real-service.openapi.json"),
     )
 }
+
+async fn proposed_pricing() -> Response {
+    match azums_identity::pricing::catalog() {
+        Ok(catalog) => Json(catalog).into_response(),
+        Err(_) => (StatusCode::SERVICE_UNAVAILABLE, "Pricing unavailable").into_response(),
+    }
+}
 async fn public_asset(Path(name): Path<String>) -> Response {
     let (mime, data): (&str, &'static [u8]) = match name.as_str() {
         "public.css" => (
@@ -359,6 +366,7 @@ fn router(state: AppState) -> Router {
             .route("/health/live", get(live))
             .route("/health/ready", get(ready))
             .route("/v1/system", get(system))
+            .route("/v1/pricing", get(proposed_pricing))
             .fallback(missing)
             .with_state(state)
             .merge(identity)
@@ -389,6 +397,7 @@ fn router(state: AppState) -> Router {
         .route("/health/live", get(live))
         .route("/health/ready", get(ready))
         .route("/v1/system", get(system))
+        .route("/v1/pricing", get(proposed_pricing))
         .nest("/v1/sandbox", diagnostics)
         .fallback(missing)
         .with_state(state)
@@ -399,6 +408,13 @@ fn router(state: AppState) -> Router {
 
 #[tokio::main]
 async fn main() -> Result<(), &'static str> {
+    if std::env::args().nth(1).as_deref() == Some("paystack-test") {
+        return azums_identity::run_paystack_test_operator(std::env::args().skip(2).collect())
+            .await;
+    }
+    if std::env::args().nth(1).as_deref() == Some("provider-test") {
+        return azums_providers::operator::run(std::env::args().skip(2).collect()).await;
+    }
     azums_platform::telemetry("azums_api");
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
@@ -519,6 +535,25 @@ mod tests {
             )
             .unwrap_or_else(|_| panic!("explicit trusted ingress"));
             let app = app_in_environment(environment, boundary);
+            let price_response = app
+                .clone()
+                .oneshot(
+                    Request::builder()
+                        .uri("/v1/pricing")
+                        .body(Body::empty())
+                        .unwrap_or_else(|_| panic!("pricing request")),
+                )
+                .await
+                .unwrap_or_else(|_| panic!("pricing response"));
+            assert_eq!(price_response.status(), StatusCode::OK);
+            let price_bytes = axum::body::to_bytes(price_response.into_body(), 65536)
+                .await
+                .unwrap_or_else(|_| panic!("pricing body"));
+            let catalog: Value =
+                serde_json::from_slice(&price_bytes).unwrap_or_else(|_| panic!("pricing JSON"));
+            assert_eq!(catalog["currency"], "USD");
+            assert_eq!(catalog["production_purchases_enabled"], false);
+            assert_eq!(catalog["plans"][1]["monthly_minor"], "9900");
             for path in [
                 "/v1/organizations/00000000-0000-0000-0000-000000000001/wallets",
                 "/v1/organizations/00000000-0000-0000-0000-000000000001/billing/catalog",

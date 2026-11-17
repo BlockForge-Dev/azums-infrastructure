@@ -12,6 +12,9 @@ patterns = {
     "aws_access_key": re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
     "github_token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
     "paystack_live_key": re.compile(r"\bsk_live_[A-Za-z0-9]{32,}\b"),
+    "paystack_test_key": re.compile(r"\b(?:sk|pk)_test_[A-Za-z0-9]{32,}\b"),
+    "alchemy_credential_url": re.compile(r"(?:solana-(?:mainnet|devnet)|base-(?:mainnet|sepolia))\.(?:g|streaming)\.alchemy\.com/v2/[A-Za-z0-9_-]{20,128}"),
+    "turnkey_private_pkcs8": re.compile(r'"private_key_pkcs8"\s*:\s*"[A-Za-z0-9+/]{90,}={0,2}"'),
     "database_password": re.compile(r"postgres(?:ql)?://[^:\s]+:([^@\s]+)@"),
 }
 violations = []

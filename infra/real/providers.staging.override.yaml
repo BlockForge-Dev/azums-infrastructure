@@ -1,0 +1,18 @@
+# Mount dedicated Alchemy testnet and Paystack test credentials into the API.
+# Paystack accepts authenticated diagnostic pings only, with purchases closed.
+# Apply only to azums-staging after verifying its environment binding. No worker,
+# database, mainnet, customer key or financial product is activated by this file.
+services:
+  api:
+    environment:
+      AZUMS_PAYSTACK_ENABLED: "true"
+      AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY: "true"
+      AZUMS_PAYSTACK_TEST_SETTINGS_FILE: /run/secrets/paystack_test
+    secrets:
+      - alchemy_staging
+      - paystack_test
+secrets:
+  alchemy_staging:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY:?Private staging provider directory required}/alchemy-staging.json
+  paystack_test:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY}/paystack-test.json

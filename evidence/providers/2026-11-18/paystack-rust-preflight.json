@@ -1,0 +1,14 @@
+{
+  "authenticated_read": true,
+  "blocked_at": "launch-monthly",
+  "catalog_version": "founder-proposed-v1-2026-11-17",
+  "configured_plan_results": [],
+  "currency": "USD",
+  "live_payment_attempted": false,
+  "mode": "test",
+  "production_approved": false,
+  "provider": "paystack",
+  "reason": "provider did not confirm the requested exact USD test plan; no currency conversion or entitlement applied",
+  "evidence_captured_at": "2026-11-17T23:17:57.425609+00:00",
+  "original_report_sha256": "4ca10c759c02b1164e8aff0f2a2a796e8870f5117ce2927f185cdb443248bde7"
+}

@@ -1,0 +1,11 @@
+{
+  "provider": "paystack",
+  "mode": "test",
+  "operation": "read_webhook_endpoint_availability",
+  "http_status": 200,
+  "provider_status": true,
+  "provider_message": "Webhook endpoints retrieved",
+  "endpoint_count": 0,
+  "provider_mutated": false,
+  "production_approved": false
+}

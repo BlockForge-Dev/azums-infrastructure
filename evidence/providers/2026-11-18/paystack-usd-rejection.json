@@ -1,0 +1,16 @@
+{
+  "operation": "test_provider_plan_configuration_only",
+  "independent_of_original_launch_attempt": true,
+  "http_status": 400,
+  "provider_status": false,
+  "provider_message": "USD not a supported currency",
+  "requested_currency": "USD",
+  "requested_amount_minor": "29900",
+  "mode": "test",
+  "live_payment_attempted": false,
+  "application_checkout_tested": false,
+  "production_approved": false,
+  "plan": null,
+  "evidence_captured_at": "2026-11-17T23:17:57.427115+00:00",
+  "original_report_sha256": "fe4de9a74264e0b40396f006f488169265d74191503a69b2223fd6b0755a06eb"
+}

@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { htmlCsp } from './frontend-html-policy.mjs';
 
 export function applicationPath(path) {
-  return ['/app', '/app/', '/site', '/docs', '/developers', '/azums-mark.svg', '/favicon.ico', '/robots.txt'].includes(path)
+  return ['/', '/app', '/app/', '/site', '/pricing', '/docs', '/developers', '/azums-mark.svg', '/favicon.ico', '/robots.txt'].includes(path)
     || /^\/app\/[a-z][a-z0-9-]*$/.test(path)
     || /^\/(?:checkout|pay)\/[a-zA-Z0-9_-]{1,256}$/.test(path)
     || /^\/assets\/[A-Za-z0-9_.+-]+\.(?:js|css|svg|png|webp|woff2?)$/.test(path);

@@ -5,13 +5,17 @@ mod billing_psp;
 mod paystack;
 mod paystack_client;
 mod paystack_model;
+mod paystack_operator;
+pub mod pricing;
 pub use paystack::run_worker as run_payment_worker;
+pub use paystack_operator::run as run_paystack_test_operator;
 pub fn validate_commercial_configuration(config: &Config) -> std::result::Result<(), &'static str> {
     paystack_client::Paystack::load(config).map(|_| ())
 }
 pub fn commercial_configuration_status(config: &Config) -> &'static str {
     match paystack_client::Paystack::load(config) {
-        Ok(Some(_)) => "connected",
+        Ok(Some(p)) if !p.transport_only => "connected",
+        Ok(Some(_)) => "not_connected",
         Ok(None) => "not_connected",
         Err(_) => "configuration_error",
     }

@@ -19,9 +19,107 @@ pub(super) struct Paystack {
     pub catalog_document: String,
     pub catalog_sha256: String,
     pub staging_webhook: Option<String>,
+    pub mode: &'static str,
+    pub transport_only: bool,
 }
 
 impl Paystack {
+    pub(super) fn test_operator(path: &std::path::Path) -> Result<Self, &'static str> {
+        let raw = std::fs::read(path).map_err(|_| "private test Paystack settings unavailable")?;
+        if raw.len() > 8192 {
+            return Err("test settings exceed bound");
+        }
+        let settings: Value =
+            serde_json::from_slice(&raw).map_err(|_| "invalid test Paystack settings")?;
+        let secret = settings
+            .get("secret_key")
+            .and_then(Value::as_str)
+            .ok_or("test credential missing")?
+            .to_owned();
+        if settings.get("mode").and_then(Value::as_str) != Some("test")
+            || !secret.starts_with("sk_test_")
+            || !(32..=128).contains(&secret.len())
+            || !secret
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        {
+            return Err("only Paystack test credentials are permitted");
+        }
+        let catalog = Catalog {
+            version: super::pricing::catalog()?.version,
+            approved: false,
+            plans: vec![],
+        };
+        let signing_secret = match settings.get("webhook_signing_secret") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(value))
+                if value.starts_with("whsec_")
+                    && (20..=256).contains(&value.len())
+                    && !value
+                        .bytes()
+                        .any(|b| b.is_ascii_whitespace() || b.is_ascii_control()) =>
+            {
+                Some(value.clone())
+            }
+            _ => return Err("invalid private test webhook signing secret"),
+        };
+        let http = Client::builder()
+            .https_only(true)
+            .redirect(reqwest::redirect::Policy::none())
+            .connect_timeout(Duration::from_secs(5))
+            .timeout(Duration::from_secs(20))
+            .build()
+            .map_err(|_| "test transport unavailable")?;
+        Ok(Self {
+            http,
+            secret,
+            signing_secret,
+            catalog,
+            catalog_document: String::new(),
+            catalog_sha256: String::new(),
+            staging_webhook: None,
+            mode: "test",
+            transport_only: true,
+        })
+    }
+    pub(super) async fn operator_get(&self, path: &str) -> Result<Value, &'static str> {
+        if self.mode != "test"
+            || !matches!(
+                path,
+                "/plan?perPage=50"
+                    | "/transaction?perPage=1"
+                    | "/integration/payment_session_timeout"
+            )
+        {
+            return Err("test operator read not allowed");
+        }
+        let response = self
+            .http
+            .get(format!("https://api.paystack.co{path}"))
+            .bearer_auth(&self.secret)
+            .send()
+            .await
+            .map_err(|_| "test provider read unavailable")?;
+        if !response.status().is_success() {
+            return Err("Paystack test credential request rejected");
+        }
+        Self::bounded_json(response).await
+    }
+    pub(super) async fn create_test_plan(
+        &self,
+        name: &str,
+        amount_minor: &str,
+        interval: &str,
+    ) -> Result<Value, &'static str> {
+        if self.mode != "test"
+            || !matches!(interval, "monthly" | "annually")
+            || super::paystack_model::amount(amount_minor).is_none()
+        {
+            return Err("explicit test plan with exact price required");
+        }
+        let response=self.http.post("https://api.paystack.co/plan").bearer_auth(&self.secret).json(&json!({"name":name,"amount":amount_minor,"currency":"USD","interval":interval,"send_invoices":true,"send_sms":false})).send().await.map_err(|_|"test plan creation outcome unknown; do not repeat")?;
+        Self::bounded_json(response).await
+    }
     pub fn load(config: &Config) -> Result<Option<Self>, &'static str> {
         if !config.real_service() {
             return Ok(None);
@@ -31,29 +129,73 @@ impl Paystack {
             Ok("true") => {}
             _ => return Err("invalid Paystack activation setting"),
         }
+        if config.environment != "staging" {
+            return Err(
+                "production Paystack purchases require outstanding founder cost provider and regulatory approvals",
+            );
+        }
+        if std::env::var("AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY").as_deref() == Ok("true") {
+            let path = std::env::var("AZUMS_PAYSTACK_TEST_SETTINGS_FILE")
+                .map_err(|_| "private staging test settings required")?;
+            // Only signature authentication and ignored ping/unknown-reference
+            // handling. Empty catalog, no initialization or paid entitlements.
+            return Self::test_operator(std::path::Path::new(&path)).map(Some);
+        }
+        if std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() != Ok("true") {
+            return Err(
+                "recurring subscription reconciliation has not passed its staging acceptance gates",
+            );
+        }
         let path = std::env::var("AZUMS_PAYSTACK_SECRET_KEY_FILE")
-            .map_err(|_| "Paystack live credential file required")?;
+            .map_err(|_| "Paystack staging test credential file required")?;
         let secret = std::fs::read_to_string(path)
             .map_err(|_| "Paystack credential unavailable")?
             .trim_end_matches(['\r', '\n'])
             .to_owned();
-        if !secret.starts_with("sk_live_")
+        if !secret.starts_with("sk_test_")
             || !(40..=128).contains(&secret.len())
             || !secret
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b == b'_')
         {
-            return Err("a genuine Paystack live key is required; test keys are disabled");
+            return Err("only a genuine Paystack test key is permitted for staging");
         }
         let path = std::env::var("AZUMS_PLAN_CATALOG_FILE")
-            .map_err(|_| "approved commercial catalogue required")?;
+            .map_err(|_| "proposed USD test catalogue required")?;
         let raw = std::fs::read(path).map_err(|_| "commercial catalogue unavailable")?;
         if raw.len() > 65536 {
             return Err("commercial catalogue exceeds bound");
         }
         let catalog: Catalog =
             serde_json::from_slice(&raw).map_err(|_| "invalid commercial catalogue")?;
-        catalog.validate()?;
+        catalog.validate_for(true)?;
+        let proposal = super::pricing::catalog()?;
+        if catalog.version != proposal.version || catalog.approved || catalog.plans.len() != 6 {
+            return Err("staging must use the exact founder-proposed unapproved USD catalog");
+        }
+        for plan in &catalog.plans {
+            let (base, interval) = plan
+                .id
+                .rsplit_once('_')
+                .ok_or("versioned test plan identity required")?;
+            let proposed = proposal
+                .plans
+                .iter()
+                .find(|p| p.id == base && matches!(base, "launch" | "growth" | "scale"))
+                .ok_or("test plan not in founder proposal")?;
+            let amount = match interval {
+                "monthly" => &proposed.monthly_minor,
+                "annually" => &proposed.annual_minor,
+                _ => return Err("unsupported test billing interval"),
+            };
+            if amount.as_deref() != Some(plan.amount_minor.as_str())
+                || plan.currency != "USD"
+                || plan.interval != interval
+                || plan.renewal != "automatic"
+            {
+                return Err("test plan differs from the exact proposed USD tariff");
+            }
+        }
         let catalog_document =
             serde_json::to_string(&catalog).map_err(|_| "commercial catalogue encoding failed")?;
         let catalog_sha256 = super::crypto::hash(&catalog_document);
@@ -97,6 +239,8 @@ impl Paystack {
             catalog_document,
             catalog_sha256,
             staging_webhook,
+            mode: "test",
+            transport_only: false,
         }))
     }
 
@@ -123,6 +267,9 @@ impl Paystack {
         metadata: Value,
         origin: &str,
     ) -> Initialization {
+        if self.transport_only {
+            return Initialization::Rejected;
+        }
         let request = json!({"email":email,"amount":plan.amount_minor,"currency":plan.currency,"reference":reference,
             "callback_url":format!("{origin}/app/billing"),"metadata":metadata});
         let response = match self
@@ -180,6 +327,9 @@ impl Paystack {
     }
 
     pub async fn verify(&self, reference: &str) -> Result<(VerifiedPayment, String), &'static str> {
+        if self.transport_only {
+            return Err("webhook-only test transport cannot verify or activate financial access");
+        }
         if reference.len() > 128
             || !reference
                 .bytes()
@@ -200,7 +350,7 @@ impl Paystack {
             return Err("provider verification unavailable");
         }
         let value = Self::bounded_json(response).await?;
-        let receipt = super::paystack_model::verified_payment(&value)?;
+        let receipt = super::paystack_model::verified_payment_for(&value, self.mode)?;
         // Store a commitment to authenticated provider evidence, not card details,
         // reusable authorization codes or the raw provider response.
         let digest = super::crypto::hash(
@@ -255,5 +405,59 @@ impl Paystack {
             return Err("staging webhook was not durably accepted");
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[tokio::test]
+    async fn webhook_only_transport_cannot_initialize_or_verify_a_purchase() {
+        let http = Client::builder()
+            .https_only(true)
+            .resolve("api.paystack.co", ([127, 0, 0, 1], 9).into())
+            .timeout(Duration::from_millis(10))
+            .build()
+            .unwrap_or_else(|_| panic!("isolated no-external-network client"));
+        let p = Paystack {
+            http,
+            secret: String::new(),
+            signing_secret: None,
+            catalog: Catalog {
+                version: "isolated".into(),
+                approved: false,
+                plans: vec![],
+            },
+            catalog_document: String::new(),
+            catalog_sha256: String::new(),
+            staging_webhook: None,
+            mode: "test",
+            transport_only: true,
+        };
+        let plan = Plan {
+            id: "launch_monthly".into(),
+            name: "Isolated refusal test".into(),
+            currency: "USD".into(),
+            amount_minor: "9900".into(),
+            interval: "monthly".into(),
+            renewal: "automatic".into(),
+            provider_plan_code: None,
+            features: vec![],
+        };
+        assert!(matches!(
+            p.initialize(
+                "isolated@example.test",
+                &plan,
+                "azums-staging-original",
+                json!({}),
+                "https://staging.getazums.com"
+            )
+            .await,
+            Initialization::Rejected
+        ));
+        assert!(matches!(
+            p.verify("azums-staging-original").await,
+            Err("webhook-only test transport cannot verify or activate financial access")
+        ));
     }
 }

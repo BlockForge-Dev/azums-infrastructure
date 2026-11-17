@@ -18,6 +18,12 @@ export function PublicHeader({ right }: { right?: ReactNode }) {
         </Link>
         <nav className="flex items-center gap-1 text-sm">
           <Link
+            to="/pricing"
+            className="rounded-md px-3 py-2 text-muted-foreground hover:text-foreground"
+          >
+            Pricing
+          </Link>
+          <Link
             to="/"
             className="hidden rounded-md px-3 py-2 text-muted-foreground hover:text-foreground sm:inline"
           >

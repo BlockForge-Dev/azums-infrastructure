@@ -9,6 +9,7 @@ publish.workspace = true
 azums-signer.workspace = true
 azums-solana.workspace = true
 azums-base.workspace = true
+azums-providers.workspace = true
 azums-fixtures.workspace = true
 reqwest.workspace = true
 lettre.workspace = true

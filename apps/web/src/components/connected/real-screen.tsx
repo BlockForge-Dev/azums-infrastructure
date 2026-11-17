@@ -14,6 +14,7 @@ import { modules, type ModuleName } from "./modules";
 import { useSession, ErrorNotice } from "./session";
 import { DataView } from "./module-screen";
 import { call } from "@/api/client";
+import { ProposedPlans } from "../marketing/pricing-page";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org, session } = useSession();
@@ -217,6 +218,39 @@ function RealBilling() {
   return (
     <>
       <h1>Plans and billing</h1>
+      <section className="panel">
+        <h2>Current account</h2>
+        <p>
+          Paid plan:{" "}
+          {status.isPending
+            ? "Loading…"
+            : status.data?.grants.length
+              ? "See verified paid terms below"
+              : status.error
+                ? "Unavailable"
+                : "No verified paid subscription"}
+        </p>
+        <p>
+          Usage measurement is not connected yet. Additional charges are not
+          calculated.
+        </p>
+        <p>
+          Next renewal: No automatic renewal is authorized until a verified
+          subscription and explicit consent are recorded.
+        </p>
+        <button
+          disabled
+          title="Pricing, proration and provider capability approval required"
+        >
+          Upgrade plan
+        </button>{" "}
+        <button
+          disabled
+          title="No active recurring subscription is currently connected"
+        >
+          Schedule downgrade
+        </button>
+      </section>
       <p>
         Paystack securely processes payments for Azums plans. A successful
         redirect does not activate access; Azums verifies the original payment
@@ -232,8 +266,8 @@ function RealBilling() {
         <section className="panel">
           <h2>Payments not connected</h2>
           <p>
-            Approved prices and Paystack live credentials are required before
-            purchases can open.
+            Checkout is closed while pricing approval, supported settlement
+            currencies and recurring-lifecycle verification are outstanding.
           </p>
         </section>
       )}
@@ -255,6 +289,10 @@ function RealBilling() {
           </button>
         </section>
       ))}
+      <details className="panel">
+        <summary>Explore proposed plans and renewal terms</summary>
+        <ProposedPlans compact />
+      </details>
       {status.data && <DataView data={status.data} />}
       {orders.data?.checkouts.map((order) => (
         <section className="panel" key={order.id}>
