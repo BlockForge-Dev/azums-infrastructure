@@ -1,0 +1,122 @@
+# Independent projects: azums-staging and azums-production. No financial fixtures.
+name: azums-${AZUMS_DEPLOYMENT:?staging or production required}
+x-service: &service
+  image: ${AZUMS_BACKEND_IMAGE:?Exact validated backend required}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [backend]
+  depends_on:
+    postgres:
+      condition: service_healthy
+x-environment: &environment
+  AZUMS_ENV: ${AZUMS_DEPLOYMENT}
+  AZUMS_API_BIND: 0.0.0.0:8080
+  AZUMS_BROWSER_ORIGIN: https://${AZUMS_APP_HOST}
+  AZUMS_HOSTED_ORIGIN: https://${AZUMS_APP_HOST}
+  AZUMS_TRUSTED_PROXY_IP: 172.29.45.10
+  AZUMS_MAIL_DELIVERY: smtp
+  AZUMS_MAIL_RECIPIENTS: ${AZUMS_MAIL_RECIPIENTS:-}
+  AZUMS_FAULTS_ENABLED: "false"
+  AZUMS_LAB_ENABLED: "false"
+  AZUMS_SIGNER_FIXTURE_ENABLED: "false"
+  AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
+  AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
+  # Historical diagnostic token remains private and has no real-service routes.
+  AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
+  AZUMS_PAYSTACK_ENABLED: "false"
+services:
+  postgres:
+    image: postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675
+    environment:
+      POSTGRES_USER: ${AZUMS_DATABASE_USER}
+      POSTGRES_DB: ${AZUMS_DATABASE_NAME}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: ["database:/var/lib/postgresql/data"]
+    networks: [backend]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${AZUMS_DATABASE_USER} -d ${AZUMS_DATABASE_NAME}"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  api:
+    <<: *service
+    command: [azums-api]
+    environment: *environment
+    secrets: [database_url, identity_key, sandbox_token]
+    networks:
+      backend: {}
+      provider-egress: {}
+      ingress:
+        ipv4_address: ${AZUMS_API_PRIVATE_IP}
+        aliases: ["${AZUMS_DEPLOYMENT}-api"]
+  payment-worker:
+    <<: *service
+    command: [azums-api, payment-worker]
+    environment: *environment
+    secrets: [database_url, identity_key, sandbox_token]
+    networks: [backend, provider-egress]
+  mailer:
+    <<: *service
+    command: [azums-api, mail-worker]
+    environment:
+      <<: *environment
+      AZUMS_SMTP_HOST: smtppro.zoho.com
+      AZUMS_SMTP_PORT: "465"
+      AZUMS_SMTP_USERNAME: founder@getazums.com
+      AZUMS_SMTP_FROM: founder@getazums.com
+      AZUMS_SMTP_PASSWORD_FILE: /run/secrets/zoho_smtp_password
+    secrets: [database_url, identity_key, sandbox_token, zoho_smtp_password]
+    networks: [backend, provider-egress]
+  web:
+    image: ${AZUMS_APP_IMAGE:?Exact validated presentation image required}
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    networks: [renderer]
+  presentation:
+    image: ${AZUMS_APP_IMAGE}
+    command: [node, tools/hosted-renderer.mjs]
+    environment:
+      AZUMS_HOSTED_ORIGIN: https://${AZUMS_APP_HOST}
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    depends_on: [web]
+    networks:
+      renderer: {}
+      ingress:
+        ipv4_address: ${AZUMS_PRESENTATION_PRIVATE_IP}
+        aliases: ["${AZUMS_DEPLOYMENT}-presentation"]
+secrets:
+  postgres_password:
+    file: ${AZUMS_SECRET_DIRECTORY}/postgres_password
+  database_url:
+    file: ${AZUMS_SECRET_DIRECTORY}/database_url
+  identity_key:
+    file: ${AZUMS_SECRET_DIRECTORY}/identity_key
+  sandbox_token:
+    file: ${AZUMS_SECRET_DIRECTORY}/sandbox_token
+  zoho_smtp_password:
+    file: ${AZUMS_MAIL_SECRET_FILE}
+volumes:
+  database:
+    external: true
+    name: ${AZUMS_DATA_VOLUME:?Pre-created environment-specific volume required}
+networks:
+  backend:
+    internal: true
+  renderer:
+    internal: true
+  provider-egress: {}
+  ingress:
+    external: true
+    name: azums_hosted_ingress

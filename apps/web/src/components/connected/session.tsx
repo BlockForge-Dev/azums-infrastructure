@@ -130,7 +130,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
       <AuthFrame>
         <h1>Create your workspace</h1>
         <p>
-          Your identity is verified. Create a sandbox organization or accept an
+          Your identity is verified. Create an organization or accept an
           invitation.
         </p>
         <ActionForm
@@ -193,7 +193,9 @@ function AuthFrame({ children }: { children: ReactNode }) {
         azums<span>®</span>
       </a>
       <section className="auth-card">{children}</section>
-      <p className="text-muted-foreground">Sandbox · Live execution disabled</p>
+      <p className="text-muted-foreground">
+        Secure account access - Email verification and MFA
+      </p>
     </main>
   );
 }
@@ -252,8 +254,8 @@ function AuthFlow({
           <p>Sign in with your existing Azums account.</p>
           {import.meta.env["VITE_AZUMS_HOSTED_PILOT"] === "true" && (
             <p>
-              This private sandbox is open to approved pilot addresses. Contact
-              support@getazums.com to request access. Live transfers are
+              This private deployment is open to approved pilot addresses.
+              Contact support@getazums.com to request access. Live transfers are
               disabled.
             </p>
           )}

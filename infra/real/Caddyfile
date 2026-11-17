@@ -1,0 +1,69 @@
+{
+    email support@getazums.com
+    admin off
+    servers {
+        # Cloudflare published ranges, verified 2026-11-17. Never trust all private IPs.
+        trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+        trusted_proxies_strict
+        client_ip_headers CF-Connecting-IP
+        timeouts {
+            read_header 10s
+            read_body 30s
+        }
+    }
+}
+
+# Preserve the existing public website, its upstream and certificate volumes.
+getazums.com, www.getazums.com {
+    @www host www.getazums.com
+    redir @www https://getazums.com{uri} permanent
+    encode zstd gzip
+    reverse_proxy website:8080 {
+        header_up Host getazums.com
+        header_up -Cookie
+        header_up -Authorization
+    }
+}
+
+app.getazums.com, staging.getazums.com {
+    map {host} {backend} {presentation} {
+        app.getazums.com production-api production-presentation
+        staging.getazums.com staging-api staging-presentation
+    }
+    encode zstd gzip
+    header {
+        Cache-Control "no-store, no-transform"
+        Referrer-Policy no-referrer
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        -Server
+    }
+    request_body {
+        max_size 1MB
+    }
+    # No operator, fixture mailbox, provider callback or diagnostics on public ingress.
+    @private path /v1/auth/local-mailbox /v1/auth/local-mailbox/* /v1/billing/provider-callback /v1/sandbox /v1/sandbox/* /admin /admin/* /operator /operator/* /health /health/* /jobs /jobs/* /diagnostics /diagnostics/* /legacy
+    handle @private {
+        respond "Not found" 404
+    }
+    handle /v1/* {
+        reverse_proxy {backend}:8080 {
+            header_up X-Azums-Client-IP {client_ip}
+            header_up -Forwarded
+            header_up -X-Forwarded-For
+            header_up -X-Forwarded-Host
+            header_up -X-Forwarded-Proto
+        }
+    }
+    @contracts path /openapi.json
+    handle @contracts {
+        reverse_proxy {backend}:8080
+    }
+    handle {
+        reverse_proxy {presentation}:8080 {
+            header_up Host {host}
+            header_up -Cookie
+            header_up -Authorization
+        }
+    }
+}

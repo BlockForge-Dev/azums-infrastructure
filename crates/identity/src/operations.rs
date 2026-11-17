@@ -54,13 +54,13 @@ struct KeyInput {
 #[serde(deny_unknown_fields)]
 struct Empty {}
 
-struct Principal {
+pub(super) struct Principal {
     user: Uuid,
     role: String,
     key: Option<Uuid>,
     scopes: Vec<String>,
 }
-fn require(principal: &Principal, permission: &str, human: bool) -> Result<()> {
+pub(super) fn require(principal: &Principal, permission: &str, human: bool) -> Result<()> {
     if human && principal.key.is_some() {
         return Err(denied("this action requires a verified MFA user session"));
     }
@@ -72,24 +72,27 @@ fn require(principal: &Principal, permission: &str, human: bool) -> Result<()> {
     Ok(())
 }
 
-async fn authenticate_org(
+pub(super) async fn authenticate_org(
     conn: &mut PgConnection,
     headers: &HeaderMap,
     org: Uuid,
     config: &Config,
 ) -> Result<Principal> {
     if let Some(bearer) = headers.get("authorization").and_then(|h| h.to_str().ok()) {
+        let prefix = azums_platform::runtime::api_key_prefix(&config.environment);
         let token = bearer
-            .strip_prefix("Bearer azums_test_")
+            .strip_prefix("Bearer ")
+            .and_then(|token| token.strip_prefix(prefix))
             .filter(|v| v.len() == 64 && v.bytes().all(|b| b.is_ascii_hexdigit()))
             .ok_or_else(unauthorized)?;
-        let row=db::query("SELECT k.id,k.organization_id,k.created_by,k.scopes,m.role FROM iam_api_keys k JOIN iam_memberships m ON m.organization_id=k.organization_id AND m.user_id=k.created_by AND m.active JOIN iam_users u ON u.id=m.user_id WHERE k.token_hash=$1 AND k.environment='sandbox' AND k.revoked_at IS NULL AND k.expires_at>now() AND u.email_verified AND u.mfa_cipher IS NOT NULL")
-            .bind(crypto::hash(&format!("azums_test_{token}"))).fetch_optional(&mut *conn).await?.ok_or_else(unauthorized)?;
+        let row=db::query("SELECT k.id,k.organization_id,k.created_by,k.scopes,m.role FROM iam_api_keys k JOIN iam_memberships m ON m.organization_id=k.organization_id AND m.user_id=k.created_by AND m.active JOIN iam_users u ON u.id=m.user_id WHERE k.token_hash=$1 AND k.environment=$2 AND k.revoked_at IS NULL AND k.expires_at>now() AND u.email_verified AND u.mfa_cipher IS NOT NULL")
+            .bind(crypto::hash(&format!("{prefix}{token}"))).bind(azums_platform::runtime::credential_environment(&config.environment)).fetch_optional(&mut *conn).await?.ok_or_else(unauthorized)?;
         let key: Uuid = row.try_get("id")?;
         let bound: Uuid = row.try_get("organization_id")?;
         if bound != org {
             return Err(missing());
         }
+        paystack::feature(conn, config, org, "api_keys").await?;
         // Persist quota independently of the application transaction: denied/rate-limited calls still count.
         let result = Principal {
             user: row.try_get("created_by")?,
@@ -175,9 +178,12 @@ pub(super) async fn execute(
 async fn register(state: &IdentityState, body: Value, request: Uuid) -> Result<Reply> {
     let input: Register = parse(body)?;
     let email = email(&input.email)?;
-    if state.config.browser_boundary.hosted && !state.config.pilot_emails.contains(&email) {
+    if state.config.browser_boundary.hosted
+        && state.config.environment != "production"
+        && !state.config.pilot_emails.contains(&email)
+    {
         return Err(denied(
-            "this sandbox is currently limited to invited pilot addresses",
+            "this deployment is currently limited to invited pilot addresses",
         ));
     }
     let display_name = name(&input.display_name)?;
@@ -272,8 +278,13 @@ async fn login(state: &IdentityState, body: Value) -> Result<Reply> {
     ))
 }
 async fn organizations(conn: &mut PgConnection, user: Uuid) -> Result<Vec<Value>> {
+    let environment: String =
+        db::query_scalar("SELECT environment FROM azums_environment WHERE singleton=true")
+            .fetch_one(&mut *conn)
+            .await?;
+    let environment = azums_platform::runtime::credential_environment(&environment);
     let rows=db::query("SELECT o.id,o.name,o.status,o.production_enabled,m.role FROM organizations o JOIN iam_memberships m ON m.organization_id=o.id WHERE m.user_id=$1 AND m.active ORDER BY o.created_at,o.id").bind(user).fetch_all(conn).await?;
-    rows.into_iter().map(|r|{let role:String=r.try_get("role")?;Ok(json!({"id":r.try_get::<Uuid,_>("id")?,"name":r.try_get::<String,_>("name")?,"status":r.try_get::<String,_>("status")?,"production_enabled":r.try_get::<bool,_>("production_enabled")?,"environment":"sandbox","role":role,"permissions":permissions(&role)}))}).collect()
+    rows.into_iter().map(|r|{let role:String=r.try_get("role")?;Ok(json!({"id":r.try_get::<Uuid,_>("id")?,"name":r.try_get::<String,_>("name")?,"status":r.try_get::<String,_>("status")?,"production_enabled":r.try_get::<bool,_>("production_enabled")?,"environment":environment,"role":role,"permissions":permissions(&role)}))}).collect()
 }
 async fn me(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     let mut conn = state.pool.acquire().await?;
@@ -512,7 +523,7 @@ async fn create_org(
             .fetch_one(&mut *tx)
             .await?;
     if count >= 10 {
-        return Err(denied("sandbox organization limit reached"));
+        return Err(denied("organization limit reached"));
     }
     let org = Uuid::new_v4();
     db::query("INSERT INTO organizations(id,name) VALUES($1,$2)")
@@ -532,12 +543,12 @@ async fn create_org(
         "organization.created",
         org,
         request,
-        json!({"environment":"sandbox","production_enabled":false}),
+        json!({"environment":azums_platform::runtime::credential_environment(&state.config.environment),"production_enabled":false}),
     )
     .await?;
     tx.commit().await?;
     Ok(created(
-        json!({"organization":{"id":org,"name":name,"status":"active","legal_status":"pending","production_enabled":false,"environment":"sandbox","role":"owner","permissions":permissions("owner")}}),
+        json!({"organization":{"id":org,"name":name,"status":"active","legal_status":"pending","production_enabled":false,"environment":azums_platform::runtime::credential_environment(&state.config.environment),"role":"owner","permissions":permissions("owner")}}),
     ))
 }
 async fn accept_invite(
@@ -556,6 +567,7 @@ async fn accept_invite(
         .bind(org)
         .fetch_one(&mut *tx)
         .await?;
+    paystack::feature(&mut tx, &state.config, org, "team_management").await?;
     let row=db::query("UPDATE iam_invitations i SET accepted_at=now() WHERE i.token_hash=$1 AND i.email=$2 AND i.accepted_at IS NULL AND i.expires_at>now() AND EXISTS(SELECT 1 FROM iam_memberships m WHERE m.organization_id=i.organization_id AND m.user_id=i.created_by AND m.active AND m.role IN ('owner','admin') AND (i.role<>'admin' OR m.role='owner')) RETURNING i.id,i.role").bind(crypto::hash(&input.token)).bind(&s.email).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
     let role: String = row.try_get("role")?;
     let invitation: Uuid = row.try_get("id")?;
@@ -604,6 +616,11 @@ async fn org_route(
         return Err(missing());
     }
     let org = uid(parts[2])?;
+    if state.config.real_service() && super::paystack::path(path) {
+        return super::paystack::route(state, method, org, &parts[3..], headers, body)
+            .await
+            .map(ok);
+    }
     // Quotas use a committed update, even if the protected request is rejected.
     if let Some(token) = headers
         .get("authorization")
@@ -1255,7 +1272,7 @@ async fn org_route(
         [] => {
             require(&principal, "organization:read", false)?;
             ok(
-                json!({"organization":{"id":org,"name":organization.try_get::<String,_>("name")?,"status":status,"legal_status":organization.try_get::<String,_>("legal_status")?,"production_enabled":organization.try_get::<bool,_>("production_enabled")?,"environment":"sandbox"},"role":principal.role}),
+                json!({"organization":{"id":org,"name":organization.try_get::<String,_>("name")?,"status":status,"legal_status":organization.try_get::<String,_>("legal_status")?,"production_enabled":organization.try_get::<bool,_>("production_enabled")?,"environment":azums_platform::runtime::credential_environment(&state.config.environment)},"role":principal.role}),
             )
         }
         ["production", "activate"] => {
@@ -1324,14 +1341,16 @@ async fn org_route(
             ok(json!({"user_id":target,"role":input.role,"active":input.active}))
         }
         ["invitations"] => {
+            paystack::feature(&mut tx, &state.config, org, "team_management").await?;
             require(&principal, "members:write", true)?;
             let input: Invite = parse(body)?;
             let recipient = email(&input.email)?;
             if state.config.browser_boundary.hosted
+                && state.config.environment != "production"
                 && !state.config.pilot_emails.contains(&recipient)
             {
                 return Err(denied(
-                    "this sandbox is currently limited to invited pilot addresses",
+                    "this deployment is currently limited to invited pilot addresses",
                 ));
             }
             if !ROLES.contains(&input.role.as_str()) || input.role == "owner" {
@@ -1360,18 +1379,21 @@ async fn org_route(
         }
         ["keys"] if method == Method::GET => {
             require(&principal, "keys:read", true)?;
-            let rows=db::query("SELECT id,name,prefix,scopes,created_by,to_json(expires_at)#>>'{}' AS expires_at,to_json(revoked_at)#>>'{}' AS revoked_at FROM iam_api_keys WHERE organization_id=$1 AND ($2 OR created_by=$3) ORDER BY created_at DESC").bind(org).bind(principal.role!="developer").bind(principal.user).fetch_all(&mut *tx).await?;
+            let rows=db::query("SELECT id,name,prefix,scopes,created_by,to_json(expires_at)#>>'{}' AS expires_at,to_json(revoked_at)#>>'{}' AS revoked_at FROM iam_api_keys WHERE organization_id=$1 AND ($2 OR created_by=$3) AND environment=$4 ORDER BY created_at DESC").bind(org).bind(principal.role!="developer").bind(principal.user).bind(azums_platform::runtime::credential_environment(&state.config.environment)).fetch_all(&mut *tx).await?;
             let mut keys = vec![];
             for r in rows {
-                keys.push(json!({"id":r.try_get::<Uuid,_>("id")?,"name":r.try_get::<String,_>("name")?,"prefix":r.try_get::<String,_>("prefix")?,"scopes":r.try_get::<Vec<String>,_>("scopes")?,"created_by":r.try_get::<Uuid,_>("created_by")?,"environment":"sandbox","expires_at":r.try_get::<String,_>("expires_at")?,"revoked_at":r.try_get::<Option<String>,_>("revoked_at")?}));
+                keys.push(json!({"id":r.try_get::<Uuid,_>("id")?,"name":r.try_get::<String,_>("name")?,"prefix":r.try_get::<String,_>("prefix")?,"scopes":r.try_get::<Vec<String>,_>("scopes")?,"created_by":r.try_get::<Uuid,_>("created_by")?,"environment":azums_platform::runtime::credential_environment(&state.config.environment),"expires_at":r.try_get::<String,_>("expires_at")?,"revoked_at":r.try_get::<Option<String>,_>("revoked_at")?}));
             }
             ok(json!({"keys":keys}))
         }
         ["keys"] => {
+            paystack::feature(&mut tx, &state.config, org, "api_keys").await?;
             require(&principal, "keys:write", true)?;
             let input: KeyInput = parse(body)?;
-            if input.environment != "sandbox" {
-                return Err(denied("only sandbox credentials can be issued"));
+            let key_environment =
+                azums_platform::runtime::credential_environment(&state.config.environment);
+            if input.environment != key_environment {
+                return Err(denied("API credentials must match the current deployment"));
             }
             if !(60..=7776000).contains(&input.expires_in_seconds) {
                 return Err(bad("key lifetime must be 60 seconds to 90 days"));
@@ -1389,8 +1411,12 @@ async fn org_route(
             }
             let key_name = name(&input.name)?;
             let id = Uuid::new_v4();
-            let token = format!("azums_test_{}", crypto::random_token());
-            db::query("INSERT INTO iam_api_keys(id,organization_id,created_by,name,token_hash,prefix,scopes,expires_at) VALUES($1,$2,$3,$4,$5,$6,$7,now()+$8*interval '1 second')").bind(id).bind(org).bind(principal.user).bind(key_name).bind(crypto::hash(&token)).bind(&token[..20]).bind(&input.scopes).bind(input.expires_in_seconds as f64).execute(&mut *tx).await?;
+            let token = format!(
+                "{}{}",
+                azums_platform::runtime::api_key_prefix(&state.config.environment),
+                crypto::random_token()
+            );
+            db::query("INSERT INTO iam_api_keys(id,organization_id,created_by,name,token_hash,prefix,scopes,expires_at,environment) VALUES($1,$2,$3,$4,$5,$6,$7,now()+$8*interval '1 second',$9)").bind(id).bind(org).bind(principal.user).bind(key_name).bind(crypto::hash(&token)).bind(&token[..20]).bind(&input.scopes).bind(input.expires_in_seconds as f64).bind(key_environment).execute(&mut *tx).await?;
             audit(
                 &mut tx,
                 Some(org),
@@ -1398,18 +1424,18 @@ async fn org_route(
                 "api_key.issued",
                 id,
                 request,
-                json!({"scopes":input.scopes,"environment":"sandbox"}),
+                json!({"scopes":input.scopes,"environment":key_environment}),
             )
             .await?;
             created(
-                json!({"id":id,"secret":token,"shown_once":true,"environment":"sandbox","scopes":input.scopes}),
+                json!({"id":id,"secret":token,"shown_once":true,"environment":key_environment,"scopes":input.scopes}),
             )
         }
         ["keys", key] | ["keys", key, "rotate"] => {
             let _: Empty = parse(body)?;
             require(&principal, "keys:write", true)?;
             let id = uid(key)?;
-            let row=db::query("SELECT created_by,name,scopes,expires_at>now() AS unexpired,revoked_at IS NOT NULL AS revoked FROM iam_api_keys WHERE organization_id=$1 AND id=$2").bind(org).bind(id).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
+            let row=db::query("SELECT created_by,name,scopes,expires_at>now() AS unexpired,revoked_at IS NOT NULL AS revoked FROM iam_api_keys WHERE organization_id=$1 AND id=$2 AND environment=$3").bind(org).bind(id).bind(azums_platform::runtime::credential_environment(&state.config.environment)).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
             let creator: Uuid = row.try_get("created_by")?;
             if principal.role == "developer" && creator != principal.user {
                 return Err(missing());
@@ -1442,7 +1468,11 @@ async fn org_route(
                     return Err(denied("current role no longer permits these scopes"));
                 }
                 let new = Uuid::new_v4();
-                let token = format!("azums_test_{}", crypto::random_token());
+                let token = format!(
+                    "{}{}",
+                    azums_platform::runtime::api_key_prefix(&state.config.environment),
+                    crypto::random_token()
+                );
                 db::query(
                     "UPDATE iam_api_keys SET revoked_at=now() WHERE organization_id=$1 AND id=$2",
                 )
@@ -1450,7 +1480,7 @@ async fn org_route(
                 .bind(id)
                 .execute(&mut *tx)
                 .await?;
-                db::query("INSERT INTO iam_api_keys(id,organization_id,created_by,name,token_hash,prefix,scopes,expires_at) SELECT $1,organization_id,created_by,name,$2,$3,scopes,expires_at FROM iam_api_keys WHERE organization_id=$4 AND id=$5").bind(new).bind(crypto::hash(&token)).bind(&token[..20]).bind(org).bind(id).execute(&mut *tx).await?;
+                db::query("INSERT INTO iam_api_keys(id,organization_id,created_by,name,token_hash,prefix,scopes,expires_at,environment) SELECT $1,organization_id,created_by,name,$2,$3,scopes,expires_at,environment FROM iam_api_keys WHERE organization_id=$4 AND id=$5").bind(new).bind(crypto::hash(&token)).bind(&token[..20]).bind(org).bind(id).execute(&mut *tx).await?;
                 audit(
                     &mut tx,
                     Some(org),
@@ -1462,7 +1492,7 @@ async fn org_route(
                 )
                 .await?;
                 created(
-                    json!({"id":new,"previous_id":id,"secret":token,"shown_once":true,"environment":"sandbox","scopes":scopes}),
+                    json!({"id":new,"previous_id":id,"secret":token,"shown_once":true,"environment":azums_platform::runtime::credential_environment(&state.config.environment),"scopes":scopes}),
                 )
             }
         }

@@ -1,0 +1,20 @@
+# Add only after approved prices and privately provisioned live credentials.
+x-paystack: &paystack
+  AZUMS_PAYSTACK_ENABLED: "true"
+  AZUMS_PAYSTACK_SECRET_KEY_FILE: /run/secrets/paystack_live_key
+  AZUMS_PAYSTACK_WEBHOOK_SECRET_FILE: /run/secrets/paystack_webhook_secret
+  AZUMS_PLAN_CATALOG_FILE: /run/secrets/commercial_catalog
+services:
+  api:
+    environment: *paystack
+    secrets: [paystack_live_key, paystack_webhook_secret, commercial_catalog]
+  payment-worker:
+    environment: *paystack
+    secrets: [paystack_live_key, paystack_webhook_secret, commercial_catalog]
+secrets:
+  paystack_live_key:
+    file: ${AZUMS_SECRET_DIRECTORY}/paystack_live_key
+  paystack_webhook_secret:
+    file: ${AZUMS_SECRET_DIRECTORY}/paystack_webhook_secret
+  commercial_catalog:
+    file: ${AZUMS_SECRET_DIRECTORY}/commercial_catalog.json

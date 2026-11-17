@@ -11,6 +11,7 @@ patterns = {
     "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "aws_access_key": re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
     "github_token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
+    "paystack_live_key": re.compile(r"\bsk_live_[A-Za-z0-9]{32,}\b"),
     "database_password": re.compile(r"postgres(?:ql)?://[^:\s]+:([^@\s]+)@"),
 }
 violations = []

@@ -1,3 +1,4 @@
+import { RealScreen } from "./real-screen";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -256,6 +257,14 @@ function OriginalDownload({
 }
 
 export function ModuleScreen({ name }: { name: ModuleName }) {
+  const { org } = useSession();
+  return org.environment === "sandbox" ? (
+    <FixtureScreen name={name} />
+  ) : (
+    <RealScreen name={name} />
+  );
+}
+function FixtureScreen({ name }: { name: ModuleName }) {
   const { org, session, expired, refresh } = useSession();
   const config = modules[name];
   const available = operationsFor(name);

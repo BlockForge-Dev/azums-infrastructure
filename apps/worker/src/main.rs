@@ -67,6 +67,9 @@ async fn main() -> Result<(), &'static str> {
     azums_platform::telemetry("azums_worker");
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
+    if config.real_service() {
+        return Err("the fixture financial worker is unavailable in staging and production");
+    }
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;

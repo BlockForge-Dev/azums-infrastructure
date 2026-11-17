@@ -1,4 +1,4 @@
-//! Explicit sandbox HTTPS ingress. No production activation or header-derived origin.
+//! Explicit HTTPS ingress. Deployment identity never comes from a visitor header.
 use std::net::IpAddr;
 
 #[derive(Clone, Default)]
@@ -16,8 +16,11 @@ impl BrowserBoundary {
     ) -> Result<Self, &'static str> {
         super::validate_environment(environment)?;
         if let Some(approved) = approved_https_origin {
-            if environment != "sandbox" || approved != origin || !https_origin(origin) {
-                return Err("hosted sandbox requires one exact approved HTTPS origin");
+            if !matches!(environment, "sandbox" | "staging" | "production")
+                || approved != origin
+                || !https_origin(origin)
+            {
+                return Err("hosted deployment requires one exact approved HTTPS origin");
             }
             let proxy: IpAddr = trusted_proxy
                 .ok_or("hosted sandbox requires one fixed private proxy IP")?
@@ -35,6 +38,9 @@ impl BrowserBoundary {
                 trusted_proxy: Some(proxy),
             })
         } else {
+            if super::runtime::real_service(environment) {
+                return Err("staging and production require explicit trusted HTTPS ingress");
+            }
             let port = origin
                 .strip_prefix("http://127.0.0.1:")
                 .or_else(|| origin.strip_prefix("http://localhost:"))
@@ -107,9 +113,9 @@ mod tests {
         }
     }
     #[test]
-    fn https_requires_explicit_sandbox_origin_and_private_hop() {
+    fn https_requires_explicit_deployment_origin_and_private_hop() {
         assert!(hosted().hosted);
-        for env in ["local", "production", "staging", "mainnet"] {
+        for env in ["local", "mainnet"] {
             assert!(
                 BrowserBoundary::configure(
                     env,
@@ -118,6 +124,18 @@ mod tests {
                     Some("172.29.45.10")
                 )
                 .is_err()
+            );
+        }
+        for env in ["production", "staging"] {
+            assert!(BrowserBoundary::configure(env, "http://127.0.0.1:8080", None, None).is_err());
+            assert!(
+                BrowserBoundary::configure(
+                    env,
+                    "https://app.getazums.com",
+                    Some("https://app.getazums.com"),
+                    Some("172.29.45.10")
+                )
+                .is_ok()
             );
         }
         for origin in [

@@ -36,7 +36,7 @@ export function createHostedRenderer({origin, rendererHost='web', rendererPort=3
   });
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
-  const server=createHostedRenderer({origin:process.env['AZUMS_HOSTED_SANDBOX_ORIGIN']});
-  server.listen(8080,'0.0.0.0',()=>console.log('Azums sandbox presentation ready; no API upstream or credentials.'));
+  const server=createHostedRenderer({origin:process.env['AZUMS_HOSTED_ORIGIN'] || process.env['AZUMS_HOSTED_SANDBOX_ORIGIN']});
+  server.listen(8080,'0.0.0.0',()=>console.log('Azums presentation ready; no API upstream or credentials.'));
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>process.exit(0)));
 }

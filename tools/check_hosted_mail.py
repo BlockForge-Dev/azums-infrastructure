@@ -223,12 +223,14 @@ async def main():
         assert status == 409
         await asyncio.sleep(4)
         assert len(fixture.messages) == 2, 'Uncertain submission was retried'
-        assert await asyncio.to_thread(sql, 'SELECT count(*) FROM _sqlx_migrations WHERE success') == '26'
+        expected = {int(p.name.split('_', 1)[0]): hashlib.sha384(p.read_bytes()).hexdigest() for p in (ROOT/'migrations').glob('*.sql')}
+        actual = await asyncio.to_thread(sql, "SELECT version||':'||encode(checksum,'hex') FROM _sqlx_migrations WHERE success ORDER BY version")
+        assert {int(line.split(':')[0]):line.split(':')[1] for line in actual.splitlines()} == expected
         for handle in handles:
             handle.flush()
         output = '\n'.join(file.read_text(encoding='utf-8') for file in folder.glob('*.log'))
         assert smtp_password not in output and token not in output
-        report = {'status': 'PASS', 'scope': 'ISOLATED_LOCAL_API_POSTGRES_TLS_SMTP', 'verified_at': datetime.now(timezone.utc).isoformat(), 'checks': ['TLS with explicit fixture CA and authenticated SMTP', 'two concurrent mail workers dispatch each original message once', 'encrypted outbox token accepted by real email-verification handler', 'consumed token cannot verify twice', 'email verification does not bypass MFA', 'expired and superseded challenges produce no SMTP message', 'recipient allowlist prevents unrelated mail', 'lost SMTP acknowledgement remains unknown without retry', 'expired dispatch lease remains unknown without retry', 'duplicate registration cannot create another delivery', 'all 26 migrations apply to fresh isolated database', 'credentials and verification tokens absent from runtime logs'], 'messages_to_real_provider': 0, 'fixture_messages': len(fixture.messages), 'original_database_touched': False, 'real_money_enabled': False, 'container': container}
+        report = {'status': 'PASS', 'scope': 'ISOLATED_LOCAL_API_POSTGRES_TLS_SMTP', 'verified_at': datetime.now(timezone.utc).isoformat(), 'checks': ['TLS with explicit fixture CA and authenticated SMTP', 'two concurrent mail workers dispatch each original message once', 'encrypted outbox token accepted by real email-verification handler', 'consumed token cannot verify twice', 'email verification does not bypass MFA', 'expired and superseded challenges produce no SMTP message', 'recipient allowlist prevents unrelated mail', 'lost SMTP acknowledgement remains unknown without retry', 'expired dispatch lease remains unknown without retry', 'duplicate registration cannot create another delivery', 'all current migration versions and SHA384 checksums match fresh isolated database', 'credentials and verification tokens absent from runtime logs'], 'messages_to_real_provider': 0, 'fixture_messages': len(fixture.messages), 'original_database_touched': False, 'real_money_enabled': False, 'container': container}
         (folder / 'validation.json').write_text(json.dumps(report, indent=2) + '\n')
         latest = ROOT / '.local/launch/hosted-mail-qa-latest.json'
         latest.parent.mkdir(parents=True, exist_ok=True)

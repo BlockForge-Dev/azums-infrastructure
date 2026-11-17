@@ -119,9 +119,11 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
             <Code2 size={16} />
             API documentation
           </a>
-          <a href="/legacy" className="nav-item">
-            Previous interface
-          </a>
+          {org.environment === "sandbox" && (
+            <a href="/legacy" className="nav-item">
+              Previous interface
+            </a>
+          )}
           <div className="user-profile">
             <span className="user-avatar">
               {session.user.display_name.slice(0, 2).toUpperCase()}
@@ -158,7 +160,11 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
           <div className="topbar-actions">
             <span className="environment-badge">
               <i />
-              Sandbox · Live disabled
+              {org.environment === "sandbox"
+                ? "Sandbox - Live disabled"
+                : org.environment === "staging"
+                  ? "Staging"
+                  : "Production"}
             </span>
             <button
               className="icon-control"
@@ -174,7 +180,11 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
           {children}
           <footer className="page-footer">
             <span>© 2026 Azums · Your funds. Your keys. Your control.</span>
-            <span>Connected to Rust · Fixture operations only</span>
+            <span>
+              {org.environment === "sandbox"
+                ? "Connected to Rust - Fixture operations only"
+                : "Connected to Azums Rust API"}
+            </span>
           </footer>
         </main>
       </div>

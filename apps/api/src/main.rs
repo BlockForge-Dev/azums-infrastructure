@@ -98,6 +98,9 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
             id.0,
         );
     }
+    if state.config.real_service() {
+        return Json(json!({"status":"ready","database":"ready","environment":state.config.environment,"request_id":id.0})).into_response();
+    }
     let healthy: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM worker_heartbeats WHERE environment=$1 AND last_seen > now() - interval '15 seconds')")
         .bind(&state.config.environment).fetch_one(&state.pool).await.unwrap_or(false);
     if !healthy {
@@ -112,6 +115,11 @@ async fn ready(State(state): State<AppState>, Extension(id): Extension<RequestId
 }
 
 async fn system(State(state): State<AppState>, Extension(id): Extension<RequestId>) -> Json<Value> {
+    if state.config.real_service() {
+        return Json(
+            json!({"name":"Azums","version":env!("CARGO_PKG_VERSION"),"environment":state.config.environment,"evidence_mode":"provider_backed","capabilities":{"identity":"connected","email":"connected","billing":azums_identity::commercial_configuration_status(&state.config),"wallets":"not_connected","collections":"not_connected","checkout":"not_connected","payouts":"not_connected","treasury":"not_connected","gas":"not_connected","crosschain":"not_connected","compliance":"not_connected","outcomes":"not_connected","recovery":"not_connected"},"request_id":id.0}),
+        );
+    }
     Json(
         json!({"name":"Azums","milestone":"V2 M30","version":env!("CARGO_PKG_VERSION"),
         "environment":state.config.environment,"evidence_mode":"simulated","mainnet_enabled":false,
@@ -282,6 +290,12 @@ async fn openapi_document() -> impl IntoResponse {
         include_str!("../../../docs/contracts/v2-m30.openapi.json"),
     )
 }
+async fn real_openapi_document() -> impl IntoResponse {
+    (
+        [("content-type", "application/json; charset=utf-8")],
+        include_str!("../../../docs/contracts/real-service.openapi.json"),
+    )
+}
 async fn public_asset(Path(name): Path<String>) -> Response {
     let (mime, data): (&str, &'static [u8]) = match name.as_str() {
         "public.css" => (
@@ -335,6 +349,22 @@ async fn sdk_asset(Path(name): Path<String>) -> Response {
     ([("content-type", mime)], data).into_response()
 }
 fn router(state: AppState) -> Router {
+    if state.config.real_service() {
+        let identity = azums_identity::router(azums_identity::IdentityState {
+            pool: state.pool.clone(),
+            config: state.config.clone(),
+        });
+        return Router::new()
+            .route("/openapi.json", get(real_openapi_document))
+            .route("/health/live", get(live))
+            .route("/health/ready", get(ready))
+            .route("/v1/system", get(system))
+            .fallback(missing)
+            .with_state(state)
+            .merge(identity)
+            .layer(DefaultBodyLimit::max(262144))
+            .layer(middleware::from_fn(observe));
+    }
     let diagnostics = Router::new()
         .route("/jobs", post(submit))
         .route("/jobs/{id}", get(job))
@@ -372,10 +402,17 @@ async fn main() -> Result<(), &'static str> {
     azums_platform::telemetry("azums_api");
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
+    azums_identity::validate_commercial_configuration(&config)?;
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
-    azums_registry::install(&pool).await?;
+    if !config.real_service() {
+        azums_registry::install(&pool).await?;
+    }
+    if std::env::args().nth(1).as_deref() == Some("payment-worker") {
+        azums_identity::run_payment_worker(&pool, &config).await?;
+        return Ok(());
+    }
     if std::env::args().nth(1).as_deref() == Some("mail-worker") {
         azums_identity::run_mail_worker(&pool, &config).await?;
         return Ok(());
@@ -428,9 +465,20 @@ mod tests {
     }
 
     fn app_with_boundary(browser_boundary: azums_platform::browser::BrowserBoundary) -> Router {
+        let environment = if browser_boundary.hosted {
+            "sandbox"
+        } else {
+            "local"
+        };
+        app_in_environment(environment, browser_boundary)
+    }
+    fn app_in_environment(
+        environment: &str,
+        browser_boundary: azums_platform::browser::BrowserBoundary,
+    ) -> Router {
         let hosted = browser_boundary.hosted;
         let config = Config {
-            environment: if hosted { "sandbox" } else { "local" }.into(),
+            environment: environment.into(),
             database_url: "postgres://unused".into(),
             sandbox_token: "x".repeat(64),
             api_bind: ([127, 0, 0, 1], 8080).into(),
@@ -459,6 +507,62 @@ mod tests {
             config: Arc::new(config),
             pool,
         })
+    }
+    #[tokio::test]
+    async fn real_deployments_cannot_reach_financial_fixtures_or_change_realm() {
+        for environment in ["staging", "production"] {
+            let boundary = azums_platform::browser::BrowserBoundary::configure(
+                environment,
+                "https://app.getazums.com",
+                Some("https://app.getazums.com"),
+                Some("172.29.45.10"),
+            )
+            .unwrap_or_else(|_| panic!("explicit trusted ingress"));
+            let app = app_in_environment(environment, boundary);
+            for path in [
+                "/v1/organizations/00000000-0000-0000-0000-000000000001/wallets",
+                "/v1/organizations/00000000-0000-0000-0000-000000000001/billing/catalog",
+                "/v1/checkout/sample",
+            ] {
+                let request = Request::builder()
+                    .uri(path)
+                    .body(Body::empty())
+                    .unwrap_or_else(|_| panic!("bounded request"));
+                let response = app
+                    .clone()
+                    .oneshot(request)
+                    .await
+                    .unwrap_or_else(|_| panic!("infallible router"));
+                assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+            }
+            for path in ["/v1/sandbox/jobs", "/legacy"] {
+                let request = Request::builder()
+                    .uri(path)
+                    .body(Body::empty())
+                    .unwrap_or_else(|_| panic!("bounded request"));
+                assert_eq!(
+                    app.clone()
+                        .oneshot(request)
+                        .await
+                        .unwrap_or_else(|_| panic!("infallible router"))
+                        .status(),
+                    StatusCode::NOT_FOUND
+                );
+            }
+            let request = Request::builder()
+                .uri("/v1/auth/me")
+                .header("X-Azums-Environment", "sandbox")
+                .body(Body::empty())
+                .unwrap_or_else(|_| panic!("bounded request"));
+            assert_eq!(
+                app.clone()
+                    .oneshot(request)
+                    .await
+                    .unwrap_or_else(|_| panic!("infallible router"))
+                    .status(),
+                StatusCode::FORBIDDEN
+            );
+        }
     }
 
     fn hosted_app() -> Router {

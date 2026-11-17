@@ -2,6 +2,20 @@ mod billing;
 mod billing_meter;
 mod billing_model;
 mod billing_psp;
+mod paystack;
+mod paystack_client;
+mod paystack_model;
+pub use paystack::run_worker as run_payment_worker;
+pub fn validate_commercial_configuration(config: &Config) -> std::result::Result<(), &'static str> {
+    paystack_client::Paystack::load(config).map(|_| ())
+}
+pub fn commercial_configuration_status(config: &Config) -> &'static str {
+    match paystack_client::Paystack::load(config) {
+        Ok(Some(_)) => "connected",
+        Ok(None) => "not_connected",
+        Err(_) => "configuration_error",
+    }
+}
 mod developer;
 mod support;
 pub use billing_meter::tick as billing_meter_tick;
@@ -288,6 +302,8 @@ fn created(body: Value) -> Reply {
 }
 fn session_cookie_name(environment: &str, hosted: bool) -> &'static str {
     match environment {
+        "production" if hosted => "__Host-azums_session",
+        "staging" if hosted => "__Host-azums_staging_session",
         "sandbox" if hosted => "__Host-azums_sandbox_session",
         "local" => "azums_session",
         "sandbox" => "azums_sandbox_session",
@@ -470,6 +486,20 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
+        .route("/v1/billing/paystack/webhook", post(handle))
+        .route("/v1/organizations/{org}/billing/plans", get(handle))
+        .route("/v1/organizations/{org}/billing/status", get(handle))
+        .route("/v1/organizations/{org}/billing/checkout", post(handle))
+        .route("/v1/organizations/{org}/billing/checkouts", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/checkouts/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/checkouts/{id}/verify",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/billing/receipts", get(handle))
         .route("/v1/organizations/{org}/developer/overview", get(handle))
         .route(
             "/v1/organizations/{org}/developer/transactions/{id}",
@@ -1106,9 +1136,28 @@ async fn handle(
         if headers
             .get("x-azums-environment")
             .and_then(|h| h.to_str().ok())
-            .is_some_and(|v| v != "sandbox")
+            .is_some_and(|v| {
+                v != azums_platform::runtime::credential_environment(&state.config.environment)
+            })
         {
-            return Err(denied("production access is disabled"));
+            return Err(denied(
+                "credentials belong to another deployment environment",
+            ));
+        }
+        if path == "/v1/billing/paystack/webhook" && method == Method::POST {
+            let raw = to_bytes(request.into_body(), 262144)
+                .await
+                .map_err(|_| bad("bounded webhook required"))?;
+            return paystack::webhook(&state, &headers, &raw).await.map(ok);
+        }
+        if state.config.real_service()
+            && !azums_platform::runtime::identity_path(&path)
+            && !paystack::path(&path)
+        {
+            return Err(Error(
+                StatusCode::SERVICE_UNAVAILABLE,
+                "a real provider is not configured for this operation",
+            ));
         }
         if path == "/v1/billing/provider-callback" && method == Method::POST {
             let raw = to_bytes(request.into_body(), 16384)
@@ -1148,7 +1197,13 @@ async fn handle(
             let api_key = headers
                 .get("authorization")
                 .and_then(|h| h.to_str().ok())
-                .is_some_and(|v| v.starts_with("Bearer azums_test_"));
+                .is_some_and(|v| {
+                    v.strip_prefix("Bearer ").is_some_and(|token| {
+                        token.starts_with(azums_platform::runtime::api_key_prefix(
+                            &state.config.environment,
+                        ))
+                    })
+                });
             if state.config.browser_boundary.hosted && !api_key && !headers.contains_key("origin") {
                 return Err(denied("exact browser origin required"));
             }
@@ -1305,6 +1360,25 @@ mod tests {
             Some(sandbox.as_str())
         );
         assert!(cookie_token(&headers, "production", false).is_err());
+    }
+    #[test]
+    fn staging_and_production_cannot_share_host_cookies() {
+        let mut headers = HeaderMap::new();
+        let token = "c".repeat(64);
+        headers.insert(
+            "cookie",
+            HeaderValue::from_str(&format!("__Host-azums_staging_session={token}"))
+                .unwrap_or_else(|_| panic!("cookie fixture")),
+        );
+        assert_eq!(
+            cookie_token(&headers, "staging", true).ok(),
+            Some(token.as_str())
+        );
+        assert!(cookie_token(&headers, "production", true).is_err());
+        let cookie = session_cookie_value("production", &token, 28800, true);
+        assert!(cookie.starts_with("__Host-azums_session="));
+        assert!(cookie.ends_with("; Secure"));
+        assert!(!cookie.contains("Domain="));
     }
     #[test]
     fn all_roles_have_explicit_restricted_permissions() {

@@ -81,7 +81,7 @@ export async function callOperation(
     throw new Error("Unavailable browser operation");
   if (op.request) validate(op.request, options.body, "request");
   const headers: Record<string, string> = { Accept: "application/json" };
-  if (!options.anonymous) headers["X-Azums-Environment"] = "sandbox";
+  // Deployment identity comes from the server, never a browser-selected realm.
   if (mutation) {
     headers["Content-Type"] = "application/json";
     headers["X-Azums-CSRF"] = "1";
@@ -164,7 +164,7 @@ export const organizationSchema = z.object({
   status: z.string(),
   role: z.string(),
   permissions: z.array(z.string()),
-  environment: z.literal("sandbox"),
+  environment: z.enum(["sandbox", "staging", "production"]),
   production_enabled: z.literal(false),
 });
 export const sessionSchema = z.object({

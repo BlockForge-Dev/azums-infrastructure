@@ -311,6 +311,9 @@ async fn billing_lookup(State(state): State<Lab>, Path(id): Path<Uuid>) -> Respo
 async fn main() -> std::result::Result<(), &'static str> {
     azums_platform::telemetry("azums_lab");
     let config = Config::load()?;
+    if config.real_service() {
+        return Err("the fixture lab is unavailable in staging and production");
+    }
     azums_fixtures::enabled_environment(&config.environment)?;
     let token = Arc::new(azums_fixtures::token()?);
     if config.authorized(&token) {

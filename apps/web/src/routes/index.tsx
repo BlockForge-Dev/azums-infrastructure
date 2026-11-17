@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Customer-controlled stablecoin infrastructure for collections, payment workflows and payouts. Explore the Azums private sandbox and developer API.",
+          "Customer-controlled stablecoin infrastructure for collections, payment workflows and payouts. Explore the Azums platform, current service availability and developer API.",
       },
     ],
   }),

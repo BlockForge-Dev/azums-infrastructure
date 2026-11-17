@@ -61,7 +61,7 @@ def main():
         raise RuntimeError('Website build failed; see the isolated website build log')
     public = output/'public'
     public.mkdir(exist_ok=True)
-    shutil.copyfile(ROOT/'docs/contracts/v2-m30.openapi.json', public/'openapi.json')
+    shutil.copyfile(ROOT/'docs/contracts/real-service.openapi.json', public/'openapi.json')
     (public/'sdk').mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'apps/developer/azums-sdk.zip', public/'sdk/azums-sdk.zip')
     package = folder/'release'

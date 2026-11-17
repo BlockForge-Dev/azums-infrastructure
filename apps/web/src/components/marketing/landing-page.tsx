@@ -61,7 +61,7 @@ export function LandingPage() {
               </Link>
             </div>
             <p className="marketing-availability">
-              Private sandbox · Live transfers are not enabled
+              Account access available - Financial providers not connected
             </p>
           </div>
           <div
@@ -195,11 +195,11 @@ export function LandingPage() {
               </p>
               {!websiteOnly ? (
                 <Link to="/app">
-                  Explore the sandbox <ChevronRight size={14} />
+                  Open the console <ChevronRight size={14} />
                 </Link>
               ) : (
                 <a href={pilotHref}>
-                  Discuss sandbox access <ChevronRight size={14} />
+                  Discuss integration <ChevronRight size={14} />
                 </a>
               )}
             </article>
@@ -217,8 +217,8 @@ export function LandingPage() {
                 Clear asset boundaries.
               </h2>
               <p>
-                Explore the supported sandbox routes. Asset and network
-                identities stay explicit throughout each workflow.
+                Explore the planned asset routes. Asset and network identities
+                stay explicit throughout each workflow.
               </p>
               <div
                 className="marketing-route-tabs"
@@ -256,7 +256,7 @@ export function LandingPage() {
                   </h3>
                   <p>{route.key}</p>
                 </div>
-                <span className="workflow-label">Sandbox route</span>
+                <span className="workflow-label">Planned route</span>
               </div>
               <dl>
                 <div>
@@ -281,11 +281,11 @@ export function LandingPage() {
                 </div>
                 <div>
                   <dt>Current access</dt>
-                  <dd>Fixture-backed sandbox; live transfers disabled</dd>
+                  <dd>Not connected; no payment execution available</dd>
                 </div>
               </dl>
               <p className="marketing-route-note">
-                The sandbox does not issue real receiving addresses or payable
+                Unconnected services do not issue receiving addresses or payable
                 QR codes. Do not send funds.
               </p>
             </article>
@@ -344,7 +344,7 @@ export function LandingPage() {
               ],
               [
                 "Can we move real funds today?",
-                "No. The current platform is a fixture-backed sandbox. Real balances, receiving destinations and native payment execution are not yet available. The private pilot is for evaluating the integration.",
+                "Financial providers are not connected yet. The console provides real account access. Wallet balances, receiving destinations and payment execution remain unavailable until genuine providers are integrated.",
               ],
               [
                 "Does USDT work on Base or through CCTP?",

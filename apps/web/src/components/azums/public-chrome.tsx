@@ -35,7 +35,7 @@ export function PublicHeader({ right }: { right?: ReactNode }) {
                 href={sandboxHref || pilotHref}
                 className="rounded-md bg-primary px-3 py-2 font-medium text-primary-foreground"
               >
-                {sandboxHref ? "Sandbox sign in" : "Private pilot"}
+                {sandboxHref ? "Sign in" : "Private pilot"}
               </a>
             ) : (
               <Link
@@ -65,7 +65,7 @@ export function PublicFooter() {
               href={sandboxHref || pilotHref}
               className="hover:text-foreground"
             >
-              {sandboxHref ? "Sandbox sign in" : "Private pilot"}
+              {sandboxHref ? "Sign in" : "Private pilot"}
             </a>
           ) : (
             <Link to="/app" className="hover:text-foreground">

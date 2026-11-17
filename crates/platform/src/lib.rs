@@ -6,6 +6,7 @@ use std::{env, net::SocketAddr, time::Duration};
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
 pub mod browser;
+pub mod runtime;
 
 // Depend only on PostgreSQL/core, avoiding unused MySQL/SQLite packages in the lockfile.
 pub mod db {
@@ -228,6 +229,24 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                27,
+                Cow::Borrowed("real deployment environments"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0027_real_deployment_environments.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                28,
+                Cow::Borrowed("commercial plan payments"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0028_commercial_plan_payments.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -265,10 +284,10 @@ fn secret(name: &str) -> Result<String, &'static str> {
 }
 
 pub fn validate_environment(value: &str) -> Result<(), &'static str> {
-    if matches!(value, "local" | "sandbox") {
+    if matches!(value, "local" | "sandbox" | "staging" | "production") {
         Ok(())
     } else {
-        Err("only local and sandbox are supported; production and staging are disabled")
+        Err("unknown deployment environment")
     }
 }
 
@@ -293,6 +312,12 @@ impl Config {
             Ok("false") | Err(_) => false,
             _ => return Err("AZUMS_FAULTS_ENABLED must be true or false"),
         };
+        runtime::validate_fixture_configuration(
+            &environment,
+            faults_enabled,
+            env::var("AZUMS_LAB_ENABLED").as_deref() == Ok("true"),
+            env::var("AZUMS_SIGNER_FIXTURE_ENABLED").as_deref() == Ok("true"),
+        )?;
         let encoded = secret("AZUMS_IDENTITY_KEY")?;
         if encoded.len() != 64 || !encoded.is_ascii() {
             return Err("identity encryption key must be 32 bytes in hex");
@@ -304,10 +329,18 @@ impl Config {
         }
         let browser_origin =
             env::var("AZUMS_BROWSER_ORIGIN").unwrap_or_else(|_| "http://127.0.0.1:18080".into());
+        let approved_origin = match (
+            env::var("AZUMS_HOSTED_ORIGIN").ok(),
+            env::var("AZUMS_HOSTED_SANDBOX_ORIGIN").ok(),
+        ) {
+            (Some(_), Some(_)) => return Err("configure exactly one hosted origin"),
+            (Some(origin), None) | (None, Some(origin)) => Some(origin),
+            (None, None) => None,
+        };
         let browser_boundary = browser::BrowserBoundary::configure(
             &environment,
             &browser_origin,
-            env::var("AZUMS_HOSTED_SANDBOX_ORIGIN").ok().as_deref(),
+            approved_origin.as_deref(),
             env::var("AZUMS_TRUSTED_PROXY_IP").ok().as_deref(),
         )?;
         let smtp_delivery = match env::var("AZUMS_MAIL_DELIVERY").as_deref() {
@@ -318,7 +351,7 @@ impl Config {
         if browser_boundary.hosted && !smtp_delivery {
             return Err("hosted sandbox requires explicit SMTP delivery");
         }
-        let pilot_emails = if browser_boundary.hosted {
+        let pilot_emails = if browser_boundary.hosted && environment != "production" {
             let configured = env::var("AZUMS_MAIL_RECIPIENTS")
                 .map_err(|_| "hosted sandbox requires explicit pilot recipients")?;
             let addresses: Vec<String> =
@@ -368,6 +401,10 @@ impl Config {
         } else {
             "local_fixture"
         }
+    }
+
+    pub fn real_service(&self) -> bool {
+        runtime::real_service(&self.environment)
     }
 }
 
@@ -536,11 +573,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn production_is_not_an_available_environment() {
-        for environment in ["production", "staging", "mainnet", "", "LOCAL"] {
+    fn only_explicit_deployment_environments_are_valid() {
+        for environment in ["mainnet", "", "LOCAL", "test"] {
             assert!(validate_environment(environment).is_err());
         }
         assert!(validate_environment("local").is_ok());
         assert!(validate_environment("sandbox").is_ok());
+        assert!(validate_environment("staging").is_ok());
+        assert!(validate_environment("production").is_ok());
     }
 }

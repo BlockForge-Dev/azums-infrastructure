@@ -1,0 +1,75 @@
+"""Export the real-service wire contract; historical M30 contracts stay intact."""
+from pathlib import Path
+import json
+ROOT = Path(__file__).resolve().parents[1]
+
+def generate():
+    old = json.loads((ROOT/'docs/contracts/v2-m30.openapi.json').read_text())
+    identity = {'/v1/organizations','/v1/invitations/accept'}
+    suffixes = {'','/members','/members/{member}','/invitations','/keys','/keys/{key}','/keys/{key}/rotate','/audit'}
+    paths = {p:v for p,v in old['paths'].items() if p in identity or p.startswith('/v1/auth/') or any(p=='/v1/organizations/{org}'+s for s in suffixes)}
+    def obj(properties, required=None):return {'type':'object','properties':properties,'required':list(properties) if required is None else required}
+    def array(item):return {'type':'array','items':item}
+    string={'type':'string'}
+    uuid={'type':'string','format':'uuid'}
+    minor={'type':'string','pattern':'^[1-9][0-9]*$','description':'Exact positive unsigned 64-bit minor units; never JSON floating point'}
+    plan=obj({'id':string,'name':string,'currency':{'type':'string','enum':['NGN','USD','GHS','ZAR','KES']},'amount_minor':minor,'interval':{'type':'string','enum':['monthly','annually']},'renewal':{'const':'manual'},'features':array({'type':'string','enum':['api_keys','team_management']})})
+    checkout=obj({'id':uuid,'plan':plan,'amount_minor':minor,'currency':string,'state':{'enum':['initializing','ready','initialization_unknown','pending','paid','failed','reversed']},'reference':string,'authorization_url':{'type':['string','null'],'format':'uri'},'created_at':string})
+    schemas={
+        'plans':obj({'configured':{'type':'boolean'},'catalog_version':string,'plans':array(plan),'environment':{'enum':['staging','production']},'reason':string},['configured','plans','environment']),
+        'status':obj({'environment':{'enum':['staging','production']},'grants':array(obj({'id':uuid,'plan':plan,'valid_from':string,'valid_until':string}))}),
+        'checkout':checkout,'checkouts':obj({'checkouts':array(checkout)}),
+        'receipts':obj({'receipts':array(obj({'id':uuid,'checkout_id':uuid,'provider_transaction_id':string,'provider_reference':string,'amount_minor':minor,'currency':string,'fees_minor':{'type':['string','null']},'verified_at':string,'reversed':{'type':'boolean'}}))}),
+    }
+    for suffix,method,output in [('plans','get','plans'),('status','get','status'),('checkout','post','checkout'),('checkouts','get','checkouts'),('checkouts/{id}','get','checkout'),('checkouts/{id}/verify','post','checkout'),('receipts','get','receipts')]:
+        p='/v1/organizations/{org}/billing/'+suffix
+        op={'operationId':method+'_'+p.strip('/').replace('/','_').replace('{','').replace('}',''),'summary':'Real Azums commercial '+suffix,'security':[{'BrowserSession':[]}], 'x-permissions':['organization:read','billing:read']+(['billing:write','human_mfa'] if method=='post' else []),'parameters':[{'in':'path','name':'org','required':True,'schema':uuid}],'responses':{'200':{'description':'Authoritative server response','content':{'application/json':{'schema':schemas[output]}}},'401':{'description':'Authentication required'},'403':{'description':'Tenant, MFA or permission denied'},'409':{'description':'Original request or provider evidence conflict'},'503':{'description':'Genuine provider not configured or outcome unresolved'}}}
+        if '{id}' in suffix:op['parameters'].append({'in':'path','name':'id','required':True,'schema':uuid})
+        if method=='post':
+            request=obj({'plan_id':string,'catalog_version':string}) if suffix=='checkout' else obj({})
+            request['additionalProperties']=False
+            op['requestBody']={'required':True,'content':{'application/json':{'schema':request}}}
+            if suffix=='checkout':op['parameters'].append({'in':'header','name':'Idempotency-Key','required':True,'schema':{'type':'string','pattern':'^[A-Za-z0-9_-]{8,80}$'}})
+        paths[p]={method:op}
+    paths['/v1/billing/paystack/webhook']={'post':{'operationId':'post_v1_billing_paystack_webhook','summary':'Provider only: authenticate exact raw bytes, persist inbox, then reconcile','security':[],'x-authentication':'Paystack timestamped HMAC-SHA512 signing secret; legacy only without configured modern secret','responses':{'200':{'description':'Durably accepted'},'401':{'description':'Invalid signature'},'503':{'description':'Not accepted; provider should retry'}}}}
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity and commercial payments','version':'1.0.0','description':'Unavailable financial providers are excluded. Membership purchases never authorize custody or signing. Automatic recurring charges are not enabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
+    def update(value):
+        if isinstance(value,dict):
+            if value.get('const')=='sandbox':value.pop('const');value['enum']=['sandbox','staging','production']
+            for v in value.values():update(v)
+        elif isinstance(value,list):
+            for v in value:update(v)
+    update(result)
+    # Do not publish unreachable historical financial fixture schemas as live APIs.
+    seen=set()
+    def references(value):
+        if isinstance(value,dict):
+            ref=value.get('$ref')
+            if ref and ref.startswith('#/components/') and ref not in seen:
+                seen.add(ref)
+                _,_,kind,key=ref.split('/')
+                references(old['components'][kind][key])
+            for v in value.values():references(v)
+        elif isinstance(value,list):
+            for v in value:references(v)
+    references(paths)
+    components={}
+    for ref in sorted(seen):
+        _,_,kind,key=ref.split('/')
+        components.setdefault(kind,{})[key]=old['components'][kind][key]
+    components['securitySchemes']={'BrowserSession':{'type':'apiKey','in':'cookie','name':'__Host-azums_session','description':'Production host-only secure HttpOnly session. Staging uses __Host-azums_staging_session. Email verification, MFA, exact Origin and X-Azums-CSRF: 1 required for browser mutations.'},'BearerAuth':{'type':'http','scheme':'bearer','description':'Environment-scoped API key; active membership and paid API access required. Keys cannot purchase plans.'}}
+    result['components']=components
+    for value in paths.values():
+        for op in value.values():
+            if isinstance(op,dict):
+                for response in op.get('responses',{}).values():
+                    if response.get('description')=='Successful sandbox operation':response['description']='Successful authorized operation'
+    return json.dumps(result,indent=2)+'\n'
+
+if __name__=='__main__':
+    import sys
+    output=ROOT/'docs/contracts/real-service.openapi.json'
+    if '--check' in sys.argv:
+        assert output.read_text()==generate(),'Real service contract needs regeneration'
+    else:output.write_text(generate())

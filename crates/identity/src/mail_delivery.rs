@@ -64,15 +64,23 @@ impl Settings {
         {
             return Err("invalid SMTP app credential");
         }
-        let allowed = std::env::var("AZUMS_MAIL_RECIPIENTS")
-            .map_err(|_| "explicit sandbox mail recipients required")?;
-        let recipients: BTreeSet<String> = allowed
-            .split(',')
-            .map(str::trim)
-            .map(email)
-            .collect::<Result<_>>()
-            .map_err(|_| "invalid sandbox mail recipient")?;
-        if recipients.is_empty() || recipients.len() > 20 {
+        let allowed = std::env::var("AZUMS_MAIL_RECIPIENTS").unwrap_or_default();
+        let recipients: BTreeSet<String> = if config.environment == "production" {
+            if !allowed.is_empty() {
+                return Err(
+                    "production uses verified identity mail, not a pilot recipient allowlist",
+                );
+            }
+            BTreeSet::new()
+        } else {
+            allowed
+                .split(',')
+                .map(str::trim)
+                .map(email)
+                .collect::<Result<_>>()
+                .map_err(|_| "invalid configured mail recipient")?
+        };
+        if config.environment != "production" && (recipients.is_empty() || recipients.len() > 20) {
             return Err("one to twenty explicit sandbox mail recipients required");
         }
         if config.browser_boundary.hosted
@@ -139,6 +147,7 @@ fn message(
     token: &str,
     from: &str,
     origin: &str,
+    environment: &str,
 ) -> std::result::Result<Message, &'static str> {
     if token.len() != 64
         || !token
@@ -158,8 +167,24 @@ fn message(
         ),
         _ => return Err("invalid message kind"),
     };
+    let real = azums_platform::runtime::real_service(environment);
+    let subject = if real {
+        match (environment, kind) {
+            ("staging", "verify_email") => "Verify your Azums staging email",
+            ("staging", _) => "Your Azums staging invitation",
+            (_, "verify_email") => "Verify your Azums email",
+            _ => "Your Azums invitation",
+        }
+    } else {
+        subject
+    };
+    let deployment_notice = if real {
+        ""
+    } else {
+        "This is the Azums sandbox. Live transfers are disabled. "
+    };
     let body = format!(
-        "{introduction}\n\n{token}\n\nOpen {origin}/app and paste the code in the matching verification or invitation form.\n\nThis is the Azums sandbox. Live transfers are disabled. Azums will never ask you to email private keys or recovery phrases.\n\nIf you did not request this message, you can ignore it.\n"
+        "{introduction}\n\n{token}\n\nOpen {origin}/app and paste the code in the matching verification or invitation form.\n\n{deployment_notice}Azums will never ask you to email private keys or recovery phrases.\n\nIf you did not request this message, you can ignore it.\n"
     );
     Message::builder()
         .from(from.parse().map_err(|_| "invalid sender")?)
@@ -203,11 +228,12 @@ async fn tick(
     let token = crypto::unseal(&config.identity_key, &format!("mail:{id}"), &cipher)
         .ok()
         .and_then(|v| String::from_utf8(v).ok());
-    let mut invalid = if settings.recipients.contains(&recipient) {
-        None
-    } else {
-        Some("recipient_not_allowed")
-    };
+    let mut invalid =
+        if config.environment == "production" || settings.recipients.contains(&recipient) {
+            None
+        } else {
+            Some("recipient_not_allowed")
+        };
     let mut mail = None;
     if let Some(token) = &token {
         let valid: bool = match kind.as_str() {
@@ -227,6 +253,7 @@ async fn tick(
             token,
             &settings.from,
             &config.browser_origin,
+            &config.environment,
         )
         .ok();
     }
@@ -323,6 +350,7 @@ mod tests {
                 &token,
                 "support@getazums.com",
                 "https://app.getazums.com",
+                "sandbox",
             ) else {
                 panic!("valid message rejected")
             };
@@ -338,7 +366,8 @@ mod tests {
                 "founder@getazums.com",
                 &token,
                 "support@getazums.com",
-                "https://app.getazums.com"
+                "https://app.getazums.com",
+                "sandbox"
             )
             .is_err()
         );
@@ -349,7 +378,8 @@ mod tests {
                 "founder@getazums.com",
                 "bad\r\nheader",
                 "support@getazums.com",
-                "https://app.getazums.com"
+                "https://app.getazums.com",
+                "sandbox"
             )
             .is_err()
         );
