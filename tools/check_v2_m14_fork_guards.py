@@ -2,7 +2,7 @@
 from pathlib import Path
 import copy,json,os
 import check_v2_m14 as qa
-root=Path(__file__).resolve().parents[1];fixtures=json.loads((root/'.local/m14-fixtures.json').read_text());a=fixtures['owner'];c=qa.iam.Client();c.call('/v1/auth/login',{'email':a['email'],'password':a['password']});c.call('/v1/auth/mfa/verify',{'code':qa.iam.otp(a['seed'])});org=fixtures['organization_id'];s=qa.create(c,org,'Adversarial fork identity retention');qa.apply(c,org,s,qa.PACK['stream_pages'][0]);results=[]
+root=Path(__file__).resolve().parents[1];fixtures=json.loads((root/'.local/m14-fixtures.json').read_text());a=fixtures['owner'];c=qa.iam.Client();c.call('/v1/auth/login',{'email':a['email'],'password':a['password']});assert a['recovery'],'fresh one-use recovery code required';code=a['recovery'].pop(0);(root/'.local/m14-fixtures.json').write_text(json.dumps(fixtures,indent=2));c.call('/v1/auth/mfa/verify',{'recovery_code':code});org=fixtures['organization_id'];s=qa.create(c,org,'Adversarial fork identity retention');qa.apply(c,org,s,qa.PACK['stream_pages'][0]);results=[]
 changed=copy.deepcopy(qa.PACK['cases'][0]['page']);changed.update(mode='reorg',expected_revision=1)
 cases=[('block_hash_reused_with_changed_content',changed)]
 changed=copy.deepcopy(qa.PACK['stream_pages'][0]);changed.update(mode='reorg',expected_revision=1)
