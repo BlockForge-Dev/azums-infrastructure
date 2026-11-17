@@ -73,9 +73,9 @@ function Docs() {
           </details>
         ))}
         <p className="detail-note">
-          Schema SHA-256: {contract.sha256}. Envelope-only identity responses
-          are decoded from the existing Rust handlers. The SDK is server-only;
-          never paste credentials into public documentation.
+          LF-normalized schema SHA-256: {contract.sha256}. Envelope-only
+          identity responses are decoded from the existing Rust handlers. The
+          SDK is server-only; never paste credentials into public documentation.
         </p>
       </main>
       <PublicFooter />

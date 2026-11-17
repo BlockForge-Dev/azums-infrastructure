@@ -12,9 +12,9 @@
 | Downloads | `/openapi.json` and `/sdk/azums-sdk.zip` match repository bytes exactly |
 | Contact | `support@getazums.com`; a `mailto:` link, with no submitted form or claimed SMTP integration |
 | VPS | Existing Hostinger KVM 2, Ubuntu 26.04.1 LTS, Manchester; Docker already installed |
-| Release | `website_20261117T123647Z_58022210` |
-| Archive SHA-256 | `8c4db252dcf1dab0589da4ec97dbfa4bbb459c81e30ceb000057e2f2f9946583` |
-| Server location | `/opt/azums/releases/website_20261117T123647Z_58022210`; `/opt/azums/current-website` points to it |
+| Release | `website_20261117T124755Z_5ec898f1` |
+| Archive SHA-256 | `4d6d101166023c2fed01f974c5b1d17f325afd9c59d42c36d86628d2c1b35f65` |
+| Server location | `/opt/azums/releases/website_20261117T124755Z_5ec898f1`; `/opt/azums/current-website` points to it |
 | Compose project | `azums-website`, with renderer, public gateway and Caddy |
 | DNS | Apex and `www` A records changed from `34.31.118.38` to the verified Hostinger VPS `2.24.128.187`; both now Proxied, Auto TTL |
 | Cloudflare proxy/SSL mode | Full (strict), manual mode; explicitly saved and verified in the authenticated domain dashboard |
@@ -44,6 +44,7 @@ From the repository root:
 ```powershell
 python tools/prepare_public_website.py --domain getazums.com --contact-email support@getazums.com
 node --test tools/check_frontend_gateway.test.mjs tools/check_website_server.test.mjs
+python tools/check_frontend_generator.py
 python tools/check_public_website.py --require-cloudflare
 ```
 
@@ -61,6 +62,8 @@ docker compose --project-name azums-website logs --tail 50 caddy
 Before future releases, inspect actual listeners and existing services, verify the archive and every manifest hash, then use a new release directory. Preserve the project name and certificate volumes. Never extract over another release or copy local credential directories into an archive. Docker base tags receive patch updates; record their resolved digests for each release and test updated images before reuse.
 
 Detailed launch validation, screenshots, DNS rollback snapshots and SSH metadata remain under ignored `.local/launch/` and `.local/website-builds/`. A public summary belongs in `evidence/frontend-integration/website-launch.json`. These new website checks do not replace the earlier authenticated integration and Rust evidence.
+
+Hosted CI initially found a cross-platform schema-digest mismatch: the legacy Windows contract file had CRLF while Git and Linux had LF, with identical JSON content. The generator now hashes the LF-normalized source and tests both forms. Documentation labels that digest explicitly. No Rust contract or exact download bytes were rewritten; downloaded OpenAPI/SDK bytes are checked separately. The final release includes this portability correction.
 
 ## Rollback
 

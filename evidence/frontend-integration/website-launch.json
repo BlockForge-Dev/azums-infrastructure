@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "scope": "HOSTED_PUBLIC_WEBSITE_ONLY",
-  "verified_at": "2026-11-17T12:42:11.657177+00:00",
-  "base_git_head": "7382b394fef1a5375b1d04d7d2815fed6530edf5",
+  "verified_at": "2026-11-17T12:52:24.265339+00:00",
+  "base_git_head": "e99f951075b64651f676538e35e531a0c4c2da5a",
   "branch": "frontend/lovable-rust-integration",
   "origin": "https://getazums.com",
-  "release": "website_20261117T123647Z_58022210",
-  "archive_sha256": "8c4db252dcf1dab0589da4ec97dbfa4bbb459c81e30ceb000057e2f2f9946583",
+  "release": "website_20261117T124755Z_5ec898f1",
+  "archive_sha256": "4d6d101166023c2fed01f974c5b1d17f325afd9c59d42c36d86628d2c1b35f65",
   "contact_email": "support@getazums.com",
   "cloudflare_proxy_verified": true,
   "cloudflare_ssl_mode": "Full (strict)",
@@ -27,7 +27,7 @@
     {
       "path": "/",
       "status": 200,
-      "sha256": "81b95286ea39f92ff3d9d623f438613dcffd79b557be3d51fee5147e7ee0546b",
+      "sha256": "3d4ce83eded6b38bfe2e0c20a942a805a2f34b74ecf8d4bcb40f635a09303e17",
       "cloudflare_proxy_verified": true,
       "hashed_script_csp": true,
       "contact_verified": true
@@ -35,7 +35,7 @@
     {
       "path": "/docs",
       "status": 200,
-      "sha256": "2072649a620a1bfe9d65c2b98813959365e1606368fcfb56359ad2389e038c57",
+      "sha256": "619d84bf02cdeaec53c543160ff3898171bed1138d5133413d6fa78fa04d8964",
       "cloudflare_proxy_verified": true,
       "hashed_script_csp": true
     },
@@ -106,9 +106,9 @@
   ],
   "runtime_images": [
     {
-      "id": "sha256:b58c4b2d97b0209b99885f914bf10dcbbf37893bc94264993faf17e0878f7bd1",
+      "id": "sha256:243e030e247229e51ad5c0df942d8c318f0e37782eb43a9907293ed9acc1adf2",
       "repo_digests": [
-        "azums-website@sha256:b58c4b2d97b0209b99885f914bf10dcbbf37893bc94264993faf17e0878f7bd1"
+        "azums-website@sha256:243e030e247229e51ad5c0df942d8c318f0e37782eb43a9907293ed9acc1adf2"
       ]
     },
     {
@@ -120,6 +120,8 @@
   ],
   "frontend_tests_passed": 31,
   "gateway_tests_passed": 4,
+  "generator_portability_tests_passed": 1,
+  "schema_digest_format": "sha256_lf_normalized",
   "build_and_typecheck": "PASS",
   "lint_errors": 0,
   "lint_fast_refresh_warnings": 8,
@@ -142,7 +144,7 @@
     "apps/web/src/api/amounts.ts": "21ff1dfc4c157f7e73005befcfd2304fecba5a34cf2044dee5c0085a93f918ea",
     "apps/web/src/api/client.test.ts": "247fe77fe1ffdee2d093c70f45cc8bfab9ff074f0138eccfadb49b8e9c0336e3",
     "apps/web/src/api/client.ts": "c364205a0a2378a3773962fd60da8df9b8c84b1663813e8cc2e95438b85422de",
-    "apps/web/src/api/contract.json": "bf30da1e1c71e1f3865ea6eba7d03ae854d6d717e0e0ede2d1c663b2b552dec4",
+    "apps/web/src/api/contract.json": "4c38efda5c32a46d61ee1489625b87e0afc58d59d697bb5b72128c5e2eb23371",
     "apps/web/src/api/contract.ts": "d05032935b3a90f411a7b0242ca10c121c2606eeafce9c4835828190fad688a5",
     "apps/web/src/api/generated.ts": "3931c031114e35accc8816193f14b3a31a4e5f8573f10c2e659afa96edf9c420",
     "apps/web/src/api/pending.test.ts": "e7e58657ad192514f24ff5cd51b271866af3982bcf59e5e0e808b0b9564cfa9d",
@@ -215,7 +217,7 @@
     "apps/web/src/routes/app.tsx": "f0c4b1f2e13bbb519aa93d242d361d2fb510783fda64fcb439e7dc39889027f1",
     "apps/web/src/routes/checkout.$token.tsx": "889532298730de1cf84714d6e75dee3cd637f5b3060bdd4b418781b8a3380993",
     "apps/web/src/routes/developers.tsx": "d6071cbe1ae638c7873cd7dafa9dd472b1061c3198b00d0093825a06f4bf0656",
-    "apps/web/src/routes/docs.tsx": "a0abd8d97cd541ffea871418fc1f01908c0cbb11548e9febae33eeef0b78bea4",
+    "apps/web/src/routes/docs.tsx": "1dc408bc5c6135e2df68cd68bc7bfd72cdc70de446ca9ac479ccbe3a298b8e9c",
     "apps/web/src/routes/index.tsx": "07950108b9e0fe3fcb24197561a47933b2bc3964779bad8940a3af38b5548e9b",
     "apps/web/src/routes/pay.$token.tsx": "f0a9162f4f8d0865b6aa89863252f69bbcaf2dacc2ed78fb4e362d99567d9a31",
     "apps/web/src/routes/site.tsx": "4880459879ad28c2c83171952a03196c92d7a0736e17b06863a2e7c1a84e8f10",

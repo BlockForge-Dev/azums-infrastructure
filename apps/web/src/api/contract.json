@@ -1,5 +1,6 @@
 {
-  "sha256": "60078774cb2f6a60c7f8f29ffd81fd9b62c5e771596fad2cf3e4a53c9bfad2b0",
+  "sha256": "c85448d64fd1ea3362365dd04ef1f4019b93fe160145ff08264c03e4f5a7503b",
+  "source_digest_format": "sha256_lf_normalized",
   "schemas": {
     "Register": {
       "type": "object",
