@@ -1,0 +1,32 @@
+{
+  "status": "INTEGRITY_VERIFIED_CERTIFICATION_OPEN",
+  "packet_sha256": "decd76b7b1dbd203634999f33843f6d5dcdc9e5c1013441cf4420cd2bb81af8d",
+  "packet_source_commit": "5954135284b99eb01d3c594692d48f3f45bff69a",
+  "reviewed_runtime_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "files": 354,
+  "attack_groups": 14,
+  "integrity_scope": "caller-anchored artifact integrity only",
+  "independent_identity_verified": false,
+  "signed_report_verified": false,
+  "critical_findings_evaluated": false,
+  "high_risks_formally_accepted": false,
+  "live_authorization": false,
+  "full_m31_done": false,
+  "blockers": [
+    "ASSESSOR_AND_SIGNED_REPORT",
+    "NATIVE_SIGNER_BOUNDARY",
+    "NATIVE_CHAIN_AND_GAS",
+    "TREASURY_AND_CCTP",
+    "CRITICAL_FINDINGS_UNKNOWN",
+    "HIGH_RISK_ACCEPTANCE",
+    "BILLING_AND_FINANCE",
+    "HOSTED_PRODUCT"
+  ],
+  "required_external_evidence": [
+    "Independent signed report naming tested chain/asset/provider/source/image",
+    "Assessor identity and signing-key verification outside this packet",
+    "Critical finding remediation and assessor retest",
+    "High-risk treatment and explicit authorized acceptance",
+    "Native end-to-end attack evidence for every proposed live combination"
+  ]
+}
