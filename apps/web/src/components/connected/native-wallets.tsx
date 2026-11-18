@@ -74,11 +74,13 @@ export function NativeWallets() {
     setError(undefined);
     try {
       await work();
-      await cache.invalidateQueries({ queryKey: root });
     } catch (e) {
       setError(e);
       if (e instanceof Error && "status" in e && e.status === 401) expired();
     } finally {
+      // A lost mutation response still requires an original-record GET. It
+      // must not leave a stale enrollment offering another passkey submission.
+      await cache.invalidateQueries({ queryKey: root });
       setBusy(false);
     }
   }
@@ -161,7 +163,7 @@ export function NativeWallets() {
           </p>
         </div>
       </section>
-      {wallets.isPending && <p role="status">Loading wallet recordsâ€¦</p>}
+      {wallets.isPending && <p role="status">Loading wallet records…</p>}
       {wallets.data && wallets.data.wallets.length === 0 && (
         <section className="panel">
           <Wallet className="mb-3 text-primary" aria-hidden="true" />
@@ -209,12 +211,12 @@ export function NativeWallets() {
             </form>
           )}
           {enrollment.isPending && enrollmentId && (
-            <p role="status">Looking up your original enrollmentâ€¦</p>
+            <p role="status">Looking up your original enrollment…</p>
           )}
           {enrollment.data && (
             <div className="space-y-3">
               <p>
-                <strong>{enrollment.data.customer_reference}</strong> Â·{" "}
+                <strong>{enrollment.data.customer_reference}</strong> ·{" "}
                 {enrollment.data.state.replaceAll("_", " ")}
               </p>
               {enrollment.data.state === "awaiting_credential" &&
@@ -286,7 +288,7 @@ export function NativeWallets() {
                   {wallet.network === "solana_devnet"
                     ? "Solana Devnet"
                     : "Base Sepolia"}{" "}
-                  Â· {wallet.state}
+                  · {wallet.state}
                 </p>
               </div>
               <Wallet className="text-primary" aria-hidden="true" />
