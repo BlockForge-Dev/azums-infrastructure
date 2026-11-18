@@ -214,7 +214,7 @@ export function PricingPage() {
           </p>
         </header>
         <ProposedPlans />
-        <section className="panel space-y-3" aria-label="Payment currencies">
+        <section className="pricing-currencies" aria-label="Payment currencies">
           <h2>Local payment currencies, clear conversion</h2>
           {currencies.isPending && (
             <p role="status">Loading payment currencies…</p>
@@ -228,9 +228,10 @@ export function PricingPage() {
             <>
               <p>{currencies.data.currencies.map((c) => c.code).join(" · ")}</p>
               <p>
-                These are Paystack’s supported charge currencies across its
-                merchant markets. Availability for Azums is pending merchant
-                verification; production checkout is closed.
+                Charge currencies depend on the merchant’s country. NGN and USD
+                require Nigerian merchant enablement; GHS, ZAR, KES and XOF
+                require their respective regional merchant integrations.
+                Production checkout is closed.
               </p>
               <p>{currencies.data.international_cards}</p>
               <p>
