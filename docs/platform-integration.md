@@ -34,7 +34,7 @@ The private staging-host command `azums-api integration-status` runs the same re
 | Customer financial products | Real records where supported; explicit unavailable states elsewhere | Native collections/checkout destinations, payout dispatch, sponsorship, CCTP and screening adapters with permission and settlement acceptance |
 | Staff | Real aggregate counts and redacted provider checks | Organization detail, incidents, support actions, compliance review and billing disputes need separately designed scoped backend capabilities; no prototype privileged endpoint is activated |
 
-The unfinished recurring-billing work in the original worktree is preserved separately; it is not merged or deployed by this connection release. Its reserved migration 31 is not applied. Existing migrations 1–30 and 32 retain their exact bytes. No fixture financial action is enabled. USDT and every unsupported payment currency remain unavailable. Real-money execution and production collections stay disabled.
+The unfinished recurring-billing work in the original worktree is preserved separately; it is not merged or deployed by this connection release. Its reserved migration 31 is not applied. Existing migrations 1Ã¢â‚¬â€œ30 and 32 retain their exact bytes. No fixture financial action is enabled. USDT and every unsupported payment currency remain unavailable. Real-money execution and production collections stay disabled.
 
 ## Acceptance checklist
 
@@ -42,10 +42,18 @@ The unfinished recurring-billing work in the original worktree is preserved sepa
 - [x] Rust tests, Clippy, frontend type checking, tests, lint and both release builds pass.
 - [x] Isolated PostgreSQL verifies positive staff and customer reads, cross-tenant denial, wrong-audience denial, MFA, revocation and immutable audit.
 - [x] Customer capability reads perform zero provider requests; staff status cannot imply financial readiness.
-- [ ] Desktop/mobile retain Lovable typography and layouts; all website-to-workspace and workspace-to-website links stay in their deployment.
-- [ ] Staging API rejects anonymous/customer/API-key staff access and anonymous customer capability access.
-- [ ] Deployed OpenAPI and client assets match the committed release.
-- [ ] Migration checksums, financial fingerprints, PostgreSQL identity and production containers remain unchanged during activation.
-- [ ] Actual hosted read-only provider checks are retained separately from UI fixtures and local contract tests.
+- [x] Desktop/mobile retain Lovable typography and layouts; all website-to-workspace and workspace-to-website links stay in their deployment.
+- [x] Staging API rejects anonymous/customer/API-key staff access and anonymous customer capability access.
+- [x] Deployed OpenAPI and client assets match the committed release.
+- [x] Migration checksums, financial fingerprints, PostgreSQL identity and production containers remain unchanged during activation.
+- [x] Actual hosted read-only provider checks are retained separately from UI fixtures and local contract tests.
 
 Hosted positive founder password/MFA entry is a user-device check, not something inferred from anonymous asset tests. A full financial end-to-end acceptance remains open until the gates above are completed.
+
+## Release evidence
+
+Staging runs source `26003279adc121b414cad1cd0a21d494c1a73f3a`; [activation](evidence/platform-integration/deployment.json) and [genuine provider readback](evidence/platform-integration/provider-readback.json) are retained with [local checks](evidence/platform-integration/local-validation.json). Both credential-free website/renderer builds and the Linux Rust image build passed. Changed Rust crates were explicitly cleaned and rebuilt against a recorded dependency-cache seed. No schema or financial-state change was activated.
+
+All four hosted CI workflows were prevented from starting by GitHub account billing/spending restrictions; [annotations](evidence/platform-integration/hosted-ci.json) contain the exact provider message. This is an unresolved hosted gate, not a passing check or evidence of a source test failure. GitHub billing settings were not changed.
+
+[Actual HTTPS browser checks](evidence/platform-integration/hosted-browser.json) pass public website-to-workspace navigation, customer/admin login availability, four anonymous API rejections, API-key rejection, Origin/CSRF boundaries, exact deployed contract and five asset hashes, and mobile sign-in layout. No API interception, founder credentials, emails or financial mutations were used. The founder still completes their own positive hosted MFA sign-in.

@@ -1,0 +1,111 @@
+{
+  "recorded_at": "2026-11-18T14:42:07.466689+00:00",
+  "scope": "GENUINE_HOSTED_RUST_READONLY_PROVIDER_CONNECTIVITY_NOT_FINANCIAL_E2E",
+  "source_commit": "26003279adc121b414cad1cd0a21d494c1a73f3a",
+  "status": "PASS",
+  "snapshot": {
+    "environment": "staging",
+    "generated_at_epoch": 1795012927,
+    "modules": [
+      {
+        "detail": "Existing Azums login, email verification, MFA, organizations, invitations and permission checks.",
+        "href": "/app/team",
+        "id": "account",
+        "status": "available",
+        "title": "Account and team"
+      },
+      {
+        "detail": "Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.",
+        "href": "/app/wallets",
+        "id": "wallets",
+        "status": "limited",
+        "title": "Wallets and balances"
+      },
+      {
+        "detail": "Rust owns proposed USD tariffs, explicit reference quotes and existing billing records. Paystack purchases and recurring renewal are closed pending lifecycle acceptance and tariff approval.",
+        "href": "/app/billing",
+        "id": "billing",
+        "status": "limited",
+        "title": "Plans and billing"
+      },
+      {
+        "detail": "Tenant-scoped API key management is available. Financial webhook workflows require genuine connected financial processing.",
+        "href": "/app/developers",
+        "id": "developers",
+        "status": "limited",
+        "title": "API keys and webhooks"
+      },
+      {
+        "detail": "Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.",
+        "href": "/app/collections",
+        "id": "collections",
+        "status": "unavailable",
+        "title": "Collections and merchant checkout"
+      },
+      {
+        "detail": "Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.",
+        "href": "/app/payouts",
+        "id": "payouts",
+        "status": "unavailable",
+        "title": "Payouts and treasury"
+      },
+      {
+        "detail": "A genuine CCTP workflow is not connected.",
+        "href": "/app/cross-chain",
+        "id": "cross-chain",
+        "status": "unavailable",
+        "title": "Cross-chain"
+      },
+      {
+        "detail": "External screening, production Verified Outcomes and recovery execution are not connected.",
+        "href": "/app/compliance",
+        "id": "compliance",
+        "status": "unavailable",
+        "title": "Compliance and recovery"
+      }
+    ],
+    "providers": [
+      {
+        "checked_at_epoch": 1795012927,
+        "configured": true,
+        "connection": "connected",
+        "detail": "RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",
+        "id": "alchemy",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795012927,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",
+        "id": "turnkey",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795012927,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Test transport only. Subscription checkout and automatic renewal have not completed acceptance; purchases remain closed.",
+        "id": "paystack",
+        "mode": "test",
+        "networks": [],
+        "production_approved": false
+      }
+    ],
+    "real_money_enabled": false
+  },
+  "provider_requests_read_only": true,
+  "customer_or_founder_session_impersonated": false,
+  "financial_dispatch_attempted": false,
+  "production_unchanged": true
+}

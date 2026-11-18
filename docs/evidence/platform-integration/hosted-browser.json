@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-11-18T14:44:12.010Z",
+  "scope": "STAGING_SHARED_CAPABILITIES_AND_READONLY_PROVIDER_CHECKS",
+  "dependency_cache_seed_commit": "8b58ae4afa8b68d5f1e6ccfa8973c789faff5cb8",
+  "backend_recipe_sha256": "91cfa8855a8df9a040e069ef2f49948aafe2bd7c391139f4d1a11cd3e201503b",
+  "api_clean_rebuilt_for_current_contract": true,
+  "release": "real_20261118T143558Z_26003279",
+  "source_commit": "26003279adc121b414cad1cd0a21d494c1a73f3a",
+  "backend_source_commit": "26003279adc121b414cad1cd0a21d494c1a73f3a",
+  "frontend_source_commit": "26003279adc121b414cad1cd0a21d494c1a73f3a",
+  "backend_image": "sha256:e3e917bf8757a95a509d932f7689bf6646094afd0107f55c04554599e2cf250d",
+  "renderer_image": "sha256:4f28fd22c1b33653d2ff67db821d5a15b115c56096af58dd83c42c328a991a70",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "old_migration_checksums_preserved": true,
+  "original_financial_records_unchanged": true,
+  "migration_versions_added": [],
+  "migration_count": 31,
+  "backup_sha256": "8b5af5c89d285a8b3331da7d30dd3d6def52ecc66d7d9dd37326c927fb770fb4",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "staff_account": "founder@getazums.com",
+  "staff_role": "read_only_admin",
+  "staff_password_changed": false,
+  "staff_permissions": [
+    "internal.overview.read"
+  ],
+  "financial_or_admin_writes_enabled": false,
+  "founder_hosted_sign_in_tested": false,
+  "verified_assets": [
+    {
+      "path": "assets/console-0l9CJZfP.js",
+      "sha256": "fecd2301a12c24d93305ab492478b380492caa886ea941bef1cb926a1b168dff"
+    },
+    {
+      "path": "assets/geist-latin-BgDaEnEv.woff2",
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    {
+      "path": "assets/instrument-serif-italic-DKMiL14s.woff2",
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "assets/instrument-serif-normal-DnYpCC2O.woff2",
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "assets/styles-DbdnruwV.css",
+      "sha256": "7e493d9b3cf2790604cbce0dc63c1c99408626e834bca5151311b0913f570a18"
+    }
+  ],
+  "staff_anonymous_rejections": [
+    {
+      "path": "/v1/internal/session",
+      "status": 401
+    },
+    {
+      "path": "/v1/internal/overview",
+      "status": 401
+    },
+    {
+      "path": "/v1/internal/integrations",
+      "status": 401
+    },
+    {
+      "path": "/v1/organizations/ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8/integrations",
+      "status": 401
+    }
+  ],
+  "wrong_origin_rejected": true,
+  "missing_csrf_rejected": true,
+  "api_key_rejected": true,
+  "nonexistent_account_login_rejected": true,
+  "contract_matches_release": true,
+  "website_links_to_same_staging_workspace": true,
+  "customer_login_still_available": true,
+  "mobile_sign_in_verified": true,
+  "api_interception_used": false,
+  "founder_credentials_or_otp_used": false,
+  "emails_sent": 0,
+  "financial_mutations": 0
+}
