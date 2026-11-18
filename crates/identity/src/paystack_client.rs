@@ -111,13 +111,26 @@ impl Paystack {
         amount_minor: &str,
         interval: &str,
     ) -> Result<Value, &'static str> {
+        self.create_test_plan_currency(name, amount_minor, interval, "USD")
+            .await
+    }
+    pub(super) async fn create_test_plan_currency(
+        &self,
+        name: &str,
+        amount_minor: &str,
+        interval: &str,
+        currency: &str,
+    ) -> Result<Value, &'static str> {
         if self.mode != "test"
             || !matches!(interval, "monthly" | "annually")
             || super::paystack_model::amount(amount_minor).is_none()
+            || !matches!(currency, "USD" | "NGN" | "GHS" | "ZAR" | "KES" | "XOF")
+            || (currency == "XOF"
+                && super::paystack_model::amount(amount_minor).is_none_or(|v| v % 100 != 0))
         {
             return Err("explicit test plan with exact price required");
         }
-        let response=self.http.post("https://api.paystack.co/plan").bearer_auth(&self.secret).json(&json!({"name":name,"amount":amount_minor,"currency":"USD","interval":interval,"send_invoices":true,"send_sms":false})).send().await.map_err(|_|"test plan creation outcome unknown; do not repeat")?;
+        let response=self.http.post("https://api.paystack.co/plan").bearer_auth(&self.secret).json(&json!({"name":name,"amount":amount_minor,"currency":currency,"interval":interval,"send_invoices":true,"send_sms":false})).send().await.map_err(|_|"test plan creation outcome unknown; do not repeat")?;
         Self::bounded_json(response).await
     }
     pub fn load(config: &Config) -> Result<Option<Self>, &'static str> {

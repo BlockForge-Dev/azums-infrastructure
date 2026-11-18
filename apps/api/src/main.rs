@@ -303,6 +303,16 @@ async fn proposed_pricing() -> Response {
         Err(_) => (StatusCode::SERVICE_UNAVAILABLE, "Pricing unavailable").into_response(),
     }
 }
+async fn payment_currencies() -> Response {
+    match azums_identity::payment_currencies::catalog() {
+        Ok(catalog) => Json(catalog).into_response(),
+        Err(_) => (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Payment currencies unavailable",
+        )
+            .into_response(),
+    }
+}
 async fn public_asset(Path(name): Path<String>) -> Response {
     let (mime, data): (&str, &'static [u8]) = match name.as_str() {
         "public.css" => (
@@ -367,6 +377,7 @@ fn router(state: AppState) -> Router {
             .route("/health/ready", get(ready))
             .route("/v1/system", get(system))
             .route("/v1/pricing", get(proposed_pricing))
+            .route("/v1/pricing/currencies", get(payment_currencies))
             .fallback(missing)
             .with_state(state)
             .merge(identity)
@@ -398,6 +409,7 @@ fn router(state: AppState) -> Router {
         .route("/health/ready", get(ready))
         .route("/v1/system", get(system))
         .route("/v1/pricing", get(proposed_pricing))
+        .route("/v1/pricing/currencies", get(payment_currencies))
         .nest("/v1/sandbox", diagnostics)
         .fallback(missing)
         .with_state(state)

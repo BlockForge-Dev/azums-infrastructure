@@ -19,7 +19,7 @@ getazums.com, www.getazums.com {
     redir @www https://getazums.com{uri} permanent
     encode zstd gzip
     @public_pricing {
-        path /v1/pricing
+        path /v1/pricing /v1/pricing/currencies
         method GET HEAD
     }
     handle @public_pricing {

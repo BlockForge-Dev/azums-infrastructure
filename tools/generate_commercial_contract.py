@@ -1,6 +1,7 @@
 """Export the real-service wire contract; historical M30 contracts stay intact."""
 from pathlib import Path
 import json
+from provider_frontend_contract import paths as provider_paths
 ROOT = Path(__file__).resolve().parents[1]
 
 def generate():
@@ -13,7 +14,7 @@ def generate():
     string={'type':'string'}
     uuid={'type':'string','format':'uuid'}
     minor={'type':'string','pattern':'^[1-9][0-9]*$','description':'Exact positive unsigned 64-bit minor units; never JSON floating point'}
-    plan=obj({'id':string,'name':string,'currency':{'type':'string','enum':['NGN','USD','GHS','ZAR','KES']},'amount_minor':minor,'interval':{'type':'string','enum':['monthly','annually']},'renewal':{'const':'manual'},'features':array({'type':'string','enum':['api_keys','team_management']})})
+    plan=obj({'id':string,'name':string,'currency':{'type':'string','enum':['NGN','USD','GHS','ZAR','KES','XOF']},'amount_minor':minor,'interval':{'type':'string','enum':['monthly','annually']},'renewal':{'const':'manual'},'features':array({'type':'string','enum':['api_keys','team_management']})})
     checkout=obj({'id':uuid,'plan':plan,'amount_minor':minor,'currency':string,'state':{'enum':['initializing','ready','initialization_unknown','pending','paid','failed','reversed']},'reference':string,'authorization_url':{'type':['string','null'],'format':'uri'},'created_at':string})
     schemas={
         'plans':obj({'configured':{'type':'boolean'},'catalog_version':string,'plans':array(plan),'environment':{'enum':['staging','production']},'reason':string},['configured','plans','environment']),
@@ -40,7 +41,8 @@ def generate():
     proposed_schema['additionalProperties']=False
     paths['/v1/pricing']={'get':{'operationId':'get_v1_pricing','summary':'Read the proposed Rust-owned USD pricing catalog; does not authorize purchases','security':[],'responses':{'200':{'description':'Versioned founder proposal. Production purchases disabled.','content':{'application/json':{'schema':proposed_schema}}},'503':{'description':'Catalog unavailable; no substituted pricing'}}}}
     paths['/v1/billing/paystack/webhook']={'post':{'operationId':'post_v1_billing_paystack_webhook','summary':'Provider only: authenticate exact raw bytes, persist inbox, then reconcile','security':[],'x-authentication':'Paystack timestamped HMAC-SHA512 signing secret; legacy only without configured modern secret','responses':{'200':{'description':'Durably accepted'},'401':{'description':'Invalid signature'},'503':{'description':'Not accepted; provider should retry'}}}}
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity and commercial payments','version':'1.0.0','description':'Unavailable financial providers are excluded. Membership purchases never authorize custody or signing. Automatic recurring charges are not enabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    paths.update(provider_paths())
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.1.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):

@@ -1,0 +1,79 @@
+{
+  "catalog_currency": "USD",
+  "catalog_version": "founder-proposed-v1-2026-11-17",
+  "checkout_demonstrated": false,
+  "currency": "NGN",
+  "customer_quote_accepted": false,
+  "live_collections_enabled": false,
+  "mode": "test",
+  "production_currency_approved": false,
+  "rate_denominator": "1000000",
+  "rate_numerator": "1352738411",
+  "reference_epoch": 1794960151,
+  "reference_source": "https://www.exchangerate-api.com",
+  "renewals_demonstrated": false,
+  "scope": "GENUINE_PAYSTACK_TEST_PLAN_CONFIGURATION_ONLY",
+  "status": "PASS",
+  "verified_plans": [
+    {
+      "amount_minor": "13392111",
+      "catalog_amount_minor": "9900",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "monthly",
+      "plan_id": "launch",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_6l9dx9z22a0toof"
+    },
+    {
+      "amount_minor": "133921103",
+      "catalog_amount_minor": "99000",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "annually",
+      "plan_id": "launch",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_cv7tgiff15498qt"
+    },
+    {
+      "amount_minor": "40446879",
+      "catalog_amount_minor": "29900",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "monthly",
+      "plan_id": "growth",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_7sx9dn0bnn594o0"
+    },
+    {
+      "amount_minor": "404468785",
+      "catalog_amount_minor": "299000",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "annually",
+      "plan_id": "growth",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_ix2v2vwyt0gztqd"
+    },
+    {
+      "amount_minor": "135138568",
+      "catalog_amount_minor": "99900",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "monthly",
+      "plan_id": "scale",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_20erbck3ksdpf6j"
+    },
+    {
+      "amount_minor": "1351385673",
+      "catalog_amount_minor": "999000",
+      "configuration_verified": true,
+      "currency": "NGN",
+      "interval": "annually",
+      "plan_id": "scale",
+      "provider_domain": "test",
+      "provider_plan_code": "PLN_1lb7za34srw7t2g"
+    }
+  ]
+}

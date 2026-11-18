@@ -58,9 +58,11 @@ impl Catalog {
                 || plan.name.chars().any(char::is_control)
                 || !matches!(
                     plan.currency.as_str(),
-                    "NGN" | "USD" | "GHS" | "ZAR" | "KES"
+                    "NGN" | "USD" | "GHS" | "ZAR" | "KES" | "XOF"
                 )
                 || amount(&plan.amount_minor).is_none()
+                || (plan.currency == "XOF"
+                    && amount(&plan.amount_minor).is_none_or(|n| n % 100 != 0))
                 || !matches!(plan.interval.as_str(), "monthly" | "annually")
                 || !matches!(plan.renewal.as_str(), "manual" | "automatic")
                 || (plan.renewal == "automatic"

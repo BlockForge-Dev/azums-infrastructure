@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Azums real service: identity and commercial payments",
-    "version": "1.0.0",
-    "description": "Unavailable financial providers are excluded. Membership purchases never authorize custody or signing. Automatic recurring charges are not enabled."
+    "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
+    "version": "1.1.0",
+    "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled."
   },
   "servers": [
     {
@@ -1776,7 +1776,8 @@
                               "USD",
                               "GHS",
                               "ZAR",
-                              "KES"
+                              "KES",
+                              "XOF"
                             ]
                           },
                           "amount_minor": {
@@ -1913,7 +1914,8 @@
                                   "USD",
                                   "GHS",
                                   "ZAR",
-                                  "KES"
+                                  "KES",
+                                  "XOF"
                                 ]
                               },
                               "amount_minor": {
@@ -2054,7 +2056,8 @@
                             "USD",
                             "GHS",
                             "ZAR",
-                            "KES"
+                            "KES",
+                            "XOF"
                           ]
                         },
                         "amount_minor": {
@@ -2235,7 +2238,8 @@
                                   "USD",
                                   "GHS",
                                   "ZAR",
-                                  "KES"
+                                  "KES",
+                                  "XOF"
                                 ]
                               },
                               "amount_minor": {
@@ -2403,7 +2407,8 @@
                             "USD",
                             "GHS",
                             "ZAR",
-                            "KES"
+                            "KES",
+                            "XOF"
                           ]
                         },
                         "amount_minor": {
@@ -2567,7 +2572,8 @@
                             "USD",
                             "GHS",
                             "ZAR",
-                            "KES"
+                            "KES",
+                            "XOF"
                           ]
                         },
                         "amount_minor": {
@@ -2971,6 +2977,2973 @@
           },
           "503": {
             "description": "Not accepted; provider should retry"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallets/capabilities": {
+      "get": {
+        "operationId": "get_v1_organizations_org_wallets_capabilities",
+        "summary": "Customer-controlled testnet wallets/capabilities",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "mode": {
+                      "const": "customer_passkey_testnet"
+                    },
+                    "wallet_provider_configured": {
+                      "type": "boolean"
+                    },
+                    "balance_provider_configured": {
+                      "type": "boolean"
+                    },
+                    "provisioning_window_configured": {
+                      "type": "boolean"
+                    },
+                    "provisioning_available": {
+                      "type": "boolean"
+                    },
+                    "networks": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "solana_devnet",
+                          "base_sepolia"
+                        ]
+                      }
+                    },
+                    "assets": {
+                      "type": "array",
+                      "items": {
+                        "const": "USDC"
+                      }
+                    },
+                    "customer_private_keys_required_by_server": {
+                      "const": false
+                    },
+                    "mainnet_enabled": {
+                      "const": false
+                    },
+                    "balance_is_ledger_credit": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "mode",
+                    "wallet_provider_configured",
+                    "balance_provider_configured",
+                    "provisioning_window_configured",
+                    "provisioning_available",
+                    "networks",
+                    "assets",
+                    "customer_private_keys_required_by_server",
+                    "mainnet_enabled",
+                    "balance_is_ledger_credit"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
+      }
+    },
+    "/v1/organizations/{org}/wallets": {
+      "get": {
+        "operationId": "get_v1_organizations_org_wallets",
+        "summary": "Customer-controlled testnet wallets",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "enrollment_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "customer_reference": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "enum": [
+                              "solana_devnet",
+                              "base_sepolia"
+                            ]
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "connected",
+                              "quarantined"
+                            ]
+                          },
+                          "credential_id": {
+                            "type": "string"
+                          },
+                          "observation": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "provider": {
+                                    "const": "alchemy"
+                                  },
+                                  "network": {
+                                    "enum": [
+                                      "solana_devnet",
+                                      "base_sepolia"
+                                    ]
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "assets": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": {
+                                          "enum": [
+                                            "SOL",
+                                            "ETH",
+                                            "USDC"
+                                          ]
+                                        },
+                                        "raw": {
+                                          "type": "string",
+                                          "pattern": "^(0|[1-9][0-9]*)$",
+                                          "description": "Canonical unsigned uint256 units. No JSON floating point."
+                                        },
+                                        "decimals": {
+                                          "enum": [
+                                            6,
+                                            9,
+                                            18
+                                          ]
+                                        },
+                                        "decimal": {
+                                          "type": "string"
+                                        },
+                                        "token_identifier": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "spendable_raw": {
+                                          "type": "null"
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "raw",
+                                        "decimals",
+                                        "decimal",
+                                        "token_identifier",
+                                        "spendable_raw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "finality": {
+                                    "const": "single_provider_reported_finalized"
+                                  },
+                                  "atomic_snapshot": {
+                                    "type": "boolean"
+                                  },
+                                  "ledger_credit_created": {
+                                    "const": false
+                                  },
+                                  "testnet": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "provider",
+                                  "network",
+                                  "address",
+                                  "assets",
+                                  "finality",
+                                  "atomic_snapshot",
+                                  "ledger_credit_created",
+                                  "testnet"
+                                ],
+                                "additionalProperties": true
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "testnet": {
+                            "const": true
+                          },
+                          "ledger_credit_created": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "enrollment_id",
+                          "customer_reference",
+                          "network",
+                          "address",
+                          "state",
+                          "credential_id",
+                          "observation",
+                          "observed_at",
+                          "testnet",
+                          "ledger_credit_created"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "limit",
+                    "wallets"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
+      }
+    },
+    "/v1/organizations/{org}/wallets/{wallet}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_wallets_wallet",
+        "summary": "Customer-controlled testnet wallets/{wallet}",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "wallet",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "enrollment_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "customer_reference": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "enum": [
+                              "solana_devnet",
+                              "base_sepolia"
+                            ]
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "connected",
+                              "quarantined"
+                            ]
+                          },
+                          "credential_id": {
+                            "type": "string"
+                          },
+                          "observation": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "provider": {
+                                    "const": "alchemy"
+                                  },
+                                  "network": {
+                                    "enum": [
+                                      "solana_devnet",
+                                      "base_sepolia"
+                                    ]
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "assets": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": {
+                                          "enum": [
+                                            "SOL",
+                                            "ETH",
+                                            "USDC"
+                                          ]
+                                        },
+                                        "raw": {
+                                          "type": "string",
+                                          "pattern": "^(0|[1-9][0-9]*)$",
+                                          "description": "Canonical unsigned uint256 units. No JSON floating point."
+                                        },
+                                        "decimals": {
+                                          "enum": [
+                                            6,
+                                            9,
+                                            18
+                                          ]
+                                        },
+                                        "decimal": {
+                                          "type": "string"
+                                        },
+                                        "token_identifier": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "spendable_raw": {
+                                          "type": "null"
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "raw",
+                                        "decimals",
+                                        "decimal",
+                                        "token_identifier",
+                                        "spendable_raw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "finality": {
+                                    "const": "single_provider_reported_finalized"
+                                  },
+                                  "atomic_snapshot": {
+                                    "type": "boolean"
+                                  },
+                                  "ledger_credit_created": {
+                                    "const": false
+                                  },
+                                  "testnet": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "provider",
+                                  "network",
+                                  "address",
+                                  "assets",
+                                  "finality",
+                                  "atomic_snapshot",
+                                  "ledger_credit_created",
+                                  "testnet"
+                                ],
+                                "additionalProperties": true
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "testnet": {
+                            "const": true
+                          },
+                          "ledger_credit_created": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "enrollment_id",
+                          "customer_reference",
+                          "network",
+                          "address",
+                          "state",
+                          "credential_id",
+                          "observation",
+                          "observed_at",
+                          "testnet",
+                          "ledger_credit_created"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "limit",
+                    "wallets"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
+      }
+    },
+    "/v1/organizations/{org}/wallets/{wallet}/balances": {
+      "get": {
+        "operationId": "get_v1_organizations_org_wallets_wallet_balances",
+        "summary": "Customer-controlled testnet wallets/{wallet}/balances",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "wallet",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "enrollment_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "customer_reference": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "enum": [
+                              "solana_devnet",
+                              "base_sepolia"
+                            ]
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "connected",
+                              "quarantined"
+                            ]
+                          },
+                          "credential_id": {
+                            "type": "string"
+                          },
+                          "observation": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "provider": {
+                                    "const": "alchemy"
+                                  },
+                                  "network": {
+                                    "enum": [
+                                      "solana_devnet",
+                                      "base_sepolia"
+                                    ]
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "assets": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": {
+                                          "enum": [
+                                            "SOL",
+                                            "ETH",
+                                            "USDC"
+                                          ]
+                                        },
+                                        "raw": {
+                                          "type": "string",
+                                          "pattern": "^(0|[1-9][0-9]*)$",
+                                          "description": "Canonical unsigned uint256 units. No JSON floating point."
+                                        },
+                                        "decimals": {
+                                          "enum": [
+                                            6,
+                                            9,
+                                            18
+                                          ]
+                                        },
+                                        "decimal": {
+                                          "type": "string"
+                                        },
+                                        "token_identifier": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "spendable_raw": {
+                                          "type": "null"
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "raw",
+                                        "decimals",
+                                        "decimal",
+                                        "token_identifier",
+                                        "spendable_raw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "finality": {
+                                    "const": "single_provider_reported_finalized"
+                                  },
+                                  "atomic_snapshot": {
+                                    "type": "boolean"
+                                  },
+                                  "ledger_credit_created": {
+                                    "const": false
+                                  },
+                                  "testnet": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "provider",
+                                  "network",
+                                  "address",
+                                  "assets",
+                                  "finality",
+                                  "atomic_snapshot",
+                                  "ledger_credit_created",
+                                  "testnet"
+                                ],
+                                "additionalProperties": true
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "testnet": {
+                            "const": true
+                          },
+                          "ledger_credit_created": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "enrollment_id",
+                          "customer_reference",
+                          "network",
+                          "address",
+                          "state",
+                          "credential_id",
+                          "observation",
+                          "observed_at",
+                          "testnet",
+                          "ledger_credit_created"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "limit",
+                    "wallets"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
+      }
+    },
+    "/v1/organizations/{org}/wallets/{wallet}/reconcile": {
+      "post": {
+        "operationId": "post_v1_organizations_org_wallets_wallet_reconcile",
+        "summary": "Customer-controlled testnet wallets/{wallet}/reconcile",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read",
+          "wallets:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "wallet",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "enrollment_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "customer_reference": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "enum": [
+                              "solana_devnet",
+                              "base_sepolia"
+                            ]
+                          },
+                          "address": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "connected",
+                              "quarantined"
+                            ]
+                          },
+                          "credential_id": {
+                            "type": "string"
+                          },
+                          "observation": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "provider": {
+                                    "const": "alchemy"
+                                  },
+                                  "network": {
+                                    "enum": [
+                                      "solana_devnet",
+                                      "base_sepolia"
+                                    ]
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "assets": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": {
+                                          "enum": [
+                                            "SOL",
+                                            "ETH",
+                                            "USDC"
+                                          ]
+                                        },
+                                        "raw": {
+                                          "type": "string",
+                                          "pattern": "^(0|[1-9][0-9]*)$",
+                                          "description": "Canonical unsigned uint256 units. No JSON floating point."
+                                        },
+                                        "decimals": {
+                                          "enum": [
+                                            6,
+                                            9,
+                                            18
+                                          ]
+                                        },
+                                        "decimal": {
+                                          "type": "string"
+                                        },
+                                        "token_identifier": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "spendable_raw": {
+                                          "type": "null"
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "raw",
+                                        "decimals",
+                                        "decimal",
+                                        "token_identifier",
+                                        "spendable_raw"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "finality": {
+                                    "const": "single_provider_reported_finalized"
+                                  },
+                                  "atomic_snapshot": {
+                                    "type": "boolean"
+                                  },
+                                  "ledger_credit_created": {
+                                    "const": false
+                                  },
+                                  "testnet": {
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "provider",
+                                  "network",
+                                  "address",
+                                  "assets",
+                                  "finality",
+                                  "atomic_snapshot",
+                                  "ledger_credit_created",
+                                  "testnet"
+                                ],
+                                "additionalProperties": true
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "testnet": {
+                            "const": true
+                          },
+                          "ledger_credit_created": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "enrollment_id",
+                          "customer_reference",
+                          "network",
+                          "address",
+                          "state",
+                          "credential_id",
+                          "observation",
+                          "observed_at",
+                          "testnet",
+                          "ledger_credit_created"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "limit",
+                    "wallets"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallet-enrollments": {
+      "post": {
+        "operationId": "post_v1_organizations_org_wallet-enrollments",
+        "summary": "Customer-controlled testnet wallet-enrollments",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read",
+          "wallets:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "customer_reference": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "awaiting_credential",
+                        "dispatching",
+                        "unknown_outcome",
+                        "connected",
+                        "quarantined",
+                        "expired",
+                        "cancelled_authorization"
+                      ]
+                    },
+                    "credential_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_suborganization": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_wallet": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dispatch_attempts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "last_code": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "creation_options": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "challenge": {
+                              "type": "string"
+                            },
+                            "rp": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "displayName": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "displayName"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "pubKeyCredParams": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "const": "public-key"
+                                  },
+                                  "alg": {
+                                    "const": -7
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "alg"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "authenticatorSelection": {
+                              "type": "object",
+                              "properties": {
+                                "residentKey": {
+                                  "const": "required"
+                                },
+                                "userVerification": {
+                                  "const": "required"
+                                }
+                              },
+                              "required": [
+                                "residentKey",
+                                "userVerification"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attestation": {
+                              "const": "none"
+                            },
+                            "timeout": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "challenge",
+                            "rp",
+                            "user",
+                            "pubKeyCredParams",
+                            "authenticatorSelection",
+                            "attestation",
+                            "timeout"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "testnet": {
+                      "const": true
+                    },
+                    "mainnet_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "customer_reference",
+                    "state",
+                    "credential_id",
+                    "provider_suborganization",
+                    "provider_wallet",
+                    "dispatch_attempts",
+                    "last_code",
+                    "expires_at",
+                    "unexpired",
+                    "creation_options",
+                    "testnet",
+                    "mainnet_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customer_reference": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{2,80}$"
+                  }
+                },
+                "required": [
+                  "customer_reference"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallet-enrollments/{enrollment}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_wallet-enrollments_enrollment",
+        "summary": "Customer-controlled testnet wallet-enrollments/{enrollment}",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "enrollment",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "customer_reference": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "awaiting_credential",
+                        "dispatching",
+                        "unknown_outcome",
+                        "connected",
+                        "quarantined",
+                        "expired",
+                        "cancelled_authorization"
+                      ]
+                    },
+                    "credential_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_suborganization": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_wallet": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dispatch_attempts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "last_code": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "creation_options": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "challenge": {
+                              "type": "string"
+                            },
+                            "rp": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "displayName": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "displayName"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "pubKeyCredParams": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "const": "public-key"
+                                  },
+                                  "alg": {
+                                    "const": -7
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "alg"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "authenticatorSelection": {
+                              "type": "object",
+                              "properties": {
+                                "residentKey": {
+                                  "const": "required"
+                                },
+                                "userVerification": {
+                                  "const": "required"
+                                }
+                              },
+                              "required": [
+                                "residentKey",
+                                "userVerification"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attestation": {
+                              "const": "none"
+                            },
+                            "timeout": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "challenge",
+                            "rp",
+                            "user",
+                            "pubKeyCredParams",
+                            "authenticatorSelection",
+                            "attestation",
+                            "timeout"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "testnet": {
+                      "const": true
+                    },
+                    "mainnet_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "customer_reference",
+                    "state",
+                    "credential_id",
+                    "provider_suborganization",
+                    "provider_wallet",
+                    "dispatch_attempts",
+                    "last_code",
+                    "expires_at",
+                    "unexpired",
+                    "creation_options",
+                    "testnet",
+                    "mainnet_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
+      }
+    },
+    "/v1/organizations/{org}/wallet-enrollments/{enrollment}/credential": {
+      "post": {
+        "operationId": "post_v1_organizations_org_wallet-enrollments_enrollment_credential",
+        "summary": "Customer-controlled testnet wallet-enrollments/{enrollment}/credential",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read",
+          "wallets:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "enrollment",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "customer_reference": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "awaiting_credential",
+                        "dispatching",
+                        "unknown_outcome",
+                        "connected",
+                        "quarantined",
+                        "expired",
+                        "cancelled_authorization"
+                      ]
+                    },
+                    "credential_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_suborganization": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_wallet": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dispatch_attempts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "last_code": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "creation_options": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "challenge": {
+                              "type": "string"
+                            },
+                            "rp": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "displayName": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "displayName"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "pubKeyCredParams": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "const": "public-key"
+                                  },
+                                  "alg": {
+                                    "const": -7
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "alg"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "authenticatorSelection": {
+                              "type": "object",
+                              "properties": {
+                                "residentKey": {
+                                  "const": "required"
+                                },
+                                "userVerification": {
+                                  "const": "required"
+                                }
+                              },
+                              "required": [
+                                "residentKey",
+                                "userVerification"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attestation": {
+                              "const": "none"
+                            },
+                            "timeout": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "challenge",
+                            "rp",
+                            "user",
+                            "pubKeyCredParams",
+                            "authenticatorSelection",
+                            "attestation",
+                            "timeout"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "testnet": {
+                      "const": true
+                    },
+                    "mainnet_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "customer_reference",
+                    "state",
+                    "credential_id",
+                    "provider_suborganization",
+                    "provider_wallet",
+                    "dispatch_attempts",
+                    "last_code",
+                    "expires_at",
+                    "unexpired",
+                    "creation_options",
+                    "testnet",
+                    "mainnet_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "credentialId": {
+                    "type": "string"
+                  },
+                  "clientDataJson": {
+                    "type": "string"
+                  },
+                  "attestationObject": {
+                    "type": "string"
+                  },
+                  "transports": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "AUTHENTICATOR_TRANSPORT_BLE",
+                        "AUTHENTICATOR_TRANSPORT_INTERNAL",
+                        "AUTHENTICATOR_TRANSPORT_NFC",
+                        "AUTHENTICATOR_TRANSPORT_USB",
+                        "AUTHENTICATOR_TRANSPORT_HYBRID",
+                        "AUTHENTICATOR_TRANSPORT_SMART_CARD"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "credentialId",
+                  "clientDataJson",
+                  "attestationObject",
+                  "transports"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/wallet-enrollments/{enrollment}/reconcile": {
+      "post": {
+        "operationId": "post_v1_organizations_org_wallet-enrollments_enrollment_reconcile",
+        "summary": "Customer-controlled testnet wallet-enrollments/{enrollment}/reconcile",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read",
+          "wallets:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "enrollment",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "customer_reference": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "awaiting_credential",
+                        "dispatching",
+                        "unknown_outcome",
+                        "connected",
+                        "quarantined",
+                        "expired",
+                        "cancelled_authorization"
+                      ]
+                    },
+                    "credential_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_suborganization": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "provider_wallet": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dispatch_attempts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "last_code": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "creation_options": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "challenge": {
+                              "type": "string"
+                            },
+                            "rp": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "displayName": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "displayName"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "pubKeyCredParams": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "const": "public-key"
+                                  },
+                                  "alg": {
+                                    "const": -7
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "alg"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "authenticatorSelection": {
+                              "type": "object",
+                              "properties": {
+                                "residentKey": {
+                                  "const": "required"
+                                },
+                                "userVerification": {
+                                  "const": "required"
+                                }
+                              },
+                              "required": [
+                                "residentKey",
+                                "userVerification"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attestation": {
+                              "const": "none"
+                            },
+                            "timeout": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "challenge",
+                            "rp",
+                            "user",
+                            "pubKeyCredParams",
+                            "authenticatorSelection",
+                            "attestation",
+                            "timeout"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "testnet": {
+                      "const": true
+                    },
+                    "mainnet_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "customer_reference",
+                    "state",
+                    "credential_id",
+                    "provider_suborganization",
+                    "provider_wallet",
+                    "dispatch_attempts",
+                    "last_code",
+                    "expires_at",
+                    "unexpired",
+                    "creation_options",
+                    "testnet",
+                    "mainnet_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/currencies": {
+      "get": {
+        "operationId": "get_v1_organizations_org_billing_currencies",
+        "summary": "Reference pricing billing/currencies",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": "paystack-currencies-2026-11-18"
+                    },
+                    "catalog_currency": {
+                      "const": "USD"
+                    },
+                    "provider": {
+                      "const": "paystack"
+                    },
+                    "source": {
+                      "const": "https://paystack.com/docs/api/#supported-currency"
+                    },
+                    "currencies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "USD",
+                              "NGN",
+                              "GHS",
+                              "ZAR",
+                              "KES",
+                              "XOF"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "currency_decimals": {
+                            "enum": [
+                              0,
+                              2
+                            ]
+                          },
+                          "provider_decimals": {
+                            "const": 2
+                          },
+                          "merchant_countries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "merchant_verified": {
+                            "const": false
+                          },
+                          "checkout_enabled": {
+                            "const": false
+                          },
+                          "status": {
+                            "const": "merchant_enablement_not_verified"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "name",
+                          "currency_decimals",
+                          "provider_decimals",
+                          "merchant_countries",
+                          "merchant_verified",
+                          "checkout_enabled",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "international_cards": {
+                      "type": "string"
+                    },
+                    "unsupported_currency_policy": {
+                      "type": "string"
+                    },
+                    "fx_attribution": {
+                      "const": "https://www.exchangerate-api.com"
+                    },
+                    "merchant_country": {
+                      "const": "NG"
+                    },
+                    "production_collections_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "catalog_currency",
+                    "provider",
+                    "source",
+                    "currencies",
+                    "international_cards",
+                    "unsupported_currency_policy",
+                    "fx_attribution",
+                    "merchant_country",
+                    "production_collections_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/quotes": {
+      "post": {
+        "operationId": "post_v1_organizations_org_billing_quotes",
+        "summary": "Reference pricing billing/quotes",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read",
+          "billing:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "catalog_version": {
+                      "type": "string"
+                    },
+                    "plan_id": {
+                      "enum": [
+                        "launch",
+                        "growth",
+                        "scale"
+                      ]
+                    },
+                    "interval": {
+                      "enum": [
+                        "monthly",
+                        "annually"
+                      ]
+                    },
+                    "catalog_currency": {
+                      "const": "USD"
+                    },
+                    "catalog_amount_minor": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "currency": {
+                      "enum": [
+                        "USD",
+                        "NGN",
+                        "GHS",
+                        "ZAR",
+                        "KES",
+                        "XOF"
+                      ]
+                    },
+                    "provider_amount_minor": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "provider_decimals": {
+                      "const": 2
+                    },
+                    "currency_decimals": {
+                      "enum": [
+                        0,
+                        2
+                      ]
+                    },
+                    "rate_numerator": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "rate_denominator": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "fx_source": {
+                      "type": "string"
+                    },
+                    "fx_attribution": {
+                      "anyOf": [
+                        {
+                          "const": "https://www.exchangerate-api.com"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fx_source_epoch": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "created_epoch": {
+                      "type": "integer"
+                    },
+                    "expires_epoch": {
+                      "type": "integer"
+                    },
+                    "rounding": {
+                      "enum": [
+                        "up_to_whole_currency_unit",
+                        "up_to_provider_minor_unit"
+                      ]
+                    },
+                    "quote_kind": {
+                      "const": "reference_preview"
+                    },
+                    "merchant_verified": {
+                      "const": false
+                    },
+                    "checkout_enabled": {
+                      "const": false
+                    },
+                    "renewal_authorized": {
+                      "const": false
+                    },
+                    "variable_usage_collection_authorized": {
+                      "const": false
+                    },
+                    "production_collections_enabled": {
+                      "const": false
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "environment",
+                    "catalog_version",
+                    "plan_id",
+                    "interval",
+                    "catalog_currency",
+                    "catalog_amount_minor",
+                    "currency",
+                    "provider_amount_minor",
+                    "provider_decimals",
+                    "currency_decimals",
+                    "rate_numerator",
+                    "rate_denominator",
+                    "fx_source",
+                    "fx_attribution",
+                    "fx_source_epoch",
+                    "created_epoch",
+                    "expires_epoch",
+                    "rounding",
+                    "quote_kind",
+                    "merchant_verified",
+                    "checkout_enabled",
+                    "renewal_authorized",
+                    "variable_usage_collection_authorized",
+                    "production_collections_enabled",
+                    "unexpired"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "plan_id": {
+                    "enum": [
+                      "launch",
+                      "growth",
+                      "scale"
+                    ]
+                  },
+                  "interval": {
+                    "enum": [
+                      "monthly",
+                      "annually"
+                    ]
+                  },
+                  "currency": {
+                    "enum": [
+                      "USD",
+                      "NGN",
+                      "GHS",
+                      "ZAR",
+                      "KES",
+                      "XOF"
+                    ]
+                  },
+                  "catalog_version": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "plan_id",
+                  "interval",
+                  "currency",
+                  "catalog_version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/quotes/{id}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_billing_quotes_id",
+        "summary": "Reference pricing billing/quotes/{id}",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "catalog_version": {
+                      "type": "string"
+                    },
+                    "plan_id": {
+                      "enum": [
+                        "launch",
+                        "growth",
+                        "scale"
+                      ]
+                    },
+                    "interval": {
+                      "enum": [
+                        "monthly",
+                        "annually"
+                      ]
+                    },
+                    "catalog_currency": {
+                      "const": "USD"
+                    },
+                    "catalog_amount_minor": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "currency": {
+                      "enum": [
+                        "USD",
+                        "NGN",
+                        "GHS",
+                        "ZAR",
+                        "KES",
+                        "XOF"
+                      ]
+                    },
+                    "provider_amount_minor": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "provider_decimals": {
+                      "const": 2
+                    },
+                    "currency_decimals": {
+                      "enum": [
+                        0,
+                        2
+                      ]
+                    },
+                    "rate_numerator": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "rate_denominator": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$",
+                      "description": "Positive unsigned u64 provider units as a string."
+                    },
+                    "fx_source": {
+                      "type": "string"
+                    },
+                    "fx_attribution": {
+                      "anyOf": [
+                        {
+                          "const": "https://www.exchangerate-api.com"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fx_source_epoch": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "created_epoch": {
+                      "type": "integer"
+                    },
+                    "expires_epoch": {
+                      "type": "integer"
+                    },
+                    "rounding": {
+                      "enum": [
+                        "up_to_whole_currency_unit",
+                        "up_to_provider_minor_unit"
+                      ]
+                    },
+                    "quote_kind": {
+                      "const": "reference_preview"
+                    },
+                    "merchant_verified": {
+                      "const": false
+                    },
+                    "checkout_enabled": {
+                      "const": false
+                    },
+                    "renewal_authorized": {
+                      "const": false
+                    },
+                    "variable_usage_collection_authorized": {
+                      "const": false
+                    },
+                    "production_collections_enabled": {
+                      "const": false
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "environment",
+                    "catalog_version",
+                    "plan_id",
+                    "interval",
+                    "catalog_currency",
+                    "catalog_amount_minor",
+                    "currency",
+                    "provider_amount_minor",
+                    "provider_decimals",
+                    "currency_decimals",
+                    "rate_numerator",
+                    "rate_denominator",
+                    "fx_source",
+                    "fx_attribution",
+                    "fx_source_epoch",
+                    "created_epoch",
+                    "expires_epoch",
+                    "rounding",
+                    "quote_kind",
+                    "merchant_verified",
+                    "checkout_enabled",
+                    "renewal_authorized",
+                    "variable_usage_collection_authorized",
+                    "production_collections_enabled",
+                    "unexpired"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        }
+      }
+    },
+    "/v1/pricing/currencies": {
+      "get": {
+        "operationId": "get_v1_pricing_currencies",
+        "summary": "Reference pricing ",
+        "security": [],
+        "x-permissions": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "const": "paystack-currencies-2026-11-18"
+                    },
+                    "catalog_currency": {
+                      "const": "USD"
+                    },
+                    "provider": {
+                      "const": "paystack"
+                    },
+                    "source": {
+                      "const": "https://paystack.com/docs/api/#supported-currency"
+                    },
+                    "currencies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "enum": [
+                              "USD",
+                              "NGN",
+                              "GHS",
+                              "ZAR",
+                              "KES",
+                              "XOF"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "currency_decimals": {
+                            "enum": [
+                              0,
+                              2
+                            ]
+                          },
+                          "provider_decimals": {
+                            "const": 2
+                          },
+                          "merchant_countries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "merchant_verified": {
+                            "const": false
+                          },
+                          "checkout_enabled": {
+                            "const": false
+                          },
+                          "status": {
+                            "const": "merchant_enablement_not_verified"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "name",
+                          "currency_decimals",
+                          "provider_decimals",
+                          "merchant_countries",
+                          "merchant_verified",
+                          "checkout_enabled",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "international_cards": {
+                      "type": "string"
+                    },
+                    "unsupported_currency_policy": {
+                      "type": "string"
+                    },
+                    "fx_attribution": {
+                      "const": "https://www.exchangerate-api.com"
+                    },
+                    "merchant_country": {
+                      "const": "NG"
+                    },
+                    "production_collections_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "catalog_currency",
+                    "provider",
+                    "source",
+                    "currencies",
+                    "international_cards",
+                    "unsupported_currency_policy",
+                    "fx_attribution",
+                    "merchant_country",
+                    "production_collections_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
           }
         }
       }

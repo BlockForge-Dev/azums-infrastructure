@@ -8,7 +8,7 @@ const minor = z
 export const planSchema = z.object({
   id: z.string(),
   name: z.string(),
-  currency: z.enum(["NGN", "USD", "GHS", "ZAR", "KES"]),
+  currency: z.enum(["NGN", "USD", "GHS", "ZAR", "KES", "XOF"]),
   amount_minor: minor,
   interval: z.enum(["monthly", "annually"]),
   renewal: z.literal("manual"),
@@ -80,7 +80,7 @@ export async function commercial<T>(
 ): Promise<T> {
   if (
     !z.string().uuid().safeParse(org).success ||
-    !/^(plans|status|checkout|checkouts|receipts|checkouts\/[a-f0-9-]{36}(\/verify)?)$/.test(
+    !/^(plans|status|checkout|checkouts|receipts|currencies|quotes|quotes\/[a-f0-9-]{36}|checkouts\/[a-f0-9-]{36}(\/verify)?)$/.test(
       path,
     )
   )
@@ -128,6 +128,10 @@ export async function commercial<T>(
 export function money(value: string, currency: string): string {
   if (!/^[0-9]+$/.test(value)) throw new Error("Exact minor units required");
   const amount = BigInt(value);
+  if (currency === "XOF") {
+    if (amount % 100n !== 0n) throw new Error("Whole XOF required");
+    return `${currency} ${(amount / 100n).toLocaleString("en-US")}`;
+  }
   return `${currency} ${(amount / 100n).toLocaleString("en-US")}.${(amount % 100n).toString().padStart(2, "0")}`;
 }
 export function checkoutDestination(raw: string): string {

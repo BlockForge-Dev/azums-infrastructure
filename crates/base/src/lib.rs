@@ -92,6 +92,15 @@ fn decimal(data: &str) -> Result<String> {
         .map(|n| char::from(b'0' + *n as u8))
         .collect())
 }
+/// Exact uint256 conversion for genuine RPC quantities and ABI words.
+/// This reuses the same arithmetic as retained Base observation validation.
+pub fn raw_from_hex(value: &str) -> Result<String> {
+    let h = value.strip_prefix("0x").ok_or("invalid_hex_data")?;
+    if h.is_empty() || h.len() > 64 || !h.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err("invalid_hex_data");
+    }
+    decimal(&format!("0x{h:0>64}"))
+}
 pub fn public_fixture(v: &Value) -> Result<()> {
     fn walk(v: &Value, depth: usize, count: &mut usize) -> Result<()> {
         *count += 1;

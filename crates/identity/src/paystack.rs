@@ -21,9 +21,16 @@ pub(super) fn path(path: &str) -> bool {
             &parts[3..],
             [
                 "billing",
-                "plans" | "status" | "checkout" | "checkouts" | "receipts"
+                "plans"
+                    | "status"
+                    | "checkout"
+                    | "checkouts"
+                    | "receipts"
+                    | "currencies"
+                    | "quotes"
             ] | ["billing", "checkouts", _]
                 | ["billing", "checkouts", _, "verify"]
+                | ["billing", "quotes", _]
         )
 }
 fn provider(config: &Config) -> Result<Paystack> {
@@ -85,6 +92,15 @@ pub(super) async fn route(
         rate(&mut conn, &format!("commercial:{org}"), 10).await?;
     }
     match parts {
+        ["billing", "currencies"] if method == Method::GET => {
+            super::payment_currencies::catalog().map_err(|_| unavailable())
+        }
+        ["billing", "quotes"] if method == Method::POST => {
+            super::payment_currencies::route(state, org, parts, headers, body).await
+        }
+        ["billing", "quotes", _] if method == Method::GET => {
+            super::payment_currencies::route(state, org, parts, headers, body).await
+        }
         ["billing", "plans"] if method == Method::GET => {
             match Paystack::load(&state.config).map_err(|_| unavailable())? {
                 Some(p) if !p.transport_only => Ok(
@@ -715,6 +731,8 @@ mod integration_tests {
         );
         // Cross-currency and cross-tenant receipt bindings are enforced by SQL.
         assert!(db::query("INSERT INTO commercial_payment_journals(id,organization_id,receipt_id,kind,currency) SELECT $1,organization_id,id,'reversal','USD' FROM commercial_payment_receipts").bind(Uuid::new_v4()).execute(&pool).await.is_err());
+        super::super::native_wallets::assert_storage_boundaries(&pool, org, buyer).await;
+        super::super::payment_currencies::assert_quote_boundaries(&state, org, buyer).await;
         pool.close().await;
     }
 }

@@ -15,9 +15,12 @@ import { useSession, ErrorNotice } from "./session";
 import { DataView } from "./module-screen";
 import { call } from "@/api/client";
 import { ProposedPlans } from "../marketing/pricing-page";
+import { NativeWallets } from "./native-wallets";
+import { CurrencyQuotes } from "./currency-quotes";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org, session } = useSession();
+  if (name === "wallets") return <NativeWallets key={org.id} />;
   if (name === "billing") return <RealBilling />;
   if (name === "team" || name === "developers")
     return <RealIdentity name={name} />;
@@ -218,6 +221,7 @@ function RealBilling() {
   return (
     <>
       <h1>Plans and billing</h1>
+      <CurrencyQuotes key={org.id} />
       <section className="panel">
         <h2>Current account</h2>
         <p>

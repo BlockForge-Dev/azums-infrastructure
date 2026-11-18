@@ -247,6 +247,24 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                29,
+                Cow::Borrowed("native customer wallets"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0029_native_customer_wallets.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                30,
+                Cow::Borrowed("billing currency quotes"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0030_billing_currency_quotes.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -571,6 +589,40 @@ pub async fn shutdown() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_sql_migration_is_registered_with_identical_bytes() {
+        let directory = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../migrations");
+        let entries =
+            std::fs::read_dir(directory).unwrap_or_else(|_| panic!("migration directory"));
+        let registered = migrator();
+        let mut count = 0;
+        for entry in entries {
+            let path = entry.unwrap_or_else(|_| panic!("migration entry")).path();
+            if path.extension().and_then(|v| v.to_str()) != Some("sql") {
+                continue;
+            }
+            let name = path.file_name().and_then(|v| v.to_str()).unwrap_or("");
+            let version = name
+                .split('_')
+                .next()
+                .and_then(|v| v.parse::<i64>().ok())
+                .unwrap_or(-1);
+            let embedded = registered
+                .iter()
+                .find(|m| m.version == version)
+                .unwrap_or_else(|| panic!("SQL migration not registered: {name}"));
+            let disk =
+                std::fs::read_to_string(&path).unwrap_or_else(|_| panic!("SQL migration bytes"));
+            assert_eq!(
+                embedded.sql.as_ref(),
+                disk,
+                "embedded migration differs: {name}"
+            );
+            count += 1;
+        }
+        assert_eq!(count, registered.iter().count());
+    }
 
     #[test]
     fn only_explicit_deployment_environments_are_valid() {

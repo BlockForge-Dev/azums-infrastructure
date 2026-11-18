@@ -6,6 +6,40 @@ use std::path::Path;
 
 pub async fn run(args: Vec<String>) -> Result<()> {
     match args.first().map(String::as_str) {
+        Some("wallet-balances") if args.len() == 5 => {
+            let provider = Alchemy::load("staging", Path::new(&args[1]))?;
+            let sol = provider
+                .wallet_balances(Network::SolanaDevnet, &args[2])
+                .await?;
+            let base = provider
+                .wallet_balances(Network::BaseSepolia, &args[3])
+                .await?;
+            save_report(
+                Path::new(&args[4]),
+                &json!({"scope":"GENUINE_TESTNET_BALANCE_OBSERVATIONS_ONLY","observations":[sol,base],"funding_attempted":false,"broadcast_attempted":false,"production_approved":false}),
+            )?;
+            println!(
+                "Genuine unfunded testnet wallet observations saved; no ledger credits or transfers."
+            );
+            Ok(())
+        }
+        Some("fx-reference") if args.len() == 2 => {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_err(|_| "system clock unavailable")?
+                .as_secs();
+            let (rates, _) = crate::fx::fetch_reference_rates(now).await?;
+            let rate = rates.rate("NGN")?;
+            // Retain one concrete conversion, never redistribute the full rate feed.
+            save_report(
+                Path::new(&args[1]),
+                &json!({"source":"https://www.exchangerate-api.com","source_epoch":rates.time_last_update_unix,"observed_epoch":now,"catalog_currency":"USD","catalog_amount_minor":"9900","reference_currency":"NGN","reference_amount_minor":rate.paystack_amount(9900,"NGN")?.to_string(),"rate_numerator":rate.numerator.to_string(),"rate_denominator":rate.denominator.to_string(),"reference_only":true,"payment_authorized":false}),
+            )?;
+            println!(
+                "Genuine USD/NGN reference quote saved; no payment authorization or currency execution."
+            );
+            Ok(())
+        }
         Some("alchemy-probe") if args.len() == 3 => {
             let provider = Alchemy::load("staging", Path::new(&args[1]))?;
             let mut report = provider.probe().await?;

@@ -1,0 +1,17 @@
+{
+  "version": "paystack-currencies-2026-11-18",
+  "catalog_currency": "USD",
+  "provider": "paystack",
+  "source": "https://paystack.com/docs/api/#supported-currency",
+  "currencies": [
+    {"code":"USD","name":"US Dollar","currency_decimals":2,"provider_decimals":2,"merchant_countries":["NG","KE"]},
+    {"code":"NGN","name":"Nigerian Naira","currency_decimals":2,"provider_decimals":2,"merchant_countries":["NG"]},
+    {"code":"GHS","name":"Ghanaian Cedi","currency_decimals":2,"provider_decimals":2,"merchant_countries":["GH"]},
+    {"code":"ZAR","name":"South African Rand","currency_decimals":2,"provider_decimals":2,"merchant_countries":["ZA"]},
+    {"code":"KES","name":"Kenyan Shilling","currency_decimals":2,"provider_decimals":2,"merchant_countries":["KE"]},
+    {"code":"XOF","name":"West African CFA Franc","currency_decimals":0,"provider_decimals":2,"merchant_countries":["CI"]}
+  ],
+  "international_cards": "Customers may use eligible international cards where the merchant is enabled. The issuing bank performs card-currency conversion; this does not enable direct charges in every card currency.",
+  "unsupported_currency_policy": "Never silently substitute a charge currency. Show only merchant-verified charge currencies and require an explicit original quote and fixed-renewal consent.",
+  "fx_attribution": "https://www.exchangerate-api.com"
+}

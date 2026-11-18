@@ -237,6 +237,176 @@ impl Turnkey {
         )
         .await
     }
+    pub async fn policies(&self) -> Result<Value> {
+        self.request(
+            "/public/v1/query/list_policies",
+            json!({"organizationId":self.organization}),
+        )
+        .await
+    }
+    pub async fn accounts(&self, organization: uuid::Uuid, wallet: uuid::Uuid) -> Result<Value> {
+        self.request(
+            "/public/v1/query/list_wallet_accounts",
+            json!({"organizationId":organization,"walletId":wallet}),
+        )
+        .await
+    }
+    pub async fn find_customer_credential(&self, credential: &str) -> Result<Value> {
+        if credential.len() > 2048 {
+            return Err("bounded customer credential ID required");
+        }
+        self.request("/public/v1/query/list_suborgs",json!({"organizationId":self.organization,"filterType":"CREDENTIAL_ID","filterValue":credential})).await
+    }
+    pub async fn create_passkey_customer(
+        &self,
+        enrollment: uuid::Uuid,
+        challenge: &str,
+        origin: &str,
+        attestation: &crate::passkey::Attestation,
+    ) -> Result<Value> {
+        if self.role != "platform_staging" {
+            return Err("restricted platform provisioning credential required");
+        }
+        self.validate_platform_identity().await?;
+        attestation.validate(challenge, origin)?;
+        let parameters = json!({"subOrganizationName":format!("Azums {enrollment}"),"rootQuorumThreshold":1,"rootUsers":[{"userName":"Customer wallet owner","apiKeys":[],"authenticators":[attestation.root_authenticator(challenge)?],"oauthProviders":[]}],"disableEmailRecovery":true,"disableEmailAuth":true,"disableSmsAuth":true,"disableOtpEmailAuth":true,"wallet":{"walletName":"Customer wallets","accounts":[{"curve":"CURVE_ED25519","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/501'/0'/0'","addressFormat":"ADDRESS_FORMAT_SOLANA"},{"curve":"CURVE_SECP256K1","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/60'/0'/0/0","addressFormat":"ADDRESS_FORMAT_ETHEREUM"}]}});
+        self.request(
+            "/public/v1/submit/create_sub_organization",
+            Self::activity(
+                self.organization,
+                "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8",
+                parameters,
+            )?,
+        )
+        .await
+    }
+    pub async fn inspect_passkey_customer(
+        &self,
+        child: uuid::Uuid,
+        credential: &str,
+        known_wallet: Option<uuid::Uuid>,
+    ) -> Result<Value> {
+        self.validate_platform_identity().await?;
+        if child == self.organization {
+            return Err("independent customer organization required");
+        }
+        let config = self.configs(child).await?;
+        let users = self.users(child).await?;
+        let users = users["users"]
+            .as_array()
+            .filter(|v| v.len() == 1)
+            .ok_or("one customer root identity required")?;
+        let user = &users[0];
+        let root = user["userId"]
+            .as_str()
+            .and_then(|v| uuid::Uuid::parse_str(v).ok())
+            .ok_or("customer root missing")?;
+        if config
+            .pointer("/configs/quorum/threshold")
+            .and_then(Value::as_u64)
+            != Some(1)
+            || config.pointer("/configs/quorum/userIds") != Some(&json!([root]))
+        {
+            return Err("customer-exclusive root quorum not verified");
+        }
+        for field in ["apiKeys", "oauthProviders", "walletAuthenticators"] {
+            if !user[field].as_array().is_some_and(Vec::is_empty) {
+                return Err("unexpected alternate customer authorization credential");
+            }
+        }
+        let authenticators = user["authenticators"]
+            .as_array()
+            .filter(|v| v.len() == 1)
+            .ok_or("one customer-owned passkey required")?;
+        if authenticators[0]["credentialId"] != credential {
+            return Err("customer passkey differs from original enrollment");
+        }
+        let forbidden = [
+            "FEATURE_NAME_ROOT_USER_EMAIL_RECOVERY",
+            "FEATURE_NAME_EMAIL_RECOVERY",
+            "FEATURE_NAME_EMAIL_AUTH",
+            "FEATURE_NAME_SMS_AUTH",
+            "FEATURE_NAME_OTP_EMAIL_AUTH",
+            "FEATURE_NAME_AUTH_PROXY",
+        ];
+        let features = config
+            .pointer("/configs/features")
+            .and_then(Value::as_array)
+            .ok_or("customer recovery configuration unavailable")?;
+        if features
+            .iter()
+            .any(|v| v["name"].as_str().is_some_and(|s| forbidden.contains(&s)))
+        {
+            return Err("customer recovery override detected");
+        }
+        let wallets = self
+            .request(
+                "/public/v1/query/list_wallets",
+                json!({"organizationId":child}),
+            )
+            .await?;
+        let wallets = wallets["wallets"]
+            .as_array()
+            .filter(|v| v.len() == 1)
+            .ok_or("one original customer wallet required")?;
+        let wallet = wallets[0]["walletId"]
+            .as_str()
+            .and_then(|s| uuid::Uuid::parse_str(s).ok())
+            .ok_or("customer wallet ID missing")?;
+        if known_wallet.is_some_and(|w| w != wallet) {
+            return Err("original customer wallet changed");
+        }
+        let accounts = self.accounts(child, wallet).await?;
+        let accounts = accounts["accounts"]
+            .as_array()
+            .filter(|v| v.len() == 2)
+            .ok_or("both original customer accounts required")?;
+        let mut verified = Vec::new();
+        for (network, format, curve, path) in [
+            (
+                crate::Network::SolanaDevnet,
+                "ADDRESS_FORMAT_SOLANA",
+                "CURVE_ED25519",
+                "m/44'/501'/0'/0'",
+            ),
+            (
+                crate::Network::BaseSepolia,
+                "ADDRESS_FORMAT_ETHEREUM",
+                "CURVE_SECP256K1",
+                "m/44'/60'/0'/0/0",
+            ),
+        ] {
+            let a = accounts
+                .iter()
+                .find(|v| v["addressFormat"] == format)
+                .ok_or("original network account missing")?;
+            if a["curve"] != curve
+                || a["path"] != path
+                || a["walletId"] != wallet.to_string()
+                || a["organizationId"] != child.to_string()
+            {
+                return Err("customer account binding mismatch");
+            }
+            let address = a["address"].as_str().ok_or("customer address missing")?;
+            match network {
+                crate::Network::SolanaDevnet => {
+                    crate::native::solana_public(address)?;
+                }
+                crate::Network::BaseSepolia => {
+                    crate::native::evm_address(address)?;
+                }
+            }
+            let account = a["walletAccountId"]
+                .as_str()
+                .and_then(|s| uuid::Uuid::parse_str(s).ok())
+                .ok_or("provider account ID missing")?;
+            verified
+                .push(json!({"provider_account_id":account,"network":network,"address":address}));
+        }
+        Ok(
+            json!({"provider_suborganization":child,"provider_wallet":wallet,"customer_root":root,"credential_id":credential,"accounts":verified,"customer_exclusive_root_verified":true,"recovery_overrides_absent":true}),
+        )
+    }
     pub async fn users(&self, organization: uuid::Uuid) -> Result<Value> {
         self.request(
             "/public/v1/query/list_users",

@@ -2,6 +2,7 @@ mod billing;
 mod billing_meter;
 mod billing_model;
 mod billing_psp;
+pub mod payment_currencies;
 mod paystack;
 mod paystack_client;
 mod paystack_model;
@@ -64,6 +65,7 @@ mod signers;
 mod solana;
 pub use base::tick as base_tick;
 pub use solana::tick as solana_tick;
+mod native_wallets;
 mod wallets;
 use axum::{
     Extension, Router,
@@ -490,6 +492,23 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
+        .route("/v1/organizations/{org}/wallet-enrollments", post(handle))
+        .route(
+            "/v1/organizations/{org}/wallet-enrollments/{enrollment}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-enrollments/{enrollment}/credential",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-enrollments/{enrollment}/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallets/{wallet}/balances",
+            get(handle),
+        )
         .route("/v1/billing/paystack/webhook", post(handle))
         .route("/v1/organizations/{org}/billing/plans", get(handle))
         .route("/v1/organizations/{org}/billing/status", get(handle))
@@ -504,6 +523,9 @@ pub fn router(state: IdentityState) -> Router {
             post(handle),
         )
         .route("/v1/organizations/{org}/billing/receipts", get(handle))
+        .route("/v1/organizations/{org}/billing/currencies", get(handle))
+        .route("/v1/organizations/{org}/billing/quotes", post(handle))
+        .route("/v1/organizations/{org}/billing/quotes/{id}", get(handle))
         .route("/v1/organizations/{org}/developer/overview", get(handle))
         .route(
             "/v1/organizations/{org}/developer/transactions/{id}",
@@ -1154,10 +1176,10 @@ async fn handle(
                 .map_err(|_| bad("bounded webhook required"))?;
             return paystack::webhook(&state, &headers, &raw).await.map(ok);
         }
-        if state.config.real_service()
-            && !azums_platform::runtime::identity_path(&path)
-            && !paystack::path(&path)
-        {
+        let implemented = azums_platform::runtime::identity_path(&path)
+            || paystack::path(&path)
+            || native_wallets::enabled(&state.config) && native_wallets::path(&path);
+        if state.config.real_service() && !implemented {
             return Err(Error(
                 StatusCode::SERVICE_UNAVAILABLE,
                 "a real provider is not configured for this operation",

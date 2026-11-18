@@ -1,8 +1,11 @@
 //! Genuine external testnet adapters used by the existing Rust API.
 //! No service, database, customer key store or replacement financial engine.
 pub mod alchemy;
+pub mod balances;
+pub mod fx;
 pub mod native;
 pub mod operator;
+pub mod passkey;
 pub mod turnkey;
 mod turnkey_control;
 

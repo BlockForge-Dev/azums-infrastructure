@@ -1,0 +1,86 @@
+{
+  "broadcast_attempted": false,
+  "funding_attempted": false,
+  "observations": [
+    {
+      "address": "8iXGBW7phv6Aqw1w2RzdKirQqry1Ly7cKtVddaBn5vQZ",
+      "assets": [
+        {
+          "decimal": "0",
+          "decimals": 9,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "SOL",
+          "token_identifier": null
+        },
+        {
+          "decimal": "0",
+          "decimals": 6,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "USDC",
+          "token_identifier": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+        }
+      ],
+      "atomic_snapshot": false,
+      "finality": "single_provider_reported_finalized",
+      "frozen_token_account_observed": false,
+      "ledger_credit_created": false,
+      "native_context": {
+        "apiVersion": "4.4.1",
+        "slot": 523570761
+      },
+      "network": "solana_devnet",
+      "network_identity": {
+        "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+        "network": "solana_devnet",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "provider": "alchemy",
+      "testnet": true,
+      "token_account_count": 0,
+      "token_context": {
+        "apiVersion": "4.4.1",
+        "slot": 523570763
+      }
+    },
+    {
+      "address": "0xd7b976a6385675dbFce4b2f317EbafdF5A9B72E6",
+      "assets": [
+        {
+          "decimal": "0",
+          "decimals": 18,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "ETH",
+          "token_identifier": null
+        },
+        {
+          "decimal": "0",
+          "decimals": 6,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "USDC",
+          "token_identifier": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        }
+      ],
+      "atomic_snapshot": true,
+      "block_hash": "0x421c6125a378eaa701e7f216017cd8a6738aca4b368ca95635f88dd47dd1eb9c",
+      "block_number": "0x398b013",
+      "finality": "single_provider_reported_finalized",
+      "ledger_credit_created": false,
+      "network": "base_sepolia",
+      "network_identity": {
+        "identity": "0x14a34",
+        "network": "base_sepolia",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "provider": "alchemy",
+      "testnet": true
+    }
+  ],
+  "production_approved": false,
+  "scope": "GENUINE_TESTNET_BALANCE_OBSERVATIONS_ONLY"
+}

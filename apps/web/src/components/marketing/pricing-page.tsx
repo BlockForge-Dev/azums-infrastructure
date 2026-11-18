@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { PublicHeader, PublicFooter } from "../azums/public-chrome";
 import { loadPricing, usdCents } from "@/api/pricing";
+import { loadPaymentCurrencies } from "@/api/payment-currencies";
 import { sandboxHref, websiteOnly, pilotMailto } from "@/lib/public-site";
 
 export function ProposedPlans({ compact = false }: { compact?: boolean }) {
@@ -191,6 +192,11 @@ export function ProposedPlans({ compact = false }: { compact?: boolean }) {
   );
 }
 export function PricingPage() {
+  const currencies = useQuery({
+    queryKey: ["public-payment-currencies"],
+    queryFn: ({ signal }) => loadPaymentCurrencies(signal),
+    retry: false,
+  });
   return (
     <div className="marketing-page">
       <PublicHeader />
@@ -208,6 +214,33 @@ export function PricingPage() {
           </p>
         </header>
         <ProposedPlans />
+        <section className="panel space-y-3" aria-label="Payment currencies">
+          <h2>Local payment currencies, clear conversion</h2>
+          {currencies.isPending && (
+            <p role="status">Loading payment currencies…</p>
+          )}
+          {currencies.error && (
+            <p role="alert">
+              Currency availability is temporarily unavailable.
+            </p>
+          )}
+          {currencies.data && (
+            <>
+              <p>{currencies.data.currencies.map((c) => c.code).join(" · ")}</p>
+              <p>
+                These are Paystack’s supported charge currencies across its
+                merchant markets. Availability for Azums is pending merchant
+                verification; production checkout is closed.
+              </p>
+              <p>{currencies.data.international_cards}</p>
+              <p>
+                The catalog stays in USD. Review an explicit currency quote in
+                your billing dashboard; a reference conversion does not
+                authorize payment or renewal.
+              </p>
+            </>
+          )}
+        </section>
       </main>
       <PublicFooter />
     </div>

@@ -19,6 +19,7 @@ jobs:
         working-directory: apps/web
       - run: python3 tools/generate_frontend_contract.py --check
       - run: python3 tools/generate_commercial_contract.py --check
+      - run: python3 tools/generate_provider_frontend.py --check
       - run: python3 tools/check_frontend_generator.py
       - run: python3 tools/secret_scan.py
       - run: bun run build

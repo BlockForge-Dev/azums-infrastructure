@@ -127,6 +127,20 @@ pub(super) async fn execute(
     body: Value,
     request: Uuid,
 ) -> Result<Reply> {
+    if native_wallets::enabled(&state.config) && native_wallets::path(path) {
+        let parts: Vec<_> = path.trim_matches('/').split('/').collect();
+        return native_wallets::route(
+            state,
+            method,
+            uid(parts[2])?,
+            &parts[3..],
+            headers,
+            body,
+            request,
+        )
+        .await
+        .map(ok);
+    }
     match path {
         "/v1/auth/register" => register(state, body, request).await,
         "/v1/auth/login" => login(state, body).await,
