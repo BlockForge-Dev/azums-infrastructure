@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-11-18T09:42:39.582051+00:00",
+  "scope": "HOSTED_CI_SNAPSHOT_NOT_PROVIDER_ACCEPTANCE",
+  "deployed_commits": {
+    "frontend": {
+      "commit": "b22183a2bc4d18367fb889f4b016386a8b8bd09a",
+      "checks": [
+        {
+          "name": "rust",
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44277316078/job/134708623451"
+        },
+        {
+          "name": "stack",
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44277316078/job/134708623025"
+        },
+        {
+          "name": "commercial",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44277315993/job/134708622652"
+        },
+        {
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44277316002/job/134708621734"
+        }
+      ]
+    },
+    "backend": {
+      "commit": "2e813eaa347d0edf25c189f6bd9352bcc5e265b4",
+      "checks": [
+        {
+          "name": "stack",
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44270946459/job/134687105913"
+        },
+        {
+          "name": "commercial",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44270946392/job/134687105581"
+        },
+        {
+          "name": "rust",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44270946459/job/134687105485"
+        },
+        {
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44270946167/job/134687104399"
+        }
+      ]
+    }
+  },
+  "remote_main_commit": "1f563b957e9732d7eb2c44400f2be105fe03b536"
+}

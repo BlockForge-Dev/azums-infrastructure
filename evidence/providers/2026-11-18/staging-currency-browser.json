@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_STAGING_BROWSER_WITH_REAL_RUST_CURRENCY_CATALOG",
+  "url": "https://staging.getazums.com/pricing",
+  "recorded_at": "2026-11-18T09:41:03.503Z",
+  "frontend_source_commit": "b22183a2bc4d18367fb889f4b016386a8b8bd09a",
+  "backend_source_commit": "2e813eaa347d0edf25c189f6bd9352bcc5e265b4",
+  "openapi_sha256": "919f252796d36dee3420f24e32b71a498771d3d89df36e2cbbb51837675c5b3c",
+  "catalog_version": "founder-proposed-v1-2026-11-17",
+  "checks": [
+    "published Rust OpenAPI matches committed bytes exactly",
+    "six actual backend currency codes and XOF precision match",
+    "global support never becomes merchant checkout enablement",
+    "customer wallet and billing APIs reject missing sessions",
+    "unauthenticated wallet creation rejects before dispatch",
+    "five backend-priced plans render",
+    "monthly and annual exact USD amounts switch correctly",
+    "annual billing preserves monthly allowances",
+    "proposal and purchase-closed disclosure visible",
+    "no checkout purchase action",
+    "regional merchant restrictions and polished currency panel visible",
+    "mobile fits viewport",
+    "no JavaScript CSP or hydration errors"
+  ],
+  "api_interception_used": false,
+  "purchases_enabled": false
+}

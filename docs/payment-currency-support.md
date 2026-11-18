@@ -60,6 +60,8 @@ and card FX can differ; the source does not supply an executable bank quote.
 - [x] Genuine NGN test plans verified without changing the USD tariff.
 - [x] Exact conversion, XOF rounding and overflow tests.
 - [x] PostgreSQL tenant, immutable quote, replay/conflict and MFA regression.
+- [x] Deployed staging metadata and desktop/mobile pricing verified through a real
+  browser, with no API interception; published OpenAPI matches committed bytes.
 - [x] Production collections, automatic renewal and variable collections stay disabled.
 - [ ] Merchant's production currency and stablecoin-business eligibility approved.
 - [ ] Customer accepts a specific executable charge and fixed-renewal terms.

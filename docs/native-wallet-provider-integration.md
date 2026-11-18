@@ -62,6 +62,11 @@ features disabled; an old 28-migration binary is not a valid rollback target.
   irreversible dispatch and cross-tenant binding tests.
 - [x] Frontend response validation, original request identity, CSRF and no-retry tests.
 - [x] Dedicated real-service OpenAPI; immutable historical M30 contract preserved.
+- [x] Staging migrations 29/30 applied with original checksums and financial
+  counts preserved; backup archive listing verified. A full restore drill remains separate.
+- [x] Genuine hosted non-root Turnkey identity and unfunded Alchemy balance reads.
+- [x] Actual staging browser rejects unauthenticated wallet mutation before dispatch;
+  published OpenAPI bytes match the committed real-service contract.
 - [ ] Hosted founder signup with genuine email/MFA and browser passkey enrollment.
 - [ ] New explicitly bounded provider window, followed by verified removal.
 - [ ] Genuine hosted passkey activity and independent customer-control evidence.
