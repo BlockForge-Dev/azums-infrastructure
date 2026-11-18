@@ -9,7 +9,7 @@ def main():
  remaining=60-time.time()%60+1
  print('Waiting for a fresh fixture API quota window; server limits remain unchanged.',flush=True)
  deadline=time.monotonic()+remaining
- while time.monotonic()<deadline:time.sleep(min(1,deadline-time.monotonic()))
+ while time.monotonic()<deadline:time.sleep(max(0,min(1,deadline-time.monotonic())))
  fixture=json.loads((ROOT/'.local/m15-fixtures.json').read_text());account=fixture['owner'];c=qa.iam.Client();c.call('/v1/auth/login',{'email':account['email'],'password':account['password']});assert account['recovery'],'fresh one-use recovery code required';code=account['recovery'].pop(0);(ROOT/'.local/m15-fixtures.json').write_text(json.dumps(fixture,indent=2));c.call('/v1/auth/mfa/verify',{'recovery_code':code});org=fixture['organization_id'];results=[]
  s=qa.create(c,org,'Safe fixture reorg to initial anchor');qa.apply(c,org,s,qa.PACK['stream_pages'][0]);qa.apply(c,org,s,qa.PACK['safe_page']);page=copy.deepcopy(qa.PACK['reorg_page']);page['expected_revision']=2;qa.apply(c,org,s,page);state=qa.stream(c,org,s);assert state['safe_block'] is None and state['finalized_block'] is None and state['canonical_events']==16 and state['revision']==3;rows=qa.events(c,org,s);assert len(rows)==32 and all(r['state']=='unsafe_fixture' for r in rows if r['canonical'])
  results.append({'scenario':'replace_safe_history_to_initial_anchor','status':'PASS','canonical_events':16,'retained_inclusions':32,'safe_block':None,'finalized_block':None})
