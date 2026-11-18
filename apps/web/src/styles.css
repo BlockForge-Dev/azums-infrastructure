@@ -1,7 +1,15 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@import "./design-restoration.css";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/geist-latin.woff2") format("woff2");
+}
 @theme inline {
   --font-sans: "Geist", "Helvetica Neue", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -2088,7 +2096,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 .connected-form button[type="submit"],
-.page-actions > button:not(.secondary-button),
+.page-actions > button:not(.secondary-button):not([class*="inline-flex"]),
 .auth-card > button:not(.text-button),
 .payer-card > button,
 .primary-link {
@@ -2916,64 +2924,6 @@ pre {
   .marketing-page * {
     scroll-behavior: auto !important;
     transition: none !important;
-  }
-}
-
-/* Real provider availability uses the existing workspace typography and surfaces. */
-.real-screen {
-  display: grid;
-  gap: 20px;
-}
-.real-screen > h1 {
-  font-size: 27px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-.real-screen > p {
-  max-width: 84ch;
-  color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.real-screen > .panel {
-  padding: 24px;
-  display: grid;
-  gap: 12px;
-}
-.real-screen > .panel > h2 {
-  font-size: 15px;
-  font-weight: 600;
-}
-.real-screen > .panel > p {
-  font-size: 13px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-.real-screen .panel > button {
-  justify-self: start;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-radius: 7px;
-  padding: 10px 16px;
-  font-weight: 550;
-}
-.real-screen .panel > a,
-.real-screen .panel > p > a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.real-screen small {
-  overflow-wrap: anywhere;
-  color: var(--muted-foreground);
-}
-@container page (max-width: 600px) {
-  .real-screen > .panel {
-    padding: 18px;
-  }
-  .real-screen > h1 {
-    font-size: 24px;
   }
 }
 

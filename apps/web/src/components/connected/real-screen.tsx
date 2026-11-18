@@ -10,20 +10,24 @@ import {
   checkoutDestination,
   money,
 } from "@/api/commercial";
-import { modules, type ModuleName } from "./modules";
+import { type ModuleName } from "./modules";
 import { useSession, ErrorNotice } from "./session";
-import { DataView } from "./module-screen";
-import { call } from "@/api/client";
+import { IdentityScreen } from "./identity-screen";
+import { PageHeader, MetricCard, PanelHeading } from "./design-primitives";
+import { Button } from "@/components/ui/button";
+import { ReceiptText, Wallet, Users, CircleGauge } from "lucide-react";
 import { ProposedPlans } from "../marketing/pricing-page";
 import { NativeWallets } from "./native-wallets";
 import { CurrencyQuotes } from "./currency-quotes";
+import { Overview } from "./overview";
+import { ProductScreen } from "./product-screen";
 
 export function RealScreen({ name }: { name: ModuleName }) {
-  const { org, session } = useSession();
+  const { org } = useSession();
   if (name === "wallets") return <NativeWallets key={org.id} />;
   if (name === "billing") return <RealBilling />;
   if (name === "team" || name === "developers")
-    return <RealIdentity name={name} />;
+    return <IdentityScreen name={name} />;
   if (name === "support")
     return (
       <>
@@ -41,89 +45,8 @@ export function RealScreen({ name }: { name: ModuleName }) {
         </section>
       </>
     );
-  if (name === "overview")
-    return (
-      <>
-        <h1>{org.name}</h1>
-        <p>
-          Your {org.environment} workspace. All displayed records come from
-          Azums.
-        </p>
-        <section className="panel">
-          <h2>Account</h2>
-          <p>{session.user.email} · Email verified · MFA verified</p>
-          <p>Organization: {org.id}</p>
-          <p>Role: {org.role}</p>
-        </section>
-        <section className="panel">
-          <h2>Financial services: Not connected</h2>
-          <p>
-            Wallets, balances, collections, payouts and other financial products
-            become available when their genuine providers are connected. No
-            balances or payment destinations are supplied before then.
-          </p>
-        </section>
-      </>
-    );
-  return (
-    <>
-      <h1>{modules[name].title}</h1>
-      <section className="panel">
-        <h2>Not connected</h2>
-        <p>
-          This service does not yet have a connected production provider. No
-          financial records or actions are available.
-        </p>
-        <a href="mailto:support@getazums.com">Contact support</a>
-      </section>
-    </>
-  );
-}
-function RealIdentity({ name }: { name: "team" | "developers" }) {
-  const { org, session } = useSession();
-  const resource = name === "team" ? "members" : "keys";
-  const allowed = org.permissions.includes(
-    resource === "members" ? "members:read" : "keys:read",
-  );
-  const query = useQuery({
-    queryKey: [session.user.id, org.environment, org.id, resource],
-    queryFn: ({ signal }) =>
-      resource === "members"
-        ? call("get_v1_organizations_org_members", {
-            params: { org: org.id },
-            signal,
-          })
-        : call("get_v1_organizations_org_keys", {
-            params: { org: org.id },
-            signal,
-          }),
-    enabled: allowed,
-    retry: false,
-  });
-  return (
-    <>
-      <h1>{modules[name].title}</h1>
-      {!allowed ? (
-        <p>Your role cannot view this resource.</p>
-      ) : (
-        <>
-          <ErrorNotice error={query.error} />
-          {query.isPending ? (
-            <p role="status">Loading your organization's records…</p>
-          ) : (
-            query.data && <DataView data={query.data} />
-          )}
-        </>
-      )}
-      {name === "developers" && (
-        <p>
-          Production and staging API keys are separate. Issuing or using API
-          keys requires an active plan that includes API access. Financial APIs
-          remain unavailable until their providers are connected.
-        </p>
-      )}
-    </>
-  );
+  if (name === "overview") return <Overview key={org.id} />;
+  return <ProductScreen name={name} />;
 }
 function RealBilling() {
   const { org, session, expired } = useSession();
@@ -219,11 +142,56 @@ function RealBilling() {
     }
   }
   return (
-    <>
-      <h1>Plans and billing</h1>
-      <CurrencyQuotes key={org.id} />
+    <div className="billing-screen">
+      <PageHeader
+        eyebrow="ORGANIZATION"
+        title="Billing"
+        description="Your plan, this month's usage and workspace invoices."
+        actions={
+          <Button variant="outline" asChild>
+            <a href="/pricing">Explore plans</a>
+          </Button>
+        }
+      />
+      <div className="metrics-grid">
+        <MetricCard
+          label="Current plan"
+          value={
+            status.data?.grants[0]?.plan.name ??
+            (status.isPending
+              ? "Loading..."
+              : status.error
+                ? "Unavailable"
+                : "No paid plan")
+          }
+          icon={<ReceiptText />}
+          footnote="Verified paid access"
+        />
+        <MetricCard
+          label="Outstanding"
+          icon={<Wallet />}
+          footnote="Invoice totals not connected"
+        />
+        <MetricCard
+          label="Meters near limit"
+          icon={<CircleGauge />}
+          footnote="Usage measurement not connected"
+        />
+        <MetricCard
+          label="Team seats"
+          icon={<Users />}
+          footnote="Seat allowance not connected"
+        />
+      </div>
+      <details className="panel design-billing-details">
+        <summary>Currency quotes and settlement reference</summary>
+        <CurrencyQuotes key={org.id} />
+      </details>
       <section className="panel">
-        <h2>Current account</h2>
+        <PanelHeading
+          title="This month's usage"
+          description="Your verified access and usage at a glance"
+        />
         <p>
           Paid plan:{" "}
           {status.isPending
@@ -268,7 +236,10 @@ function RealBilling() {
       {plans.isPending && <p role="status">Loading current plans…</p>}
       {plans.data && !plans.data.configured && (
         <section className="panel">
-          <h2>Payments not connected</h2>
+          <PanelHeading
+            title="Subscription checkout"
+            description="Checkout is not connected yet"
+          />
           <p>
             Checkout is closed while pricing approval, supported settlement
             currencies and recurring-lifecycle verification are outstanding.
@@ -297,7 +268,15 @@ function RealBilling() {
         <summary>Explore proposed plans and renewal terms</summary>
         <ProposedPlans compact />
       </details>
-      {status.data && <DataView data={status.data} />}
+      {status.data?.grants.map((g) => (
+        <section className="panel product-secondary" key={g.id}>
+          <PanelHeading title={g.plan.name} description="Verified paid term" />
+          <p className="detail-note">
+            {money(g.plan.amount_minor, g.plan.currency)} - Access through{" "}
+            {new Date(g.valid_until).toLocaleDateString()}
+          </p>
+        </section>
+      ))}
       {orders.data?.checkouts.map((order) => (
         <section className="panel" key={order.id}>
           <h2>{order.plan.name}</h2>
@@ -346,6 +325,6 @@ function RealBilling() {
           )}
         </section>
       )}
-    </>
+    </div>
   );
 }

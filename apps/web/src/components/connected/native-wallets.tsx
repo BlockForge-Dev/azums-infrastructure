@@ -1,6 +1,31 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Fingerprint, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
+import {
+  Fingerprint,
+  RefreshCw,
+  ShieldCheck,
+  Wallet,
+  Plus,
+  Download,
+  Search,
+  List,
+  LayoutGrid,
+  ChevronRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  PageHeader,
+  MetricCard,
+  NetworkIcon,
+  EmptyState,
+} from "./design-primitives";
 import {
   createWalletPasskey,
   enrollmentSchema,
@@ -20,6 +45,9 @@ export function NativeWallets() {
   const [reference, setReference] = useState("business_wallet");
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [search, setSearch] = useState("");
   const canWrite = org.permissions.includes("wallets:write");
   useEffect(() => {
     const id = sessionStorage.getItem(storage);
@@ -134,206 +162,366 @@ export function NativeWallets() {
       await nativeWalletApi(org.id, `wallets/${id}/reconcile`, walletList, {});
     });
   }
+  const rows = wallets.data?.wallets.filter((w) =>
+    `${w.customer_reference} ${w.address} ${w.network}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
+  const connected = wallets.data?.wallets.filter(
+    (w) => w.state === "connected",
+  ).length;
+  const needsReview = wallets.data?.wallets.filter(
+    (w) => w.state === "quarantined",
+  ).length;
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">
-            Customer-controlled wallets
-          </p>
-          <h1>Wallets</h1>
-        </div>
-        <span className="rounded-full border px-3 py-1 text-sm">
-          {org.environment === "staging" ? "Test networks" : org.environment}
-        </span>
-      </header>
+      <PageHeader
+        eyebrow="CUSTOMER-CONTROLLED INFRASTRUCTURE"
+        title="Wallets"
+        description="Your wallet infrastructure, organized in one place."
+        actions={
+          <>
+            <Button
+              variant="outline"
+              disabled
+              title="A complete wallet export is not yet connected"
+            >
+              <Download />
+              Export
+            </Button>
+            {canWrite && (
+              <Button onClick={() => setSetupOpen(true)}>
+                <Plus />
+                Create wallet
+              </Button>
+            )}
+          </>
+        }
+      />
+      <div className="metrics-grid wallet-metrics">
+        <MetricCard
+          label="Total wallet balance"
+          icon={<Wallet />}
+          footnote="USD valuation not connected"
+        />
+        <MetricCard
+          label="Provisioned wallets"
+          value={connected === undefined ? "Loading..." : String(connected)}
+          icon={<ShieldCheck />}
+          footnote="Customer-owned network accounts"
+        />
+        <MetricCard
+          label="Needs attention"
+          value={needsReview === undefined ? "Loading..." : String(needsReview)}
+          icon={<RefreshCw />}
+          footnote="Wallet control reviews"
+        />
+      </div>
       <ErrorNotice
         error={error ?? capabilities.error ?? wallets.error ?? enrollment.error}
       />
-      <section className="panel flex items-start gap-3">
-        <ShieldCheck
-          className="mt-1 shrink-0 text-primary"
-          aria-hidden="true"
-        />
+      <div className="section-heading">
         <div>
-          <h2>Your passkey authorizes wallet actions</h2>
-          <p>
-            Azums does not receive your wallet credential. Keep your passkey
-            available: platform email recovery cannot replace it.
-          </p>
+          <h2>All wallets</h2>
+          {wallets.data && (
+            <span className="section-count">{wallets.data.wallets.length}</span>
+          )}
         </div>
-      </section>
-      {wallets.isPending && <p role="status">Loading wallet records…</p>}
-      {wallets.data && wallets.data.wallets.length === 0 && (
-        <section className="panel">
-          <Wallet className="mb-3 text-primary" aria-hidden="true" />
-          <h2>Connect your first wallet owner</h2>
-          <p>
-            Create a separate signing passkey for this business. Your existing
-            Azums login stays in place.
-          </p>
-        </section>
-      )}
-      {canWrite && (
-        <section className="panel">
-          <h2>Wallet owner enrollment</h2>
-          {!capabilities.data?.provisioning_available && (
-            <p>
-              New enrollment requires an approved provider provisioning window.
-              Existing wallet records remain available.
-            </p>
-          )}
-          {!enrollmentId && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                begin();
-              }}
+        <div className="design-wallet-toolbar">
+          <div className="search-field">
+            <Search size={14} />
+            <input
+              aria-label="Search wallets"
+              placeholder="Search wallets..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="view-toggle">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="List view"
+              aria-pressed={view === "list"}
+              onClick={() => setView("list")}
             >
-              <label className="block">
-                Customer reference
-                <input
-                  className="mt-2 block w-full rounded-lg border bg-transparent px-3 py-2"
-                  value={reference}
-                  onChange={(e) => setReference(e.target.value)}
-                  required
-                  minLength={2}
-                  maxLength={80}
-                  pattern="[A-Za-z0-9_-]+"
-                />
-              </label>
-              <button
-                className="mt-4"
-                disabled={busy || !capabilities.data?.provisioning_available}
-              >
-                Start wallet enrollment
-              </button>
-            </form>
-          )}
-          {enrollment.isPending && enrollmentId && (
-            <p role="status">Looking up your original enrollment…</p>
-          )}
-          {enrollment.data && (
-            <div className="space-y-3">
-              <p>
-                <strong>{enrollment.data.customer_reference}</strong> ·{" "}
-                {enrollment.data.state.replaceAll("_", " ")}
-              </p>
-              {enrollment.data.state === "awaiting_credential" &&
-                enrollment.data.unexpired && (
-                  <button
-                    disabled={busy}
-                    onClick={() => connect(enrollment.data)}
-                  >
-                    <Fingerprint
-                      className="mr-2 inline h-4 w-4"
-                      aria-hidden="true"
-                    />
-                    Create wallet passkey
-                  </button>
-                )}
-              {["dispatching", "unknown_outcome"].includes(
-                enrollment.data.state,
-              ) && (
-                <>
-                  <p>
-                    The original provider request is unresolved. Lookup checks
-                    that request; it does not create another wallet.
-                  </p>
-                  <button disabled={busy} onClick={lookup}>
-                    Look up original request
-                  </button>
-                </>
-              )}
-              {enrollment.data.state === "connected" && (
-                <p className="text-primary">
-                  Customer root and platform signing restrictions verified. Your
-                  accounts are listed below.
+              <List size={15} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Grid view"
+              aria-pressed={view === "grid"}
+              onClick={() => setView("grid")}
+            >
+              <LayoutGrid size={15} />
+            </Button>
+          </div>
+        </div>
+      </div>
+      <section className="panel">
+        <div className="filter-bar design-filter">
+          <Button variant="ghost" className="selected" aria-pressed>
+            All wallets
+          </Button>
+          <span>
+            <ShieldCheck size={12} />
+            Customer-controlled
+          </span>
+        </div>
+        {wallets.isPending ? (
+          <EmptyState
+            title="Loading your wallets"
+            description="Retrieving your organization's wallet records."
+          />
+        ) : rows?.length === 0 ? (
+          <EmptyState
+            title={
+              search ? "No matching wallets" : "Your first wallet starts here"
+            }
+            description={
+              search
+                ? "Try another wallet reference or address."
+                : "Connect a customer-owned wallet and manage its real addresses and balances here."
+            }
+            action={
+              canWrite && !search ? (
+                <Button variant="outline" onClick={() => setSetupOpen(true)}>
+                  <Plus size={14} />
+                  Set up a wallet
+                </Button>
+              ) : undefined
+            }
+          />
+        ) : view === "list" ? (
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  {[
+                    "Wallet",
+                    "Balance",
+                    "Network",
+                    "Status",
+                    "Last observed",
+                    "",
+                  ].map((v, i) => (
+                    <th key={i}>{v}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows?.map((w) => (
+                  <tr key={w.id}>
+                    <td>
+                      <div className="table-identity">
+                        <NetworkIcon network={w.network} />
+                        <div>
+                          <strong>{w.customer_reference}</strong>
+                          <span className="table-subtitle" title={w.address}>
+                            {w.address.slice(0, 9)}...{w.address.slice(-6)}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      {w.observation?.assets.find((a) => a.symbol === "USDC")
+                        ?.decimal ?? "Not observed"}
+                      <span className="table-subtitle">USDC</span>
+                    </td>
+                    <td>
+                      {w.network === "base_sepolia"
+                        ? "Base Sepolia"
+                        : "Solana Devnet"}
+                    </td>
+                    <td>
+                      <span
+                        className={`status-badge ${w.state === "connected" ? "status-good" : "status-warning"}`}
+                      >
+                        {w.state === "connected" ? "Connected" : "Needs review"}
+                      </span>
+                    </td>
+                    <td className="table-time">
+                      {w.observed_at
+                        ? new Date(w.observed_at).toLocaleString()
+                        : "Not observed"}
+                    </td>
+                    <td>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        aria-label={`Refresh ${w.customer_reference}`}
+                        disabled={busy || !canWrite || w.state !== "connected"}
+                        onClick={() => refresh(w.id)}
+                      >
+                        <RefreshCw size={15} />
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="wallet-grid design-wallet-grid">
+            {rows?.map((w) => (
+              <article className="wallet-card" key={w.id}>
+                <div className="panel-heading">
+                  <NetworkIcon network={w.network} />
+                  <span className="design-muted-tag">{w.state}</span>
+                </div>
+                <h3>{w.customer_reference}</h3>
+                <p className="table-subtitle" title={w.address}>
+                  {w.address.slice(0, 12)}...{w.address.slice(-8)}
+                </p>
+                <div className="metric-value">
+                  {w.observation?.assets.find((a) => a.symbol === "USDC")
+                    ?.decimal ?? "Not observed"}
+                  <small> USDC</small>
+                </div>
+                <Button
+                  variant="ghost"
+                  disabled={busy || !canWrite || w.state !== "connected"}
+                  onClick={() => refresh(w.id)}
+                >
+                  Refresh balances
+                  <ChevronRight size={13} />
+                </Button>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+      <div className="design-wallet-security">
+        <ShieldCheck size={14} />
+        <span>
+          Your passkey authorizes wallet actions. Azums never receives your
+          signing credential.
+        </span>
+        {enrollmentId && (
+          <Button variant="link" onClick={() => setSetupOpen(true)}>
+            View original setup
+          </Button>
+        )}
+      </div>
+      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set up a customer-owned wallet</DialogTitle>
+            <DialogDescription>
+              Create a signing passkey for this business. Your Azums login stays
+              in place.
+            </DialogDescription>
+          </DialogHeader>
+          {canWrite && (
+            <section className="wallet-enrollment-content">
+              <h2>Wallet owner enrollment</h2>
+              {!capabilities.data?.provisioning_available && (
+                <p>
+                  New enrollment requires an approved provider provisioning
+                  window. Existing wallet records remain available.
                 </p>
               )}
-              {enrollment.data.state === "quarantined" && (
-                <p role="alert">
-                  Wallet control requires review. New wallet actions are paused.
-                </p>
-              )}
-              {(["expired", "cancelled_authorization"].includes(
-                enrollment.data.state,
-              ) ||
-                (enrollment.data.state === "awaiting_credential" &&
-                  !enrollment.data.unexpired)) && (
-                <button
-                  disabled={busy}
-                  onClick={() => {
-                    sessionStorage.removeItem(storage);
-                    sessionStorage.removeItem(
-                      `${storage}:request:${enrollment.data?.customer_reference}`,
-                    );
-                    setEnrollmentId(undefined);
+              {!enrollmentId && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    begin();
                   }}
                 >
-                  Start a new enrollment
-                </button>
-              )}
-            </div>
-          )}
-        </section>
-      )}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        {wallets.data?.wallets.map((wallet) => (
-          <section className="panel" key={wallet.id}>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2>{wallet.customer_reference}</h2>
-                <p>
-                  {wallet.network === "solana_devnet"
-                    ? "Solana Devnet"
-                    : "Base Sepolia"}{" "}
-                  · {wallet.state}
-                </p>
-              </div>
-              <Wallet className="text-primary" aria-hidden="true" />
-            </div>
-            <p className="mt-3 break-all rounded-lg border bg-muted/30 p-3 font-mono text-xs">
-              {wallet.address}
-            </p>
-            <div className="my-4 space-y-3">
-              {wallet.observation ? (
-                wallet.observation.assets.map((asset) => (
-                  <div
-                    key={asset.symbol}
-                    className="flex items-center justify-between gap-4"
+                  <label className="block">
+                    Customer reference
+                    <input
+                      className="mt-2 block w-full rounded-lg border bg-transparent px-3 py-2"
+                      value={reference}
+                      onChange={(e) => setReference(e.target.value)}
+                      required
+                      minLength={2}
+                      maxLength={80}
+                      pattern="[A-Za-z0-9_-]+"
+                    />
+                  </label>
+                  <button
+                    className="mt-4"
+                    disabled={
+                      busy || !capabilities.data?.provisioning_available
+                    }
                   >
-                    <span>{asset.symbol}</span>
-                    <strong className="break-all font-mono">
-                      {asset.decimal}
-                    </strong>
-                  </div>
-                ))
-              ) : (
-                <p>Balance not observed yet. Refresh to query the network.</p>
+                    Start wallet enrollment
+                  </button>
+                </form>
               )}
-            </div>
-            {wallet.observed_at && (
-              <p className="text-xs text-muted-foreground">
-                Last observation:{" "}
-                {new Date(wallet.observed_at).toLocaleString()}. Reported
-                finalized by Alchemy. An observation does not establish
-                spendable funds.
-              </p>
-            )}
-            {canWrite && (
-              <button
-                className="mt-4"
-                disabled={busy || wallet.state !== "connected"}
-                onClick={() => refresh(wallet.id)}
-              >
-                <RefreshCw className="mr-2 inline h-4 w-4" aria-hidden="true" />
-                Refresh balances
-              </button>
-            )}
-          </section>
-        ))}
-      </div>
+              {enrollment.isPending && enrollmentId && (
+                <p role="status">Looking up your original enrollment…</p>
+              )}
+              {enrollment.data && (
+                <div className="space-y-3">
+                  <p>
+                    <strong>{enrollment.data.customer_reference}</strong> ·{" "}
+                    {enrollment.data.state.replaceAll("_", " ")}
+                  </p>
+                  {enrollment.data.state === "awaiting_credential" &&
+                    enrollment.data.unexpired && (
+                      <button
+                        disabled={busy}
+                        onClick={() => connect(enrollment.data)}
+                      >
+                        <Fingerprint
+                          className="mr-2 inline h-4 w-4"
+                          aria-hidden="true"
+                        />
+                        Create wallet passkey
+                      </button>
+                    )}
+                  {["dispatching", "unknown_outcome"].includes(
+                    enrollment.data.state,
+                  ) && (
+                    <>
+                      <p>
+                        The original provider request is unresolved. Lookup
+                        checks that request; it does not create another wallet.
+                      </p>
+                      <button disabled={busy} onClick={lookup}>
+                        Look up original request
+                      </button>
+                    </>
+                  )}
+                  {enrollment.data.state === "connected" && (
+                    <p className="text-primary">
+                      Customer root and platform signing restrictions verified.
+                      Your accounts are listed below.
+                    </p>
+                  )}
+                  {enrollment.data.state === "quarantined" && (
+                    <p role="alert">
+                      Wallet control requires review. New wallet actions are
+                      paused.
+                    </p>
+                  )}
+                  {(["expired", "cancelled_authorization"].includes(
+                    enrollment.data.state,
+                  ) ||
+                    (enrollment.data.state === "awaiting_credential" &&
+                      !enrollment.data.unexpired)) && (
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        sessionStorage.removeItem(storage);
+                        sessionStorage.removeItem(
+                          `${storage}:request:${enrollment.data?.customer_reference}`,
+                        );
+                        setEnrollmentId(undefined);
+                      }}
+                    >
+                      Start a new enrollment
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
