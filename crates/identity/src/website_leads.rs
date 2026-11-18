@@ -137,11 +137,11 @@ pub(super) async fn submit(
         ));
     }
     let queued: i64 = db::query_scalar(
-        "SELECT count(*) FROM website_beta_requests WHERE state IN ('queued','dispatching')",
+        "SELECT (SELECT count(*) FROM website_beta_requests WHERE state IN ('queued','dispatching')) + (SELECT count(*) FROM website_beta_confirmations WHERE state IN ('queued','dispatching'))",
     )
     .fetch_one(&mut *tx)
     .await?;
-    if queued >= 100 {
+    if queued > 98 {
         return Err(Error(
             StatusCode::SERVICE_UNAVAILABLE,
             "Requests are temporarily busy. Please email support@getazums.com.",
@@ -155,6 +155,10 @@ pub(super) async fn submit(
     )
     .map_err(|_| internal())?;
     db::query("INSERT INTO website_beta_requests(id,environment,key_hash,payload_sha256,payload_cipher) VALUES($1,$2,$3,$4,$5)").bind(id).bind(&state.config.environment).bind(key).bind(sha).bind(cipher).execute(&mut *tx).await?;
+    db::query("INSERT INTO website_beta_confirmations(id) VALUES($1)")
+        .bind(id)
+        .execute(&mut *tx)
+        .await?;
     tx.commit().await?;
     Ok(Reply {
         status: StatusCode::ACCEPTED,
@@ -194,6 +198,32 @@ fn mail(
         .body(body)
         .map_err(|_| "website message unavailable")
 }
+fn confirmation(
+    id: Uuid,
+    enquiry: Enquiry,
+    from: &str,
+) -> std::result::Result<Message, &'static str> {
+    let enquiry = enquiry.validate().map_err(|_| "invalid website enquiry")?;
+    // Only the supplied name and reference are repeated. Never reflect the free-text
+    // message, URL or payment information to an arbitrary applicant address.
+    let body = format!(
+        "Hello {},\n\nThank you for requesting beta access to Azums. We have received your application and will review your business and workflow. Our team will follow up by email with next steps.\n\nBusiness or project: {}\nReference ID: {id}\n\nThis confirms receipt only; it does not create an account or guarantee beta access. No payment is required for this request.\n\nIf you did not submit this request, no action is needed. You can contact support@getazums.com with the reference above.\n\nThank you,\nThe Azums team\nsupport@getazums.com\n",
+        enquiry.business_name, enquiry.business_name
+    );
+    Message::builder()
+        .from(from.parse().map_err(|_| "invalid sender")?)
+        .to(enquiry
+            .work_email
+            .parse()
+            .map_err(|_| "invalid applicant address")?)
+        .reply_to(INBOX.parse().map_err(|_| "invalid owned inbox")?)
+        .subject("Thank you for your Azums beta request")
+        .message_id(Some(format!("<azums.beta.confirmation.{id}@getazums.com>")))
+        .header(ContentType::TEXT_PLAIN)
+        .body(body)
+        .map_err(|_| "confirmation unavailable")
+}
+
 pub(super) async fn tick(
     pool: &PgPool,
     config: &Config,
@@ -204,21 +234,46 @@ pub(super) async fn tick(
     if !enabled(config) {
         return Ok(());
     }
+    // Independent queues: a failed or uncertain support notification cannot suppress
+    // the acknowledgement, and retrying either delivery cannot resend the other.
+    let (support, applicant) = tokio::join!(
+        deliver(pool, config, smtp, from, owner, false),
+        deliver(pool, config, smtp, from, owner, true)
+    );
+    support.and(applicant)
+}
+
+async fn deliver(
+    pool: &PgPool,
+    config: &Config,
+    smtp: &AsyncSmtpTransport<Tokio1Executor>,
+    from: &str,
+    owner: Uuid,
+    applicant: bool,
+) -> std::result::Result<(), &'static str> {
+    if !enabled(config) {
+        return Ok(());
+    }
+    let table = if applicant {
+        "website_beta_confirmations"
+    } else {
+        "website_beta_requests"
+    };
     let result:Result<()> = async {
-        db::query("UPDATE website_beta_requests SET state='unknown',lease_owner=NULL,lease_until=NULL,last_code='lease_expired',updated_at=now() WHERE state='dispatching' AND lease_until<=now()").execute(pool).await?;
-        db::query("UPDATE website_beta_requests SET state='rejected',last_code='expired',updated_at=now() WHERE state='queued' AND created_at<now()-interval '7 days'").execute(pool).await?;
+        db::query(&format!("UPDATE {table} SET state='unknown',lease_owner=NULL,lease_until=NULL,last_code='lease_expired',updated_at=now() WHERE state='dispatching' AND lease_until<=now()")).execute(pool).await?;
+        db::query(&format!("UPDATE {table} SET state='rejected',last_code='expired',updated_at=now() WHERE state='queued' AND created_at<now()-interval '7 days'")).execute(pool).await?;
         db::query("UPDATE website_beta_requests SET payload_cipher=NULL WHERE payload_cipher IS NOT NULL AND created_at<now()-interval '30 days' AND state NOT IN ('queued','dispatching')").execute(pool).await?;
         let mut tx=pool.begin().await?;
-        let row=db::query("SELECT id,payload_cipher,attempts FROM website_beta_requests WHERE state='queued' AND attempts<5 AND next_attempt_at<=now() AND environment=$1 ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1").bind(&config.environment).fetch_optional(&mut *tx).await?;
+        let row=db::query(&format!("SELECT q.id,r.payload_cipher,q.attempts FROM {table} q JOIN website_beta_requests r ON r.id=q.id WHERE q.state='queued' AND q.attempts<5 AND q.next_attempt_at<=now() AND r.environment=$1 ORDER BY q.created_at,q.id FOR UPDATE OF q SKIP LOCKED LIMIT 1")).bind(&config.environment).fetch_optional(&mut *tx).await?;
         let Some(row)=row else{return Ok(())};
         let id:Uuid=row.try_get("id")?;
         let attempts:i32=row.try_get::<i32,_>("attempts")?+1;
         let raw:Option<Vec<u8>>=row.try_get("payload_cipher")?;
-        let message=raw.and_then(|cipher|crypto::unseal(&config.identity_key,&format!("website-beta:{id}"),&cipher).ok()).and_then(|bytes|serde_json::from_slice::<Enquiry>(&bytes).ok()).and_then(|value|mail(id,value,from,&config.environment).ok());
+        let message=raw.and_then(|cipher|crypto::unseal(&config.identity_key,&format!("website-beta:{id}"),&cipher).ok()).and_then(|bytes|serde_json::from_slice::<Enquiry>(&bytes).ok()).and_then(|value| if applicant { confirmation(id,value,from).ok() } else { mail(id,value,from,&config.environment).ok() });
         let Some(message)=message else {
-            db::query("UPDATE website_beta_requests SET state='rejected',last_code='invalid_message',updated_at=now() WHERE id=$1").bind(id).execute(&mut *tx).await?;tx.commit().await?;return Ok(());
+            db::query(&format!("UPDATE {table} SET state='rejected',last_code='invalid_message',updated_at=now() WHERE id=$1")).bind(id).execute(&mut *tx).await?;tx.commit().await?;return Ok(());
         };
-        db::query("UPDATE website_beta_requests SET state='dispatching',attempts=$2,lease_owner=$3,lease_until=now()+interval '60 seconds',updated_at=now() WHERE id=$1").bind(id).bind(attempts).bind(owner).execute(&mut *tx).await?;
+        db::query(&format!("UPDATE {table} SET state='dispatching',attempts=$2,lease_owner=$3,lease_until=now()+interval '60 seconds',updated_at=now() WHERE id=$1")).bind(id).bind(attempts).bind(owner).execute(&mut *tx).await?;
         tx.commit().await?;
         use super::mail_delivery::{Submission,disposition};
         let outcome=match tokio::time::timeout(Duration::from_secs(20),smtp.send(message)).await {
@@ -228,8 +283,8 @@ pub(super) async fn tick(
             _=>Submission::Unknown,
         };
         let (state,code)=disposition(outcome,attempts);
-        db::query("UPDATE website_beta_requests SET state=$4,last_code=$5,lease_owner=NULL,lease_until=NULL,next_attempt_at=now()+make_interval(secs=>20*$3),updated_at=now() WHERE id=$1 AND state='dispatching' AND lease_owner=$2 AND attempts=$3 AND lease_until>now()").bind(id).bind(owner).bind(attempts).bind(state).bind(code).execute(pool).await?;
-        tracing::info!(event="website_beta_mail_submission",request_id=%id,submission_state=state);
+        db::query(&format!("UPDATE {table} SET state=$4,last_code=$5,lease_owner=NULL,lease_until=NULL,next_attempt_at=now()+make_interval(secs=>20*$3),updated_at=now() WHERE id=$1 AND state='dispatching' AND lease_owner=$2 AND attempts=$3 AND lease_until>now()")).bind(id).bind(owner).bind(attempts).bind(state).bind(code).execute(pool).await?;
+        tracing::info!(event="website_beta_mail_submission",request_id=%id,submission_state=state,applicant_confirmation=applicant);
         Ok(())
     }.await;
     result.map_err(|_| "website mail processing unavailable")
@@ -262,6 +317,21 @@ mod tests {
         let mut v = input();
         v["recipient"] = json!("attacker@example.test");
         assert!(serde_json::from_value::<Enquiry>(v).is_err());
+    }
+    #[test]
+    fn confirmation_targets_applicant_with_name_reference_and_support_reply() {
+        let input: Enquiry = serde_json::from_value(input()).unwrap_or_else(|_| panic!("input"));
+        let id = Uuid::new_v4();
+        let message =
+            confirmation(id, input, "founder@getazums.com").unwrap_or_else(|_| panic!("mail"));
+        let wire = String::from_utf8_lossy(&message.formatted()).into_owned();
+        assert!(wire.contains("To: applicant@example.test"));
+        assert!(wire.contains("Reply-To: support@getazums.com"));
+        assert!(wire.contains("Hello A real applicant"));
+        assert!(wire.contains(&format!("Reference ID: {id}")));
+        assert!(wire.contains(&format!("<azums.beta.confirmation.{id}@getazums.com>")));
+        assert!(!wire.contains("We need customer-controlled wallets for our business."));
+        assert!(!wire.contains("Bcc:"));
     }
     #[test]
     fn mail_targets_owned_inbox_with_safe_reply_to_and_original_reference() {

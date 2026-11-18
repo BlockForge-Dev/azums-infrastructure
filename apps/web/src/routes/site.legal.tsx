@@ -33,11 +33,13 @@ export const Route = createFileRoute("/site/legal")({
         </h2>
         <p className="mb-5">
           Your request is stored with encrypted content in the Azums database
-          and sent to our support inbox through Zoho Mail. Website submission
-          content is removed from the database after 30 days by the mail worker.
-          Email correspondence may remain in our mailbox while we handle your
-          request. We retain technical request references and limited rate-limit
-          records to prevent duplicate submissions and abuse.
+          and sent to our support inbox through Zoho Mail. We also email a
+          receipt and thank-you confirmation to the work email you provide.
+          Website submission content is removed from the database after 30 days
+          by the mail worker. Email correspondence may remain in our mailbox
+          while we handle your request. We retain technical request references
+          and limited rate-limit records to prevent duplicate submissions and
+          abuse.
         </p>
         <h2 className="mb-3 text-xl font-semibold text-foreground">
           Your choices

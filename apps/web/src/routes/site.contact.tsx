@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
-import { Mail } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { PageHero } from "@/components/site/ui";
 import { meta } from "@/components/site/meta";
 import {
@@ -10,6 +10,23 @@ import {
   EnquiryError,
   type ContactInput,
 } from "@/components/site/contact";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "@/components/ui/dialog";
+const emptyForm = {
+  businessName: "",
+  workEmail: "",
+  website: "",
+  useCase: "",
+  monthlyVolume: "",
+  message: "",
+  consent: false,
+  companyFax: "",
+};
 export const Route = createFileRoute("/site/contact")({
   head: () =>
     meta(
@@ -32,20 +49,12 @@ const uses = [
 const control =
   "rounded-lg border border-border bg-background px-3 py-2.5 outline-hidden focus:border-primary aria-[invalid=true]:border-destructive";
 function Contact() {
-  const [value, setValue] = useState({
-    businessName: "",
-    workEmail: "",
-    website: "",
-    useCase: "",
-    monthlyVolume: "",
-    message: "",
-    consent: false,
-    companyFax: "",
-  });
+  const [value, setValue] = useState(emptyForm);
   const [errors, setErrors] = useState<
     Partial<Record<keyof ContactInput, string>>
   >({});
-  const [receipt, setReceipt] = useState<string>();
+  const [submitted, setSubmitted] = useState(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false),
     [uncertain, setUncertain] = useState(false),
     [failure, setFailure] = useState("");
@@ -64,7 +73,7 @@ function Contact() {
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (inFlight.current || receipt) return;
+    if (inFlight.current || submitted) return;
     let request = attempt.current;
     if (!uncertain || !request) {
       const parsed = contactSchema.safeParse(value);
@@ -83,8 +92,10 @@ function Contact() {
     setBusy(true);
     inFlight.current = true;
     try {
-      const result = await submitEnquiry(request.input, request.id);
-      setReceipt(result.id);
+      await submitEnquiry(request.input, request.id);
+      setValue(emptyForm);
+      attempt.current = null;
+      setSubmitted(true);
       setUncertain(false);
     } catch (e) {
       setFailure(
@@ -107,7 +118,7 @@ function Contact() {
       <label className="grid gap-1.5 text-sm">
         <span className="font-medium">{text}</span>
         <input
-          disabled={busy || uncertain || !!receipt}
+          disabled={busy || uncertain}
           required={key !== "website"}
           maxLength={key === "businessName" ? 120 : 254}
           name={key}
@@ -123,7 +134,6 @@ function Contact() {
           className={control}
           value={value[key]}
           onChange={(e) => {
-            setReceipt(undefined);
             change(key, e.target.value);
           }}
           aria-invalid={!!errors[key]}
@@ -143,6 +153,30 @@ function Contact() {
   }
   return (
     <>
+      <Dialog open={submitted} onOpenChange={setSubmitted}>
+        <DialogContent
+          className="max-w-[calc(100%-2.5rem)] rounded-2xl border-border bg-card p-8 text-center sm:max-w-md"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            submitButton.current?.focus();
+          }}
+        >
+          <div
+            className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary"
+            aria-hidden="true"
+          >
+            <Check className="size-7" />
+          </div>
+          <DialogTitle className="text-2xl">Submitted. Thank you!</DialogTitle>
+          <DialogDescription className="text-base leading-relaxed">
+            Your beta request has been received. We will email your confirmation
+            and follow up with next steps.
+          </DialogDescription>
+          <DialogClose className="mt-2 min-h-12 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground">
+            Done
+          </DialogClose>
+        </DialogContent>
+      </Dialog>
       <PageHero
         eyebrow="Private beta"
         title={
@@ -164,12 +198,11 @@ function Contact() {
           <label className="grid gap-1.5 text-sm">
             <span className="font-medium">Use case *</span>
             <select
-              disabled={busy || uncertain || !!receipt}
+              disabled={busy || uncertain}
               className={control}
               aria-label="Use case *"
               value={value.useCase}
               onChange={(e) => {
-                setReceipt(undefined);
                 change("useCase", e.target.value);
               }}
               aria-invalid={!!errors.useCase}
@@ -188,12 +221,11 @@ function Contact() {
           <label className="grid gap-1.5 text-sm">
             <span className="font-medium">Expected monthly volume *</span>
             <select
-              disabled={busy || uncertain || !!receipt}
+              disabled={busy || uncertain}
               className={control}
               aria-label="Expected monthly volume *"
               value={value.monthlyVolume}
               onChange={(e) => {
-                setReceipt(undefined);
                 change("monthlyVolume", e.target.value);
               }}
               aria-invalid={!!errors.monthlyVolume}
@@ -216,11 +248,10 @@ function Contact() {
               rows={5}
               maxLength={2000}
               minLength={20}
-              disabled={busy || uncertain || !!receipt}
+              disabled={busy || uncertain}
               className={control}
               value={value.message}
               onChange={(e) => {
-                setReceipt(undefined);
                 change("message", e.target.value);
               }}
               aria-invalid={!!errors.message}
@@ -244,7 +275,7 @@ function Contact() {
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed">
               <input
-                disabled={busy || uncertain || !!receipt}
+                disabled={busy || uncertain}
                 type="checkbox"
                 className="mt-1 accent-primary"
                 checked={value.consent}
@@ -279,8 +310,9 @@ function Contact() {
                 {failure}
               </p>
             )}
-            {!receipt && (
+            {
               <button
+                ref={submitButton}
                 type="submit"
                 disabled={busy}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground disabled:opacity-60 sm:w-auto"
@@ -292,24 +324,7 @@ function Contact() {
                     ? "Retry original request"
                     : "Request beta access"}
               </button>
-            )}
-            {receipt && (
-              <div
-                role="status"
-                className="rounded-xl border border-primary/30 bg-background p-5"
-              >
-                <h2 className="text-lg font-semibold">
-                  Your beta request is received.
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Thank you. We will review your request and reply to your work
-                  email with next steps.
-                </p>
-                <p className="mt-4 break-all font-mono text-xs text-muted-foreground">
-                  Reference: {receipt}
-                </p>
-              </div>
-            )}
+            }
           </div>
         </form>
         <aside className="space-y-4 text-sm text-muted-foreground">
