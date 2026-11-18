@@ -27,11 +27,21 @@ The feature flag `AZUMS_WEBSITE_LEADS_ENABLED=true` is added only to staging API
 - [x] Existing identity-mail, staff authorization and financial accounting regressions pass in disposable databases.
 - [x] Rust workspace tests and strict Clippy pass; frontend type checking and tests pass.
 - [x] Local browser checks cover 26 linked public routes, receipt/error/retry states and 360-pixel mobile layout. Test-only responses are explicitly identified as UI checks, not provider delivery evidence.
-- [ ] Credential-free renderer/website builds and the Linux backend release build pass.
-- [ ] Staging activation preserves previous migration checksums, financial fingerprints, production containers and the staging database container.
-- [ ] Genuine hosted beta submission is accepted by the Rust API and Zoho SMTP, with one stored request and one send despite replay.
-- [ ] Actual hosted desktop/mobile public navigation, pricing and asset checks pass without API interception.
+- [x] Credential-free renderer/website builds and the Linux backend release build pass.
+- [x] Staging activation preserves previous migration checksums, financial fingerprints, production containers and the staging database container.
+- [x] Genuine hosted beta submission is accepted by the Rust API and Zoho SMTP, with one stored request and one send despite replay.
+- [x] Actual hosted desktop/mobile public navigation, pricing and asset checks pass without API interception.
 
 Evidence is under [website-beta](evidence/website-beta/). Local TLS SMTP tests send no external email. A real hosted delivery check uses an explicitly labelled Azums verification enquiry, not a fabricated customer. SMTP acceptance does not independently prove inbox placement; no mailbox password or applicant data is included in public evidence.
 
 Before promotion to the production website, explicitly configure its public intake route and origin, deploy the compatible backend/schema and email worker, and repeat the same-origin submission proof there. Staging evidence is not a production deployment claim.
+
+## Deployed validation
+
+Staging release `real_20261118T162624Z_2ea0d898` uses frontend `2ea0d8985e5f731b54d6e20d71064d20dfe45558` and backend `76094d370ba4dca76a1db59af39fabf4aec868db`. All packaged backend source/contract inputs are identical at both commits; the backend image was reused only after that equality check. [Activation evidence](evidence/website-beta/deployment.json) records migration 33 only, preserved earlier checksums and financial records, and unchanged production containers.
+
+The [genuine Zoho check](evidence/website-beta/zoho-mail-readback.json) confirms the authorized operational enquiry was accepted through authenticated TLS SMTP for support@getazums.com on one attempt. Replaying the original identifier retained one request and did not dispatch another message. Account/organization counts and all recorded financial fingerprints remain unchanged. Inbox placement was not independently verified. No customer signing keys, payments, provider policies or production mail configuration were changed.
+
+Local validation includes 119 Rust tests, 52 frontend tests, strict Clippy, type checking and the isolated website-mail, identity-mail, staff and commercial regressions. GitHub did not start the deployed version's hosted checks because its account payments/spending limit require attention; [exact annotations](evidence/website-beta/hosted-ci.json) are retained. No GitHub billing setting was changed.
+
+[Actual HTTPS verification](evidence/website-beta/hosted-browser.json) passes 28 public route responses, exact OpenAPI bytes, five JavaScript/CSS/font asset hashes, real Rust pricing, desktop/mobile beta navigation, Origin/CSRF rejection and original-request replay. No API interception was used. The successful browser receipt is also retained in a reviewed private screenshot; the verification script's replay listener initially overwrote its observation flag, which was recovered from that screenshot and checked against the genuine replay reference. The product submission and SMTP dispatch each remained single.

@@ -1,0 +1,32 @@
+{
+  "dependency_cache_seed_commit": "8b58ae4afa8b68d5f1e6ccfa8973c789faff5cb8",
+  "backend_recipe_sha256": "a049ac12247cf31ba8aff130f79a8b7fad0d34429ae95ad0e1a83bfa0b42c821",
+  "api_clean_rebuilt_for_current_contract": true,
+  "status": "PASS",
+  "scope": "STAGING_REAL_WEBSITE_BETA_INTAKE",
+  "release": "real_20261118T162624Z_2ea0d898",
+  "source_commit": "2ea0d8985e5f731b54d6e20d71064d20dfe45558",
+  "backend_source_commit": "76094d370ba4dca76a1db59af39fabf4aec868db",
+  "frontend_source_commit": "2ea0d8985e5f731b54d6e20d71064d20dfe45558",
+  "backend_image": "sha256:5683060d29fc9a866e1fd53ed85da0e82487631921b2360183927274ba43d3dc",
+  "renderer_image": "sha256:774d12ee40f126eeb04d51ca66300b1523906f921687d03dafbcb40f312cc411",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "old_migration_checksums_preserved": true,
+  "original_financial_records_unchanged": true,
+  "migration_versions_added": [
+    33
+  ],
+  "migration_count": 32,
+  "backup_sha256": "7e6a719a7532d931a282b4d228c694a7333a379eb7e912def263fb63bcdb5cb9",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "staff_account": "founder@getazums.com",
+  "staff_role": "read_only_admin",
+  "staff_password_changed": false,
+  "staff_permissions": [
+    "internal.overview.read"
+  ],
+  "financial_or_admin_writes_enabled": false,
+  "founder_hosted_sign_in_tested": false
+}

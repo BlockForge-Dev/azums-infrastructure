@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_HOSTED_WEBSITE_REQUEST_AND_ZOHO_SMTP_ACCEPTANCE",
+  "recorded_at": "2026-11-18T16:34:59.415304+00:00",
+  "frontend_source_commit": "2ea0d8985e5f731b54d6e20d71064d20dfe45558",
+  "backend_source_commit": "76094d370ba4dca76a1db59af39fabf4aec868db",
+  "request_reference": "c9107d61-55d6-4bfb-8c34-030859c7f3e6",
+  "delivery": {
+    "state": "accepted",
+    "attempts": 1,
+    "code": "smtp_accepted",
+    "environment": "staging",
+    "content_encrypted": true
+  },
+  "recipient": "support@getazums.com",
+  "duplicate_request_rows": 0,
+  "smtp_submission_attempts": 1,
+  "authenticated_tls_smtp_host_verified": true,
+  "smtp_fixture_or_custom_trust_used": false,
+  "financial_records_unchanged": true,
+  "customer_user_and_organization_counts_unchanged": true,
+  "inbox_placement_independently_verified": false,
+  "real_money_enabled": false
+}

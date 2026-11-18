@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_HOSTED_WEBSITE_AND_DURABLE_BETA_REQUEST_NOT_INBOX_PLACEMENT",
+  "recorded_at": "2026-11-18T16:34:55.348Z",
+  "source_commit": "2ea0d8985e5f731b54d6e20d71064d20dfe45558",
+  "routes": [
+    "/",
+    "/pricing",
+    "/site",
+    "/site/products",
+    "/site/solutions",
+    "/site/developers",
+    "/site/pricing",
+    "/site/security",
+    "/site/faq",
+    "/site/contact",
+    "/site/legal",
+    "/docs",
+    "/site/products/wallets",
+    "/site/products/collections",
+    "/site/products/checkout",
+    "/site/products/payouts",
+    "/site/products/gas",
+    "/site/products/treasury",
+    "/site/products/cross-chain",
+    "/site/products/risk",
+    "/site/products/verified-outcomes",
+    "/site/products/recovery",
+    "/site/products/developer-platform",
+    "/site/solutions/fintech",
+    "/site/solutions/cross-border",
+    "/site/solutions/marketplaces",
+    "/site/solutions/treasury",
+    "/site/solutions/developers"
+  ],
+  "verified_assets": [
+    {
+      "path": "assets/site.contact-DZUAjlpB.js",
+      "sha256": "3648a8a7c00e0b187e2dd2f664c88c511ad8582c30c7d94597b1e82ec657a739"
+    },
+    {
+      "path": "assets/geist-latin-BgDaEnEv.woff2",
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    {
+      "path": "assets/instrument-serif-italic-DKMiL14s.woff2",
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "assets/instrument-serif-normal-DnYpCC2O.woff2",
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "assets/styles-BgUfx9_j.css",
+      "sha256": "df63f7d204ba3db57d65a0d3d182be0ba4318d2e8d983f996760cbd6c933208c"
+    }
+  ],
+  "contract_matches_release": true,
+  "real_rust_pricing_verified": true,
+  "public_signup_login_deferred": true,
+  "desktop_mobile_beta_navigation": true,
+  "server_receipt_verified": true,
+  "ui_receipt_screenshot_sha256": "74c88271c443e74d29b7de701c353d4f59a639fa04108320d4eb8b5caddb02c2",
+  "ui_receipt_observation_recovered_from_reviewed_screenshot": true,
+  "request_reference": "c9107d61-55d6-4bfb-8c34-030859c7f3e6",
+  "original_request_replay_status": 200,
+  "wrong_origin_rejected": true,
+  "missing_csrf_rejected": true,
+  "api_interception_used": false,
+  "operational_delivery_check_only": true,
+  "real_applicant_created": false,
+  "financial_mutations": 0
+}
