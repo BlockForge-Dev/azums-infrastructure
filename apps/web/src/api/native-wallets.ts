@@ -249,3 +249,55 @@ export async function walletAssertion(
     signature: encoded(credential.response.signature),
   };
 }
+
+// Authorized public wallet metadata only. No signing keys or provider credentials.
+export function walletCsv(
+  wallets: z.infer<typeof walletList>["wallets"],
+): string {
+  const cell = (raw: string) => {
+    const safe = /^[=+@\-\t\r]/.test(raw) ? "'" + raw : raw;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const rows = [
+    [
+      "wallet_id",
+      "customer_reference",
+      "network",
+      "address",
+      "state",
+      "observed_at",
+      "asset",
+      "raw_units",
+      "decimals",
+    ],
+  ];
+  for (const wallet of wallets) {
+    const assets = wallet.observation?.assets;
+    if (assets?.length) {
+      for (const asset of assets)
+        rows.push([
+          wallet.id,
+          wallet.customer_reference,
+          wallet.network,
+          wallet.address,
+          wallet.state,
+          wallet.observed_at ?? "",
+          asset.symbol,
+          asset.raw,
+          String(asset.decimals),
+        ]);
+    } else
+      rows.push([
+        wallet.id,
+        wallet.customer_reference,
+        wallet.network,
+        wallet.address,
+        wallet.state,
+        "",
+        "",
+        "",
+        "",
+      ]);
+  }
+  return rows.map((row) => row.map(cell).join(",")).join("\r\n") + "\r\n";
+}

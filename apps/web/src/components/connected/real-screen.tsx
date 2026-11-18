@@ -19,15 +19,18 @@ import { ReceiptText, Wallet, Users, CircleGauge } from "lucide-react";
 import { ProposedPlans } from "../marketing/pricing-page";
 import { NativeWallets } from "./native-wallets";
 import { CurrencyQuotes } from "./currency-quotes";
+import { RecurringBilling } from "./recurring-billing";
+import { identity } from "@/api/identity";
+import { subscriptionStatusSchema } from "@/api/subscriptions";
 import { Overview } from "./overview";
 import { ProductScreen } from "./product-screen";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org } = useSession();
   if (name === "wallets") return <NativeWallets key={org.id} />;
-  if (name === "billing") return <RealBilling />;
+  if (name === "billing") return <RealBilling key={org.id} />;
   if (name === "team" || name === "developers")
-    return <IdentityScreen name={name} />;
+    return <IdentityScreen key={`${org.id}:${name}`} name={name} />;
   if (name === "support")
     return (
       <>
@@ -92,6 +95,32 @@ function RealBilling() {
       ),
     retry: false,
   });
+  const access = useQuery({
+    queryKey: [session.user.id, org.environment, org.id, "identity", "access"],
+    queryFn: ({ signal }) => identity.access(org.id, signal),
+    retry: false,
+  });
+  const subscriptions = useQuery({
+    queryKey: [...root, "subscriptions"],
+    queryFn: ({ signal }) =>
+      commercial(
+        org.id,
+        "subscriptions",
+        subscriptionStatusSchema,
+        undefined,
+        undefined,
+        signal,
+      ),
+    retry: false,
+  });
+  const outstanding = new Map<string, bigint>();
+  for (const invoice of subscriptions.data?.invoices ?? [])
+    if (invoice.outcome === "pending" || invoice.outcome === "failed")
+      outstanding.set(
+        invoice.currency,
+        (outstanding.get(invoice.currency) ?? 0n) +
+          BigInt(invoice.amount_minor),
+      );
   const canBuy = org.permissions.includes("billing:write");
   async function purchase(plan: string) {
     if (!plans.data?.catalog_version) return;
@@ -162,27 +191,57 @@ function RealBilling() {
               ? "Loading..."
               : status.error
                 ? "Unavailable"
-                : "No paid plan")
+                : access.data?.access_mode === "developer_free"
+                  ? "Developer"
+                  : "No paid plan")
           }
           icon={<ReceiptText />}
-          footnote="Verified paid access"
+          footnote="Backend-authorized workspace access"
         />
         <MetricCard
-          label="Outstanding"
+          label="Outstanding fixed fees"
+          value={
+            subscriptions.data
+              ? outstanding.size
+                ? [...outstanding]
+                    .map(([currency, amount]) =>
+                      money(amount.toString(), currency),
+                    )
+                    .join(" ? ")
+                : "None"
+              : "?"
+          }
           icon={<Wallet />}
-          footnote="Invoice totals not connected"
+          footnote="Pending or failed verified invoices"
         />
         <MetricCard
-          label="Meters near limit"
+          label="Recurring subscriptions"
+          value={
+            subscriptions.data
+              ? String(
+                  subscriptions.data.subscriptions.filter(
+                    (s) =>
+                      s.provider_status === "active" ||
+                      s.provider_status === "attention",
+                  ).length,
+                )
+              : "?"
+          }
           icon={<CircleGauge />}
-          footnote="Usage measurement not connected"
+          footnote="Verified provider subscription records"
         />
         <MetricCard
           label="Team seats"
+          value={
+            access.data?.team_seats == null
+              ? "?"
+              : String(access.data.team_seats)
+          }
           icon={<Users />}
-          footnote="Seat allowance not connected"
+          footnote="Current backend plan allowance"
         />
       </div>
+      <RecurringBilling key={org.id} />
       <details className="panel design-billing-details">
         <summary>Currency quotes and settlement reference</summary>
         <CurrencyQuotes key={org.id} />
@@ -207,21 +266,15 @@ function RealBilling() {
           calculated.
         </p>
         <p>
-          Next renewal: No automatic renewal is authorized until a verified
-          subscription and explicit consent are recorded.
+          Renewal and cancellation status appears with each verified
+          subscription.
         </p>
-        <button
-          disabled
-          title="Pricing, proration and provider capability approval required"
-        >
-          Upgrade plan
-        </button>{" "}
-        <button
-          disabled
-          title="No active recurring subscription is currently connected"
-        >
-          Schedule downgrade
-        </button>
+        <p>
+          Review monthly or annual options above. Cancellation stops future
+          renewal and preserves your current paid term. A different subscription
+          can begin after that term; no automatic proration or variable charge
+          is applied.
+        </p>
       </section>
       <p>
         Paystack securely processes payments for Azums plans. A successful
@@ -230,7 +283,13 @@ function RealBilling() {
       </p>
       <ErrorNotice
         error={
-          error ?? plans.error ?? status.error ?? orders.error ?? receipts.error
+          error ??
+          plans.error ??
+          status.error ??
+          orders.error ??
+          receipts.error ??
+          access.error ??
+          subscriptions.error
         }
       />
       {plans.isPending && <p role="status">Loading current plans…</p>}
@@ -246,24 +305,26 @@ function RealBilling() {
           </p>
         </section>
       )}
-      {plans.data?.plans.map((plan) => (
-        <section className="panel" key={plan.id}>
-          <h2>{plan.name}</h2>
-          <p>
-            {money(plan.amount_minor, plan.currency)} · {plan.interval}
-          </p>
-          <p>
-            Manual renewal. Access starts when payment is verified, or after
-            your existing paid period. No automatic card charges.
-          </p>
-          <button
-            disabled={busy || !canBuy}
-            onClick={() => void purchase(plan.id)}
-          >
-            Continue to Paystack
-          </button>
-        </section>
-      ))}
+      {plans.data?.plans
+        .filter((plan) => plan.renewal === "manual")
+        .map((plan) => (
+          <section className="panel" key={plan.id}>
+            <h2>{plan.name}</h2>
+            <p>
+              {money(plan.amount_minor, plan.currency)} · {plan.interval}
+            </p>
+            <p>
+              Manual renewal. Access starts when payment is verified, or after
+              your existing paid period. No automatic card charges.
+            </p>
+            <button
+              disabled={busy || !canBuy}
+              onClick={() => void purchase(plan.id)}
+            >
+              Continue to Paystack
+            </button>
+          </section>
+        ))}
       <details className="panel">
         <summary>Explore proposed plans and renewal terms</summary>
         <ProposedPlans compact />

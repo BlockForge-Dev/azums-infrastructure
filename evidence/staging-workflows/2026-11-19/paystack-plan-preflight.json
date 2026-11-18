@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_FIXED_NGN_TEST_PLAN_PREFLIGHT",
+  "verified_plans": [
+    {
+      "plan_id": "launch_monthly",
+      "currency": "NGN",
+      "amount_minor": "13392111",
+      "interval": "monthly",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    },
+    {
+      "plan_id": "launch_annually",
+      "currency": "NGN",
+      "amount_minor": "133921103",
+      "interval": "annually",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    },
+    {
+      "plan_id": "growth_monthly",
+      "currency": "NGN",
+      "amount_minor": "40446879",
+      "interval": "monthly",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    },
+    {
+      "plan_id": "growth_annually",
+      "currency": "NGN",
+      "amount_minor": "404468785",
+      "interval": "annually",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    },
+    {
+      "plan_id": "scale_monthly",
+      "currency": "NGN",
+      "amount_minor": "135138568",
+      "interval": "monthly",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    },
+    {
+      "plan_id": "scale_annually",
+      "currency": "NGN",
+      "amount_minor": "1351385673",
+      "interval": "annually",
+      "same_merchant_account": true,
+      "provider_domain": "test"
+    }
+  ],
+  "catalog_version": "founder-proposed-v1-2026-11-17",
+  "catalog_sha256": "9709f8c2cf0911c8326ce1892c0929b5f637d3aed96e51a3d648991f1e063bf2",
+  "catalog_currency": "USD",
+  "charge_currency": "NGN",
+  "currency_confirmation_required": true,
+  "credentials_disclosed": false,
+  "checkout_or_live_payment_started": false,
+  "recorded_at": "2026-11-18T23:18:44.011834+00:00"
+}

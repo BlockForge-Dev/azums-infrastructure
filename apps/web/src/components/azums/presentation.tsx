@@ -49,14 +49,16 @@ export function MetricCard({
       </div>
       <div className="metric-value">{value}</div>
       <div className="metric-bottom">
-        <span
-          className={
-            change ? "metric-change" : "metric-change metric-unavailable"
-          }
-        >
-          {change ? <ArrowUpRight size={12} /> : <CircleDashed size={12} />}
-          {change ?? "Unavailable"}
-        </span>
+        {(change || value === "\u2014" || value === "?") && (
+          <span
+            className={
+              change ? "metric-change" : "metric-change metric-unavailable"
+            }
+          >
+            {change ? <ArrowUpRight size={12} /> : <CircleDashed size={12} />}
+            {change ?? "Unavailable"}
+          </span>
+        )}
         <span>{footnote}</span>
       </div>
     </article>

@@ -1,8 +1,18 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useSession, ErrorNotice } from "./session";
+import { customerIntegrations } from "@/api/integrations";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import {
   ArrowUpRight,
   ArrowDownLeft,
   ArrowRightLeft,
-  Download,
   Plus,
   ShieldCheck,
   Wallet,
@@ -197,6 +207,24 @@ const designs: Record<
 };
 export function ProductScreen({ name }: { name: Product }) {
   const d = designs[name];
+  const { org, session } = useSession();
+  const [setup, setSetup] = useState(false);
+  const connections = useQuery({
+    queryKey: [session.user.id, org.environment, org.id, "integrations"],
+    queryFn: ({ signal }) => customerIntegrations(org.id, signal),
+    retry: false,
+  });
+  const moduleId =
+    name === "checkout"
+      ? "collections"
+      : ["treasury", "gas"].includes(name)
+        ? "payouts"
+        : ["outcomes", "recovery"].includes(name)
+          ? "compliance"
+          : name;
+  const connection = connections.data?.modules.find(
+    (module) => module.id === moduleId,
+  );
   const Icon =
     name === "collections"
       ? ArrowDownLeft
@@ -209,23 +237,49 @@ export function ProductScreen({ name }: { name: Product }) {
             : ArrowRightLeft;
   return (
     <>
+      <Dialog open={setup} onOpenChange={setSetup}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{d.title} setup</DialogTitle>
+            <DialogDescription>
+              {connection?.detail ??
+                "Checking this workspace's current connection status."}
+            </DialogDescription>
+          </DialogHeader>
+          <ErrorNotice error={connections.error} />
+          <p className="text-sm text-muted-foreground">
+            This workflow's payment execution is still being integrated. You can
+            set up customer-controlled wallets, API credentials and your test
+            billing plan now.
+          </p>
+          <div className="grid gap-3">
+            <Button asChild>
+              <a href="/app/wallets">Open wallet setup</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="/app/developers">Manage API credentials</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="/app/billing">Review test billing</a>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <PageHeader
         eyebrow={d.eyebrow}
         title={d.title}
         description={d.description}
         actions={
           <>
-            <Button
-              variant="outline"
-              disabled
-              title="Export is available when this product's verified records are connected"
-            >
-              <Download />
-              Export
+            <Button variant="outline" asChild>
+              <a href="/app/wallets">
+                <Wallet />
+                Set up wallets
+              </a>
             </Button>
-            <Button disabled title={`${d.title} is not connected yet`}>
+            <Button onClick={() => setSetup(true)}>
               <Plus />
-              {d.action}
+              View setup
             </Button>
           </>
         }

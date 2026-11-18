@@ -4,6 +4,7 @@ import {
   nativeWalletApi,
   walletList,
   walletCapabilities,
+  walletCsv,
 } from "./native-wallets";
 import { currencyQuote } from "./payment-currencies";
 afterEach(() => vi.unstubAllGlobals());
@@ -123,4 +124,48 @@ describe("genuine wallet and quote wire boundaries", () => {
     expect(() => fromBase64Url("bad=encoding")).toThrow();
     expect([...fromBase64Url("AQID")]).toEqual([1, 2, 3]);
   });
+});
+
+it("exports exact public wallet observations without credential material or spreadsheet formulas", () => {
+  const value = walletList.parse({
+    environment: "staging",
+    limit: 200,
+    wallets: [
+      {
+        id: "fe99d3cb-730e-47d8-8888-059b8c1a3a28",
+        enrollment_id: "fe99d3cb-730e-47d8-8888-059b8c1a3a29",
+        customer_reference: "=unsafe",
+        network: "base_sepolia",
+        address: "0x123",
+        state: "connected",
+        ledger_credit_created: false,
+        credential_id: "public_credential_id",
+        observed_at: "2026-11-19T00:00:00Z",
+        testnet: true,
+        observation: {
+          provider: "alchemy",
+          network: "base_sepolia",
+          address: "0x123",
+          assets: [
+            {
+              symbol: "USDC",
+              raw: "9007199254740993",
+              decimals: 6,
+              decimal: "9007199254.740993",
+              token_identifier: "0x456",
+              spendable_raw: null,
+            },
+          ],
+          finality: "single_provider_reported_finalized",
+          atomic_snapshot: true,
+          ledger_credit_created: false,
+          testnet: true,
+        },
+      },
+    ],
+  });
+  const csv = walletCsv(value.wallets);
+  expect(csv).toContain('"9007199254740993"');
+  expect(csv).toContain("'=unsafe");
+  expect(csv).not.toContain("public_credential_id");
 });

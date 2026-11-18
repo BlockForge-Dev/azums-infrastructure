@@ -49,6 +49,7 @@ impl Paystack {
             version: super::pricing::catalog()?.version,
             approved: false,
             plans: vec![],
+            settlement_reference: None,
         };
         let signing_secret = match settings.get("webhook_signing_secret") {
             None | Some(Value::Null) => None,
@@ -68,6 +69,7 @@ impl Paystack {
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(5))
             .timeout(Duration::from_secs(20))
+            .user_agent("Azums-Staging-Integration/0.3")
             .build()
             .map_err(|_| "test transport unavailable")?;
         Ok(Self {
@@ -201,8 +203,31 @@ impl Paystack {
                 "annually" => &proposed.annual_minor,
                 _ => return Err("unsupported test billing interval"),
             };
-            if amount.as_deref() != Some(plan.amount_minor.as_str())
-                || plan.currency != "USD"
+            let usd = amount
+                .as_deref()
+                .ok_or("proposal amount missing")?
+                .parse::<u64>()
+                .map_err(|_| "invalid proposal amount")?;
+            let expected = match &catalog.settlement_reference {
+                None if plan.currency == "USD" => usd,
+                Some(reference)
+                    if reference.currency == plan.currency && reference.source_epoch > 0 =>
+                {
+                    let rate = azums_providers::fx::Rate {
+                        numerator: reference
+                            .rate_numerator
+                            .parse()
+                            .map_err(|_| "invalid reference numerator")?,
+                        denominator: reference
+                            .rate_denominator
+                            .parse()
+                            .map_err(|_| "invalid reference denominator")?,
+                    };
+                    rate.paystack_amount(usd, &plan.currency)?
+                }
+                _ => return Err("explicit settlement reference required"),
+            };
+            if plan.amount_minor != expected.to_string()
                 || plan.interval != interval
                 || plan.renewal != "automatic"
             {
@@ -270,6 +295,109 @@ impl Paystack {
             bytes.extend_from_slice(&chunk);
         }
         serde_json::from_slice(&bytes).map_err(|_| "invalid provider response")
+    }
+
+    pub(super) async fn resource(&self, kind: &str, code: &str) -> Result<Value, &'static str> {
+        if self.transport_only
+            || self.mode != "test"
+            || !matches!(kind, "plan" | "subscription" | "transaction")
+            || !super::paystack_model::identifier(code, 128)
+        {
+            return Err("fixed test provider resource required");
+        }
+        let response = self
+            .http
+            .get(format!("https://api.paystack.co/{kind}/{code}"))
+            .bearer_auth(&self.secret)
+            .send()
+            .await
+            .map_err(|_| "provider resource unavailable")?;
+        if !response.status().is_success() {
+            return Err("provider resource unavailable");
+        }
+        let value = Self::bounded_json(response).await?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err("provider resource rejected");
+        }
+        value
+            .get("data")
+            .cloned()
+            .ok_or("provider resource missing")
+    }
+    pub(super) async fn create_fixed_subscription(
+        &self,
+        customer: &str,
+        authorization: &str,
+        plan: &str,
+        start: &str,
+    ) -> Result<String, Initialization> {
+        if self.transport_only
+            || self.mode != "test"
+            || !customer.starts_with("CUS_")
+            || !authorization.starts_with("AUTH_")
+            || !plan.starts_with("PLN_")
+            || ![customer, authorization, plan]
+                .iter()
+                .all(|v| super::paystack_model::identifier(v, 128))
+            || !super::subscription_model::timestamp(start)
+        {
+            return Err(Initialization::Rejected);
+        }
+        let response=self.http.post("https://api.paystack.co/subscription").bearer_auth(&self.secret).json(&json!({"customer":customer,"authorization":authorization,"plan":plan,"start_date":start})).send().await.map_err(|_|Initialization::Unknown)?;
+        if matches!(
+            response.status(),
+            StatusCode::BAD_REQUEST
+                | StatusCode::UNAUTHORIZED
+                | StatusCode::FORBIDDEN
+                | StatusCode::UNPROCESSABLE_ENTITY
+        ) {
+            return Err(Initialization::Rejected);
+        }
+        if !response.status().is_success() {
+            return Err(Initialization::Unknown);
+        }
+        let value = Self::bounded_json(response)
+            .await
+            .map_err(|_| Initialization::Unknown)?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err(Initialization::Unknown);
+        }
+        value
+            .pointer("/data/subscription_code")
+            .and_then(Value::as_str)
+            .filter(|s| s.starts_with("SUB_") && super::paystack_model::identifier(s, 128))
+            .map(str::to_owned)
+            .ok_or(Initialization::Unknown)
+    }
+    pub(super) async fn cancel_fixed_subscription(
+        &self,
+        code: &str,
+        token: &str,
+    ) -> Result<(), &'static str> {
+        if self.transport_only
+            || self.mode != "test"
+            || !code.starts_with("SUB_")
+            || !super::paystack_model::identifier(code, 128)
+            || !super::paystack_model::identifier(token, 256)
+        {
+            return Err("fixed subscription identity required");
+        }
+        let response = self
+            .http
+            .post("https://api.paystack.co/subscription/disable")
+            .bearer_auth(&self.secret)
+            .json(&json!({"code":code,"token":token}))
+            .send()
+            .await
+            .map_err(|_| "cancellation outcome unknown")?;
+        if !response.status().is_success() {
+            return Err("cancellation not confirmed");
+        }
+        let value = Self::bounded_json(response).await?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err("cancellation not confirmed");
+        }
+        Ok(())
     }
 
     pub async fn initialize(
@@ -440,6 +568,7 @@ mod tests {
                 version: "isolated".into(),
                 approved: false,
                 plans: vec![],
+                settlement_reference: None,
             },
             catalog_document: String::new(),
             catalog_sha256: String::new(),

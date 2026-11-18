@@ -265,6 +265,7 @@ async fn begin(
         if original!=sha{return Err(conflict("idempotency key identifies another wallet enrollment"));}
         tx.commit().await?;return enrollment(state,org,id).await;
     }
+    super::subscriptions::require_new_chargeable(&mut tx, &state.config, org).await?;
     approved_provider(&state.config).await?;
     db::query("UPDATE native_wallet_enrollments SET state='expired',last_code='credential_window_expired',updated_at=now() WHERE organization_id=$1 AND state='awaiting_credential' AND expires_at<=now()").bind(org).execute(&mut *tx).await?;
     let existing:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE organization_id=$1 AND customer_reference=$2 AND state NOT IN ('expired','cancelled_authorization'))").bind(org).bind(&input.customer_reference).fetch_one(&mut *tx).await?;
@@ -338,6 +339,7 @@ async fn provision(
     attestation.validate(&challenge, &origin).map_err(bad)?;
     // Original responses remain replayable after the bounded permission ends.
     // A fresh provider check is required only before the one external dispatch.
+    super::subscriptions::require_new_chargeable(&mut tx, &state.config, org).await?;
     let (p, a, approval_sha) = approved_provider(&state.config).await?;
     reserve_approval(&mut tx, &a, &approval_sha).await?;
     let cipher = crypto::seal(

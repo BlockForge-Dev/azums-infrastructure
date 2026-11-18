@@ -266,6 +266,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 false,
             ),
             Migration::new(
+                31,
+                Cow::Borrowed("recurring subscription lifecycle"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0031_recurring_subscription_lifecycle.sql"
+                )),
+                false,
+            ),
+            Migration::new(
                 32,
                 Cow::Borrowed("staff access"),
                 MigrationType::Simple,

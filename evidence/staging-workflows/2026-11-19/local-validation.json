@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_STAGING_WORKFLOW_SOURCE_CHECKS",
+  "frontend_tests": 58,
+  "frontend_typecheck": "PASS",
+  "rust_workspace_tests": "PASS",
+  "rust_clippy_all_targets": "PASS",
+  "rust_fmt": "PASS",
+  "historical_openapi_paths": 209,
+  "historical_operations": 255,
+  "real_extension_paths": 31,
+  "public_catalog_routes": 2,
+  "hosted_customer_authenticated": false,
+  "real_money_enabled": false,
+  "production_purchases_enabled": false,
+  "native_execution_products_enabled": false
+}

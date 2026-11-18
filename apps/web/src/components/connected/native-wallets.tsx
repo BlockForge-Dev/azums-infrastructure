@@ -32,8 +32,10 @@ import {
   nativeWalletApi,
   walletCapabilities,
   walletList,
+  walletCsv,
   type WalletEnrollment,
 } from "@/api/native-wallets";
+import { formatUnits } from "@/api/amounts";
 import { useSession, ErrorNotice } from "./session";
 
 export function NativeWallets() {
@@ -173,6 +175,23 @@ export function NativeWallets() {
   const needsReview = wallets.data?.wallets.filter(
     (w) => w.state === "quarantined",
   ).length;
+  const observed = (wallets.data?.wallets ?? []).flatMap(
+    (w) =>
+      w.observation?.assets.filter(
+        (a) => a.symbol === "USDC" && a.decimals === 6,
+      ) ?? [],
+  );
+  function exportRows() {
+    if (!rows) return;
+    const url = URL.createObjectURL(
+      new Blob([walletCsv(rows)], { type: "text/csv;charset=utf-8" }),
+    );
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `azums-${org.environment}-wallet-accounts.csv`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   return (
     <>
       <PageHeader
@@ -183,8 +202,9 @@ export function NativeWallets() {
           <>
             <Button
               variant="outline"
-              disabled
-              title="A complete wallet export is not yet connected"
+              disabled={!wallets.data}
+              onClick={exportRows}
+              title="Export the currently loaded and filtered wallet accounts (up to 200)"
             >
               <Download />
               Export
@@ -200,12 +220,22 @@ export function NativeWallets() {
       />
       <div className="metrics-grid wallet-metrics">
         <MetricCard
-          label="Total wallet balance"
+          label="Observed USDC"
+          value={
+            observed.length
+              ? formatUnits(
+                  observed
+                    .reduce((sum, a) => sum + BigInt(a.raw), 0n)
+                    .toString(),
+                  6,
+                )
+              : "?"
+          }
           icon={<Wallet />}
-          footnote="USD valuation not connected"
+          footnote="Testnet observations across listed accounts"
         />
         <MetricCard
-          label="Provisioned wallets"
+          label="Wallet accounts"
           value={connected === undefined ? "Loading..." : String(connected)}
           icon={<ShieldCheck />}
           footnote="Customer-owned network accounts"

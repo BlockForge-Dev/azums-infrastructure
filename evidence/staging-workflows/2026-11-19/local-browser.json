@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_STAGING_IDENTITY_UI_CONTRACTS_NOT_HOSTED_AUTHENTICATION",
+  "checks": [
+    "create and one-time secret modal",
+    "close removes displayed secret",
+    "rotation revokes original",
+    "revoke clears access",
+    "no secrets in local or session storage",
+    "uncertain mutation sends once and disables resubmit",
+    "pending invitation reserves second seat",
+    "owner editing unavailable",
+    "desktop and 360px mobile fit",
+    "no JavaScript errors"
+  ],
+  "api_interception_used": true,
+  "real_provider_requests": 0,
+  "external_emails_sent": 0,
+  "mutations": 5
+}

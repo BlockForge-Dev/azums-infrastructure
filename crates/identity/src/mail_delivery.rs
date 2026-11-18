@@ -149,6 +149,12 @@ fn message(
     origin: &str,
     environment: &str,
 ) -> std::result::Result<Message, &'static str> {
+    if kind == "billing_payment_failed" {
+        if token != "billing-failure-notice-v1" {
+            return Err("invalid billing notice");
+        }
+        return Message::builder().from(from.parse().map_err(|_|"invalid sender")?).reply_to("support@getazums.com".parse().map_err(|_|"invalid reply address")?).to(recipient.parse().map_err(|_|"invalid recipient")?).subject("Your Azums subscription renewal needs attention").message_id(Some(format!("<azums.{id}@getazums.com>"))).header(ContentType::TEXT_PLAIN).body(format!("We could not verify a successful fixed subscription renewal. Your seven-day grace period starts at the unpaid billing period's start, not when this message arrives. Review the exact deadline and payment status at {origin}/app/billing. After grace, new chargeable operations pause; transaction monitoring, recovery, records and exports remain accessible. Variable usage is not automatically collected. Contact support@getazums.com for help.\n")).map_err(|_|"message construction failed");
+    }
     if token.len() != 64
         || !token
             .bytes()

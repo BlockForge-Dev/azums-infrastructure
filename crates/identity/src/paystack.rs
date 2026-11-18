@@ -28,9 +28,14 @@ pub(super) fn path(path: &str) -> bool {
                     | "receipts"
                     | "currencies"
                     | "quotes"
+                    | "subscription-offers"
+                    | "subscription-quotes"
+                    | "subscriptions"
             ] | ["billing", "checkouts", _]
                 | ["billing", "checkouts", _, "verify"]
                 | ["billing", "quotes", _]
+                | ["billing", "subscription-quotes", _]
+                | ["billing", "subscriptions", _, "cancel" | "reconcile"]
         )
 }
 fn provider(config: &Config) -> Result<Paystack> {
@@ -42,6 +47,72 @@ fn decode(raw: String) -> Result<Value> {
     serde_json::from_str(&raw).map_err(|_| internal())
 }
 
+pub(super) async fn developer_access(
+    conn: &mut PgConnection,
+    config: &Config,
+    org: Uuid,
+) -> Result<bool> {
+    if config.environment != "staging" {
+        return Ok(false);
+    }
+    // Free testnet access is not a paid entitlement. A verified paid term that
+    // has expired must still follow its cancellation/grace controls.
+    Ok(!db::query_scalar::<_, bool>(
+        "SELECT EXISTS(SELECT 1 FROM commercial_payment_receipts WHERE organization_id=$1)",
+    )
+    .bind(org)
+    .fetch_one(conn)
+    .await?)
+}
+pub(super) async fn team_seat_limit(
+    conn: &mut PgConnection,
+    config: &Config,
+    org: Uuid,
+) -> Result<Option<i64>> {
+    if developer_access(conn, config, org).await? {
+        return super::pricing::catalog()
+            .map_err(|_| internal())?
+            .plans
+            .iter()
+            .find(|p| p.id == "developer")
+            .and_then(|p| p.team_seats)
+            .map(|n| Some(i64::from(n)))
+            .ok_or_else(internal);
+    }
+    if config.environment != "staging" {
+        return Ok(None);
+    }
+    let plan:Option<String>=db::query_scalar("SELECT plan_document::jsonb->>'id' FROM commercial_access_grants g WHERE organization_id=$1 AND valid_from<=now() AND valid_until>now() AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id) ORDER BY valid_until DESC LIMIT 1").bind(org).fetch_optional(&mut *conn).await?;
+    let base = plan
+        .as_deref()
+        .and_then(|p| p.rsplit_once('_'))
+        .map(|(base, _)| base);
+    Ok(super::pricing::catalog()
+        .map_err(|_| internal())?
+        .plans
+        .iter()
+        .find(|p| Some(p.id.as_str()) == base)
+        .and_then(|p| p.team_seats)
+        .map(i64::from))
+}
+pub(super) async fn require_team_seat(
+    conn: &mut PgConnection,
+    config: &Config,
+    org: Uuid,
+    reserve_pending: bool,
+) -> Result<()> {
+    if let Some(limit) = team_seat_limit(conn, config, org).await? {
+        let used:i64=db::query_scalar("SELECT (SELECT count(*) FROM iam_memberships WHERE organization_id=$1 AND active)+(CASE WHEN $2 THEN (SELECT count(DISTINCT email) FROM iam_invitations WHERE organization_id=$1 AND accepted_at IS NULL AND expires_at>now()) ELSE 0 END)").bind(org).bind(reserve_pending).fetch_one(conn).await?;
+        if used >= limit {
+            return Err(Error(
+                StatusCode::PAYMENT_REQUIRED,
+                "the current plan's team seats are full",
+            ));
+        }
+    }
+    Ok(())
+}
+
 pub(super) async fn feature(
     conn: &mut PgConnection,
     config: &Config,
@@ -51,7 +122,11 @@ pub(super) async fn feature(
     if !config.real_service() {
         return Ok(());
     }
-    let allowed:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_access_grants g WHERE organization_id=$1 AND valid_from<=now() AND valid_until>now() AND (plan_document::jsonb->'features') ? $2 AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id))").bind(org).bind(name).fetch_one(conn).await?;
+    if matches!(name, "api_keys" | "team_management") && developer_access(conn, config, org).await?
+    {
+        return Ok(());
+    }
+    let allowed:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_access_grants g WHERE organization_id=$1 AND valid_from<=now() AND valid_until>now() AND (plan_document::jsonb->'features') ? $2 AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id)) OR EXISTS(SELECT 1 FROM commercial_billing_notifications n JOIN commercial_subscription_invoices i ON i.id=n.invoice_id JOIN commercial_subscriptions s ON s.id=i.subscription_id WHERE n.organization_id=$1 AND i.outcome='failed' AND i.period_start<=now() AND n.grace_until>now() AND EXISTS(SELECT 1 FROM commercial_access_grants g JOIN commercial_payment_receipts r ON r.id=g.receipt_id WHERE g.organization_id=$1 AND g.valid_from<i.period_start AND g.valid_until>=i.period_start AND (g.plan_document::jsonb->'features') ? $2 AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations x WHERE x.grant_id=g.id) AND (r.checkout_id=s.checkout_id OR EXISTS(SELECT 1 FROM commercial_subscription_invoices previous WHERE previous.subscription_id=s.id AND previous.receipt_id=r.id))))").bind(org).bind(name).fetch_one(conn).await?;
     if !allowed {
         return Err(Error(
             StatusCode::PAYMENT_REQUIRED,
@@ -92,6 +167,14 @@ pub(super) async fn route(
         rate(&mut conn, &format!("commercial:{org}"), 10).await?;
     }
     match parts {
+        [
+            "billing",
+            "subscription-offers" | "subscription-quotes" | "subscriptions",
+        ]
+        | ["billing", "subscription-quotes", _]
+        | ["billing", "subscriptions", _, "cancel" | "reconcile"] => {
+            super::subscriptions::route(state, method, org, parts, headers, body).await
+        }
         ["billing", "currencies"] if method == Method::GET => {
             super::payment_currencies::catalog().map_err(|_| unavailable())
         }
@@ -104,7 +187,7 @@ pub(super) async fn route(
         ["billing", "plans"] if method == Method::GET => {
             match Paystack::load(&state.config).map_err(|_| unavailable())? {
                 Some(p) if !p.transport_only => Ok(
-                    json!({"configured":true,"catalog_version":p.catalog.version,"plans":p.catalog.plans,"renewal":"manual","environment":state.config.environment}),
+                    json!({"configured":true,"catalog_version":p.catalog.version,"plans":p.catalog.plans,"environment":state.config.environment}),
                 ),
                 None | Some(_) => Ok(
                     json!({"configured":false,"plans":[],"environment":state.config.environment,"reason":"Production purchases are closed; supported currencies, proposed tariff approval and recurring-lifecycle acceptance are outstanding"}),
@@ -148,7 +231,7 @@ pub(super) async fn route(
     }
 }
 
-async fn checkout(state: &IdentityState, org: Uuid, id: Uuid) -> Result<Value> {
+pub(super) async fn checkout(state: &IdentityState, org: Uuid, id: Uuid) -> Result<Value> {
     let row=db::query("SELECT id,plan_document,amount_minor::text AS amount,currency,state,provider_reference,authorization_cipher,created_at::text AS created_at FROM commercial_checkouts WHERE organization_id=$1 AND id=$2 AND environment=$3").bind(org).bind(id).bind(&state.config.environment).fetch_optional(&state.pool).await?.ok_or_else(missing)?;
     let status: String = row.try_get("state")?;
     let cipher: Option<Vec<u8>> = row.try_get("authorization_cipher")?;
@@ -178,6 +261,9 @@ async fn initialize(
     headers: &HeaderMap,
     body: Value,
 ) -> Result<Value> {
+    if body.get("offer_id").is_some() {
+        return super::subscriptions::initialize(state, org, headers, body).await;
+    }
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Input {
@@ -286,10 +372,11 @@ async fn initialize(
 
 async fn reconcile(state: &IdentityState, p: &Paystack, reference: &str) -> Result<()> {
     let (payment, evidence) = p.verify(reference).await.map_err(|_| unavailable())?;
-    apply_verified(state, reference, payment, &evidence).await
+    apply_verified(state, reference, payment.clone(), &evidence).await?;
+    super::subscriptions::start(state, p, reference, &payment).await
 }
 
-async fn apply_verified(
+pub(super) async fn apply_verified(
     state: &IdentityState,
     reference: &str,
     payment: super::paystack_model::VerifiedPayment,
@@ -308,6 +395,19 @@ async fn apply_verified(
     let document: String = row.try_get("plan_document")?;
     let digest: String = row.try_get("plan_sha256")?;
     let status: String = row.try_get("state")?;
+    let plan: Plan = serde_json::from_str(&document).map_err(|_| internal())?;
+    if plan.renewal == "automatic" {
+        let consent:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_renewal_consents WHERE checkout_id=$1 AND organization_id=$2)").bind(id).bind(org).fetch_one(&mut *tx).await?;
+        if !consent
+            || payment.customer_code.is_none()
+            || payment.authorization_code.is_none()
+            || payment.paid_at.is_none()
+        {
+            return Err(conflict(
+                "fixed renewal consent and verified customer authorization required",
+            ));
+        }
+    }
     let metadata = json!({"azums_checkout":id,"organization_id":org,"environment":state.config.environment,"catalog_version":row.try_get::<String,_>("catalog_version")?,"plan_sha256":digest});
     if payment.reference != reference
         || payment.amount.to_string() != amount
@@ -340,10 +440,20 @@ async fn apply_verified(
     if payment.status == "success" && existing.is_none() {
         let receipt = Uuid::new_v4();
         db::query("INSERT INTO commercial_payment_receipts(id,checkout_id,organization_id,provider_transaction_id,provider_reference,amount_minor,currency,fees_minor,evidence_sha256) VALUES($1,$2,$3,$4,$5,$6::numeric,$7,$8::numeric,$9)").bind(receipt).bind(id).bind(org).bind(&payment.transaction_id).bind(reference).bind(&amount).bind(&currency).bind(payment.fees.map(|v|v.to_string())).bind(evidence).execute(&mut *tx).await?;
-        let plan: Plan = serde_json::from_str(&document).map_err(|_| internal())?;
         // Calendar periods, never floating-point days. Renewals start after the last
         // unrevoked grant; the UI discloses this before redirecting to Paystack.
-        db::query("INSERT INTO commercial_access_grants(id,organization_id,receipt_id,plan_document,plan_sha256,valid_from,valid_until) SELECT $1,$2,$3,$4,$5,start_at,((start_at AT TIME ZONE 'UTC')+CASE $6 WHEN 'monthly' THEN interval '1 month' ELSE interval '1 year' END) AT TIME ZONE 'UTC' FROM (SELECT greatest(now(),COALESCE(max(valid_until),now())) AS start_at FROM commercial_access_grants g WHERE organization_id=$2 AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id)) s").bind(Uuid::new_v4()).bind(org).bind(receipt).bind(&document).bind(&digest).bind(&plan.interval).execute(&mut *tx).await?;
+        if plan.renewal == "automatic" {
+            let paid = payment.paid_at.as_ref().ok_or_else(internal)?;
+            let valid:bool=db::query_scalar("SELECT $1::text::timestamptz<=now()+interval '5 minutes' AND $1::text::timestamptz>= (SELECT created_at-interval '5 minutes' FROM commercial_checkouts WHERE id=$2)").bind(paid).bind(id).fetch_one(&mut *tx).await?;
+            if !valid {
+                return Err(conflict(
+                    "verified payment date does not belong to this checkout",
+                ));
+            }
+            db::query("INSERT INTO commercial_access_grants(id,organization_id,receipt_id,plan_document,plan_sha256,valid_from,valid_until) VALUES($1,$2,$3,$4,$5,$6::text::timestamptz,(($6::text::timestamptz AT TIME ZONE 'UTC')+CASE $7 WHEN 'monthly' THEN interval '1 month' ELSE interval '1 year' END) AT TIME ZONE 'UTC')").bind(Uuid::new_v4()).bind(org).bind(receipt).bind(&document).bind(&digest).bind(paid).bind(&plan.interval).execute(&mut *tx).await?;
+        } else {
+            db::query("INSERT INTO commercial_access_grants(id,organization_id,receipt_id,plan_document,plan_sha256,valid_from,valid_until) SELECT $1,$2,$3,$4,$5,start_at,((start_at AT TIME ZONE 'UTC')+CASE $6 WHEN 'monthly' THEN interval '1 month' ELSE interval '1 year' END) AT TIME ZONE 'UTC' FROM (SELECT greatest(now(),COALESCE(max(valid_until),now())) AS start_at FROM commercial_access_grants g WHERE organization_id=$2 AND NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id)) s").bind(Uuid::new_v4()).bind(org).bind(receipt).bind(&document).bind(&digest).bind(&plan.interval).execute(&mut *tx).await?;
+        }
         journal(
             &mut tx,
             org,
@@ -382,7 +492,7 @@ async fn apply_verified(
     Ok(())
 }
 
-async fn journal(
+pub(super) async fn journal(
     conn: &mut PgConnection,
     org: Uuid,
     receipt: Uuid,
@@ -463,7 +573,10 @@ pub(super) async fn webhook(
         .pointer("/data/reference")
         .and_then(Value::as_str)
         .unwrap_or("");
-    if p.transport_only || !owns_reference(state, reference).await? {
+    if p.transport_only
+        || (!owns_reference(state, reference).await?
+            && !super::subscriptions::owns_event(state, &payload).await?)
+    {
         // A shared provider account may emit events for other deployments or
         // products. Authenticate and acknowledge them without copying their
         // customer payloads into this deployment's inbox.
@@ -529,7 +642,13 @@ async fn tick(state: &IdentityState, p: &Paystack) -> Result<()> {
             .and_then(Value::as_str)
             .unwrap_or("");
         let known:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_checkouts WHERE provider_reference=$1 AND environment=$2)").bind(reference).bind(&state.config.environment).fetch_one(&state.pool).await?;
-        let status = if !known {
+        let status = if !known && super::subscriptions::owns_event(state, &payload).await? {
+            if super::subscriptions::tick(state, p).await.is_ok() {
+                "handled"
+            } else {
+                "pending"
+            }
+        } else if !known {
             "ignored"
         } else if reconcile(state, p, reference).await.is_ok() {
             "handled"
@@ -538,12 +657,13 @@ async fn tick(state: &IdentityState, p: &Paystack) -> Result<()> {
         };
         db::query("UPDATE commercial_webhook_inbox SET state=$2,attempts=attempts+1,next_attempt_at=now()+interval '1 minute' WHERE id=$1").bind(id).bind(status).execute(&state.pool).await?;
     }
-    let references:Vec<String>=db::query_scalar("UPDATE commercial_checkouts SET next_verify_at=now()+interval '2 minutes' WHERE id IN (SELECT id FROM commercial_checkouts WHERE environment=$1 AND state NOT IN ('failed','reversed') AND next_verify_at<=now() ORDER BY next_verify_at LIMIT 10 FOR UPDATE SKIP LOCKED) RETURNING provider_reference").bind(&state.config.environment).fetch_all(&state.pool).await?;
+    let references:Vec<String>=db::query_scalar("UPDATE commercial_checkouts SET next_verify_at=now()+interval '2 minutes' WHERE id IN (SELECT id FROM commercial_checkouts WHERE environment=$1 AND state NOT IN ('failed','reversed') AND (plan_document::jsonb->>'renewal'='manual' OR EXISTS(SELECT 1 FROM commercial_renewal_consents rc WHERE rc.checkout_id=commercial_checkouts.id)) AND next_verify_at<=now() ORDER BY next_verify_at LIMIT 10 FOR UPDATE SKIP LOCKED) RETURNING provider_reference").bind(&state.config.environment).fetch_all(&state.pool).await?;
     for reference in references {
         if reconcile(state, p, &reference).await.is_err() {
             tracing::warn!(event = "commercial_provider_verification_pending");
         }
     }
+    super::subscriptions::tick(state, p).await?;
     Ok(())
 }
 
@@ -569,7 +689,37 @@ mod integration_tests {
                 .await,
         );
         assert_eq!(database, "azums_commercial_qa");
-        need(azums_platform::migrator().run(&pool).await);
+        // Reproduce the actual hosted migration gap: 32-34 already exist before
+        // the reserved recurring migration 31 is accepted and deployed.
+        let all = azums_platform::migrator();
+        let baseline = azums_platform::db::migrate::Migrator {
+            migrations: std::borrow::Cow::Owned(
+                all.migrations
+                    .iter()
+                    .filter(|m| m.version != 31)
+                    .cloned()
+                    .collect(),
+            ),
+            ..azums_platform::db::migrate::Migrator::DEFAULT
+        };
+        need(baseline.run(&pool).await);
+        let before: Vec<(i64, Vec<u8>)> = need(
+            db::query_as("SELECT version,checksum FROM _sqlx_migrations ORDER BY version")
+                .fetch_all(&pool)
+                .await,
+        );
+        need(all.run(&pool).await);
+        let after: Vec<(i64, Vec<u8>)> = need(
+            db::query_as(
+                "SELECT version,checksum FROM _sqlx_migrations WHERE version<>31 ORDER BY version",
+            )
+            .fetch_all(&pool)
+            .await,
+        );
+        assert_eq!(
+            before, after,
+            "filling migration 31 preserves every applied checksum"
+        );
         let users: i64 = need(
             db::query_scalar("SELECT count(*) FROM iam_users")
                 .fetch_one(&pool)
@@ -733,6 +883,8 @@ mod integration_tests {
         assert!(db::query("INSERT INTO commercial_payment_journals(id,organization_id,receipt_id,kind,currency) SELECT $1,organization_id,id,'reversal','USD' FROM commercial_payment_receipts").bind(Uuid::new_v4()).execute(&pool).await.is_err());
         super::super::native_wallets::assert_storage_boundaries(&pool, org, buyer).await;
         super::super::payment_currencies::assert_quote_boundaries(&state, org, buyer).await;
+        super::super::subscriptions::assert_lifecycle_boundaries(&stage, buyer).await;
+        super::super::workspace_access::assert_identity_boundaries(&stage).await;
         pool.close().await;
     }
 }

@@ -16,6 +16,7 @@ import {
   RotateCcw,
   ReceiptText,
   Code2,
+  Users,
   ChevronsUpDown,
   ChevronRight,
   Search,
@@ -82,6 +83,7 @@ const groups = [
   {
     label: "Organization",
     items: [
+      { name: "Team", icon: Users, path: "/team" as const },
       { name: "Billing", icon: ReceiptText, path: "/billing" as const },
       { name: "Developers", icon: Code2, path: "/developers" as const },
       { name: "Command Center", icon: ShieldAlert, path: "/internal" as const },
@@ -100,6 +102,7 @@ const pages = [
   { name: "Compliance", path: "/compliance" as const },
   { name: "Verified outcomes", path: "/outcomes" as const },
   { name: "Recovery", path: "/recovery" as const },
+  { name: "Team", path: "/team" as const },
   { name: "Billing", path: "/billing" as const },
   { name: "Developers", path: "/developers" as const },
   { name: "Command Center", path: "/internal" as const },
@@ -116,6 +119,7 @@ const pageTitles: Record<string, string> = {
   "/compliance": "Compliance",
   "/outcomes": "Verified outcomes",
   "/recovery": "Recovery",
+  "/team": "Team",
   "/billing": "Billing",
   "/developers": "Developers",
 };
@@ -221,6 +225,7 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
                     | "/compliance"
                     | "/outcomes"
                     | "/recovery"
+                    | "/team"
                     | "/billing"
                     | "/developers"
                     | "/internal";

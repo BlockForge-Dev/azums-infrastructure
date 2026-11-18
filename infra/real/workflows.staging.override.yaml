@@ -1,0 +1,19 @@
+# Genuine provider test operations only. Production never loads this overlay.
+services:
+  api:
+    environment: &test_billing
+      AZUMS_PAYSTACK_ENABLED: "true"
+      AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY: ${AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY:-true}
+      AZUMS_PAYSTACK_RECURRING_READY: ${AZUMS_PAYSTACK_RECURRING_READY:-false}
+      AZUMS_PAYSTACK_TEST_SETTINGS_FILE: /run/secrets/paystack_test
+      AZUMS_PAYSTACK_SECRET_KEY_FILE: /run/secrets/billing_test_key
+      AZUMS_PLAN_CATALOG_FILE: /run/secrets/billing_fixed_catalog
+    secrets: [paystack_test, billing_test_key, billing_fixed_catalog]
+  payment-worker:
+    environment: *test_billing
+    secrets: [paystack_test, billing_test_key, billing_fixed_catalog]
+secrets:
+  billing_test_key:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY}/billing-test-key
+  billing_fixed_catalog:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY}/billing-fixed-test-catalog.json

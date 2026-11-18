@@ -13,10 +13,11 @@ def generate():
     spec=json.loads(raw)
     lines=['// Generated from docs/contracts/real-service.openapi.json. Do not edit.',
            'export const providerContractSha256 = '+json.dumps(hashlib.sha256(raw.encode()).hexdigest())+';',
+           'export const identityKeyScopes = '+json.dumps(spec['paths']['/v1/organizations/{org}/keys']['post']['requestBody']['content']['application/json']['schema']['properties']['scopes']['items']['enum'])+' as const;',
            'export interface ProviderOperations {']
     for path in {**paths(), **staff_paths(), **integration_paths(), **website_paths()}:
         for method,op in spec['paths'][path].items():
-            response=op['responses']['200']['content']['application/json']['schema']
+            response=next(value['content']['application/json']['schema'] for code,value in op['responses'].items() if code.startswith('2') and 'content' in value)
             request=op.get('requestBody',{}).get('content',{}).get('application/json',{}).get('schema')
             lines.append('  '+json.dumps(op['operationId'])+': { response: '+wire(response)+'; request: '+(wire(request) if request else 'never')+' };')
     return '\n'.join(lines+['}',''])

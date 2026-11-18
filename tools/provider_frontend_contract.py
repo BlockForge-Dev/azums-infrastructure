@@ -51,4 +51,8 @@ def paths():
     route('billing/quotes','post',quote,obj({'plan_id':{'enum':['launch','growth','scale']},'interval':{'enum':['monthly','annually']},'currency':currency,'catalog_version':string}),True)
     route('billing/quotes/{id}','get',quote)
     route('','get',metadata_schema,public=True)
+    from subscription_frontend_contract import paths as subscription_paths
+    result.update(subscription_paths())
+    from identity_frontend_contract import paths as identity_paths
+    result.update(identity_paths())
     return result

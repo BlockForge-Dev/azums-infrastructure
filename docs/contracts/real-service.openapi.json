@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.6.0",
-    "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled."
+    "version": "1.8.0",
+    "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled."
   },
   "servers": [
     {
@@ -1022,144 +1022,107 @@
     },
     "/v1/organizations/{org}/members": {
       "get": {
-        "summary": "List own organization members",
         "operationId": "get_v1_organizations_org_members",
-        "responses": {
-          "200": {
-            "description": "Successful authorized operation",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Envelope"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "sandboxKey": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM members",
         "parameters": [
           {
-            "name": "org",
             "in": "path",
+            "name": "org",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
             }
           }
-        ]
+        ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "tenant_scope"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "user_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "display_name": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "user_id",
+                          "email",
+                          "display_name",
+                          "role",
+                          "active"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "members"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        }
       }
     },
     "/v1/organizations/{org}/members/{member}": {
       "patch": {
-        "summary": "Change a non-owner membership; owner/admin policy applies",
         "operationId": "patch_v1_organizations_org_members_member",
-        "responses": {
-          "200": {
-            "description": "Successful authorized operation",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Envelope"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM members/{member}",
         "parameters": [
           {
+            "in": "path",
             "name": "org",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
@@ -1167,32 +1130,108 @@
             }
           },
           {
+            "in": "path",
             "name": "member",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
-          },
-          {
-            "name": "X-Azums-CSRF",
-            "in": "header",
-            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ]
             }
           }
         ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "human_mfa"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "developer",
+                        "operator",
+                        "finance",
+                        "approver",
+                        "auditor"
+                      ]
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "role",
+                    "active"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MemberChange"
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "developer",
+                      "operator",
+                      "finance",
+                      "approver",
+                      "auditor"
+                    ]
+                  },
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "role",
+                  "active"
+                ],
+                "additionalProperties": false
               }
             }
           }
@@ -1201,92 +1240,105 @@
     },
     "/v1/organizations/{org}/invitations": {
       "post": {
-        "summary": "Create recipient-bound local-fixture invitation",
         "operationId": "post_v1_organizations_org_invitations",
-        "responses": {
-          "201": {
-            "description": "Successful authorized operation",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Envelope"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM invitations",
         "parameters": [
           {
-            "name": "org",
             "in": "path",
+            "name": "org",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "name": "X-Azums-CSRF",
-            "in": "header",
-            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ]
-            }
           }
         ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "human_mfa"
+        ],
+        "responses": {
+          "201": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invitation_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "delivery_mode": {
+                      "const": "smtp"
+                    },
+                    "expires_in_seconds": {
+                      "const": 172800
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "invitation_id",
+                    "delivery_mode",
+                    "expires_in_seconds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/InvitationCreate"
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "developer",
+                      "operator",
+                      "finance",
+                      "approver",
+                      "auditor"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "role"
+                ],
+                "additionalProperties": false
               }
             }
           }
@@ -1295,163 +1347,345 @@
     },
     "/v1/organizations/{org}/keys": {
       "get": {
-        "summary": "List permitted key metadata, never full secrets",
         "operationId": "get_v1_organizations_org_keys",
+        "summary": "Existing tenant-scoped IAM keys",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "tenant_scope"
+        ],
         "responses": {
           "200": {
-            "description": "Successful authorized operation",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
+            "description": "Actual existing IAM result",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Envelope"
+                  "type": "object",
+                  "properties": {
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "prefix": {
+                            "type": "string"
+                          },
+                          "scopes": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 27,
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "organization:read",
+                                "members:read",
+                                "jobs:read",
+                                "jobs:write",
+                                "audit:read",
+                                "signers:read",
+                                "signers:write",
+                                "wallets:read",
+                                "wallets:write",
+                                "destinations:read",
+                                "destinations:write",
+                                "solana:read",
+                                "solana:write",
+                                "base:read",
+                                "base:write",
+                                "collections:read",
+                                "collections:write",
+                                "webhooks:read",
+                                "webhooks:write",
+                                "orders:read",
+                                "orders:write",
+                                "payouts:read",
+                                "payouts:write",
+                                "outcomes:read",
+                                "outcomes:write",
+                                "billing:read",
+                                "support:read"
+                              ]
+                            }
+                          },
+                          "created_by": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "environment": {
+                            "enum": [
+                              "staging",
+                              "production"
+                            ]
+                          },
+                          "expires_at": {
+                            "type": "string"
+                          },
+                          "revoked_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "prefix",
+                          "scopes",
+                          "created_by",
+                          "environment",
+                          "expires_at",
+                          "revoked_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "keys"
+                  ],
+                  "additionalProperties": false
                 }
               }
             }
           },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
+          "401": {
+            "description": "Verified session required"
           },
-          {
-            "SandboxSession": []
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
           }
-        ],
-        "parameters": [
-          {
-            "name": "org",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ]
+        }
       },
       "post": {
-        "summary": "Issue a sandbox key no broader than current role",
         "operationId": "post_v1_organizations_org_keys",
-        "responses": {
-          "201": {
-            "description": "One-time credential",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OneTimeKey"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM keys",
         "parameters": [
           {
-            "name": "org",
             "in": "path",
+            "name": "org",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "name": "X-Azums-CSRF",
-            "in": "header",
-            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ]
-            }
           }
         ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "human_mfa"
+        ],
+        "responses": {
+          "201": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "secret": {
+                      "type": "string",
+                      "pattern": "^azums_(staging|live)_[a-f0-9]{64}$"
+                    },
+                    "shown_once": {
+                      "const": true
+                    },
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 27,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "organization:read",
+                          "members:read",
+                          "jobs:read",
+                          "jobs:write",
+                          "audit:read",
+                          "signers:read",
+                          "signers:write",
+                          "wallets:read",
+                          "wallets:write",
+                          "destinations:read",
+                          "destinations:write",
+                          "solana:read",
+                          "solana:write",
+                          "base:read",
+                          "base:write",
+                          "collections:read",
+                          "collections:write",
+                          "webhooks:read",
+                          "webhooks:write",
+                          "orders:read",
+                          "orders:write",
+                          "payouts:read",
+                          "payouts:write",
+                          "outcomes:read",
+                          "outcomes:write",
+                          "billing:read",
+                          "support:read"
+                        ]
+                      }
+                    },
+                    "previous_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "secret",
+                    "shown_once",
+                    "environment",
+                    "scopes"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyCreate"
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 27,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "organization:read",
+                        "members:read",
+                        "jobs:read",
+                        "jobs:write",
+                        "audit:read",
+                        "signers:read",
+                        "signers:write",
+                        "wallets:read",
+                        "wallets:write",
+                        "destinations:read",
+                        "destinations:write",
+                        "solana:read",
+                        "solana:write",
+                        "base:read",
+                        "base:write",
+                        "collections:read",
+                        "collections:write",
+                        "webhooks:read",
+                        "webhooks:write",
+                        "orders:read",
+                        "orders:write",
+                        "payouts:read",
+                        "payouts:write",
+                        "outcomes:read",
+                        "outcomes:write",
+                        "billing:read",
+                        "support:read"
+                      ]
+                    }
+                  },
+                  "environment": {
+                    "enum": [
+                      "staging",
+                      "production"
+                    ]
+                  },
+                  "expires_in_seconds": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 7776000
+                  }
+                },
+                "required": [
+                  "name",
+                  "scopes",
+                  "environment",
+                  "expires_in_seconds"
+                ],
+                "additionalProperties": false
               }
             }
           }
@@ -1460,68 +1694,12 @@
     },
     "/v1/organizations/{org}/keys/{key}": {
       "delete": {
-        "summary": "Revoke immediately; repeated revocation is idempotent",
         "operationId": "delete_v1_organizations_org_keys_key",
-        "responses": {
-          "200": {
-            "description": "Successful authorized operation",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Envelope"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM keys/{key}",
         "parameters": [
           {
+            "in": "path",
             "name": "org",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
@@ -1529,92 +1707,92 @@
             }
           },
           {
+            "in": "path",
             "name": "key",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
-          },
-          {
-            "name": "X-Azums-CSRF",
-            "in": "header",
-            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ]
             }
           }
-        ]
+        ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "human_mfa"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "revoked": {
+                      "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revoked"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/v1/organizations/{org}/keys/{key}/rotate": {
       "post": {
-        "summary": "Atomically replace an unexpired key, preserving expiry",
         "operationId": "post_v1_organizations_org_keys_key_rotate",
-        "responses": {
-          "201": {
-            "description": "One-time credential",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OneTimeKey"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Bounded problem response. 401 invalid/expired credential; 403 missing MFA, role/scope, production denial or CSRF; 404 foreign/missing object; 409 conflict; 429 rate limited; 503 persistence unavailable.",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "sessionCookie": []
-          },
-          {
-            "SandboxSession": []
-          }
-        ],
+        "summary": "Existing tenant-scoped IAM keys/{key}/rotate",
         "parameters": [
           {
+            "in": "path",
             "name": "org",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
@@ -1622,26 +1800,136 @@
             }
           },
           {
+            "in": "path",
             "name": "key",
-            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
-          },
-          {
-            "name": "X-Azums-CSRF",
-            "in": "header",
-            "description": "Required for browser/password-session mutations; value 1. Bearer-key clients do not require it.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1"
-              ]
             }
           }
-        ]
+        ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "human_mfa"
+        ],
+        "responses": {
+          "201": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "secret": {
+                      "type": "string",
+                      "pattern": "^azums_(staging|live)_[a-f0-9]{64}$"
+                    },
+                    "shown_once": {
+                      "const": true
+                    },
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "scopes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 27,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "organization:read",
+                          "members:read",
+                          "jobs:read",
+                          "jobs:write",
+                          "audit:read",
+                          "signers:read",
+                          "signers:write",
+                          "wallets:read",
+                          "wallets:write",
+                          "destinations:read",
+                          "destinations:write",
+                          "solana:read",
+                          "solana:write",
+                          "base:read",
+                          "base:write",
+                          "collections:read",
+                          "collections:write",
+                          "webhooks:read",
+                          "webhooks:write",
+                          "orders:read",
+                          "orders:write",
+                          "payouts:read",
+                          "payouts:write",
+                          "outcomes:read",
+                          "outcomes:write",
+                          "billing:read",
+                          "support:read"
+                        ]
+                      }
+                    },
+                    "previous_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "secret",
+                    "shown_once",
+                    "environment",
+                    "scopes"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/v1/organizations/{org}/audit": {
@@ -1793,7 +2081,10 @@
                             ]
                           },
                           "renewal": {
-                            "const": "manual"
+                            "enum": [
+                              "manual",
+                              "automatic"
+                            ]
                           },
                           "features": {
                             "type": "array",
@@ -1804,6 +2095,9 @@
                                 "team_management"
                               ]
                             }
+                          },
+                          "provider_plan_code": {
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -1931,7 +2225,10 @@
                                 ]
                               },
                               "renewal": {
-                                "const": "manual"
+                                "enum": [
+                                  "manual",
+                                  "automatic"
+                                ]
                               },
                               "features": {
                                 "type": "array",
@@ -1942,6 +2239,9 @@
                                     "team_management"
                                   ]
                                 }
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
                               }
                             },
                             "required": [
@@ -2073,7 +2373,10 @@
                           ]
                         },
                         "renewal": {
-                          "const": "manual"
+                          "enum": [
+                            "manual",
+                            "automatic"
+                          ]
                         },
                         "features": {
                           "type": "array",
@@ -2084,6 +2387,9 @@
                               "team_management"
                             ]
                           }
+                        },
+                        "provider_plan_code": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -2255,7 +2561,10 @@
                                 ]
                               },
                               "renewal": {
-                                "const": "manual"
+                                "enum": [
+                                  "manual",
+                                  "automatic"
+                                ]
                               },
                               "features": {
                                 "type": "array",
@@ -2266,6 +2575,9 @@
                                     "team_management"
                                   ]
                                 }
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
                               }
                             },
                             "required": [
@@ -2424,7 +2736,10 @@
                           ]
                         },
                         "renewal": {
-                          "const": "manual"
+                          "enum": [
+                            "manual",
+                            "automatic"
+                          ]
                         },
                         "features": {
                           "type": "array",
@@ -2435,6 +2750,9 @@
                               "team_management"
                             ]
                           }
+                        },
+                        "provider_plan_code": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -2589,7 +2907,10 @@
                           ]
                         },
                         "renewal": {
-                          "const": "manual"
+                          "enum": [
+                            "manual",
+                            "automatic"
+                          ]
                         },
                         "features": {
                           "type": "array",
@@ -2600,6 +2921,9 @@
                               "team_management"
                             ]
                           }
+                        },
+                        "provider_plan_code": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -5948,6 +6272,2024 @@
         }
       }
     },
+    "/v1/organizations/{org}/billing/subscription-offers": {
+      "get": {
+        "operationId": "get_v1_organizations_org_billing_subscription-offers",
+        "summary": "Fixed-fee staging subscription subscription-offers",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "const": true
+                        },
+                        "environment": {
+                          "enum": [
+                            "staging",
+                            "production"
+                          ]
+                        },
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "enum": [
+                                  "USD",
+                                  "NGN",
+                                  "GHS",
+                                  "ZAR",
+                                  "KES",
+                                  "XOF"
+                                ]
+                              },
+                              "amount_minor": {
+                                "type": "string",
+                                "pattern": "^[1-9][0-9]*$"
+                              },
+                              "interval": {
+                                "enum": [
+                                  "monthly",
+                                  "annually"
+                                ]
+                              },
+                              "renewal": {
+                                "const": "automatic"
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
+                              },
+                              "features": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "currency",
+                              "amount_minor",
+                              "interval",
+                              "renewal",
+                              "provider_plan_code",
+                              "features"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "catalog_version": {
+                          "type": "string"
+                        },
+                        "terms_version": {
+                          "type": "string"
+                        },
+                        "disclosure": {
+                          "type": "string"
+                        },
+                        "live_collections_enabled": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "configured",
+                        "environment",
+                        "plans",
+                        "catalog_version",
+                        "terms_version",
+                        "disclosure",
+                        "live_collections_enabled"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "const": false
+                        },
+                        "environment": {
+                          "enum": [
+                            "staging",
+                            "production"
+                          ]
+                        },
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "enum": [
+                                  "USD",
+                                  "NGN",
+                                  "GHS",
+                                  "ZAR",
+                                  "KES",
+                                  "XOF"
+                                ]
+                              },
+                              "amount_minor": {
+                                "type": "string",
+                                "pattern": "^[1-9][0-9]*$"
+                              },
+                              "interval": {
+                                "enum": [
+                                  "monthly",
+                                  "annually"
+                                ]
+                              },
+                              "renewal": {
+                                "const": "automatic"
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
+                              },
+                              "features": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "currency",
+                              "amount_minor",
+                              "interval",
+                              "renewal",
+                              "provider_plan_code",
+                              "features"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "live_collections_enabled": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "configured",
+                        "environment",
+                        "plans",
+                        "reason",
+                        "live_collections_enabled"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/subscription-quotes": {
+      "post": {
+        "operationId": "post_v1_organizations_org_billing_subscription-quotes",
+        "summary": "Fixed-fee staging subscription subscription-quotes",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read",
+          "billing:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "currency": {
+                          "enum": [
+                            "USD",
+                            "NGN",
+                            "GHS",
+                            "ZAR",
+                            "KES",
+                            "XOF"
+                          ]
+                        },
+                        "amount_minor": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "interval": {
+                          "enum": [
+                            "monthly",
+                            "annually"
+                          ]
+                        },
+                        "renewal": {
+                          "const": "automatic"
+                        },
+                        "provider_plan_code": {
+                          "type": "string"
+                        },
+                        "features": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "currency",
+                        "amount_minor",
+                        "interval",
+                        "renewal",
+                        "provider_plan_code",
+                        "features"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "terms": {
+                      "type": "object",
+                      "properties": {
+                        "terms_version": {
+                          "const": "fixed-renewal-v1"
+                        },
+                        "disclosure": {
+                          "type": "string"
+                        },
+                        "catalog_version": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "currency": {
+                              "enum": [
+                                "USD",
+                                "NGN",
+                                "GHS",
+                                "ZAR",
+                                "KES",
+                                "XOF"
+                              ]
+                            },
+                            "amount_minor": {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]*$"
+                            },
+                            "interval": {
+                              "enum": [
+                                "monthly",
+                                "annually"
+                              ]
+                            },
+                            "renewal": {
+                              "const": "automatic"
+                            },
+                            "provider_plan_code": {
+                              "type": "string"
+                            },
+                            "features": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "currency",
+                            "amount_minor",
+                            "interval",
+                            "renewal",
+                            "provider_plan_code",
+                            "features"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "catalog_currency": {
+                          "const": "USD"
+                        },
+                        "catalog_amount_minor": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "settlement_reference": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "currency": {
+                                  "enum": [
+                                    "USD",
+                                    "NGN",
+                                    "GHS",
+                                    "ZAR",
+                                    "KES",
+                                    "XOF"
+                                  ]
+                                },
+                                "rate_numerator": {
+                                  "type": "string",
+                                  "pattern": "^[1-9][0-9]*$"
+                                },
+                                "rate_denominator": {
+                                  "type": "string",
+                                  "pattern": "^[1-9][0-9]*$"
+                                },
+                                "source_epoch": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "currency",
+                                "rate_numerator",
+                                "rate_denominator",
+                                "source_epoch"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "renewal": {
+                          "const": "automatic_fixed_fee"
+                        },
+                        "variable_collection_authorized": {
+                          "const": false
+                        },
+                        "grace_days": {
+                          "const": 7
+                        },
+                        "preserve_paid_term_on_cancel": {
+                          "const": true
+                        },
+                        "environment": {
+                          "const": "staging"
+                        }
+                      },
+                      "required": [
+                        "terms_version",
+                        "disclosure",
+                        "catalog_version",
+                        "plan",
+                        "catalog_currency",
+                        "catalog_amount_minor",
+                        "settlement_reference",
+                        "renewal",
+                        "variable_collection_authorized",
+                        "grace_days",
+                        "preserve_paid_term_on_cancel",
+                        "environment"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "terms_sha256": {
+                      "type": "string"
+                    },
+                    "created_epoch": {
+                      "type": "integer"
+                    },
+                    "expires_epoch": {
+                      "type": "integer"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "quote_kind": {
+                      "const": "fixed_subscription_offer"
+                    },
+                    "live_collections_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "environment",
+                    "plan",
+                    "terms",
+                    "terms_sha256",
+                    "created_epoch",
+                    "expires_epoch",
+                    "unexpired",
+                    "quote_kind",
+                    "live_collections_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "plan_id": {
+                    "type": "string"
+                  },
+                  "catalog_version": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "enum": [
+                      "USD",
+                      "NGN",
+                      "GHS",
+                      "ZAR",
+                      "KES",
+                      "XOF"
+                    ]
+                  }
+                },
+                "required": [
+                  "plan_id",
+                  "catalog_version",
+                  "currency"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/subscription-quotes/{id}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_billing_subscription-quotes_id",
+        "summary": "Fixed-fee staging subscription subscription-quotes/{id}",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "currency": {
+                          "enum": [
+                            "USD",
+                            "NGN",
+                            "GHS",
+                            "ZAR",
+                            "KES",
+                            "XOF"
+                          ]
+                        },
+                        "amount_minor": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "interval": {
+                          "enum": [
+                            "monthly",
+                            "annually"
+                          ]
+                        },
+                        "renewal": {
+                          "const": "automatic"
+                        },
+                        "provider_plan_code": {
+                          "type": "string"
+                        },
+                        "features": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "currency",
+                        "amount_minor",
+                        "interval",
+                        "renewal",
+                        "provider_plan_code",
+                        "features"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "terms": {
+                      "type": "object",
+                      "properties": {
+                        "terms_version": {
+                          "const": "fixed-renewal-v1"
+                        },
+                        "disclosure": {
+                          "type": "string"
+                        },
+                        "catalog_version": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "currency": {
+                              "enum": [
+                                "USD",
+                                "NGN",
+                                "GHS",
+                                "ZAR",
+                                "KES",
+                                "XOF"
+                              ]
+                            },
+                            "amount_minor": {
+                              "type": "string",
+                              "pattern": "^[1-9][0-9]*$"
+                            },
+                            "interval": {
+                              "enum": [
+                                "monthly",
+                                "annually"
+                              ]
+                            },
+                            "renewal": {
+                              "const": "automatic"
+                            },
+                            "provider_plan_code": {
+                              "type": "string"
+                            },
+                            "features": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "currency",
+                            "amount_minor",
+                            "interval",
+                            "renewal",
+                            "provider_plan_code",
+                            "features"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "catalog_currency": {
+                          "const": "USD"
+                        },
+                        "catalog_amount_minor": {
+                          "type": "string",
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "settlement_reference": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "currency": {
+                                  "enum": [
+                                    "USD",
+                                    "NGN",
+                                    "GHS",
+                                    "ZAR",
+                                    "KES",
+                                    "XOF"
+                                  ]
+                                },
+                                "rate_numerator": {
+                                  "type": "string",
+                                  "pattern": "^[1-9][0-9]*$"
+                                },
+                                "rate_denominator": {
+                                  "type": "string",
+                                  "pattern": "^[1-9][0-9]*$"
+                                },
+                                "source_epoch": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "currency",
+                                "rate_numerator",
+                                "rate_denominator",
+                                "source_epoch"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "renewal": {
+                          "const": "automatic_fixed_fee"
+                        },
+                        "variable_collection_authorized": {
+                          "const": false
+                        },
+                        "grace_days": {
+                          "const": 7
+                        },
+                        "preserve_paid_term_on_cancel": {
+                          "const": true
+                        },
+                        "environment": {
+                          "const": "staging"
+                        }
+                      },
+                      "required": [
+                        "terms_version",
+                        "disclosure",
+                        "catalog_version",
+                        "plan",
+                        "catalog_currency",
+                        "catalog_amount_minor",
+                        "settlement_reference",
+                        "renewal",
+                        "variable_collection_authorized",
+                        "grace_days",
+                        "preserve_paid_term_on_cancel",
+                        "environment"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "terms_sha256": {
+                      "type": "string"
+                    },
+                    "created_epoch": {
+                      "type": "integer"
+                    },
+                    "expires_epoch": {
+                      "type": "integer"
+                    },
+                    "unexpired": {
+                      "type": "boolean"
+                    },
+                    "quote_kind": {
+                      "const": "fixed_subscription_offer"
+                    },
+                    "live_collections_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "environment",
+                    "plan",
+                    "terms",
+                    "terms_sha256",
+                    "created_epoch",
+                    "expires_epoch",
+                    "unexpired",
+                    "quote_kind",
+                    "live_collections_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/subscriptions": {
+      "get": {
+        "operationId": "get_v1_organizations_org_billing_subscriptions",
+        "summary": "Fixed-fee staging subscription subscriptions",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "subscriptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "plan": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "enum": [
+                                  "USD",
+                                  "NGN",
+                                  "GHS",
+                                  "ZAR",
+                                  "KES",
+                                  "XOF"
+                                ]
+                              },
+                              "amount_minor": {
+                                "type": "string",
+                                "pattern": "^[1-9][0-9]*$"
+                              },
+                              "interval": {
+                                "enum": [
+                                  "monthly",
+                                  "annually"
+                                ]
+                              },
+                              "renewal": {
+                                "const": "automatic"
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
+                              },
+                              "features": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "currency",
+                              "amount_minor",
+                              "interval",
+                              "renewal",
+                              "provider_plan_code",
+                              "features"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "provider_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "paid_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cancellation_state": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "dispatching",
+                                  "unknown",
+                                  "confirmed"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "grace_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "checkout_id",
+                          "plan",
+                          "created_at",
+                          "provider_status",
+                          "paid_until",
+                          "cancellation_state",
+                          "grace_until"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "invoices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "subscription_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "provider_invoice_code": {
+                            "type": "string"
+                          },
+                          "period_start": {
+                            "type": "string"
+                          },
+                          "period_end": {
+                            "type": "string"
+                          },
+                          "amount_minor": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "currency": {
+                            "enum": [
+                              "USD",
+                              "NGN",
+                              "GHS",
+                              "ZAR",
+                              "KES",
+                              "XOF"
+                            ]
+                          },
+                          "outcome": {
+                            "enum": [
+                              "pending",
+                              "failed",
+                              "paid",
+                              "reversed"
+                            ]
+                          },
+                          "receipt_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "subscription_id",
+                          "provider_invoice_code",
+                          "period_start",
+                          "period_end",
+                          "amount_minor",
+                          "currency",
+                          "outcome",
+                          "receipt_id",
+                          "observed_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dispatches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "enum": [
+                              "dispatching",
+                              "unknown",
+                              "connected",
+                              "rejected",
+                              "cancelled_before_dispatch"
+                            ]
+                          },
+                          "dispatch_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "checkout_id",
+                          "state",
+                          "dispatch_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "live_collections_enabled": {
+                      "const": false
+                    },
+                    "variable_collection_authorized": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "subscriptions",
+                    "invoices",
+                    "dispatches",
+                    "live_collections_enabled",
+                    "variable_collection_authorized"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/subscriptions/{id}/cancel": {
+      "post": {
+        "operationId": "post_v1_organizations_org_billing_subscriptions_id_cancel",
+        "summary": "Fixed-fee staging subscription subscriptions/{id}/cancel",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read",
+          "billing:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "subscriptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "plan": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "enum": [
+                                  "USD",
+                                  "NGN",
+                                  "GHS",
+                                  "ZAR",
+                                  "KES",
+                                  "XOF"
+                                ]
+                              },
+                              "amount_minor": {
+                                "type": "string",
+                                "pattern": "^[1-9][0-9]*$"
+                              },
+                              "interval": {
+                                "enum": [
+                                  "monthly",
+                                  "annually"
+                                ]
+                              },
+                              "renewal": {
+                                "const": "automatic"
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
+                              },
+                              "features": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "currency",
+                              "amount_minor",
+                              "interval",
+                              "renewal",
+                              "provider_plan_code",
+                              "features"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "provider_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "paid_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cancellation_state": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "dispatching",
+                                  "unknown",
+                                  "confirmed"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "grace_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "checkout_id",
+                          "plan",
+                          "created_at",
+                          "provider_status",
+                          "paid_until",
+                          "cancellation_state",
+                          "grace_until"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "invoices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "subscription_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "provider_invoice_code": {
+                            "type": "string"
+                          },
+                          "period_start": {
+                            "type": "string"
+                          },
+                          "period_end": {
+                            "type": "string"
+                          },
+                          "amount_minor": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "currency": {
+                            "enum": [
+                              "USD",
+                              "NGN",
+                              "GHS",
+                              "ZAR",
+                              "KES",
+                              "XOF"
+                            ]
+                          },
+                          "outcome": {
+                            "enum": [
+                              "pending",
+                              "failed",
+                              "paid",
+                              "reversed"
+                            ]
+                          },
+                          "receipt_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "subscription_id",
+                          "provider_invoice_code",
+                          "period_start",
+                          "period_end",
+                          "amount_minor",
+                          "currency",
+                          "outcome",
+                          "receipt_id",
+                          "observed_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dispatches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "enum": [
+                              "dispatching",
+                              "unknown",
+                              "connected",
+                              "rejected",
+                              "cancelled_before_dispatch"
+                            ]
+                          },
+                          "dispatch_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "checkout_id",
+                          "state",
+                          "dispatch_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "live_collections_enabled": {
+                      "const": false
+                    },
+                    "variable_collection_authorized": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "subscriptions",
+                    "invoices",
+                    "dispatches",
+                    "live_collections_enabled",
+                    "variable_collection_authorized"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/billing/subscriptions/{id}/reconcile": {
+      "post": {
+        "operationId": "post_v1_organizations_org_billing_subscriptions_id_reconcile",
+        "summary": "Fixed-fee staging subscription subscriptions/{id}/reconcile",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "billing:read",
+          "billing:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative existing Rust backend state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "subscriptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "plan": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "enum": [
+                                  "USD",
+                                  "NGN",
+                                  "GHS",
+                                  "ZAR",
+                                  "KES",
+                                  "XOF"
+                                ]
+                              },
+                              "amount_minor": {
+                                "type": "string",
+                                "pattern": "^[1-9][0-9]*$"
+                              },
+                              "interval": {
+                                "enum": [
+                                  "monthly",
+                                  "annually"
+                                ]
+                              },
+                              "renewal": {
+                                "const": "automatic"
+                              },
+                              "provider_plan_code": {
+                                "type": "string"
+                              },
+                              "features": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "currency",
+                              "amount_minor",
+                              "interval",
+                              "renewal",
+                              "provider_plan_code",
+                              "features"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "provider_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "paid_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cancellation_state": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "dispatching",
+                                  "unknown",
+                                  "confirmed"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "grace_until": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "checkout_id",
+                          "plan",
+                          "created_at",
+                          "provider_status",
+                          "paid_until",
+                          "cancellation_state",
+                          "grace_until"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "invoices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "subscription_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "provider_invoice_code": {
+                            "type": "string"
+                          },
+                          "period_start": {
+                            "type": "string"
+                          },
+                          "period_end": {
+                            "type": "string"
+                          },
+                          "amount_minor": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]*$"
+                          },
+                          "currency": {
+                            "enum": [
+                              "USD",
+                              "NGN",
+                              "GHS",
+                              "ZAR",
+                              "KES",
+                              "XOF"
+                            ]
+                          },
+                          "outcome": {
+                            "enum": [
+                              "pending",
+                              "failed",
+                              "paid",
+                              "reversed"
+                            ]
+                          },
+                          "receipt_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observed_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "subscription_id",
+                          "provider_invoice_code",
+                          "period_start",
+                          "period_end",
+                          "amount_minor",
+                          "currency",
+                          "outcome",
+                          "receipt_id",
+                          "observed_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dispatches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "checkout_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "enum": [
+                              "dispatching",
+                              "unknown",
+                              "connected",
+                              "rejected",
+                              "cancelled_before_dispatch"
+                            ]
+                          },
+                          "dispatch_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "checkout_id",
+                          "state",
+                          "dispatch_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "live_collections_enabled": {
+                      "const": false
+                    },
+                    "variable_collection_authorized": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "subscriptions",
+                    "invoices",
+                    "dispatches",
+                    "live_collections_enabled",
+                    "variable_collection_authorized"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, permission or MFA rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original terms, identity, expiry or provider mismatch"
+          },
+          "503": {
+            "description": "Provider unavailable; no substituted outcome"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/access": {
+      "get": {
+        "operationId": "get_v1_organizations_org_access",
+        "summary": "Existing tenant-scoped IAM access",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "tenant_scope"
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual existing IAM result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "access_mode": {
+                      "enum": [
+                        "developer_free",
+                        "subscription_access",
+                        "payment_required"
+                      ]
+                    },
+                    "testnet_only": {
+                      "type": "boolean"
+                    },
+                    "team_seats": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "active_members": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pending_invitations": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "can_issue_api_keys": {
+                      "type": "boolean"
+                    },
+                    "can_invite_members": {
+                      "type": "boolean"
+                    },
+                    "supported_key_scopes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 27,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "organization:read",
+                          "members:read",
+                          "jobs:read",
+                          "jobs:write",
+                          "audit:read",
+                          "signers:read",
+                          "signers:write",
+                          "wallets:read",
+                          "wallets:write",
+                          "destinations:read",
+                          "destinations:write",
+                          "solana:read",
+                          "solana:write",
+                          "base:read",
+                          "base:write",
+                          "collections:read",
+                          "collections:write",
+                          "webhooks:read",
+                          "webhooks:write",
+                          "orders:read",
+                          "orders:write",
+                          "payouts:read",
+                          "payouts:write",
+                          "outcomes:read",
+                          "outcomes:write",
+                          "billing:read",
+                          "support:read"
+                        ]
+                      }
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "access_mode",
+                    "testnet_only",
+                    "team_seats",
+                    "active_members",
+                    "pending_invitations",
+                    "can_issue_api_keys",
+                    "can_invite_members",
+                    "supported_key_scopes",
+                    "real_money_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Verified session required"
+          },
+          "403": {
+            "description": "Tenant role/MFA/scope denied"
+          },
+          "402": {
+            "description": "Plan or seat allowance does not permit the operation"
+          },
+          "409": {
+            "description": "Membership/key state changed"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        }
+      }
+    },
     "/v1/internal/auth/login": {
       "post": {
         "operationId": "post_v1_internal_auth_login",
@@ -6926,96 +9268,6 @@
         },
         "additionalProperties": true
       },
-      "InvitationCreate": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "email": {
-            "type": "string",
-            "format": "email"
-          },
-          "role": {
-            "type": "string",
-            "enum": [
-              "admin",
-              "developer",
-              "operator",
-              "finance",
-              "approver",
-              "auditor"
-            ]
-          }
-        },
-        "required": [
-          "email",
-          "role"
-        ]
-      },
-      "KeyCreate": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 2,
-            "maxLength": 80
-          },
-          "scopes": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 27,
-            "items": {
-              "type": "string",
-              "enum": [
-                "organization:read",
-                "members:read",
-                "jobs:read",
-                "jobs:write",
-                "audit:read",
-                "signers:read",
-                "signers:write",
-                "wallets:read",
-                "wallets:write",
-                "destinations:read",
-                "destinations:write",
-                "solana:read",
-                "solana:write",
-                "base:read",
-                "base:write",
-                "collections:read",
-                "collections:write",
-                "webhooks:read",
-                "webhooks:write",
-                "orders:read",
-                "orders:write",
-                "payouts:read",
-                "payouts:write",
-                "outcomes:read",
-                "outcomes:write",
-                "billing:read",
-                "support:read"
-              ]
-            }
-          },
-          "environment": {
-            "type": "string",
-            "enum": [
-              "sandbox"
-            ]
-          },
-          "expires_in_seconds": {
-            "type": "integer",
-            "minimum": 60,
-            "maximum": 7776000
-          }
-        },
-        "required": [
-          "name",
-          "scopes",
-          "environment",
-          "expires_in_seconds"
-        ]
-      },
       "Login": {
         "type": "object",
         "additionalProperties": false,
@@ -7032,30 +9284,6 @@
         "required": [
           "email",
           "password"
-        ]
-      },
-      "MemberChange": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "role": {
-            "type": "string",
-            "enum": [
-              "admin",
-              "developer",
-              "operator",
-              "finance",
-              "approver",
-              "auditor"
-            ]
-          },
-          "active": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "role",
-          "active"
         ]
       },
       "MfaCode": {
@@ -7095,42 +9323,6 @@
             }
           }
         ]
-      },
-      "OneTimeKey": {
-        "type": "object",
-        "required": [
-          "id",
-          "secret",
-          "shown_once",
-          "environment",
-          "request_id"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "secret": {
-            "type": "string",
-            "readOnly": true,
-            "description": "Returned exactly at issuance/rotation; never available from list/audit."
-          },
-          "shown_once": {
-            "const": true
-          },
-          "environment": {
-            "enum": [
-              "sandbox",
-              "staging",
-              "production"
-            ]
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
-          }
-        },
-        "additionalProperties": true
       },
       "OrganizationCreate": {
         "type": "object",

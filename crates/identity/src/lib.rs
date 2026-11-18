@@ -7,7 +7,10 @@ mod paystack;
 mod paystack_client;
 mod paystack_model;
 mod paystack_operator;
+mod paystack_probe;
 pub mod pricing;
+mod subscription_model;
+mod subscriptions;
 pub use paystack::run_worker as run_payment_worker;
 pub use paystack_operator::run as run_paystack_test_operator;
 pub fn validate_commercial_configuration(config: &Config) -> std::result::Result<(), &'static str> {
@@ -59,6 +62,7 @@ mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
 mod website_leads;
+mod workspace_access;
 pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
     if config.environment != "staging" {
         return Err("integration diagnostics are staging-only");
@@ -451,6 +455,23 @@ async fn mail(
     }
     Ok(())
 }
+async fn billing_notice(conn: &mut PgConnection, config: &Config, recipient: &str) -> Result<Uuid> {
+    let id = Uuid::new_v4();
+    let cipher = crypto::seal(
+        &config.identity_key,
+        &format!("mail:{id}"),
+        b"billing-failure-notice-v1",
+    )
+    .map_err(|_| internal())?;
+    db::query("INSERT INTO iam_mail_outbox(id,recipient,kind,token_cipher) VALUES($1,$2,'billing_payment_failed',$3)").bind(id).bind(recipient).bind(cipher).execute(&mut *conn).await?;
+    if config.smtp_delivery {
+        db::query("INSERT INTO iam_mail_delivery(outbox_id) VALUES($1)")
+            .bind(id)
+            .execute(conn)
+            .await?;
+    }
+    Ok(id)
+}
 pub async fn local_mailbox(
     pool: &PgPool,
     config: &Config,
@@ -620,6 +641,7 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/public/beta-requests", post(handle))
         .route("/v1/internal/integrations", get(handle))
         .route("/v1/organizations/{org}/integrations", get(handle))
+        .route("/v1/organizations/{org}/access", get(handle))
         .route("/v1/auth/logout", post(handle))
         .route("/v1/auth/me", get(handle))
         .route("/v1/auth/verify-email", post(handle))
@@ -1129,6 +1151,27 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/webhooks/receipts", get(handle))
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/subscription-offers",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscription-quotes",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscription-quotes/{id}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/billing/subscriptions", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/subscriptions/{id}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscriptions/{id}/reconcile",
+            post(handle),
+        )
         .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
         .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))
         .route(
@@ -1204,7 +1247,8 @@ async fn handle(
                 ));
             }
         }
-        let implemented = staff::path(&path)
+        let implemented = workspace_access::path(&path)
+            || staff::path(&path)
             || path == website_leads::PATH
             || integrations::path(&path)
             || azums_platform::runtime::identity_path(&path)
@@ -1326,6 +1370,9 @@ async fn handle(
                 serde_json::from_slice(&bytes).map_err(|_| bad("valid JSON required"))?
             }
         };
+        if workspace_access::path(&path) {
+            return workspace_access::route(&state, &path, &headers).await;
+        }
         if path == website_leads::PATH {
             return website_leads::submit(&state, &headers, body).await;
         }

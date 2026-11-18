@@ -24,6 +24,17 @@ pub(super) struct Catalog {
     pub version: String,
     pub approved: bool,
     pub plans: Vec<Plan>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub settlement_reference: Option<SettlementReference>,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct SettlementReference {
+    pub currency: String,
+    pub rate_numerator: String,
+    pub rate_denominator: String,
+    pub source_epoch: u64,
 }
 
 pub(super) fn identifier(value: &str, max: usize) -> bool {
@@ -97,6 +108,9 @@ pub(super) struct VerifiedPayment {
     pub metadata: Value,
     pub fees: Option<u64>,
     pub status: String,
+    pub customer_code: Option<String>,
+    pub authorization_code: Option<String>,
+    pub paid_at: Option<String>,
 }
 
 #[cfg(test)]
@@ -189,6 +203,28 @@ pub(super) fn verified_payment_for(
         metadata,
         fees,
         status,
+        customer_code: data
+            .pointer("/customer/customer_code")
+            .and_then(Value::as_str)
+            .filter(|s| s.starts_with("CUS_") && identifier(s, 80))
+            .map(str::to_owned),
+        authorization_code: data
+            .pointer("/authorization/authorization_code")
+            .and_then(Value::as_str)
+            .filter(|s| {
+                s.starts_with("AUTH_")
+                    && identifier(s, 128)
+                    && data
+                        .pointer("/authorization/reusable")
+                        .and_then(Value::as_bool)
+                        == Some(true)
+            })
+            .map(str::to_owned),
+        paid_at: data
+            .get("paid_at")
+            .and_then(Value::as_str)
+            .filter(|s| super::subscription_model::timestamp(s))
+            .map(str::to_owned),
     })
 }
 
