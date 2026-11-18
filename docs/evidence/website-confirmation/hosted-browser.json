@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_REAL_BETA_CONFIRMATION_MODAL",
+  "request_reference": "dca04c5f-6e05-4fd9-9b0b-bd0bec44a625",
+  "api_interception_used": false,
+  "checks": [
+    "genuine backend receipt opens modal",
+    "name and reference absent from dialog",
+    "all fields and consent reset",
+    "Done closes modal and form is usable",
+    "desktop and 360px dialog fit",
+    "same intent replay returns original receipt",
+    "no JavaScript errors"
+  ],
+  "mail_inbox_placement_verified": false
+}
