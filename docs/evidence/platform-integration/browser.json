@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_LOCAL_STAFF_LOGIN_UI_CONTRACT_RESPONSES_NOT_HOSTED_AUTHENTICATION",
+  "checks": [
+    "password form then MFA challenge",
+    "dashboard appears only after server session DTO",
+    "read-only scopes and disabled enforcement",
+    "shared connection view and working provider section",
+    "connected provider does not unlock billing or signing",
+    "desktop/mobile navigation fit",
+    "401 removes previously displayed staff records",
+    "logout clears visible state",
+    "same-origin CSRF header present",
+    "no customer auth or financial mutation requests"
+  ],
+  "dummy_credentials_only": true,
+  "api_interception_used": true,
+  "hosted_account_authenticated": false
+}

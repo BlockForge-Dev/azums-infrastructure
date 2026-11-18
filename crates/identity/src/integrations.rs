@@ -1,0 +1,156 @@
+//! One capability view for the customer workspace and read-only staff console.
+//! Connectivity is independent of product readiness. No financial dispatch here.
+use super::*;
+use azums_providers::{Network, alchemy::Alchemy, turnkey::Turnkey};
+use std::{path::Path, time::Duration};
+
+fn alchemy(config: &Config) -> Option<Alchemy> {
+    let path = std::env::var("AZUMS_ALCHEMY_SETTINGS_FILE").ok()?;
+    Alchemy::load(&config.environment, Path::new(&path)).ok()
+}
+fn turnkey(config: &Config) -> Option<Turnkey> {
+    let path = std::env::var("AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE").ok()?;
+    Turnkey::load(&config.environment, Path::new(&path)).ok()
+}
+fn paystack(config: &Config) -> Option<super::paystack_client::Paystack> {
+    super::paystack_client::Paystack::load(config)
+        .ok()
+        .flatten()
+}
+fn provider(id: &str, configured: bool, detail: &str, networks: &[&str]) -> Value {
+    json!({"id":id,"configured":configured,"mode":"test","connection":"not_checked","checked_at_epoch":null,"detail":detail,"networks":networks,"production_approved":false})
+}
+fn module(id: &str, title: &str, status: &str, detail: &str, href: &str) -> Value {
+    json!({"id":id,"title":title,"status":status,"detail":detail,"href":href})
+}
+pub(super) fn snapshot(config: &Config) -> Value {
+    let rpc = alchemy(config).is_some();
+    let custody = turnkey(config).is_some();
+    let payments = paystack(config).is_some();
+    let wallets = native_wallets::enabled(config) && rpc && custody;
+    // A configured provider cannot imply a currently authorized customer workflow.
+    // In particular, neither local approval-file presence nor a paid provider
+    // account proves an unused, active Turnkey creation window.
+    json!({
+        "environment":config.environment,"generated_at_epoch":now(),
+        "real_money_enabled":false,
+        "providers":[
+            provider("alchemy",rpc,"RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",&["solana_devnet","base_sepolia"]),
+            provider("turnkey",custody,"Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",&["solana_devnet","base_sepolia"]),
+            provider("paystack",payments,"Test transport only. Subscription checkout and automatic renewal have not completed acceptance; purchases remain closed.",&[])
+        ],
+        "modules":[
+            module("account","Account and team","available","Existing Azums login, email verification, MFA, organizations, invitations and permission checks.","/app/team"),
+            module("wallets","Wallets and balances",if wallets {"limited"} else {"unavailable"},"Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.","/app/wallets"),
+            module("billing","Plans and billing","limited","Rust owns proposed USD tariffs, explicit reference quotes and existing billing records. Paystack purchases and recurring renewal are closed pending lifecycle acceptance and tariff approval.","/app/billing"),
+            module("developers","API keys and webhooks","limited","Tenant-scoped API key management is available. Financial webhook workflows require genuine connected financial processing.","/app/developers"),
+            module("collections","Collections and merchant checkout","unavailable","Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.","/app/collections"),
+            module("payouts","Payouts and treasury","unavailable","Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.","/app/payouts"),
+            module("cross-chain","Cross-chain","unavailable","A genuine CCTP workflow is not connected.","/app/cross-chain"),
+            module("compliance","Compliance and recovery","unavailable","External screening, production Verified Outcomes and recovery execution are not connected.","/app/compliance")
+        ]
+    })
+}
+
+// Single-flight, bounded, read-only probes. No customer endpoint calls providers.
+// Only redacted statuses are retained; failed checks never become a success.
+type ProbeCache = tokio::sync::Mutex<Option<(std::time::Instant, u64, [bool; 3])>>;
+static PROBES: OnceLock<ProbeCache> = OnceLock::new();
+async fn bounded(future: impl std::future::Future<Output = bool>) -> bool {
+    tokio::time::timeout(Duration::from_secs(8), future)
+        .await
+        .unwrap_or(false)
+}
+pub(super) async fn staff_snapshot(config: &Config) -> Value {
+    let mut value = snapshot(config);
+    if config.environment != "staging" {
+        return value;
+    }
+    let mut cache = PROBES
+        .get_or_init(|| tokio::sync::Mutex::new(None))
+        .lock()
+        .await;
+    if cache
+        .as_ref()
+        .is_none_or(|(time, _, _)| time.elapsed() >= Duration::from_secs(60))
+    {
+        let (rpc, custody, payments) = tokio::join!(
+            bounded(async {
+                let Some(p) = alchemy(config) else {
+                    return false;
+                };
+                let (solana, base) = tokio::join!(
+                    p.verify_network(Network::SolanaDevnet),
+                    p.verify_network(Network::BaseSepolia)
+                );
+                solana.is_ok() && base.is_ok()
+            }),
+            bounded(async {
+                let Some(p) = turnkey(config) else {
+                    return false;
+                };
+                p.validate_platform_identity().await.is_ok()
+            }),
+            bounded(async {
+                let Some(p) = paystack(config) else {
+                    return false;
+                };
+                p.operator_get("/plan?perPage=50").await.is_ok()
+            })
+        );
+        *cache = Some((std::time::Instant::now(), now(), [rpc, custody, payments]));
+    }
+    if let Some((_, checked, statuses)) = &*cache {
+        for (index, connected) in statuses.iter().enumerate() {
+            let provider = &mut value["providers"][index];
+            if provider["configured"] == true {
+                provider["connection"] = json!(if *connected {
+                    "connected"
+                } else {
+                    "unavailable"
+                });
+                provider["checked_at_epoch"] = json!(checked);
+            }
+        }
+    }
+    value
+}
+
+pub(super) fn path(path: &str) -> bool {
+    let parts: Vec<_> = path.trim_matches('/').split('/').collect();
+    matches!(parts.as_slice(), ["v1", "organizations", org, "integrations"] if uid(org).is_ok())
+}
+pub(super) async fn customer(
+    state: &IdentityState,
+    method: &Method,
+    path: &str,
+    headers: &HeaderMap,
+) -> Result<Reply> {
+    if method != Method::GET {
+        return Err(missing());
+    }
+    let org = uid(path
+        .trim_matches('/')
+        .split('/')
+        .nth(2)
+        .ok_or_else(missing)?)?;
+    let mut conn = state.pool.acquire().await?;
+    let principal = operations::authenticate_org(&mut conn, headers, org, &state.config).await?;
+    operations::require(&principal, "organization:read", false)?;
+    rate(&mut conn, &format!("integrations:{org}"), 60).await?;
+    Ok(ok(snapshot(&state.config)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn routes_are_exact_and_do_not_offer_mutations() {
+        let org = Uuid::new_v4();
+        assert!(path(&format!("/v1/organizations/{org}/integrations")));
+        assert!(!path("/v1/organizations/invalid/integrations"));
+        assert!(!path(&format!(
+            "/v1/organizations/{org}/integrations/enable"
+        )));
+    }
+}

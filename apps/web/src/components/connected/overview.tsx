@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { nativeWalletApi, walletList } from "@/api/native-wallets";
 import { formatUnits } from "@/api/amounts";
 import { ErrorNotice, useSession } from "./session";
+import { WorkspaceConnections } from "./connections";
 import {
   PageHeader,
   MetricCard,
@@ -355,6 +356,7 @@ export function Overview() {
           )
         )}
       </section>
+      <WorkspaceConnections />
     </>
   );
 }

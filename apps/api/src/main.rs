@@ -431,6 +431,16 @@ async fn main() -> Result<(), &'static str> {
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
     azums_identity::validate_commercial_configuration(&config)?;
+    if std::env::args().nth(1).as_deref() == Some("integration-status") {
+        if std::env::args().count() != 2 {
+            return Err("integration-status takes no arguments");
+        }
+        println!(
+            "{}",
+            azums_identity::integration_diagnostics(&config).await?
+        );
+        return Ok(());
+    }
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
@@ -523,15 +533,16 @@ mod tests {
             ),
             ("/v1/internal/auth/login", None, Some("1"), false),
             ("/v1/internal/session", None, None, true),
+            ("/v1/internal/integrations", None, None, true),
             ("/v1/internal/auth/login", None, None, true),
         ] {
-            let mut req = Request::builder()
-                .uri(path)
-                .method(if path.ends_with("session") {
+            let mut req = Request::builder().uri(path).method(
+                if path.ends_with("session") || path.ends_with("integrations") {
                     "GET"
                 } else {
                     "POST"
-                });
+                },
+            );
             req = req.header("x-azums-client-ip", "198.51.100.11");
             if let Some(value) = origin {
                 req = req.header("origin", value);

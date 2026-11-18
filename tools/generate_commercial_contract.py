@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from provider_frontend_contract import paths as provider_paths
 from staff_frontend_contract import paths as staff_paths
+from integrations_frontend_contract import paths as integration_paths
 ROOT = Path(__file__).resolve().parents[1]
 
 def generate():
@@ -44,7 +45,8 @@ def generate():
     paths['/v1/billing/paystack/webhook']={'post':{'operationId':'post_v1_billing_paystack_webhook','summary':'Provider only: authenticate exact raw bytes, persist inbox, then reconcile','security':[],'x-authentication':'Paystack timestamped HMAC-SHA512 signing secret; legacy only without configured modern secret','responses':{'200':{'description':'Durably accepted'},'401':{'description':'Invalid signature'},'503':{'description':'Not accepted; provider should retry'}}}}
     paths.update(provider_paths())
     paths.update(staff_paths())
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.2.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    paths.update(integration_paths())
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.4.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):

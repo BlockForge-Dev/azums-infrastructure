@@ -37,7 +37,13 @@ export class StaffError extends Error {
   }
 }
 export async function staffRequest<T>(
-  path: "session" | "overview" | "auth/login" | "auth/mfa" | "auth/logout",
+  path:
+    | "session"
+    | "overview"
+    | "integrations"
+    | "auth/login"
+    | "auth/mfa"
+    | "auth/logout",
   schema: z.ZodType<T>,
   body?: unknown,
   signal?: AbortSignal,

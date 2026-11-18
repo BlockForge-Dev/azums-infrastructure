@@ -33,6 +33,7 @@ def main():
             print((folder/'test.log').read_text()[-5000:]);raise RuntimeError('Staff PostgreSQL regression failed')
         log=(folder/'test.log').read_text();assert '1 passed' in log and '0 failed' in log
         report={'status':'PASS','scope':'ISOLATED_POSTGRES_STAFF_AUTHORIZATION','checks':['all registered migrations including additive staff audience apply','customer and relabeled staff tokens are rejected across audiences','customer ownership cannot create staff access','wrong password and missing MFA fail','password uses existing IAM Argon2id hash','MFA rotates and expires challenge','consumed MFA challenge cannot replay','exact read-only scope and genuine aggregate counts','staff accepts no API key','server-side session expiry','host grant revocation invalidates sessions','staff auth/read/grant events audited immutably','original customer session preserved'],'real_provider_requests':0,'live_databases_touched':False}
+        report['checks'] += ['shared connection reads require verified staff MFA and reject customer sessions','customer capability reads require tenant membership and reject staff cookies','cross-tenant capability reads fail','capability route rejects mutation and never probes providers for customers']
         (folder/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
     finally:subprocess.run(['docker','stop',container],stdout=subprocess.DEVNULL,check=False)
 

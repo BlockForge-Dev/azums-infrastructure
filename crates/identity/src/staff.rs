@@ -11,6 +11,7 @@ pub(super) fn path(path: &str) -> bool {
             | "/v1/internal/auth/logout"
             | "/v1/internal/session"
             | "/v1/internal/overview"
+            | "/v1/internal/integrations"
     )
 }
 pub(super) fn enabled(config: &Config) -> bool {
@@ -290,6 +291,30 @@ pub(super) async fn route(
         let mut reply = ok(json!({"signed_out":true}));
         reply.cookie = Some(cookie(&state.config, "", 0));
         return Ok(reply);
+    }
+    // Authenticate before any provider read and release the DB connection during
+    // external I/O. Recheck after the probe so revocation cannot return stale data.
+    if method == Method::GET && path == "/v1/internal/integrations" {
+        let mut conn = state.pool.acquire().await?;
+        let row = record(&mut conn, headers, &state.config, true).await?;
+        let user: Uuid = row.try_get("user_id")?;
+        rate(&mut conn, &format!("staff-integrations:{user}"), 20).await?;
+        drop(conn);
+        let value = integrations::staff_snapshot(&state.config).await;
+        let mut tx = state.pool.begin().await?;
+        record(&mut tx, headers, &state.config, true).await?;
+        audit(
+            &mut tx,
+            None,
+            user,
+            "staff.integrations_read",
+            user,
+            request,
+            json!({"environment":state.config.environment}),
+        )
+        .await?;
+        tx.commit().await?;
+        return Ok(ok(value));
     }
     let mut tx = state.pool.begin().await?;
     let row = record(&mut tx, headers, &state.config, true).await?;
@@ -571,6 +596,88 @@ mod tests {
         );
         assert_eq!(result.body["users"], 1);
         assert_eq!(result.body["administrative_writes_enabled"], false);
+        let result = need(
+            route(
+                &state,
+                &Method::GET,
+                "/v1/internal/integrations",
+                &headers,
+                json!({}),
+                Uuid::new_v4(),
+            )
+            .await,
+        );
+        assert_eq!(result.body["real_money_enabled"], false);
+        assert_eq!(result.body["providers"].as_array().map(Vec::len), Some(3));
+        assert!(
+            result.body["providers"]
+                .as_array()
+                .unwrap_or(&vec![])
+                .iter()
+                .all(|p| p["connection"] == "not_checked" && p["production_approved"] == false)
+        );
+        assert!(
+            route(
+                &state,
+                &Method::GET,
+                "/v1/internal/integrations",
+                &customer_headers,
+                json!({}),
+                Uuid::new_v4()
+            )
+            .await
+            .is_err()
+        );
+        let org = Uuid::new_v4();
+        let other = Uuid::new_v4();
+        for id in [org, other] {
+            need(
+                db::query("INSERT INTO organizations(id,name) VALUES($1,'Isolated connections')")
+                    .bind(id)
+                    .execute(&pool)
+                    .await,
+            );
+        }
+        need(
+            db::query(
+                "INSERT INTO iam_memberships(organization_id,user_id,role) VALUES($1,$2,'owner')",
+            )
+            .bind(org)
+            .bind(user)
+            .execute(&pool)
+            .await,
+        );
+        let own_path = format!("/v1/organizations/{org}/integrations");
+        let other_path = format!("/v1/organizations/{other}/integrations");
+        let result =
+            need(integrations::customer(&state, &Method::GET, &own_path, &customer_headers).await);
+        assert_eq!(result.body["real_money_enabled"], false);
+        assert!(
+            result.body["providers"]
+                .as_array()
+                .unwrap_or(&vec![])
+                .iter()
+                .all(|p| p["connection"] == "not_checked" && p["checked_at_epoch"].is_null())
+        );
+        assert!(
+            integrations::customer(&state, &Method::GET, &other_path, &customer_headers)
+                .await
+                .is_err(),
+            "capability reads must not bypass tenant membership"
+        );
+        assert!(
+            integrations::customer(&state, &Method::GET, &own_path, &headers)
+                .await
+                .is_err(),
+            "staff cookie is not a customer session"
+        );
+        assert!(
+            integrations::customer(&state, &Method::POST, &own_path, &customer_headers)
+                .await
+                .is_err(),
+            "capabilities cannot enable a financial workflow"
+        );
+        assert!(result.body.get("organization_id").is_none());
         let mut bearer = headers.clone();
         bearer.insert(
             "authorization",

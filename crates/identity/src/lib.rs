@@ -57,6 +57,13 @@ mod destinations;
 mod onboarding;
 mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
+mod integrations;
+pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
+    if config.environment != "staging" {
+        return Err("integration diagnostics are staging-only");
+    }
+    Ok(integrations::staff_snapshot(config).await)
+}
 mod mail_delivery;
 mod operations;
 mod staff;
@@ -609,6 +616,8 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/internal/auth/logout", post(handle))
         .route("/v1/internal/session", get(handle))
         .route("/v1/internal/overview", get(handle))
+        .route("/v1/internal/integrations", get(handle))
+        .route("/v1/organizations/{org}/integrations", get(handle))
         .route("/v1/auth/logout", post(handle))
         .route("/v1/auth/me", get(handle))
         .route("/v1/auth/verify-email", post(handle))
@@ -1194,6 +1203,7 @@ async fn handle(
             }
         }
         let implemented = staff::path(&path)
+            || integrations::path(&path)
             || azums_platform::runtime::identity_path(&path)
             || paystack::path(&path)
             || native_wallets::enabled(&state.config) && native_wallets::path(&path);

@@ -38,6 +38,8 @@ import {
   signedOut,
 } from "@/api/staff";
 import { BrandMark } from "../brand";
+import { integrationsSchema, type Integrations } from "@/api/integrations";
+import { ConnectionsView } from "../connected/connections";
 type Staff = z.infer<typeof staffSession>;
 type Overview = z.infer<typeof staffOverview>;
 const sections = [
@@ -58,6 +60,7 @@ const sections = [
 export function StaffConsole() {
   const [staff, setStaff] = useState<Staff | null>(null),
     [overview, setOverview] = useState<Overview>(),
+    [connections, setConnections] = useState<Integrations>(),
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [phase, setPhase] = useState<"password" | "mfa">("password"),
@@ -71,38 +74,52 @@ export function StaffConsole() {
     epoch.current++;
   }, []);
   const pathname = useLocation({ select: (location) => location.pathname });
-  const refresh = useCallback(async (signal?: AbortSignal) => {
-    const current = epoch.current;
-    try {
-      const session = await staffRequest(
-        "session",
-        staffSession,
-        undefined,
-        signal,
-      );
-      if (current !== epoch.current || signal?.aborted) return;
-      if (session.expires_epoch * 1000 <= Date.now())
-        throw Error("Staff session expired. Sign in again.");
-      setStaff(session);
-      const data = await staffRequest(
-        "overview",
-        staffOverview,
-        undefined,
-        signal,
-      );
-      if (current === epoch.current && !signal?.aborted) setOverview(data);
-    } catch (error) {
-      if (current === epoch.current && !signal?.aborted) {
-        setStaff(null);
-        setOverview(undefined);
-        setMessage(
-          error instanceof Error ? error.message : "Staff sign-in required.",
+  const refresh = useCallback(
+    async (signal?: AbortSignal, checkProviders = true) => {
+      const current = epoch.current;
+      try {
+        const session = await staffRequest(
+          "session",
+          staffSession,
+          undefined,
+          signal,
         );
+        if (current !== epoch.current || signal?.aborted) return;
+        if (session.expires_epoch * 1000 <= Date.now())
+          throw Error("Staff session expired. Sign in again.");
+        setStaff(session);
+        const data = await staffRequest(
+          "overview",
+          staffOverview,
+          undefined,
+          signal,
+        );
+        if (current === epoch.current && !signal?.aborted) setOverview(data);
+        if (checkProviders) {
+          const providers = await staffRequest(
+            "integrations",
+            integrationsSchema,
+            undefined,
+            signal,
+          );
+          if (current === epoch.current && !signal?.aborted)
+            setConnections(providers);
+        }
+      } catch (error) {
+        if (current === epoch.current && !signal?.aborted) {
+          setStaff(null);
+          setOverview(undefined);
+          setConnections(undefined);
+          setMessage(
+            error instanceof Error ? error.message : "Staff sign-in required.",
+          );
+        }
+      } finally {
+        if (current === epoch.current && !signal?.aborted) setLoading(false);
       }
-    } finally {
-      if (current === epoch.current && !signal?.aborted) setLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
   useEffect(() => {
     const controller = new AbortController();
     void refresh(controller.signal);
@@ -115,7 +132,10 @@ export function StaffConsole() {
   useEffect(() => {
     if (!staffId) return;
     const controller = new AbortController();
-    const timer = setInterval(() => void refresh(controller.signal), 30000);
+    const timer = setInterval(
+      () => void refresh(controller.signal, false),
+      30000,
+    );
     return () => {
       clearInterval(timer);
       controller.abort();
@@ -152,6 +172,7 @@ export function StaffConsole() {
     epoch.current++;
     setStaff(null);
     setOverview(undefined);
+    setConnections(undefined);
     setPhase("password");
     setMessage("");
     setBusy(true);
@@ -278,12 +299,21 @@ export function StaffConsole() {
           {sections
             .filter((item) => item[0] === group)
             .map(([, label, Icon, id]) =>
-              id === "overview" ? (
+              id === "overview" || id === "providers" ? (
                 <a
                   key={id}
-                  href="/internal"
+                  href={id === "overview" ? "/internal" : "/internal/providers"}
                   onClick={() => setMobile(false)}
-                  className="flex items-center gap-2.5 rounded-md bg-primary/12 px-2 py-1.5 text-[13px] font-medium text-primary"
+                  aria-current={
+                    (
+                      id === "providers"
+                        ? pathname === "/internal/providers"
+                        : pathname === "/internal" || pathname === "/internal/"
+                    )
+                      ? "page"
+                      : undefined
+                  }
+                  className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] font-medium ${(id === "providers" ? pathname === "/internal/providers" : pathname === "/internal" || pathname === "/internal/") ? "bg-primary/12 text-primary" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Icon size={15} />
                   {label}
@@ -362,7 +392,11 @@ export function StaffConsole() {
             >
               <Menu size={18} />
             </button>
-            <h1 className="flex-1 text-sm font-medium">Command Overview</h1>
+            <h1 className="flex-1 text-sm font-medium">
+              {pathname === "/internal/providers"
+                ? "Provider Integrations"
+                : "Command Overview"}
+            </h1>
             <span className="rounded-full border border-border px-3 py-1 text-xs">
               {staff.environment}
             </span>
@@ -388,18 +422,25 @@ export function StaffConsole() {
                 database.
               </p>
             </div>
-            {pathname !== "/internal" && pathname !== "/internal/" && (
-              <section className="cc-card p-5">
-                <h3 className="font-semibold">This section is not connected</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Your current access covers the read-only overview. Additional
-                  administrative capabilities are unavailable.
-                </p>
-                <a href="/internal" className="mt-3 inline-block text-primary">
-                  Open overview
-                </a>
-              </section>
-            )}
+            {pathname !== "/internal" &&
+              pathname !== "/internal/" &&
+              pathname !== "/internal/providers" && (
+                <section className="cc-card p-5">
+                  <h3 className="font-semibold">
+                    This section is not connected
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Your current access covers the read-only overview.
+                    Additional administrative capabilities are unavailable.
+                  </p>
+                  <a
+                    href="/internal"
+                    className="mt-3 inline-block text-primary"
+                  >
+                    Open overview
+                  </a>
+                </section>
+              )}
             {overview ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
@@ -429,6 +470,34 @@ export function StaffConsole() {
             ) : (
               <p role="status">Loading the verified overview…</p>
             )}
+            <section className="cc-card p-5">
+              <h3 className="mb-4 flex items-center gap-2 font-semibold">
+                <PlugZap size={18} className="text-primary" />
+                Connected platform
+              </h3>
+              {connections ? (
+                <ConnectionsView data={connections} />
+              ) : (
+                <p role="status" className="text-sm text-muted-foreground">
+                  Checking provider connections...
+                </p>
+              )}
+              <p className="mt-4 text-xs text-muted-foreground">
+                Read-only checks are cached for up to one minute. RPC network
+                identity, Turnkey non-root identity and Paystack test API access
+                are checked. Signing, provisioning, subscriptions, WebSockets
+                and payments are not exercised.
+              </p>
+              <a
+                className="mt-4 mr-4 inline-block text-sm text-primary"
+                href="/site"
+              >
+                Public website
+              </a>
+              <a className="mt-4 inline-block text-sm text-primary" href="/app">
+                Customer workspace
+              </a>
+            </section>
             <section className="cc-card p-5">
               <h3 className="flex items-center gap-2 font-semibold">
                 <ShieldCheck size={18} className="text-primary" />

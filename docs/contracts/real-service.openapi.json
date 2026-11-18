@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.2.0",
+    "version": "1.4.0",
     "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled."
   },
   "servers": [
@@ -6381,6 +6381,348 @@
             "description": "Rate limit reached"
           }
         }
+      }
+    },
+    "/v1/internal/integrations": {
+      "get": {
+        "operationId": "get_v1_internal_integrations",
+        "summary": "Redacted provider connectivity and module availability",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [
+          "internal.overview.read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server capability snapshot; connectivity is not workflow acceptance or production approval",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "generated_at_epoch": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "providers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "alchemy",
+                              "turnkey",
+                              "paystack"
+                            ]
+                          },
+                          "configured": {
+                            "type": "boolean"
+                          },
+                          "mode": {
+                            "const": "test"
+                          },
+                          "connection": {
+                            "enum": [
+                              "not_checked",
+                              "connected",
+                              "unavailable"
+                            ]
+                          },
+                          "checked_at_epoch": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "networks": {
+                            "type": "array",
+                            "items": {
+                              "enum": [
+                                "solana_devnet",
+                                "base_sepolia"
+                              ]
+                            }
+                          },
+                          "production_approved": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "configured",
+                          "mode",
+                          "connection",
+                          "checked_at_epoch",
+                          "detail",
+                          "networks",
+                          "production_approved"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "modules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "available",
+                              "limited",
+                              "unavailable"
+                            ]
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "href": {
+                            "type": "string",
+                            "pattern": "^/app(/[-a-z]+)?$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "status",
+                          "detail",
+                          "href"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "generated_at_epoch",
+                    "real_money_enabled",
+                    "providers",
+                    "modules"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, revoked or wrong-audience session"
+          },
+          "403": {
+            "description": "Scope, MFA, or staff grant missing"
+          },
+          "404": {
+            "description": "Tenant not found or staff service unavailable in production"
+          },
+          "429": {
+            "description": "Read limit reached"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/integrations": {
+      "get": {
+        "operationId": "get_v1_organizations_org_integrations",
+        "summary": "Tenant-authorized module availability; does not probe providers or grant permission",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server capability snapshot; connectivity is not workflow acceptance or production approval",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "generated_at_epoch": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "providers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "alchemy",
+                              "turnkey",
+                              "paystack"
+                            ]
+                          },
+                          "configured": {
+                            "type": "boolean"
+                          },
+                          "mode": {
+                            "const": "test"
+                          },
+                          "connection": {
+                            "enum": [
+                              "not_checked",
+                              "connected",
+                              "unavailable"
+                            ]
+                          },
+                          "checked_at_epoch": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "networks": {
+                            "type": "array",
+                            "items": {
+                              "enum": [
+                                "solana_devnet",
+                                "base_sepolia"
+                              ]
+                            }
+                          },
+                          "production_approved": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "configured",
+                          "mode",
+                          "connection",
+                          "checked_at_epoch",
+                          "detail",
+                          "networks",
+                          "production_approved"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "modules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "available",
+                              "limited",
+                              "unavailable"
+                            ]
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "href": {
+                            "type": "string",
+                            "pattern": "^/app(/[-a-z]+)?$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "status",
+                          "detail",
+                          "href"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "generated_at_epoch",
+                    "real_money_enabled",
+                    "providers",
+                    "modules"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, revoked or wrong-audience session"
+          },
+          "403": {
+            "description": "Scope, MFA, or staff grant missing"
+          },
+          "404": {
+            "description": "Tenant not found or staff service unavailable in production"
+          },
+          "429": {
+            "description": "Read limit reached"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
       }
     }
   },

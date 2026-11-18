@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-11-18T14:35:39.118552+00:00",
+  "scope": "LOCAL_PLATFORM_CONNECTION_BOUNDARIES_NOT_FINANCIAL_END_TO_END",
+  "rust_workspace_tests_passed": 117,
+  "isolated_postgres_tests_passed": 2,
+  "frontend_tests_passed": 48,
+  "typecheck": "PASS",
+  "clippy": "PASS -D warnings",
+  "lint": {
+    "errors": 0,
+    "existing_warnings": 8
+  },
+  "contracts_and_router_parity": "PASS",
+  "generator_lf_crlf_portability": "PASS",
+  "secret_pattern_scan": "PASS",
+  "local_browser": "PASS dummy loopback responses only",
+  "migrations_added": 0,
+  "real_money_enabled": false,
+  "founder_hosted_login_tested": false
+}
