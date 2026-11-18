@@ -62,3 +62,7 @@ V2 frontend `ad889f261c7e28a582624b5015b53bc9c532d658` is live at https://stagin
 The [actual hosted verification](evidence/frontend-v2/staging-release.json) fetched eight anonymous page routes, confirmed deployed JavaScript/CSS/all fonts against the release manifest, loaded genuine pricing/currency endpoints, checked annual catalog values, verified exact published OpenAPI and SDK bytes, tested mobile navigation and confirmed unauthenticated wallet requests return 401. No API responses were intercepted and no email or financial/admin action was sent. The locked Command Center was verified through its actual staging route. The authenticated founder workspace was not visually inspected.
 
 Hosted frontend contract/build and real-service boundary/payment workflows passed for the deployed source. The broader engineering workflow was still running at the evidence timestamp; those results do not establish native financial execution or live-payment certification.
+
+## Subsequent staff authentication release
+
+The later [staff-access implementation](staff-access.md) supersedes the original locked Command Center gate on staging. It adds an explicitly granted password/MFA login and read-only overview, while the other administrative sections remain unavailable. The original V2 release evidence above remains a historical record.

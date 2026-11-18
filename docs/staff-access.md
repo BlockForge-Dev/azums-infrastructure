@@ -4,7 +4,7 @@ The founder requested a login and password for the staging admin console. This c
 
 ## Founder access
 
-URL: https://staging.getazums.com/internal. The intended account is `founder@getazums.com`; it uses that existing Azums password and authenticator. No password is generated, reset, shown in chat, stored in frontend configuration or committed. Only a host operator can grant/revoke the existing verified MFA account with `azums-api staff-access grant-readonly founder@getazums.com` or `staff-access revoke founder@getazums.com`, on staging only. A grant has no customer signing authority and no financial/administrative write scope.
+URL: https://staging.getazums.com/internal. The active staff account is `founder@getazums.com`; it uses that existing Azums password and authenticator. No password is generated, reset, shown in chat, stored in frontend configuration or committed. Only a host operator can grant/revoke the existing verified MFA account with `azums-api staff-access grant-readonly founder@getazums.com` or `staff-access revoke founder@getazums.com`, on staging only. A grant has no customer signing authority and no financial/administrative write scope.
 
 ## Authentication and permission boundary
 
@@ -25,3 +25,11 @@ Migration `0032_staff_access.sql` is additive: it adds the session audience (exi
 Results and deployment evidence are recorded under `docs/evidence/staff-access/`. Distinguish disposable-PostgreSQL password/MFA/session tests, local UI contract checks, genuine anonymous hosted ingress checks and the founder's own private sign-in. No founder password, TOTP seed, OTP, recovery code or browser session is captured for validation. A successful public sign-in page is not proof that the founder has completed MFA in the hosted browser.
 
 Local validation passed: Rust workspace tests, clippy with warnings denied, 43 frontend tests, typed contracts/router parity, password/MFA/concurrent replay/expiry/revocation tests in disposable PostgreSQL, commercial accounting regression in a separate disposable database, and desktop/mobile staff UI checks. See [evidence](evidence/staff-access/local-validation.json). Production activation and authenticated hosted founder sign-in are not claimed.
+
+## Activated staging release
+
+Release `real_20261118T135341Z_d5a10b48`, source `d5a10b4846e4e3dd8ba0c30504a5d7676113b542`, is active. `founder@getazums.com` has the explicit read-only grant; its existing password and MFA were not changed. Staging was backed up and its backup archive listing verified before applying migration 32. All 30 prior migration checksums, original financial-record fingerprints and the existing database container were preserved; production containers were untouched. The server reused a verified dependency cache and cleanly rebuilt the API for the final request-envelope contract; the build recipe digest is recorded in the [release evidence](evidence/staff-access/staging-release.json).
+
+Actual HTTPS desktop/mobile sign-in, anonymous staff API rejection, wrong-Origin/CSRF/API-key rejection, one negative login for a nonexistent example.test account, exact frontend/stylesheet/font bytes, the published contract and existing customer login passed. No API responses were intercepted. Founder credentials and authenticator codes were not used; the founder must perform the private positive sign-in themselves. Hosted frontend and real-service/payment-boundary workflows passed; the broader engineering workflow was still running at verification.
+
+The separate unpublished recurring-billing files were preserved locally with a retained backup and stash. Their overlapping generated contract is now an unpublished 1.3 draft; those files and migration 31 are excluded from this deployed release.
