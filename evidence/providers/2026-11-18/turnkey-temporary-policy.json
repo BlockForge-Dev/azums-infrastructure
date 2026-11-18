@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-11-18T07:20:56.144874+00:00",
+  "source": "genuine_turnkey_api",
+  "policy": {
+    "policyId": "6d21d96e-1f3e-4505-b461-0428fe79b087",
+    "policyName": "Azums one-hour unfunded control proof",
+    "effect": "EFFECT_ALLOW",
+    "createdAt": {
+      "seconds": "1794986435",
+      "nanos": "0"
+    },
+    "updatedAt": {
+      "seconds": "1794986435",
+      "nanos": "0"
+    },
+    "notes": "One unfunded proof. Expires 2026-11-18T08:11:55Z. Provisioning V8 only. Remove after verification.",
+    "consensus": "approvers.any(user, user.id == 'e106882a-947b-4eb9-9da9-4cb6a3428642')",
+    "condition": "activity.type == 'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8'",
+    "time": "time.now >= Timestamp('2026-11-18T07:11:55Z') && time.now < Timestamp('2026-11-18T08:11:55Z')"
+  },
+  "expires_at": "2026-11-18T08:11:55Z",
+  "window_seconds": 3600,
+  "parent_authenticated_non_root": true,
+  "child_ids_before": [],
+  "customer_workspace_limit_this_workflow": 1,
+  "ongoing_access_authorized": false
+}

@@ -30,4 +30,6 @@ The deployed production/staging databases and Rust financial state machines rema
 
 ## Current unavailable capability
 
+The [founder-authorized temporary proof](turnkey-temporary-control-proof.md) has completed provisioning and control checks for one unfunded customer workspace. Two genuine customer challenge signatures verify; four authenticated platform signing/export/root-quorum write attempts are denied. The one-hour rule was actually deleted and final read-only checks confirm one retained child and zero native balances. These private Rust operator commands do not implement hosted customer enrollment, tenant binding, financial admission/dispatch/settlement or ongoing provisioning. The remaining module gates above still apply.
+
 The hosted financial products still require native state-machine integration. No compliance provider has been supplied. There is no verified USDT Devnet mint in the configured asset scope; do not present a sample token as official USDT. The USD catalog does not imply Paystack has approved USD collection or settlement for this merchant. The new pricing UI must not turn incomplete subscription controls into successful actions.

@@ -1,6 +1,6 @@
 # Proposed Turnkey staging provisioning permission
 
-Status: prepared, **not submitted or approved**. Automatic approval review rejected submission pending explicit founder authorization for this exact persistent permission and target.
+Status: **superseded; this indefinite rule was never submitted**. The founder instead authorized the [one-hour unfunded control proof](turnkey-temporary-control-proof.md). Automatic approval review had rejected this indefinite version; it is retained here only as the historical review.
 
 Target parent organization: `60d45888-5f74-48f4-bfcf-104c6ff09050`.
 Target non-root service user: **Azums Staging Provisioner**, `e106882a-947b-4eb9-9da9-4cb6a3428642`.

@@ -1,0 +1,39 @@
+{
+  "balances": [
+    {
+      "address": "8iXGBW7phv6Aqw1w2RzdKirQqry1Ly7cKtVddaBn5vQZ",
+      "native_balance_raw": "0",
+      "network": "solana_devnet"
+    },
+    {
+      "address": "0xd7b976a6385675dbFce4b2f317EbafdF5A9B72E6",
+      "native_balance_raw": "0",
+      "network": "base_sepolia"
+    }
+  ],
+  "broadcast_enabled": false,
+  "child_organizations_count": 1,
+  "customer_organization": "94dbb0ce-1d15-48d1-a834-51f7699c8db0",
+  "customer_root_unchanged": true,
+  "funding_enabled": false,
+  "new_signatures_requested": false,
+  "parent_default_read_access_retained": true,
+  "platform_identity": {
+    "authenticated": true,
+    "platform_organization": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+    "platform_user_id": "e106882a-947b-4eb9-9da9-4cb6a3428642",
+    "platform_user_is_root": false,
+    "production_approved": false,
+    "source": "genuine_turnkey_api"
+  },
+  "production_approved": false,
+  "remaining_parent_policies": 0,
+  "removed_policy_id": "6d21d96e-1f3e-4505-b461-0428fe79b087",
+  "scope": "TEMPORARY_POLICY_REMOVAL_AND_ONE_UNFUNDED_CHILD_RETENTION",
+  "second_creation_attempted": false,
+  "source": "genuine_turnkey_and_alchemy_readonly_apis",
+  "status": "PASS",
+  "temporary_rule_absent": true,
+  "wallet_id": "eb299ca3-1f2d-5d10-88e1-c121bd5fa843",
+  "recorded_at": "2026-11-18T07:36:31.561708+00:00"
+}

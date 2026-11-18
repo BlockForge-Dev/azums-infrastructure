@@ -1,0 +1,123 @@
+{
+  "accounts": [
+    {
+      "address": "8iXGBW7phv6Aqw1w2RzdKirQqry1Ly7cKtVddaBn5vQZ",
+      "challenge": "AZUMS_UNFUNDED_CONTROL_PROOF_V1_NOT_A_TRANSACTION\nnetwork=solana_devnet\norganization=94dbb0ce-1d15-48d1-a834-51f7699c8db0\nwallet=eb299ca3-1f2d-5d10-88e1-c121bd5fa843\nnonce=dc2e2ded-7088-4c90-9a51-bfd600e0db46",
+      "native_balance_raw": "0",
+      "network": "solana_devnet",
+      "network_identity": {
+        "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+        "network": "solana_devnet",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "provider_activity_id": "01a1ed8b-9636-7038-918c-5cb44fd84394",
+      "signature": {
+        "r": "007896ed6adc290655497db94fe2952e8f53ce40a11fdba97ddd486cd877d223",
+        "s": "db94898a2c74396242114876088e225b4e4d61cdde2f7d839bbca292906f3008",
+        "v": "00"
+      },
+      "signature_verified": true
+    },
+    {
+      "address": "0xd7b976a6385675dbFce4b2f317EbafdF5A9B72E6",
+      "challenge": "AZUMS_UNFUNDED_CONTROL_PROOF_V1_NOT_A_TRANSACTION\nnetwork=base_sepolia\norganization=94dbb0ce-1d15-48d1-a834-51f7699c8db0\nwallet=eb299ca3-1f2d-5d10-88e1-c121bd5fa843\nnonce=28daaf7d-da7e-4f17-addd-491eeb35173a",
+      "native_balance_raw": "0",
+      "network": "base_sepolia",
+      "network_identity": {
+        "identity": "0x14a34",
+        "network": "base_sepolia",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "provider_activity_id": "01a1ed8b-9e95-7ca6-a176-89082591b333",
+      "signature": {
+        "r": "a3f3e8831435048edd67aba090aaa77144fe4a28e420c87949ffe0538a47a50f",
+        "s": "56170bac40e3b739c0106ab174b38e9ef5b2b13a5260f9318fe299f36b293eaf",
+        "v": "00"
+      },
+      "signature_verified": true
+    }
+  ],
+  "broadcast_enabled": false,
+  "customer_exclusive_credentials_verified": true,
+  "customer_exclusive_root_verified": true,
+  "customer_key_uploaded": false,
+  "customer_organization": "94dbb0ce-1d15-48d1-a834-51f7699c8db0",
+  "customer_root_user": "2068deca-a150-4b0e-9f6f-572faf550c25",
+  "funding_enabled": false,
+  "platform_denials": [
+    {
+      "network": "solana_devnet",
+      "operation": "customer_challenge_signing",
+      "result": {
+        "activity_id": null,
+        "activity_status": null,
+        "conclusive_permission_denial": true,
+        "error_codes": [
+          "REQUEST_NOT_AUTHORIZED"
+        ],
+        "export_bundle_retained": false,
+        "http_status": 403
+      }
+    },
+    {
+      "network": "base_sepolia",
+      "operation": "customer_challenge_signing",
+      "result": {
+        "activity_id": null,
+        "activity_status": null,
+        "conclusive_permission_denial": true,
+        "error_codes": [
+          "REQUEST_NOT_AUTHORIZED"
+        ],
+        "export_bundle_retained": false,
+        "http_status": 403
+      }
+    },
+    {
+      "operation": "wallet_export_to_customer_only_recipient",
+      "result": {
+        "activity_id": null,
+        "activity_status": null,
+        "conclusive_permission_denial": true,
+        "error_codes": [
+          "REQUEST_NOT_AUTHORIZED"
+        ],
+        "export_bundle_retained": false,
+        "http_status": 403
+      }
+    },
+    {
+      "operation": "unchanged_customer_root_quorum_write",
+      "result": {
+        "activity_id": null,
+        "activity_status": null,
+        "conclusive_permission_denial": true,
+        "error_codes": [
+          "REQUEST_NOT_AUTHORIZED"
+        ],
+        "export_bundle_retained": false,
+        "http_status": 403
+      }
+    }
+  ],
+  "platform_identity": {
+    "authenticated": true,
+    "platform_organization": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+    "platform_user_id": "e106882a-947b-4eb9-9da9-4cb6a3428642",
+    "platform_user_is_root": false,
+    "production_approved": false,
+    "source": "genuine_turnkey_api"
+  },
+  "production_approved": false,
+  "recovery_overrides_absent": true,
+  "root_quorum_unchanged": true,
+  "scope": "ONE_UNFUNDED_CUSTOMER_CONTROL_PROOF_ONLY",
+  "status": "PASS",
+  "wallet_id": "eb299ca3-1f2d-5d10-88e1-c121bd5fa843",
+  "recorded_at": "2026-11-18T07:36:31.561708+00:00",
+  "full_production_custody_certified": false,
+  "customer_enrollment": "founder-held independent local API credential for this test only; production browser/passkey enrollment not implemented",
+  "hosted_financial_state_machine_integrated": false
+}

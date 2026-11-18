@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-11-18T07:35:13.467762+00:00",
+  "scope": "LOCAL_CODE_VALIDATION_ONLY_NOT_PROVIDER_ACCEPTANCE",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "passed": 109,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "source_sha256": {
+    "crates/providers/src/alchemy.rs": "a9f70dd126a50b65463e7d50354cf670f0b2cc4e86c94601a42bf03192e67879",
+    "crates/providers/src/lib.rs": "b62bc92989e70737a97aa3ef299783011c73baf2083ab7233efce4d528905b3b",
+    "crates/providers/src/native.rs": "ab4b06bcb697f9b694c1820dd8d0f4fd840204ecf18134732c6204c96eebfc10",
+    "crates/providers/src/operator.rs": "8a06648cb2eb2ef89142aab6d2264489fc81d6e82be5344029e6fc6a62e37782",
+    "crates/providers/src/turnkey.rs": "3f79a2ada2d428b5607b609bb8e90cf8f7ff56e949221170dd6864c5868f2511",
+    "crates/providers/src/turnkey_control.rs": "f41a16903bacb53a0a3d4ee2e69ba7b22be5efad21cd2c8e13bbe264201b0a00"
+  },
+  "cargo_lock_sha256": "26bf9309a158fcbc71664f84ff63382cd03eaa1c4f03e6fb10a25f17f102a7b2",
+  "source_hash_normalization": "UTF-8 source bytes with CRLF normalized to LF",
+  "operator_binary_sha256": "7152ca527e129e58b0c2c8df61b14bd44c4daca45d1e1d68dc712a58745065f5"
+}

@@ -75,8 +75,28 @@ pub async fn run(args: Vec<String>) -> Result<()> {
             );
             Ok(())
         }
+        Some("turnkey-control") if args.len() == 6 => {
+            crate::turnkey_control::run(
+                Path::new(&args[1]),
+                Path::new(&args[2]),
+                Path::new(&args[3]),
+                Path::new(&args[4]),
+                Path::new(&args[5]),
+            )
+            .await
+        }
+        Some("turnkey-finish") if args.len() == 6 => {
+            crate::turnkey_control::finish(
+                Path::new(&args[1]),
+                Path::new(&args[2]),
+                Path::new(&args[3]),
+                Path::new(&args[4]),
+                Path::new(&args[5]),
+            )
+            .await
+        }
         _ => Err(
-            "supported provider-test commands: alchemy-probe <private-config> <report>; turnkey-keygen <private-file> <platform_staging|customer_local>",
+            "provider-test commands: alchemy-probe, turnkey-keygen, turnkey-probe, turnkey-provision, turnkey-control, turnkey-finish; provide the command's documented private file paths",
         ),
     }
 }

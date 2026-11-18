@@ -135,7 +135,7 @@ impl Turnkey {
             role: c.role,
         })
     }
-    async fn request(&self, path: &str, body: Value) -> Result<Value> {
+    async fn response(&self, path: &str, body: Value) -> Result<(u16, Value)> {
         let bytes = serde_json::to_vec(&body).map_err(|_| "Turnkey request encoding failed")?;
         if bytes.len() > 32768 {
             return Err("Turnkey request exceeds bound");
@@ -155,13 +155,80 @@ impl Turnkey {
             .map_err(|_| "Turnkey transport unavailable")?;
         let status = response.status();
         let value = bounded_json_body(response).await?;
-        if !status.is_success() {
-            if permission_rejection(status.as_u16(), &value) {
+        Ok((status.as_u16(), value))
+    }
+    pub(crate) async fn request(&self, path: &str, body: Value) -> Result<Value> {
+        let (status, value) = self.response(path, body).await?;
+        if !(200..300).contains(&status) {
+            if permission_rejection(status, &value) {
                 return Err("Turnkey operation denied for authenticated principal");
             }
             return Err("Turnkey request rejected without conclusive permission evidence");
         }
         Ok(value)
+    }
+    pub(crate) fn public_key(&self) -> String {
+        hex(&self.key.compressed_public_key())
+    }
+    pub(crate) fn export_recipient_public(&self) -> String {
+        hex(self.key.key.public_key().as_ref())
+    }
+    /// Bind only the separate device-local credential to the original child.
+    pub(crate) fn bind_customer(
+        path: &Path,
+        child: uuid::Uuid,
+        public_sha256: &str,
+    ) -> Result<Self> {
+        let raw = std::fs::read(path).map_err(|_| "customer credential unavailable")?;
+        if raw.len() > 8192 {
+            return Err("customer configuration exceeds bound");
+        }
+        let c: Credential =
+            serde_json::from_slice(&raw).map_err(|_| "invalid customer-local configuration")?;
+        if c.role != "customer_local"
+            || crate::digest(c.public_key.as_bytes()) != public_sha256
+            || c.organization_id.is_some_and(|v| v != child)
+        {
+            return Err("original independent customer credential binding required");
+        }
+        // Bind in this device-local proof only; never overwrite the original key.
+        Ok(Self {
+            http: client()?,
+            key: TurnkeyP256ApiKey::from_credential(&c)?,
+            organization: child,
+            role: c.role,
+        })
+    }
+    /// Retains only status/error categories, never an unexpected export bundle.
+    pub(crate) async fn denial_evidence(
+        &self,
+        child: uuid::Uuid,
+        path: &str,
+        kind: &str,
+        params: Value,
+    ) -> Result<Value> {
+        if self.role != "platform_staging" || child == self.organization {
+            return Err("independent authenticated platform denial context required");
+        }
+        let (status, value) = self
+            .response(path, Self::activity(child, kind, params)?)
+            .await?;
+        let codes: Vec<&str> = value
+            .get("details")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|v| v.get("turnkeyErrorCode").and_then(Value::as_str))
+            .filter(|v| v.len() <= 80 && v.bytes().all(|b| b.is_ascii_uppercase() || b == b'_'))
+            .collect();
+        Ok(json!({
+            "http_status":status,
+            "error_codes":codes,
+            "conclusive_permission_denial":permission_rejection(status,&value),
+            "activity_status":value.pointer("/activity/status").and_then(Value::as_str),
+            "activity_id":value.pointer("/activity/id").and_then(Value::as_str),
+            "export_bundle_retained":false
+        }))
     }
     pub async fn whoami(&self) -> Result<Value> {
         self.request(

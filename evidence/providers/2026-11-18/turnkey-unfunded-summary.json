@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "ONE_TEMPORARY_UNFUNDED_WORKSPACE_CONTROL_AND_PERMISSION_REMOVAL",
+  "recorded_at": "2026-11-18T07:36:31.561708+00:00",
+  "creation_activity_id": "01a1ed88-1173-704b-b469-447142cc1406",
+  "creation_activity_type": "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8",
+  "customer_organization": "94dbb0ce-1d15-48d1-a834-51f7699c8db0",
+  "wallet_id": "eb299ca3-1f2d-5d10-88e1-c121bd5fa843",
+  "customer_root_users": [
+    "2068deca-a150-4b0e-9f6f-572faf550c25"
+  ],
+  "workspace_count_before": 0,
+  "workspace_count_after": 1,
+  "initial_accounts": 2,
+  "customer_positive_challenges_verified": 2,
+  "authenticated_platform_permission_denials": 4,
+  "policy_hard_expiry_utc": "2026-11-18T08:11:55Z",
+  "temporary_rule_removed": true,
+  "remaining_parent_policies": 0,
+  "native_balances_zero_before_and_after": true,
+  "customer_credential_uploaded": false,
+  "original_customer_credential_modified": false,
+  "funding_or_broadcast_performed": false,
+  "new_financial_api_endpoints": false,
+  "production_application_changed": false,
+  "first_control_attempt": {
+    "outcome": "stopped before signing on ApiKey response-field mismatch",
+    "corrected_field": "apiKeys[].credential.publicKey",
+    "original_workspace_creation_repeated": false
+  },
+  "full_customer_financial_end_to_end_complete": false,
+  "production_approved": false
+}
