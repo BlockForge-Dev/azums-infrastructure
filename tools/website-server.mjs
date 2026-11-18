@@ -31,7 +31,8 @@ export function createWebsiteServer({ origin, port, rendererPort, rendererHost =
       return;
     }
     // No cookies, Authorization, forwarding headers, request bodies or URL query
-    // parameters reach the renderer. Contact uses the visitor's email client.
+    // parameters reach the renderer. Public form POSTs are routed separately
+    // by trusted Caddy ingress to the existing Rust API.
     const upstream = http.request({host:rendererHost,port:rendererPort,method:req.method,path:url.pathname,headers:{host:parsed.host,accept:req.headers.accept || '*/*','accept-encoding':'identity'},timeout:20000}, response => {
       // Preserve HTML and exact downloads through the CDN, including the
       // email links and the script bytes covered by the hydration CSP.

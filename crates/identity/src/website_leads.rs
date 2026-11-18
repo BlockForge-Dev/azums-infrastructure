@@ -10,9 +10,24 @@ use std::time::Duration;
 pub(super) const PATH: &str = "/v1/public/beta-requests";
 const INBOX: &str = "support@getazums.com";
 pub(super) fn enabled(config: &Config) -> bool {
-    matches!(config.environment.as_str(), "staging" | "local")
-        && config.smtp_delivery
+    matches!(
+        config.environment.as_str(),
+        "staging" | "local" | "production"
+    ) && config.smtp_delivery
         && std::env::var("AZUMS_WEBSITE_LEADS_ENABLED").as_deref() == Ok("true")
+}
+
+// The website gets an exact, route-specific origin. It never authorizes customer
+// authentication, staff access or tenant writes from the public website host.
+pub(super) fn origin_allowed(environment: &str, browser_origin: &str, origin: &str) -> bool {
+    match environment {
+        "production" => origin == "https://getazums.com",
+        "staging" => origin == browser_origin,
+        "local" => {
+            origin == browser_origin || origin == browser_origin.replace("127.0.0.1", "localhost")
+        }
+        _ => false,
+    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -295,6 +310,47 @@ mod tests {
     use super::*;
     fn input() -> Value {
         json!({"businessName":"A real applicant","workEmail":"applicant@example.test","website":"https://example.test","useCase":"Wallets","monthlyVolume":"Not sure yet","message":"We need customer-controlled wallets for our business.","consent":true,"companyFax":""})
+    }
+    #[test]
+    fn website_origins_are_exact_and_isolated_between_deployments() {
+        assert!(origin_allowed(
+            "production",
+            "https://app.getazums.com",
+            "https://getazums.com"
+        ));
+        for origin in [
+            "https://app.getazums.com",
+            "https://staging.getazums.com",
+            "https://getazums.com.evil.test",
+            "http://getazums.com",
+            "https://getazums.com/",
+        ] {
+            assert!(!origin_allowed(
+                "production",
+                "https://app.getazums.com",
+                origin
+            ));
+        }
+        assert!(origin_allowed(
+            "staging",
+            "https://staging.getazums.com",
+            "https://staging.getazums.com"
+        ));
+        assert!(!origin_allowed(
+            "staging",
+            "https://staging.getazums.com",
+            "https://getazums.com"
+        ));
+        assert!(!origin_allowed(
+            "sandbox",
+            "https://getazums.com",
+            "https://getazums.com"
+        ));
+        assert!(origin_allowed(
+            "local",
+            "http://127.0.0.1:18000",
+            "http://localhost:18000"
+        ));
     }
     #[test]
     fn validates_consent_injection_bounds_and_honeypot_before_storage() {

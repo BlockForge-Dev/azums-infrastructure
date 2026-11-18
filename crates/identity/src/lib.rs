@@ -1242,11 +1242,19 @@ async fn handle(
                 .get("origin")
                 .and_then(|h| h.to_str().ok())
                 .is_some_and(|v| {
-                    v != state.config.browser_origin
-                        && v != state
-                            .config
-                            .browser_origin
-                            .replace("127.0.0.1", "localhost")
+                    if path == website_leads::PATH {
+                        !website_leads::origin_allowed(
+                            &state.config.environment,
+                            &state.config.browser_origin,
+                            v,
+                        )
+                    } else {
+                        v != state.config.browser_origin
+                            && v != state
+                                .config
+                                .browser_origin
+                                .replace("127.0.0.1", "localhost")
+                    }
                 })
             {
                 return Err(denied("origin not allowed"));

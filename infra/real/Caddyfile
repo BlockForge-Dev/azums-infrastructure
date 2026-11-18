@@ -18,6 +18,25 @@ getazums.com, www.getazums.com {
     @www host www.getazums.com
     redir @www https://getazums.com{uri} permanent
     encode zstd gzip
+    request_body {
+        max_size 16KB
+    }
+    @website_beta {
+        path /v1/public/beta-requests
+        method POST
+    }
+    handle @website_beta {
+        header Cache-Control "no-store, no-transform"
+        reverse_proxy production-api:8080 {
+            header_up X-Azums-Client-IP {client_ip}
+            header_up -Cookie
+            header_up -Authorization
+            header_up -Forwarded
+            header_up -X-Forwarded-For
+            header_up -X-Forwarded-Host
+            header_up -X-Forwarded-Proto
+        }
+    }
     @public_pricing {
         path /v1/pricing /v1/pricing/currencies
         method GET HEAD

@@ -1,0 +1,9 @@
+# Website intake only. Financial providers, billing purchases and customer UI
+# images retain their separately approved production settings.
+services:
+  api:
+    environment:
+      AZUMS_WEBSITE_LEADS_ENABLED: "true"
+  mailer:
+    environment:
+      AZUMS_WEBSITE_LEADS_ENABLED: "true"
