@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-11-18T10:31:48.204Z",
+  "scope": "ACTUAL_STAGING_RELEASE_AND_ASSET_READBACK_NOT_AUTHENTICATED_WORKSPACE_REVIEW",
+  "release": "real_20261118T102810Z_b20115e9",
+  "frontend_source_commit": "b20115e9e8ae9134e761c71071af4c88493cd3d6",
+  "backend_source_commit": "2e813eaa347d0edf25c189f6bd9352bcc5e265b4",
+  "renderer_image": "sha256:0c070ff826a1c20dac7c7ea49b78a5b18f4360ae3c263f52c69af822286e41db",
+  "backend_image": "sha256:31f0a7ba7d0eb04471c822840646a1cb39b227b75c05bdefaa626747190743c3",
+  "backend_inputs_match_frontend_commit": true,
+  "frontend_only_activation": true,
+  "backend_and_database_containers_unchanged": true,
+  "production_unchanged": true,
+  "verified_assets": [
+    {
+      "path": "/assets/geist-latin-BgDaEnEv.woff2",
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    {
+      "path": "/assets/module-screen-DyRMZ7WN.js",
+      "sha256": "6a4f1803af2f21de0a9f465a7007b573716aeda6b0e746a38fb004d18ec86b63"
+    }
+  ],
+  "published_rust_contract_unchanged": true,
+  "unauthenticated_wallet_access_rejected": true,
+  "api_interception_used": false,
+  "authenticated_customer_browser_review_performed": false,
+  "financial_mutation_requests": 0,
+  "production_updated": false
+}
