@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_PRODUCTION_WEBSITE_ZOHO_SMTP_ACCEPTANCE",
+  "source_commit": "cfa78d1d051a2913829db3483096e748b1b47de7",
+  "request_reference": "8cc43dc1-603e-44a3-b5c5-6fe88bb27a2c",
+  "support_recipient": "support@getazums.com",
+  "applicant_recipient": "founder@getazums.com",
+  "support_delivery": {
+    "state": "accepted",
+    "attempts": 1,
+    "code": "smtp_accepted",
+    "environment": "production"
+  },
+  "applicant_delivery": {
+    "state": "accepted",
+    "attempts": 1,
+    "code": "smtp_accepted"
+  },
+  "same_original_request_rows": 1,
+  "original_production_data_fingerprints_unchanged": true,
+  "genuine_authenticated_Zoho_TLS": true,
+  "inbox_placement_independently_verified": false,
+  "real_money_enabled": false,
+  "recorded_at": "2026-11-18T22:11:29.650003+00:00"
+}

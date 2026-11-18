@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "PRODUCTION_PUBLIC_WEBSITE_AND_BETA_MAIL",
+  "release": "real_20261118T220654Z_cfa78d1d",
+  "source_commit": "cfa78d1d051a2913829db3483096e748b1b47de7",
+  "website_source_commit": "cfa78d1d051a2913829db3483096e748b1b47de7",
+  "backend_source_commit": "cfa78d1d051a2913829db3483096e748b1b47de7",
+  "images": {
+    "backend": "sha256:5b92b074d3bbc32a26bf6ecd4a829ce68930f7ca1c23e0c64c33b445d4a2ab22",
+    "renderer": "sha256:b0d4d5bf66f3127d51584b81631b7941d230385b848f1b594fe7e0ae59fbf9fb",
+    "website": "sha256:0666fb38dbc9681b7e49c0f3b82eab71d002e82a09bde526d765a356acd27a2e"
+  },
+  "existing_customer_frontend_image_preserved": "azums-app:real_20261117T195828Z_1994037a",
+  "staging_containers_unchanged": true,
+  "production_database_container_unchanged": true,
+  "existing_customer_frontend_containers_unchanged": true,
+  "previous_data_fingerprints_unchanged": true,
+  "old_migration_checksums_preserved": true,
+  "migration_versions_added": [
+    29,
+    30,
+    32,
+    33,
+    34
+  ],
+  "unfinished_billing_migration_31_excluded": true,
+  "backup_sha256": "b740fa8d0040b1a0c72bf187346bbafd959e05589fa5f589a04218b082b1c743",
+  "backup_archive_listing_verified": true,
+  "full_restore_drill_performed": false,
+  "live_payments_enabled": false,
+  "customer_signing_enabled": false,
+  "recorded_at": "2026-11-18T22:09:47.815408+00:00"
+}

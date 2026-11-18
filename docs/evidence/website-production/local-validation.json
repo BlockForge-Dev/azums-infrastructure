@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "four website unit tests including exact production and staging origin isolation",
+    "eight real API boundary tests",
+    "strict Clippy on identity and API all targets",
+    "two public website gateway tests",
+    "isolated Rust HTTP PostgreSQL TLS SMTP support and applicant delivery regression",
+    "historical and current API contract parity including exact pricing routes",
+    "credential scan"
+  ],
+  "frontend_application_inputs_unchanged_from_verified_staging": true,
+  "production_website_and_backend_build": "PASS",
+  "credential_scan_files": 1896
+}
