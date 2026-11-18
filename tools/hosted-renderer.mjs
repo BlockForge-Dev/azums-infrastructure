@@ -7,6 +7,8 @@ export function applicationPath(path) {
   return ['/', '/app', '/app/', '/site', '/pricing', '/docs', '/developers', '/azums-mark.svg', '/favicon.ico', '/robots.txt'].includes(path)
     || /^\/app\/[a-z][a-z0-9-]*$/.test(path)
     || /^\/(?:checkout|pay)\/[a-zA-Z0-9_-]{1,256}$/.test(path)
+    || /^\/site\/(?:products(?:\/[a-z0-9-]+)?|solutions(?:\/[a-z0-9-]+)?|developers|pricing|security|faq|contact|legal)\/?$/.test(path)
+    || /^\/internal(?:\/[a-z][a-z0-9-]*)?\/?$/.test(path)
     || /^\/assets\/[A-Za-z0-9_.+-]+\.(?:js|css|svg|png|webp|woff2?)$/.test(path);
 }
 export function createHostedRenderer({origin, rendererHost='web', rendererPort=3000}) {

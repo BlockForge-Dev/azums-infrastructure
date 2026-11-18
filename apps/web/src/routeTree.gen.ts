@@ -13,12 +13,25 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as InternalRouteImport } from './routes/internal'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SiteRouteImport } from './routes/site'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppModuleRouteImport } from './routes/app.$module'
 import { Route as CheckoutTokenRouteImport } from './routes/checkout.$token'
+import { Route as InternalSectionRouteImport } from './routes/internal.$section'
 import { Route as PayTokenRouteImport } from './routes/pay.$token'
+import { Route as SiteIndexRouteImport } from './routes/site.index'
+import { Route as SiteContactRouteImport } from './routes/site.contact'
+import { Route as SiteDevelopersRouteImport } from './routes/site.developers'
+import { Route as SiteFaqRouteImport } from './routes/site.faq'
+import { Route as SiteLegalRouteImport } from './routes/site.legal'
+import { Route as SitePricingRouteImport } from './routes/site.pricing'
+import { Route as SiteSecurityRouteImport } from './routes/site.security'
+import { Route as SiteProductsIndexRouteImport } from './routes/site.products.index'
+import { Route as SiteProductsSlugRouteImport } from './routes/site.products.$slug'
+import { Route as SiteSolutionsIndexRouteImport } from './routes/site.solutions.index'
+import { Route as SiteSolutionsSlugRouteImport } from './routes/site.solutions.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +51,11 @@ const DevelopersRoute = DevelopersRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternalRoute = InternalRouteImport.update({
+  id: '/internal',
+  path: '/internal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -65,10 +83,70 @@ const CheckoutTokenRoute = CheckoutTokenRouteImport.update({
   path: '/checkout/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternalSectionRoute = InternalSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => InternalRoute,
+} as any)
 const PayTokenRoute = PayTokenRouteImport.update({
   id: '/pay/$token',
   path: '/pay/$token',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactRoute = SiteContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteDevelopersRoute = SiteDevelopersRouteImport.update({
+  id: '/developers',
+  path: '/developers',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFaqRoute = SiteFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteLegalRoute = SiteLegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePricingRoute = SitePricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSecurityRoute = SiteSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProductsIndexRoute = SiteProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProductsSlugRoute = SiteProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSolutionsIndexRoute = SiteSolutionsIndexRouteImport.update({
+  id: '/solutions/',
+  path: '/solutions/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSolutionsSlugRoute = SiteSolutionsSlugRouteImport.update({
+  id: '/solutions/$slug',
+  path: '/solutions/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -76,23 +154,48 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/internal': typeof InternalRouteWithChildren
   '/pricing': typeof PricingRoute
-  '/site': typeof SiteRoute
+  '/site': typeof SiteRouteWithChildren
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
+  '/internal/$section': typeof InternalSectionRoute
   '/pay/$token': typeof PayTokenRoute
+  '/site/contact': typeof SiteContactRoute
+  '/site/developers': typeof SiteDevelopersRoute
+  '/site/faq': typeof SiteFaqRoute
+  '/site/legal': typeof SiteLegalRoute
+  '/site/pricing': typeof SitePricingRoute
+  '/site/security': typeof SiteSecurityRoute
   '/app/': typeof AppIndexRoute
+  '/site/': typeof SiteIndexRoute
+  '/site/products/$slug': typeof SiteProductsSlugRoute
+  '/site/solutions/$slug': typeof SiteSolutionsSlugRoute
+  '/site/products/': typeof SiteProductsIndexRoute
+  '/site/solutions/': typeof SiteSolutionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/internal': typeof InternalRouteWithChildren
   '/pricing': typeof PricingRoute
-  '/site': typeof SiteRoute
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
+  '/internal/$section': typeof InternalSectionRoute
   '/pay/$token': typeof PayTokenRoute
+  '/site/contact': typeof SiteContactRoute
+  '/site/developers': typeof SiteDevelopersRoute
+  '/site/faq': typeof SiteFaqRoute
+  '/site/legal': typeof SiteLegalRoute
+  '/site/pricing': typeof SitePricingRoute
+  '/site/security': typeof SiteSecurityRoute
   '/app': typeof AppIndexRoute
+  '/site': typeof SiteIndexRoute
+  '/site/products/$slug': typeof SiteProductsSlugRoute
+  '/site/solutions/$slug': typeof SiteSolutionsSlugRoute
+  '/site/products': typeof SiteProductsIndexRoute
+  '/site/solutions': typeof SiteSolutionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -100,12 +203,25 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/developers': typeof DevelopersRoute
   '/docs': typeof DocsRoute
+  '/internal': typeof InternalRouteWithChildren
   '/pricing': typeof PricingRoute
-  '/site': typeof SiteRoute
+  '/site': typeof SiteRouteWithChildren
   '/app/$module': typeof AppModuleRoute
   '/checkout/$token': typeof CheckoutTokenRoute
+  '/internal/$section': typeof InternalSectionRoute
   '/pay/$token': typeof PayTokenRoute
+  '/site/contact': typeof SiteContactRoute
+  '/site/developers': typeof SiteDevelopersRoute
+  '/site/faq': typeof SiteFaqRoute
+  '/site/legal': typeof SiteLegalRoute
+  '/site/pricing': typeof SitePricingRoute
+  '/site/security': typeof SiteSecurityRoute
   '/app/': typeof AppIndexRoute
+  '/site/': typeof SiteIndexRoute
+  '/site/products/$slug': typeof SiteProductsSlugRoute
+  '/site/solutions/$slug': typeof SiteSolutionsSlugRoute
+  '/site/products/': typeof SiteProductsIndexRoute
+  '/site/solutions/': typeof SiteSolutionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,35 +230,73 @@ export interface FileRouteTypes {
     | '/app'
     | '/developers'
     | '/docs'
+    | '/internal'
     | '/pricing'
     | '/site'
     | '/app/$module'
     | '/checkout/$token'
+    | '/internal/$section'
     | '/pay/$token'
+    | '/site/contact'
+    | '/site/developers'
+    | '/site/faq'
+    | '/site/legal'
+    | '/site/pricing'
+    | '/site/security'
     | '/app/'
+    | '/site/'
+    | '/site/products/$slug'
+    | '/site/solutions/$slug'
+    | '/site/products/'
+    | '/site/solutions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/developers'
     | '/docs'
+    | '/internal'
     | '/pricing'
-    | '/site'
     | '/app/$module'
     | '/checkout/$token'
+    | '/internal/$section'
     | '/pay/$token'
+    | '/site/contact'
+    | '/site/developers'
+    | '/site/faq'
+    | '/site/legal'
+    | '/site/pricing'
+    | '/site/security'
     | '/app'
+    | '/site'
+    | '/site/products/$slug'
+    | '/site/solutions/$slug'
+    | '/site/products'
+    | '/site/solutions'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/developers'
     | '/docs'
+    | '/internal'
     | '/pricing'
     | '/site'
     | '/app/$module'
     | '/checkout/$token'
+    | '/internal/$section'
     | '/pay/$token'
+    | '/site/contact'
+    | '/site/developers'
+    | '/site/faq'
+    | '/site/legal'
+    | '/site/pricing'
+    | '/site/security'
     | '/app/'
+    | '/site/'
+    | '/site/products/$slug'
+    | '/site/solutions/$slug'
+    | '/site/products/'
+    | '/site/solutions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -150,8 +304,9 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   DevelopersRoute: typeof DevelopersRoute
   DocsRoute: typeof DocsRoute
+  InternalRoute: typeof InternalRouteWithChildren
   PricingRoute: typeof PricingRoute
-  SiteRoute: typeof SiteRoute
+  SiteRoute: typeof SiteRouteWithChildren
   CheckoutTokenRoute: typeof CheckoutTokenRoute
   PayTokenRoute: typeof PayTokenRoute
 }
@@ -184,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internal': {
+      id: '/internal'
+      path: '/internal'
+      fullPath: '/internal'
+      preLoaderRoute: typeof InternalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -221,12 +383,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/internal/$section': {
+      id: '/internal/$section'
+      path: '/$section'
+      fullPath: '/internal/$section'
+      preLoaderRoute: typeof InternalSectionRouteImport
+      parentRoute: typeof InternalRoute
+    }
     '/pay/$token': {
       id: '/pay/$token'
       path: '/pay/$token'
       fullPath: '/pay/$token'
       preLoaderRoute: typeof PayTokenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/site/': {
+      id: '/site/'
+      path: '/'
+      fullPath: '/site/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/contact': {
+      id: '/site/contact'
+      path: '/contact'
+      fullPath: '/site/contact'
+      preLoaderRoute: typeof SiteContactRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/developers': {
+      id: '/site/developers'
+      path: '/developers'
+      fullPath: '/site/developers'
+      preLoaderRoute: typeof SiteDevelopersRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/faq': {
+      id: '/site/faq'
+      path: '/faq'
+      fullPath: '/site/faq'
+      preLoaderRoute: typeof SiteFaqRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/legal': {
+      id: '/site/legal'
+      path: '/legal'
+      fullPath: '/site/legal'
+      preLoaderRoute: typeof SiteLegalRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/pricing': {
+      id: '/site/pricing'
+      path: '/pricing'
+      fullPath: '/site/pricing'
+      preLoaderRoute: typeof SitePricingRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/security': {
+      id: '/site/security'
+      path: '/security'
+      fullPath: '/site/security'
+      preLoaderRoute: typeof SiteSecurityRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/products/': {
+      id: '/site/products/'
+      path: '/products'
+      fullPath: '/site/products/'
+      preLoaderRoute: typeof SiteProductsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/products/$slug': {
+      id: '/site/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/site/products/$slug'
+      preLoaderRoute: typeof SiteProductsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/solutions/': {
+      id: '/site/solutions/'
+      path: '/solutions'
+      fullPath: '/site/solutions/'
+      preLoaderRoute: typeof SiteSolutionsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/site/solutions/$slug': {
+      id: '/site/solutions/$slug'
+      path: '/solutions/$slug'
+      fullPath: '/site/solutions/$slug'
+      preLoaderRoute: typeof SiteSolutionsSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
@@ -243,13 +489,56 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface InternalRouteChildren {
+  InternalSectionRoute: typeof InternalSectionRoute
+}
+
+const InternalRouteChildren: InternalRouteChildren = {
+  InternalSectionRoute: InternalSectionRoute,
+}
+
+const InternalRouteWithChildren = InternalRoute._addFileChildren(
+  InternalRouteChildren,
+)
+
+interface SiteRouteChildren {
+  SiteContactRoute: typeof SiteContactRoute
+  SiteDevelopersRoute: typeof SiteDevelopersRoute
+  SiteFaqRoute: typeof SiteFaqRoute
+  SiteLegalRoute: typeof SiteLegalRoute
+  SitePricingRoute: typeof SitePricingRoute
+  SiteSecurityRoute: typeof SiteSecurityRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteProductsSlugRoute: typeof SiteProductsSlugRoute
+  SiteSolutionsSlugRoute: typeof SiteSolutionsSlugRoute
+  SiteProductsIndexRoute: typeof SiteProductsIndexRoute
+  SiteSolutionsIndexRoute: typeof SiteSolutionsIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteContactRoute: SiteContactRoute,
+  SiteDevelopersRoute: SiteDevelopersRoute,
+  SiteFaqRoute: SiteFaqRoute,
+  SiteLegalRoute: SiteLegalRoute,
+  SitePricingRoute: SitePricingRoute,
+  SiteSecurityRoute: SiteSecurityRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteProductsSlugRoute: SiteProductsSlugRoute,
+  SiteSolutionsSlugRoute: SiteSolutionsSlugRoute,
+  SiteProductsIndexRoute: SiteProductsIndexRoute,
+  SiteSolutionsIndexRoute: SiteSolutionsIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   DevelopersRoute: DevelopersRoute,
   DocsRoute: DocsRoute,
+  InternalRoute: InternalRouteWithChildren,
   PricingRoute: PricingRoute,
-  SiteRoute: SiteRoute,
+  SiteRoute: SiteRouteWithChildren,
   CheckoutTokenRoute: CheckoutTokenRoute,
   PayTokenRoute: PayTokenRoute,
 }

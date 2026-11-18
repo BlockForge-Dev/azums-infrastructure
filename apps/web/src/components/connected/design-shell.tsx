@@ -11,6 +11,7 @@ import {
   Fuel,
   ArrowRightLeft,
   ShieldCheck,
+  ShieldAlert,
   BadgeCheck,
   RotateCcw,
   ReceiptText,
@@ -83,6 +84,7 @@ const groups = [
     items: [
       { name: "Billing", icon: ReceiptText, path: "/billing" as const },
       { name: "Developers", icon: Code2, path: "/developers" as const },
+      { name: "Command Center", icon: ShieldAlert, path: "/internal" as const },
     ],
   },
 ];
@@ -100,6 +102,7 @@ const pages = [
   { name: "Recovery", path: "/recovery" as const },
   { name: "Billing", path: "/billing" as const },
   { name: "Developers", path: "/developers" as const },
+  { name: "Command Center", path: "/internal" as const },
 ];
 const pageTitles: Record<string, string> = {
   "/": "Overview",
@@ -219,7 +222,8 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
                     | "/outcomes"
                     | "/recovery"
                     | "/billing"
-                    | "/developers";
+                    | "/developers"
+                    | "/internal";
                 } = entry;
                 const active = item.path === pathname;
                 const contents = (

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_RENDERED_V2_WEBSITE_AND_ACCESS_BOUNDARY_QA",
+  "routes": [
+    {
+      "route": "/site",
+      "title": "Build\u00a0the\u00a0future\u00a0of\u00a0money.\u00a0\nOn\u00a0infrastructure\u00a0you\u00a0can\u00a0trust.\u00a0"
+    },
+    {
+      "route": "/site/products",
+      "title": "The complete stablecoin infrastructure stack."
+    },
+    {
+      "route": "/site/products/wallets",
+      "title": "Programmable wallets your customers control."
+    },
+    {
+      "route": "/site/solutions",
+      "title": "Built for teams that move money."
+    },
+    {
+      "route": "/site/solutions/fintech",
+      "title": "Stablecoin accounts inside your app."
+    },
+    {
+      "route": "/site/developers",
+      "title": "Powerful infrastructure. A developer experience that makes sense."
+    },
+    {
+      "route": "/site/security",
+      "title": "Designed so you hold the keys."
+    },
+    {
+      "route": "/site/faq",
+      "title": "Clarity before the first integration."
+    },
+    {
+      "route": "/site/legal",
+      "title": "Terms & Privacy"
+    },
+    {
+      "route": "/site/contact",
+      "title": "Bring us your payment workflow."
+    },
+    {
+      "route": "/site/pricing",
+      "title": "Simple plans that scale with you."
+    },
+    {
+      "route": "/pricing",
+      "title": "Simple plans that scale with you."
+    }
+  ],
+  "viewports": [
+    1440,
+    390
+  ],
+  "local_api_responses": "unchanged Rust pricing/currency configuration plus unconfigured-merchant metadata; explicit failure scenario",
+  "financial_mutations": 0,
+  "contact_messages_sent": 0,
+  "internal_api_requests": 0,
+  "authenticated_customer_session_reviewed": false,
+  "checks": [
+    "all new public routes and dynamic slugs render",
+    "unknown product/solution return 404",
+    "self-hosted Instrument Serif loads",
+    "monthly/annual Rust catalog amounts and exact overages",
+    "catalog failure never substitutes prices",
+    "contact validates and prepares mailto without claiming delivery",
+    "all internal routes locked without demo roles or privileged requests",
+    "FAQ search",
+    "theme switching",
+    "desktop/mobile fit and menu navigation"
+  ]
+}

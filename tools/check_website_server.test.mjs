@@ -5,8 +5,8 @@ import { once } from 'node:events';
 import { createWebsiteServer, publicWebsitePath } from './website-server.mjs';
 
 test('only public site, documentation and hashed assets are exposed',()=>{
-  for(const path of ['/','/site','/docs','/developers','/azums-mark.svg','/openapi.json','/sdk/azums-sdk.zip','/assets/app.index-hash.js'])assert.equal(publicWebsitePath(path),true);
-  for(const path of ['/app','/app/wallets','/v1/auth/me','/v1/checkout/token','/checkout/token','/admin','/legacy','/jobs','/health/ready','/sdk/secret','/assets/../v1/auth/me'])assert.equal(publicWebsitePath(path),false);
+  for(const path of ['/','/site','/site/products/wallets','/site/solutions/fintech','/site/contact','/site/pricing','/docs','/developers','/azums-mark.svg','/openapi.json','/sdk/azums-sdk.zip','/assets/app.index-hash.js'])assert.equal(publicWebsitePath(path),true);
+  for(const path of ['/internal','/internal/enforcement','/v1/internal/session','/site/../internal','/app','/app/wallets','/v1/auth/me','/v1/checkout/token','/checkout/token','/admin','/legacy','/jobs','/health/ready','/sdk/secret','/assets/../v1/auth/me'])assert.equal(publicWebsitePath(path),false);
 });
 test('public deployment never forwards credentials or mutations to its renderer',async()=>{
   const received=[];

@@ -1,0 +1,232 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "original": {
+    "header": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 1440,
+      "height": 63,
+      "x": 0,
+      "y": 0
+    },
+    "header > div": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "12px 20px",
+      "width": 1280,
+      "height": 62,
+      "x": 80,
+      "y": 0
+    },
+    "header nav": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "20px",
+      "padding": "0px",
+      "width": 477,
+      "height": 36,
+      "x": 396.3125,
+      "y": 13
+    },
+    "h1.site-display": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 610.53125,
+      "height": 293.75,
+      "x": 100,
+      "y": 217.375
+    },
+    "h1.site-display em": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 565.40625,
+      "height": 166.4375,
+      "x": 100,
+      "y": 354.25
+    },
+    ".site-glass": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "20px",
+      "width": 576,
+      "height": 578,
+      "x": 761.265625,
+      "y": 143
+    },
+    ".site-glass svg": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 534,
+      "height": 400.5,
+      "x": 782.265625,
+      "y": 188.5
+    },
+    ".site-display": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 610.53125,
+      "height": 293.75,
+      "x": 100,
+      "y": 217.375
+    },
+    "main > section": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 1440,
+      "height": 792,
+      "x": 0,
+      "y": 63
+    },
+    "main > section > div.relative": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "80px 20px",
+      "width": 1280,
+      "height": 738,
+      "x": 80,
+      "y": 63
+    }
+  },
+  "connected": {
+    "header": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 1440,
+      "height": 63,
+      "x": 0,
+      "y": 0
+    },
+    "header > div": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "12px 20px",
+      "width": 1280,
+      "height": 62,
+      "x": 80,
+      "y": 0
+    },
+    "header nav": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "20px",
+      "padding": "0px",
+      "width": 477,
+      "height": 36,
+      "x": 396.3125,
+      "y": 13
+    },
+    "h1.site-display": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 610.53125,
+      "height": 293.75,
+      "x": 100,
+      "y": 217.375
+    },
+    "h1.site-display em": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 565.40625,
+      "height": 166.4375,
+      "x": 100,
+      "y": 354.25
+    },
+    ".site-glass": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "20px",
+      "width": 576,
+      "height": 578,
+      "x": 761.265625,
+      "y": 143
+    },
+    ".site-glass svg": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 534,
+      "height": 400.5,
+      "x": 782.265625,
+      "y": 188.5
+    },
+    ".site-display": {
+      "font": "\"Instrument Serif\", Georgia, serif",
+      "size": "72px",
+      "weight": "400",
+      "lineHeight": "73.44px",
+      "padding": "0px",
+      "width": 610.53125,
+      "height": 293.75,
+      "x": 100,
+      "y": 217.375
+    },
+    "main > section": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "0px",
+      "width": 1440,
+      "height": 792,
+      "x": 0,
+      "y": 63
+    },
+    "main > section > div.relative": {
+      "font": "Geist, \"Helvetica Neue\", sans-serif",
+      "size": "13px",
+      "weight": "400",
+      "lineHeight": "19.5px",
+      "padding": "80px 20px",
+      "width": 1280,
+      "height": 738,
+      "x": 80,
+      "y": 63
+    }
+  },
+  "differences": [],
+  "scope": "LOCAL_V2_LANDING_PAGE_REFERENCE_COMPARISON_NOT_CUSTOMER_DATA"
+}

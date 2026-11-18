@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_LAYOUT_AND_INTERACTION_QA_WITH_ISOLATED_EMPTY_TENANT_RESPONSES_NOT_PROVIDER_ACCEPTANCE",
+  "checks": [
+    "original four-metric overview composition restored",
+    "volume and asset panels present without synthetic financial amounts",
+    "real-data absence never becomes invented zero valuation",
+    "original product-specific headings and table layouts restored",
+    "wallet creation remains disabled without provider permission",
+    "workspace page search works",
+    "theme switching works",
+    "mobile navigation and viewport fit",
+    "no mutation requests",
+    "Geist served locally",
+    "no browser errors"
+  ],
+  "api_interception_used": true,
+  "hosted_authentication_bypassed": false,
+  "provider_or_financial_requests": 0
+}

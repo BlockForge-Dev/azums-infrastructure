@@ -5,8 +5,8 @@ import { once } from 'node:events';
 import { createHostedRenderer, applicationPath } from './hosted-renderer.mjs';
 
 test('presentation exposes screens and immutable assets, not privileged routes',()=>{
-  for(const path of ['/','/pricing','/app','/app/wallets','/checkout/backend_token','/assets/index-x.js'])assert.equal(applicationPath(path),true);
-  for(const path of ['/v1/auth/me','/admin','/health/live','/legacy','/.env','/assets/../.env'])assert.equal(applicationPath(path),false);
+  for(const path of ['/','/pricing','/app','/app/wallets','/site/products/wallets','/site/contact','/site/pricing','/internal','/internal/enforcement','/checkout/backend_token','/assets/index-x.js'])assert.equal(applicationPath(path),true);
+  for(const path of ['/v1/auth/me','/v1/internal/session','/site/../admin','/internal/enforcement/execute','/admin','/health/live','/legacy','/.env','/assets/../.env'])assert.equal(applicationPath(path),false);
 });
 test('presentation cannot pass credentials, query strings, bodies or cookies to SSR',async t=>{
   let seen;

@@ -1,15 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PricingPage } from "@/components/marketing/pricing-page";
+import { Pricing } from "@/components/site/pricing";
+import { SiteFrame } from "@/components/site/frame";
+import { meta } from "@/components/site/meta";
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "Azums pricing | Proposed subscription plans" },
-      {
-        name: "description",
-        content:
-          "Explore the proposed Azums USD pricing catalog, included usage and explicit renewal terms. Production purchases are not enabled.",
-      },
-    ],
-  }),
-  component: PricingPage,
+  head: () =>
+    meta(
+      "Pricing",
+      "Proposed USD subscription pricing from the Azums backend catalog. Production purchases remain closed.",
+      "/pricing",
+    ),
+  component: () => (
+    <SiteFrame>
+      <Pricing />
+    </SiteFrame>
+  ),
 });

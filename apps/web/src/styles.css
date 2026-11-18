@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "./design-restoration.css";
+@import "./lovable-v2.css";
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @font-face {
@@ -36,6 +37,10 @@
   --color-input: var(--border);
   --color-ring: var(--primary);
   --color-overlay: var(--overlay);
+  --color-sidebar: var(--sidebar);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--network-blue);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
 }
