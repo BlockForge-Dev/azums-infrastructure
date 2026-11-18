@@ -43,20 +43,35 @@ async def scenario(origin,sql,start,fixture,folder):
     assert mail['recipient']=='support@getazums.com' and mail['reply_to']=='applicant@example.test' and mail['tls']
     assert body['message'] in mail['body'] and receipt in mail['body']
     assert mail['id']==f'<azums.beta.{receipt}@getazums.com>'
+    applicant=next(m for m in fixture.messages if m['recipient']=='applicant@example.test')
+    assert applicant['reply_to']=='support@getazums.com' and applicant['tls']
+    assert body['businessName'] in applicant['body'] and receipt in applicant['body']
+    assert body['message'] not in applicant['body']
+    assert applicant['id']==f'<azums.beta.confirmation.{receipt}@getazums.com>'
     assert (await asyncio.to_thread(request,body))[0]==200
     await asyncio.sleep(3)
     assert len(fixture.messages)==2,'Retry sent a duplicate notification'
-    assert (await asyncio.to_thread(request,body))[0]==429,'Public per-IP limit was not enforced'
+    # Reset only this disposable database's counters; the previous checks can span
+    # a wall-clock minute during slow Windows startup.
+    await asyncio.to_thread(sql,'DELETE FROM iam_rate_limits')
+    codes=[(await asyncio.to_thread(request,body))[0] for _ in range(6)]
+    assert codes==[200]*5+[429],codes
     # Consume no real provider request: lose the isolated SMTP final ACK.
     await asyncio.to_thread(sql,'DELETE FROM iam_rate_limits')
     fixture.drop_ack=True
     code,second=await asyncio.to_thread(request,{**body,'businessName':'Uncertain delivery QA'},str(uuid.uuid4()))
     assert code==202
-    await state(second['id'],'unknown');await state(second['id'],'unknown','website_beta_confirmations');await asyncio.sleep(4)
+    # The fixture drops exactly one final ACK. The other independent email must succeed.
+    for _ in range(160):
+        outcomes=await asyncio.to_thread(sql,f"SELECT string_agg(state,',' ORDER BY state) FROM (SELECT state FROM website_beta_requests WHERE id='{uuid.UUID(second['id'])}' UNION ALL SELECT state FROM website_beta_confirmations WHERE id='{uuid.UUID(second['id'])}') deliveries")
+        if outcomes=='accepted,unknown':break
+        await asyncio.sleep(.2)
+    assert outcomes=='accepted,unknown',outcomes
+    await asyncio.sleep(4)
     assert len(fixture.messages)==4,'Uncertain SMTP result was retried'
     attempts=await asyncio.to_thread(sql,f"SELECT attempts FROM website_beta_requests WHERE id='{uuid.UUID(second['id'])}'")
     assert attempts=='1'
-    return {'status':'PASS','scope':'ISOLATED_REAL_RUST_HTTP_POSTGRES_TLS_SMTP_WEBSITE_FLOW','checks':['wrong Origin and missing CSRF rejected','concurrent original requests create one encrypted record and one receipt','changed intent conflicts','privacy consent enforced','no account or commercial payment created','owned fixed inbox and verified Reply-To','genuine TLS SMTP fixture receives all original form fields','concurrent workers deliver support and applicant emails independently once','applicant name and original reference included without echoing message','accepted replay does not send again','lost final SMTP acknowledgement remains unknown without retry'],'smtp_fixture_messages':len(fixture.messages),'real_provider_messages':0,'live_database_touched':False}
+    return {'status':'PASS','scope':'ISOLATED_REAL_RUST_HTTP_POSTGRES_TLS_SMTP_WEBSITE_FLOW','checks':['wrong Origin and missing CSRF rejected','concurrent original requests create one encrypted record and one receipt','changed intent conflicts','privacy consent enforced','no account or commercial payment created','owned fixed inbox and verified Reply-To','genuine TLS SMTP fixture receives all original form fields','concurrent workers deliver support and applicant emails independently once','applicant name and original reference included without echoing message','accepted replay does not send again','one lost final SMTP acknowledgement remains unknown while the independent email succeeds without duplicate resend'],'smtp_fixture_messages':len(fixture.messages),'real_provider_messages':0,'live_database_touched':False}
 
 if __name__=='__main__':
     from check_hosted_mail import main

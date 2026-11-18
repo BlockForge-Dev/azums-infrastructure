@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "frontend_tests": 52,
+  "frontend_typecheck": true,
+  "rust_workspace_tests_passed": true,
+  "rust_website_tests": 3,
+  "rust_ignored_database_tests_not_rerun_for_this_change": 2,
+  "strict_clippy": true,
+  "contract_generation_check": true,
+  "credential_scan_files": 1888,
+  "note": "Mail delivery and hosted evidence recorded separately. Browser local contract responses are test-only."
+}
