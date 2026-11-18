@@ -1,76 +1,172 @@
-import { useState, type ReactNode } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "./lovable-router";
+import { useLocation } from "./lovable-location";
 import {
   LayoutDashboard,
   Wallet,
-  Landmark,
   ArrowDownToLine,
   ShoppingBag,
   ArrowUpRight,
-  ArrowRightLeft,
+  Landmark,
   Fuel,
+  ArrowRightLeft,
   ShieldCheck,
   BadgeCheck,
   RotateCcw,
   ReceiptText,
   Code2,
-  Users,
-  CircleHelp,
-  Moon,
-  Sun,
-  Menu,
-  LogOut,
+  ChevronsUpDown,
+  ChevronRight,
   Search,
   Bell,
-  ChevronRight,
-  ChevronsUpDown,
+  Sun,
+  Moon,
+  Menu,
+  CircleHelp,
   ExternalLink,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "../brand";
+import { useQuery } from "@tanstack/react-query";
+import { nativeWalletApi, walletList } from "@/api/native-wallets";
+import { ErrorNotice, useSession } from "./session";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogHeader,
 } from "@/components/ui/dialog";
-import { modules, type ModuleName } from "./modules";
-import { useSession, ErrorNotice } from "./session";
-import { BrandMark } from "../brand";
 
-const icons = [
-  LayoutDashboard,
-  Wallet,
-  Landmark,
-  ArrowDownToLine,
-  ShoppingBag,
-  ArrowUpRight,
-  ArrowRightLeft,
-  Fuel,
-  ShieldCheck,
-  BadgeCheck,
-  RotateCcw,
-  ReceiptText,
-  Code2,
-  Users,
-  CircleHelp,
+const groups = [
+  {
+    label: "Workspace",
+    items: [
+      { name: "Overview", icon: LayoutDashboard, path: "/" as const },
+      { name: "Wallets", icon: Wallet, path: "/wallets" as const },
+      { name: "Treasury", icon: Landmark, path: "/treasury" as const },
+    ],
+  },
+  {
+    label: "Payments",
+    items: [
+      {
+        name: "Collections",
+        icon: ArrowDownToLine,
+        path: "/collections" as const,
+      },
+      { name: "Checkout", icon: ShoppingBag, path: "/checkout" as const },
+      { name: "Payouts", icon: ArrowUpRight, path: "/payouts" as const },
+      {
+        name: "Cross-chain",
+        icon: ArrowRightLeft,
+        path: "/cross-chain" as const,
+      },
+    ],
+  },
+  {
+    label: "Controls",
+    items: [
+      { name: "Gas sponsorship", icon: Fuel, path: "/gas" as const },
+      { name: "Compliance", icon: ShieldCheck, path: "/compliance" as const },
+      {
+        name: "Verified outcomes",
+        icon: BadgeCheck,
+        path: "/outcomes" as const,
+      },
+      { name: "Recovery", icon: RotateCcw, path: "/recovery" as const },
+    ],
+  },
+  {
+    label: "Organization",
+    items: [
+      { name: "Billing", icon: ReceiptText, path: "/billing" as const },
+      { name: "Developers", icon: Code2, path: "/developers" as const },
+    ],
+  },
 ];
+const pages = [
+  { name: "Overview", path: "/" as const },
+  { name: "Wallets", path: "/wallets" as const },
+  { name: "Treasury", path: "/treasury" as const },
+  { name: "Collections", path: "/collections" as const },
+  { name: "Checkout", path: "/checkout" as const },
+  { name: "Payouts", path: "/payouts" as const },
+  { name: "Cross-chain", path: "/cross-chain" as const },
+  { name: "Gas sponsorship", path: "/gas" as const },
+  { name: "Compliance", path: "/compliance" as const },
+  { name: "Verified outcomes", path: "/outcomes" as const },
+  { name: "Recovery", path: "/recovery" as const },
+  { name: "Billing", path: "/billing" as const },
+  { name: "Developers", path: "/developers" as const },
+];
+const pageTitles: Record<string, string> = {
+  "/": "Overview",
+  "/wallets": "Wallets",
+  "/treasury": "Treasury",
+  "/collections": "Collections",
+  "/checkout": "Checkout",
+  "/payouts": "Payouts",
+  "/cross-chain": "Cross-chain",
+  "/gas": "Gas sponsorship",
+  "/compliance": "Compliance",
+  "/outcomes": "Verified outcomes",
+  "/recovery": "Recovery",
+  "/billing": "Billing",
+  "/developers": "Developers",
+};
 export function ConnectedShell({ children }: { children: ReactNode }) {
   const { session, org, select, logout } = useSession();
-  const pathname = useLocation({ select: (l) => l.pathname });
-  const [mobile, setMobile] = useState(false);
   const [dark, setDark] = useState(false);
   const [error, setError] = useState<unknown>();
-  const [dialog, setDialog] = useState<
-    "search" | "notifications" | "help" | null
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    return () => document.documentElement.classList.remove("dark");
+  }, [dark]);
+  const toggleTheme = () => setDark((value) => !value);
+  const walletQuery = useQuery({
+    queryKey: [
+      session.user.id,
+      org.environment,
+      org.id,
+      "native-wallets",
+      "wallets",
+    ],
+    queryFn: ({ signal }) =>
+      nativeWalletApi(
+        org.id,
+        "wallets",
+        walletList,
+        undefined,
+        undefined,
+        signal,
+      ),
+    enabled: org.permissions.includes("wallets:read"),
+    retry: false,
+  });
+  const wallets =
+    walletQuery.data?.wallets.map((w) => ({
+      id: w.id,
+      name: w.customer_reference,
+    })) ?? [];
+  const environment =
+    org.environment === "staging"
+      ? "Staging"
+      : org.environment === "production"
+        ? "Production"
+        : "Sandbox";
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const [mobile, setMobile] = useState(false);
+  const [popover, setPopover] = useState<
+    "notifications" | "workspace" | "profile" | null
   >(null);
+  const [help, setHelp] = useState(false);
+  const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
-  const page = pathname.split("/")[2] || "overview";
-  const pages = (
-    Object.entries(modules) as [ModuleName, (typeof modules)[ModuleName]][]
-  ).filter(([, m]) => m.title.toLowerCase().includes(query.toLowerCase()));
+  if (/^\/(pay|site|docs)(\/|$)/.test(pathname)) return <>{children}</>;
   return (
-    <div className={`workspace ${dark ? "dark" : ""}`}>
+    <div className="workspace">
       {mobile && (
         <div
           className="sidebar-shade"
@@ -80,86 +176,108 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
       )}
       <aside className={`sidebar ${mobile ? "open" : ""}`}>
         <Link
-          to="/app"
+          to="/"
           className="brand"
           onClick={() => setMobile(false)}
-          aria-label="Azums overview"
+          aria-label="AZUMS overview"
         >
           <BrandMark />
           azums<sup>®</sup>
         </Link>
-        <label className="workspace-select design-workspace-select">
+        <Button
+          variant="ghost"
+          className="workspace-select"
+          onClick={() =>
+            setPopover(popover === "workspace" ? null : "workspace")
+          }
+        >
           <span className="workspace-avatar">{org.name.slice(0, 1)}</span>
           <span>
             <strong>{org.name}</strong>
             <small>Business workspace</small>
           </span>
           <ChevronsUpDown size={13} />
-          <select
-            aria-label="Organization"
-            value={org.id}
-            onChange={(e) => select(e.target.value)}
-          >
-            {session.organizations.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        </Button>
         <nav className="sidebar-nav" aria-label="Main navigation">
-          {["Workspace", "Payments", "Controls", "Organization"].map(
-            (group) => (
-              <div className="nav-group" key={group}>
-                <div className="nav-heading">{group}</div>
-                {(
-                  Object.entries(modules) as [
-                    ModuleName,
-                    (typeof modules)[ModuleName],
-                  ][]
-                )
-                  .filter(([, m]) => m.group === group)
-                  .map(([name, m]) => {
-                    const Icon =
-                      icons[
-                        (Object.keys(modules) as ModuleName[]).indexOf(name)
-                      ]!;
-                    return (
+          {groups.map((group) => (
+            <div className="nav-group" key={group.label}>
+              <div className="nav-heading">{group.label}</div>
+              {group.items.map((entry) => {
+                const item: {
+                  name: string;
+                  icon: typeof Landmark;
+                  path?:
+                    | "/"
+                    | "/wallets"
+                    | "/treasury"
+                    | "/collections"
+                    | "/checkout"
+                    | "/payouts"
+                    | "/cross-chain"
+                    | "/gas"
+                    | "/compliance"
+                    | "/outcomes"
+                    | "/recovery"
+                    | "/billing"
+                    | "/developers";
+                } = entry;
+                const active = item.path === pathname;
+                const contents = (
+                  <>
+                    <item.icon />
+                    {item.name}
+                    {item.name === "Wallets" && walletQuery.data && (
+                      <span className="nav-counter">{wallets.length}</span>
+                    )}
+                  </>
+                );
+                if (item.path)
+                  return (
+                    <Button
+                      asChild
+                      variant="ghost"
+                      className={`nav-item ${active ? "active" : ""}`}
+                      key={item.name}
+                    >
                       <Link
-                        key={name}
-                        to={name === "overview" ? "/app" : "/app/$module"}
-                        activeOptions={{ exact: true }}
-                        {...(name === "overview"
-                          ? {}
-                          : { params: { module: name } })}
-                        className={`nav-item ${name === page ? "active" : ""}`}
-                        aria-current={name === page ? "page" : undefined}
+                        to={item.path}
                         onClick={() => setMobile(false)}
+                        aria-current={active ? "page" : undefined}
                       >
-                        <Icon size={16} />
-                        {m.title}
+                        {contents}
                       </Link>
-                    );
-                  })}
-              </div>
-            ),
-          )}
+                    </Button>
+                  );
+                return (
+                  <Button
+                    variant="ghost"
+                    className="nav-item"
+                    key={item.name}
+                    disabled
+                    title="Available after design approval"
+                  >
+                    {contents}
+                  </Button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
         <div className="sidebar-footer">
           <Link to="/site" className="nav-item">
             <ExternalLink size={14} />
             Website
           </Link>
-          <a href="/docs" className="nav-item">
+          <Link to="/docs" className="nav-item">
             <Code2 size={14} />
             API docs
-          </a>
+          </Link>
           <Button
             variant="ghost"
             className="nav-item"
-            onClick={() => setDialog("help")}
+            onClick={() => setHelp(true)}
           >
-            <CircleHelp size={14} />
+            <CircleHelp />
             Help & support
             <ExternalLink className="ml-auto" size={12} />
           </Button>
@@ -179,10 +297,13 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Sign out"
-              onClick={() => void logout().catch(setError)}
+              aria-label="Account details"
+              title="Account details"
+              onClick={() =>
+                setPopover(popover === "profile" ? null : "profile")
+              }
             >
-              <LogOut size={15} />
+              <ChevronsUpDown size={13} />
             </Button>
           </div>
         </div>
@@ -195,31 +316,27 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
               size="icon"
               className="mobile-menu"
               aria-label="Open navigation"
-              aria-expanded={mobile}
-              onClick={() => setMobile(!mobile)}
+              onClick={() => setMobile(true)}
             >
               <Menu />
             </Button>
-            <span>{org.name}</span>
+            <span>Workspace</span>
             <ChevronRight size={12} />
-            <strong>{modules[page as ModuleName]?.title ?? "Workspace"}</strong>
+            <strong>{pageTitles[pathname] ?? "Overview"}</strong>
           </div>
           <div className="topbar-actions">
             <span className="environment-badge">
               <i />
-              {org.environment === "staging"
-                ? "Staging"
-                : org.environment === "production"
-                  ? "Production"
-                  : "Sandbox"}
+              {environment}
             </span>
             <span className="topbar-divider" />
             <Button
               variant="ghost"
               size="icon"
               className="icon-control"
+              title="Search workspace"
               aria-label="Search workspace"
-              onClick={() => setDialog("search")}
+              onClick={() => setSearch(true)}
             >
               <Search size={16} />
             </Button>
@@ -227,10 +344,11 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               className="icon-control"
+              title={dark ? "Switch to light theme" : "Switch to dark theme"}
               aria-label={
                 dark ? "Switch to light theme" : "Switch to dark theme"
               }
-              onClick={() => setDark(!dark)}
+              onClick={toggleTheme}
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </Button>
@@ -238,13 +356,72 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               className="icon-control"
+              title="Notifications"
               aria-label="Notifications"
-              onClick={() => setDialog("notifications")}
+              onClick={() =>
+                setPopover(popover === "notifications" ? null : "notifications")
+              }
             >
               <Bell size={16} />
             </Button>
           </div>
         </header>
+        {popover && (
+          <div className="floating-popover">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="float-right"
+              aria-label="Close panel"
+              onClick={() => setPopover(null)}
+            >
+              <X size={14} />
+            </Button>
+            <h3>
+              {popover === "notifications"
+                ? "Notifications"
+                : popover === "workspace"
+                  ? org.name
+                  : session.user.display_name}
+            </h3>
+            {popover === "workspace" ? (
+              <div className="design-search-results">
+                {session.organizations.map((item) => (
+                  <Button
+                    key={item.id}
+                    variant="ghost"
+                    onClick={() => {
+                      select(item.id);
+                      setPopover(null);
+                    }}
+                  >
+                    {item.name}
+                  </Button>
+                ))}
+              </div>
+            ) : popover === "profile" ? (
+              <>
+                <p>{session.user.email}</p>
+                <Button asChild variant="link">
+                  <Link to="/team" onClick={() => setPopover(null)}>
+                    Team &amp; organization
+                  </Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => void logout().catch(setError)}
+                >
+                  Sign out
+                </Button>
+              </>
+            ) : (
+              <p>
+                Workspace notifications are not connected yet. Check each
+                product for its verified status.
+              </p>
+            )}
+          </div>
+        )}
         <main className="page-content">
           <ErrorNotice error={error} />
           {children}
@@ -252,96 +429,90 @@ export function ConnectedShell({ children }: { children: ReactNode }) {
             <span>© 2026 Azums · Your funds. Your keys. Your control.</span>
             <span className="system-status">
               <i />
-              {org.environment === "staging"
-                ? "Staging workspace"
-                : "Azums workspace"}
+              {environment} workspace
             </span>
           </footer>
         </main>
       </div>
-      <Dialog
-        open={dialog !== null}
-        onOpenChange={(open) => {
-          if (!open) setDialog(null);
-        }}
-      >
+      <Dialog open={help} onOpenChange={setHelp}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              {dialog === "search"
-                ? "Search workspace"
-                : dialog === "help"
-                  ? "How can we help?"
-                  : "Notifications"}
-            </DialogTitle>
+            <DialogTitle>Help &amp; support</DialogTitle>
             <DialogDescription>
-              {dialog === "search"
-                ? "Find the product or workspace page you need."
-                : dialog === "help"
-                  ? "Get help with your Azums workspace."
-                  : "Stay informed about your workspace."}
+              Get help with your Azums workspace.
             </DialogDescription>
           </DialogHeader>
-          {dialog === "search" ? (
-            <>
-              <div className="search-field w-full">
-                <Search size={15} />
-                <input
-                  aria-label="Search workspace pages"
-                  placeholder="Search pages…"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-              </div>
-              <div className="design-search-results">
-                {pages.map(([name, m]) => (
-                  <Button variant="ghost" asChild key={name}>
-                    <Link
-                      to={name === "overview" ? "/app" : "/app/$module"}
-                      {...(name === "overview"
-                        ? {}
-                        : { params: { module: name } })}
-                      onClick={() => {
-                        setDialog(null);
-                        setQuery("");
-                      }}
-                    >
-                      {m.title}
-                      <ChevronRight size={14} />
-                    </Link>
-                  </Button>
-                ))}
-                {pages.length === 0 && <p>No matching pages.</p>}
-              </div>
-            </>
-          ) : dialog === "help" ? (
-            <div className="design-support-links">
-              <a href="mailto:support@getazums.com">
-                <CircleHelp size={19} />
-                <span>
-                  <strong>Contact support</strong>
-                  <small>support@getazums.com</small>
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
-              <a href="mailto:security@getazums.com">
-                <ShieldCheck size={19} />
-                <span>
-                  <strong>Report a security concern</strong>
-                  <small>security@getazums.com</small>
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
-              <p>
-                Never share wallet credentials, passwords or recovery phrases.
-              </p>
-            </div>
-          ) : (
-            <p className="detail-note">
-              Workspace notifications are not connected yet. Check each product
-              for its verified status.
+          <div className="design-support-links">
+            <a href="mailto:support@getazums.com">support@getazums.com</a>
+            <a href="mailto:security@getazums.com">security@getazums.com</a>
+            <p>
+              Never share wallet credentials, passwords or recovery phrases.
             </p>
-          )}
+          </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={search} onOpenChange={setSearch}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Search workspace</DialogTitle>
+            <DialogDescription>
+              Find a page or connected wallet.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="search-field w-full">
+            <Search />
+            <input
+              autoFocus
+              aria-label="Search pages and wallets"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search pages and wallets…"
+            />
+          </div>
+          {pages
+            .filter((page) =>
+              page.name.toLowerCase().includes(query.toLowerCase()),
+            )
+            .map((page) => (
+              <Button
+                asChild
+                variant="ghost"
+                className="justify-between"
+                key={page.name}
+              >
+                <Link to={page.path} onClick={() => setSearch(false)}>
+                  {page.name}
+                  <ChevronRight size={14} />
+                </Link>
+              </Button>
+            ))}
+          {wallets
+            .filter(
+              (wallet) =>
+                query &&
+                wallet.name.toLowerCase().includes(query.toLowerCase()),
+            )
+            .map((wallet) => (
+              <Button
+                asChild
+                variant="ghost"
+                className="justify-between"
+                key={wallet.id}
+              >
+                <Link to="/wallets" onClick={() => setSearch(false)}>
+                  <Wallet size={14} />
+                  {wallet.name}
+                  <ChevronRight size={14} />
+                </Link>
+              </Button>
+            ))}
+          {query &&
+            !pages.some((page) =>
+              page.name.toLowerCase().includes(query.toLowerCase()),
+            ) &&
+            !wallets.some((wallet) =>
+              wallet.name.toLowerCase().includes(query.toLowerCase()),
+            ) && <p className="detail-note">No matching pages or wallets.</p>}
         </DialogContent>
       </Dialog>
     </div>

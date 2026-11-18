@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   Wallet,
@@ -30,6 +30,7 @@ import {
 
 export function Overview() {
   const { session, org } = useSession();
+  const navigate = useNavigate();
   const [period, setPeriod] = useState<"7D" | "30D" | "90D">("30D");
   const canReadWallets = org.permissions.includes("wallets:read");
   const wallets = useQuery({
@@ -94,11 +95,16 @@ export function Overview() {
               <Download />
               Export
             </Button>
-            <Button asChild>
-              <Link to="/app/$module" params={{ module: "wallets" }}>
-                <Plus />
-                Create wallet
-              </Link>
+            <Button
+              onClick={() =>
+                void navigate({
+                  to: "/app/$module",
+                  params: { module: "wallets" },
+                })
+              }
+            >
+              <Plus />
+              Create wallet
             </Button>
           </>
         }
@@ -334,19 +340,17 @@ export function Overview() {
           </div>
         ) : (
           records && (
-            <div className="panel">
-              <EmptyState
-                title="A home for your first wallet"
-                description="Connect a customer-owned wallet and manage it here."
-                action={
-                  <Button variant="outline" asChild>
-                    <Link to="/app/$module" params={{ module: "wallets" }}>
-                      Set up a wallet
-                      <ArrowRight size={13} />
-                    </Link>
-                  </Button>
-                }
-              />
+            <div className="wallet-shortcuts">
+              <Button variant="ghost" asChild className="wallet-shortcut">
+                <Link to="/app/$module" params={{ module: "wallets" }}>
+                  <Plus size={18} />
+                  <div>
+                    <strong>Create your first wallet</strong>
+                    <small>Connect a customer-owned wallet</small>
+                  </div>
+                  <ChevronRight size={12} />
+                </Link>
+              </Button>
             </div>
           )
         )}

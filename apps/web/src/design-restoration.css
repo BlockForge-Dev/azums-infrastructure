@@ -1,8 +1,5 @@
 /* Lovable's composition is preserved when verified financial data is unavailable. */
-.workspace {
-  background: var(--background);
-  color: var(--foreground);
-}
+
 .design-workspace-select {
   position: relative;
   cursor: pointer;
@@ -351,4 +348,9 @@
 }
 .billing-screen .design-billing-details {
   padding: 0;
+}
+
+.metric-change.metric-unavailable {
+  color: var(--muted-foreground);
+  background: var(--secondary);
 }

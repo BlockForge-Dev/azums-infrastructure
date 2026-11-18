@@ -2,53 +2,9 @@ import type { ReactNode } from "react";
 import { Wallet, CircleDashed, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Lovable's original presentation classes, independent of its preview provider.
-export function PageHeader({
-  eyebrow,
-  title,
-  description,
-  actions,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  actions?: ReactNode;
-}) {
-  return (
-    <div className="page-heading">
-      <div>
-        <div className="eyebrow">{eyebrow}</div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-      </div>
-      <div className="page-actions">{actions}</div>
-    </div>
-  );
-}
-export function MetricCard({
-  label,
-  value = "—",
-  footnote = "Awaiting connected activity",
-  icon,
-}: {
-  label: string;
-  value?: string;
-  footnote?: string;
-  icon: ReactNode;
-}) {
-  return (
-    <article className="metric-card">
-      <div className="metric-label">
-        {label}
-        <span>{icon}</span>
-      </div>
-      <div className="metric-value">{value}</div>
-      <div className="metric-bottom">
-        <span>{footnote}</span>
-      </div>
-    </article>
-  );
-}
+// Pure presentation is shared with the original Lovable export; no preview client.
+export { PageHeader, MetricCard, TokenIcon } from "../azums/presentation";
+import { NetworkIcon as OriginalNetworkIcon } from "../azums/presentation";
 export function NetworkIcon({
   network,
   small = false,
@@ -57,31 +13,10 @@ export function NetworkIcon({
   small?: boolean;
 }) {
   return (
-    <span
-      className={`network-icon ${network === "base_sepolia" ? "network-base" : "network-solana"} ${small ? "network-small" : ""}`}
-      aria-label={network === "base_sepolia" ? "Base Sepolia" : "Solana Devnet"}
-    >
-      {network === "base_sepolia" ? (
-        <span className="base-glyph" />
-      ) : (
-        <svg viewBox="0 0 22 22" aria-hidden="true">
-          <path
-            d="m5 5 13 0-2 3H3l2-3Zm-2 5h13l2 3H5l-2-3Zm2 5h13l-2 3H3l2-3Z"
-            fill="currentColor"
-          />
-        </svg>
-      )}
-    </span>
-  );
-}
-export function TokenIcon({ asset }: { asset: "USDC" | "USDT" }) {
-  return (
-    <span
-      className={`token-icon ${asset === "USDT" ? "token-usdt" : "token-usdc"}`}
-      aria-label={asset}
-    >
-      {asset === "USDT" ? "₮" : "$"}
-    </span>
+    <OriginalNetworkIcon
+      network={network === "base_sepolia" ? "Base" : "Solana"}
+      small={small}
+    />
   );
 }
 export function EmptyState({
