@@ -43,7 +43,7 @@ Keep the TanStack Start Node renderer behind the existing presentation gateway; 
 - [x] Existing customer auth/MFA, tenant isolation, wallet permission gating, billing verification and exact amounts remain intact.
 - [x] Existing checkout never receives sample addresses/QR/payment confirmations.
 - [x] Frontend tests, contract generation checks, type checks, renderer/website builds and gateway isolation checks pass.
-- [ ] Staging delivers verified assets; backend/database/production remain unchanged. Hosted signed-in visual review is a separate claim.
+- [x] Staging delivers verified assets; backend/database/production remain unchanged. Hosted signed-in visual review is a separate claim.
 
 Missing capabilities for separate backend approval: staff identity/MFA and audited RBAC; organization-wide read scopes; enforcement with revision/idempotency and independent approval; incident/support/compliance/billing staff workflows; durable public contact intake and notification. The archive's proposed API routes remain proposals, not deployed endpoints.
 
@@ -54,3 +54,11 @@ The [landing comparison](evidence/frontend-v2/landing-style-comparison.json) rec
 The [website review](evidence/frontend-v2/browser-review.json) covers twelve page URLs at desktop/mobile sizes, dynamic-slug 404s, backend-catalog monthly/annual amounts, exact overages, catalog failure, contact draft validation, clipboard rejection, locked staff routes, FAQ search and themes. The [console regression](evidence/frontend-v2/console-regression.json) retains the connected overview/product/wallet permission layouts. These are isolated local UI checks using public Rust catalog snapshots and an explicitly empty local test tenant; no fixture adapter is shipped or hosted authentication bypassed. No email, privileged or financial mutation was sent.
 
 The existing historical 255-operation contract and the current 41-path real-service contract were preserved; frontend/commercial/provider generated clients pass their drift checks. Gateway tests pass for API/SSR ownership, stripped private headers/query data, CSP hashing, new public paths and refusal of internal/private routes on the public website. Forty-three frontend tests and six gateway tests pass. Type checking and lint pass, with eight existing warnings. Native provider, mainnet and recurring billing acceptance are outside this frontend change.
+
+## Staging release
+
+V2 frontend `ad889f261c7e28a582624b5015b53bc9c532d658` is live at https://staging.getazums.com/site in release `real_20261118T125846Z_ad889f26`. The existing console remains at `/app`; the new pricing page is at `/site/pricing` and `/pricing`. Only staging web/presentation containers were replaced. Backend inputs, the running Rust image, database and production containers are unchanged. Production remains at its previous release.
+
+The [actual hosted verification](evidence/frontend-v2/staging-release.json) fetched eight anonymous page routes, confirmed deployed JavaScript/CSS/all fonts against the release manifest, loaded genuine pricing/currency endpoints, checked annual catalog values, verified exact published OpenAPI and SDK bytes, tested mobile navigation and confirmed unauthenticated wallet requests return 401. No API responses were intercepted and no email or financial/admin action was sent. The locked Command Center was verified through its actual staging route. The authenticated founder workspace was not visually inspected.
+
+Hosted frontend contract/build and real-service boundary/payment workflows passed for the deployed source. The broader engineering workflow was still running at the evidence timestamp; those results do not establish native financial execution or live-payment certification.

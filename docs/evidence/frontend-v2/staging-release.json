@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-11-18T13:02:28.574Z",
+  "scope": "ACTUAL_ANONYMOUS_STAGING_V2_PAGES_ASSETS_AND_RUST_READS_NOT_SIGNED_IN_REVIEW",
+  "release": "real_20261118T125846Z_ad889f26",
+  "frontend_source_commit": "ad889f261c7e28a582624b5015b53bc9c532d658",
+  "backend_source_commit": "2e813eaa347d0edf25c189f6bd9352bcc5e265b4",
+  "renderer_image": "sha256:1c8c42d84655f6b7ce129e4376fccb04ff3282f124d8d5fd810f440dfd095e05",
+  "backend_image": "sha256:31f0a7ba7d0eb04471c822840646a1cb39b227b75c05bdefaa626747190743c3",
+  "backend_inputs_match_frontend_commit": true,
+  "frontend_only_activation": true,
+  "backend_and_database_containers_unchanged": true,
+  "production_unchanged": true,
+  "verified_routes": [
+    {
+      "path": "/site",
+      "title": "Build\u00a0the\u00a0future\u00a0of\u00a0money.\u00a0\nOn\u00a0infrastructure\u00a0you\u00a0can\u00a0trust.\u00a0"
+    },
+    {
+      "path": "/site/products/wallets",
+      "title": "Programmable wallets your customers control."
+    },
+    {
+      "path": "/site/solutions/fintech",
+      "title": "Stablecoin accounts inside your app."
+    },
+    {
+      "path": "/site/security",
+      "title": "Designed so you hold the keys."
+    },
+    {
+      "path": "/site/contact",
+      "title": "Bring us your payment workflow."
+    },
+    {
+      "path": "/site/developers",
+      "title": "Powerful infrastructure. A developer experience that makes sense."
+    },
+    {
+      "path": "/site/pricing",
+      "title": "Simple plans that scale with you."
+    },
+    {
+      "path": "/internal/enforcement",
+      "title": "Command Center unavailable"
+    }
+  ],
+  "verified_assets": [
+    {
+      "path": "assets/geist-latin-BgDaEnEv.woff2",
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    {
+      "path": "assets/instrument-serif-italic-DKMiL14s.woff2",
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "assets/instrument-serif-normal-DnYpCC2O.woff2",
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "assets/styles-CeQg0rO1.css",
+      "sha256": "6edbd7ae7250cf398e87a7a62509f0a235cac2702e2eb509443fd8784e77a748"
+    },
+    {
+      "path": "assets/home-DlAxJheC.js",
+      "sha256": "070c9b63762f1d76dd2567a5e4cf5bc48ce7300a34fa3be470277be59f473808"
+    },
+    {
+      "path": "assets/module-screen-DadZ1uvD.js",
+      "sha256": "7ba93b79a77b0fb4b029a640fd25eec5870e2986c5841ae38ce7bed62ece6b55"
+    }
+  ],
+  "actual_pricing_matches_rust_catalog": true,
+  "merchant_collections_disabled": true,
+  "typescript_sdk_matches_existing_archive": true,
+  "published_rust_contract_unchanged": true,
+  "unauthenticated_wallet_access_rejected": true,
+  "hosted_mobile_navigation_verified": true,
+  "api_interception_used": false,
+  "authenticated_customer_browser_review_performed": false,
+  "financial_mutations": 0,
+  "emails_sent": 0,
+  "internal_actions_attempted": 0,
+  "production_updated": false,
+  "hosted_ci": [
+    {
+      "name": "frontend-contract-and-build",
+      "status": "PASS",
+      "url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44309295911"
+    },
+    {
+      "name": "real-service-boundary-and-payments",
+      "status": "PASS",
+      "url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44309295937"
+    },
+    {
+      "name": "engineering",
+      "status": "in_progress",
+      "url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44309296045"
+    }
+  ]
+}
