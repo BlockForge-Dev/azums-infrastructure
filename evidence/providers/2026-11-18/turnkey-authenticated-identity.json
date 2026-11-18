@@ -1,0 +1,17 @@
+{
+  "authenticated": true,
+  "platform_organization": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+  "platform_user_id": "e106882a-947b-4eb9-9da9-4cb6a3428642",
+  "platform_user_is_root": false,
+  "production_approved": false,
+  "source": "genuine_turnkey_api",
+  "recorded_at": "2026-11-18T06:59:12.620212+00:00",
+  "scope": "AUTHENTICATED_NON_ROOT_PLATFORM_IDENTITY_ONLY",
+  "operator_source_commit": "a930bee44cf3d38078a8c517c0d87caeb0ead160",
+  "operator_binary_sha256": "8a942df8988f3c557922d7578ede9e0d0593772849dea4192cdba7a461931cc9",
+  "customer_wallet_provisioned": false,
+  "customer_signing_tested": false,
+  "customer_key_uploaded": false,
+  "provisioning_policy_submitted": false,
+  "provisioning_policy_approval": "pending_explicit_founder_authorization_after_automatic_review_rejection"
+}

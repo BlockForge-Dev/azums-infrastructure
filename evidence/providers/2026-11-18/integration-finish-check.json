@@ -1,0 +1,173 @@
+{
+  "recorded_at": "2026-11-18T07:00:38.455082+00:00",
+  "scope": "RELEASE_FINISH_CHECK_NOT_FULL_FINANCIAL_ACCEPTANCE",
+  "provider_end_to_end_complete": false,
+  "production_purchases_enabled": false,
+  "public_health": {
+    "recorded_at": "2026-11-18T06:47:54.264063+00:00",
+    "scope": "PUBLIC_READ_ONLY_FINISH_CHECK",
+    "checks": [
+      {
+        "host": "staging.getazums.com",
+        "path": "/v1/pricing",
+        "status": 200,
+        "catalog_version": "founder-proposed-v1-2026-11-17",
+        "plans": 5,
+        "production_purchases_enabled": false
+      },
+      {
+        "host": "app.getazums.com",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "host": "getazums.com",
+        "path": "/",
+        "status": 200
+      }
+    ]
+  },
+  "runtime": {
+    "recorded_at": "2026-11-18T06:49:26.203954+00:00",
+    "scope": "READ_ONLY_RUNTIME_AND_AUTHORITATIVE_RECORDS",
+    "environments": {
+      "staging": {
+        "environment": "staging",
+        "users": 0,
+        "organizations": 0,
+        "migrations": 28,
+        "checkouts": 0,
+        "receipts": 0,
+        "grants": 0,
+        "webhook_inbox": 0
+      },
+      "production": {
+        "environment": "production",
+        "users": 2,
+        "organizations": 2,
+        "migrations": 28,
+        "checkouts": 0,
+        "receipts": 0,
+        "grants": 0,
+        "webhook_inbox": 0
+      }
+    },
+    "runtime": [
+      {
+        "container": "/azums-production-api-1",
+        "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40",
+        "running": true,
+        "environment": "production",
+        "fixtures_enabled": false,
+        "paystack_enabled": false,
+        "paystack_test_transport_only": false
+      },
+      {
+        "container": "/azums-staging-api-1",
+        "image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+        "running": true,
+        "environment": "staging",
+        "fixtures_enabled": false,
+        "paystack_enabled": true,
+        "paystack_test_transport_only": true
+      },
+      {
+        "container": "/azums-staging-payment-worker-1",
+        "image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+        "running": true,
+        "environment": "staging",
+        "fixtures_enabled": false,
+        "paystack_enabled": false,
+        "paystack_test_transport_only": false
+      }
+    ]
+  },
+  "contract_repair": {
+    "staging_commit": "a930bee44cf3d38078a8c517c0d87caeb0ead160",
+    "main_commit": "1f563b957e9732d7eb2c44400f2be105fe03b536",
+    "application_code_changed": false,
+    "historical_m30_contract_modified": false,
+    "positive_check": "209 historical paths, 255 operations and 8 separately contracted commercial identity routes passed on both branches",
+    "negative_checks_rejected": [
+      "undocumented route",
+      "changed HTTP method",
+      "missing commercial route"
+    ]
+  },
+  "hosted_ci": {
+    "recorded_at": "2026-11-18T06:59:43.606157+00:00",
+    "scope": "HOSTED_CI_SNAPSHOT_NOT_PROVIDER_ACCEPTANCE",
+    "deployed_application_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+    "branches": {
+      "main": {
+        "commit": "1f563b957e9732d7eb2c44400f2be105fe03b536",
+        "checks": [
+          {
+            "name": "rust",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253867358/job/134630755261"
+          },
+          {
+            "name": "commercial",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253867359/job/134630754853"
+          },
+          {
+            "name": "stack",
+            "status": "in_progress",
+            "conclusion": null,
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253867358/job/134630754847"
+          }
+        ],
+        "active_integration_step": [
+          "V2 M13 destinations and fixture attribution"
+        ]
+      },
+      "staging": {
+        "commit": "a930bee44cf3d38078a8c517c0d87caeb0ead160",
+        "checks": [
+          {
+            "name": "stack",
+            "status": "in_progress",
+            "conclusion": null,
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253601605/job/134629900503"
+          },
+          {
+            "name": "rust",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253601605/job/134629900337"
+          },
+          {
+            "name": "commercial",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44253601610/job/134629897173"
+          }
+        ],
+        "active_integration_step": [
+          "V2 M14 Solana console"
+        ]
+      }
+    }
+  },
+  "turnkey": {
+    "authenticated": true,
+    "platform_organization": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+    "platform_user_id": "e106882a-947b-4eb9-9da9-4cb6a3428642",
+    "platform_user_is_root": false,
+    "production_approved": false,
+    "source": "genuine_turnkey_api",
+    "recorded_at": "2026-11-18T06:59:12.620212+00:00",
+    "scope": "AUTHENTICATED_NON_ROOT_PLATFORM_IDENTITY_ONLY",
+    "operator_source_commit": "a930bee44cf3d38078a8c517c0d87caeb0ead160",
+    "operator_binary_sha256": "8a942df8988f3c557922d7578ede9e0d0593772849dea4192cdba7a461931cc9",
+    "customer_wallet_provisioned": false,
+    "customer_signing_tested": false,
+    "customer_key_uploaded": false,
+    "provisioning_policy_submitted": false,
+    "provisioning_policy_approval": "pending_explicit_founder_authorization_after_automatic_review_rejection"
+  }
+}

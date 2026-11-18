@@ -2,7 +2,7 @@
 
 Scope updated by the founder on 17 November 2026: use Alchemy Solana Devnet and Base Sepolia, customer-controlled Turnkey signing, and Paystack **test mode**. These instructions authorize genuine external test environments. Production payments, live collections, unapproved tariffs and currency conversion remain disabled. The production/staging deployments and original Rust/PostgreSQL history are preserved.
 
-## Existing implementation
+## Baseline at the start of the audit
 
 | Area | Actual repository state | Required integration |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ The current production and staging customer routes block all fixture financial o
 
 ## Adapter implementation and dependency repair
 
-The new `azums-providers` library is called by private operator commands in the existing `azums-api` executable. Alchemy uses fixed testnet HTTPS/WSS origins. Turnkey's documented P256 `X-Stamp` format is implemented with `ring` and exact-body verification tests; EVM public-key recovery uses `secp256k1`/libsecp256k1. The official `turnkey_api_key_stamper` 0.18.0 was evaluated but not retained because it pulled vulnerable `crypto-bigint` 0.5.5 through its elliptic-curve dependencies. The first audit failed on RUSTSEC-2026-0387; the corrected dependency graph reports zero advisories without exceptions. Local credentials retain the same public keys, encoded privately as PKCS8. Genuine Turnkey authentication still needs the founder's provider passkey approval.
+The new `azums-providers` library is called by private operator commands in the existing `azums-api` executable. Alchemy uses fixed testnet HTTPS/WSS origins. Turnkey's documented P256 `X-Stamp` format is implemented with `ring` and exact-body verification tests; EVM public-key recovery uses `secp256k1`/libsecp256k1. The official `turnkey_api_key_stamper` 0.18.0 was evaluated but not retained because it pulled vulnerable `crypto-bigint` 0.5.5 through its elliptic-curve dependencies. The first audit failed on RUSTSEC-2026-0387; the corrected dependency graph reports zero advisories without exceptions. Local credentials retain the same public keys, encoded privately as PKCS8. After founder device approval, genuine Rust API authentication and the non-root quorum check pass. The persistent provisioning policy remains unsubmitted pending explicit authorization after automatic approval review rejected submission.
 
 Sources: [Turnkey request stamps](https://docs.turnkey.com/api-reference/overview/stamps), [typed provider error categories](https://docs.turnkey.com/api-reference/overview/errors), [RustSec advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html), [libsecp256k1 Rust API](https://docs.rs/secp256k1/0.31.1/secp256k1/).
 
