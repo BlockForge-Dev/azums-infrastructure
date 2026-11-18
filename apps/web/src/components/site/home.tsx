@@ -67,7 +67,7 @@ export function Home() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1 text-xs text-muted-foreground">
               <Lock className="h-3.5 w-3.5 text-primary" /> Non-custodial ·
-              Private beta May 2027
+              Private beta access
             </span>
             <h1 className="site-display mt-6 text-5xl leading-[1.02] sm:text-7xl">
               <Words text="Build the future of money." />
@@ -87,7 +87,7 @@ export function Home() {
                   to="/"
                   className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground shadow-lg shadow-primary/25"
                 >
-                  Start building{" "}
+                  Request beta access{" "}
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </Link>
                 <Link
@@ -100,7 +100,7 @@ export function Home() {
                   to="/site/contact"
                   className="rounded-lg px-5 py-3 font-medium text-muted-foreground hover:text-foreground"
                 >
-                  Talk to us →
+                  Request beta access →
                 </Link>
               </div>
             </Reveal>
@@ -252,7 +252,7 @@ export function Home() {
               [
                 ["/docs", "API docs"],
                 ["/site/developers", "SDKs & guides"],
-                ["/developers", "Sandbox"],
+                ["/site/contact", "Beta access"],
                 ["/docs", "Webhooks"],
               ] as const
             ).map(([to, l]) => (

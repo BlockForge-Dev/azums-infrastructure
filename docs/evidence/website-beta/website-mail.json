@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_REAL_RUST_HTTP_POSTGRES_TLS_SMTP_WEBSITE_FLOW",
+  "checks": [
+    "wrong Origin and missing CSRF rejected",
+    "concurrent original requests create one encrypted record and one receipt",
+    "changed intent conflicts",
+    "privacy consent enforced",
+    "no account or commercial payment created",
+    "owned fixed inbox and verified Reply-To",
+    "genuine TLS SMTP fixture receives all original form fields",
+    "concurrent workers send once",
+    "accepted replay does not send again",
+    "lost final SMTP acknowledgement remains unknown without retry"
+  ],
+  "smtp_fixture_messages": 2,
+  "real_provider_messages": 0,
+  "live_database_touched": false
+}

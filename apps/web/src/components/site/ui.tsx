@@ -142,15 +142,11 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             to="/site/contact"
-            className="hidden rounded-md border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 sm:inline-flex"
+            aria-label="Request beta access"
+            className="inline-flex rounded-md bg-primary px-3 py-2 text-xs sm:text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:inline-flex"
           >
-            Talk to us
-          </Link>
-          <Link
-            to="/"
-            className="hidden rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:inline-flex"
-          >
-            Start building
+            <span className="hidden sm:inline">Request beta access</span>
+            <span className="sm:hidden">Join beta</span>
           </Link>
           <button
             className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border lg:hidden"
@@ -181,15 +177,9 @@ export function SiteHeader() {
             <Link
               to="/site/contact"
               onClick={() => setOpen(false)}
-              className="flex-1 rounded-md border border-border px-3 py-2.5 text-center text-sm font-medium"
-            >
-              Talk to us
-            </Link>
-            <Link
-              to="/"
               className="flex-1 rounded-md bg-primary px-3 py-2.5 text-center text-sm font-medium text-primary-foreground"
             >
-              Start building
+              Request beta access
             </Link>
           </div>
         </nav>
@@ -405,21 +395,21 @@ export function CtaBand() {
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
           Tell us what you're building and which routes you need. We're
-          onboarding private pilot partners ahead of the May 2027 beta.
+          reviewing beta requests and will follow up by email.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             to="/site/contact"
             className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground shadow-lg shadow-primary/25"
           >
-            Talk to us{" "}
+            Request beta access{" "}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </Link>
           <Link
-            to="/"
+            to="/site/products"
             className="rounded-lg border border-border bg-card px-5 py-3 font-medium hover:border-primary/60"
           >
-            Open the console
+            Explore the platform
           </Link>
         </div>
       </Reveal>

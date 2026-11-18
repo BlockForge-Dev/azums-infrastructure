@@ -1,0 +1,10 @@
+"""Real public beta request intake. Receipt means stored, not inbox delivery."""
+def paths():
+    def obj(p): return {'type':'object','properties':p,'required':list(p),'additionalProperties':False}
+    text=lambda maximum:{'type':'string','maxLength':maximum}
+    request=obj({'businessName':{'type':'string','minLength':1,'maxLength':120},'workEmail':{'type':'string','format':'email','maxLength':254},'website':text(255),'useCase':{'enum':['Wallets','Collections','Checkout','Payouts','Treasury','Cross-chain','Gas sponsorship','Other']},'monthlyVolume':{'enum':['Under $100k','$100k–$1M','$1M–$10M','$10M–$50M','Over $50M','Not sure yet']},'message':{'type':'string','minLength':20,'maxLength':2000},'consent':{'const':True},'companyFax':{'type':'string','maxLength':0,'default':''}})
+    request['required'].remove('companyFax')
+    response=obj({'id':{'type':'string','format':'uuid'},'status':{'const':'received'}})
+    response['properties']['request_id']={'type':'string','format':'uuid'}
+    successful={'description':'Durably received beta enquiry; receipt does not assert SMTP acceptance or inbox delivery','content':{'application/json':{'schema':response}}}
+    return {'/v1/public/beta-requests':{'post':{'operationId':'post_v1_public_beta-requests','summary':'Submit a beta request to the fixed owned support inbox','security':[],'x-permissions':[],'parameters':[{'in':'header','name':'Idempotency-Key','required':True,'schema':{'type':'string','format':'uuid'}},{'in':'header','name':'X-Azums-CSRF','required':True,'schema':{'const':'1'}}],'requestBody':{'required':True,'content':{'application/json':{'schema':request}}},'responses':{'200':successful,'202':successful,'400':{'description':'Invalid enquiry or missing idempotency key'},'403':{'description':'Exact Origin, CSRF or trusted ingress rejected; API keys cannot submit'},'409':{'description':'Original identifier reused with changed intent'},'429':{'description':'Public request limit reached'},'503':{'description':'Intake disabled, queue full or persistence unavailable'}}}}}

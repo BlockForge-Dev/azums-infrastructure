@@ -272,6 +272,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 Cow::Borrowed(include_str!("../../../migrations/0032_staff_access.sql")),
                 false,
             ),
+            Migration::new(
+                33,
+                Cow::Borrowed("website beta requests"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0033_website_beta_requests.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

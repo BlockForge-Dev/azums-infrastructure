@@ -82,22 +82,6 @@ const stages = [
 export function HeroNetwork() {
   const [active, select] = useCycle(modules.length, 3200);
   const m = modules[active]!;
-  const [stage, setStage] = useState(0);
-  useEffect(() => {
-    setStage(0);
-    if (
-      typeof window === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setStage(stages.length - 1);
-      return;
-    }
-    const t = window.setInterval(
-      () => setStage((s) => Math.min(s + 1, stages.length - 1)),
-      520,
-    );
-    return () => window.clearInterval(t);
-  }, [active]);
   const ys = [40, 95, 150, 205, 260];
   return (
     <div className="relative mx-auto w-full max-w-xl">
@@ -265,19 +249,12 @@ export function HeroNetwork() {
                 </div>
               </div>
             </div>
-            {stage === stages.length - 1 && (
-              <BadgeCheck className="h-5 w-5 shrink-0 text-primary" />
-            )}
           </div>
           <ol className="mt-3 grid grid-cols-5 gap-1">
-            {stages.map((s, k) => (
+            {stages.map((s) => (
               <li key={s} className="min-w-0">
-                <div
-                  className={`h-1 rounded-full transition-colors duration-300 ${k <= stage ? "bg-primary" : "bg-border"}`}
-                />
-                <div
-                  className={`mt-1.5 truncate text-[10px] ${k <= stage ? "text-foreground" : "text-muted-foreground"}`}
-                >
+                <div className="h-1 rounded-full bg-border" />
+                <div className="mt-1.5 truncate text-[10px] text-muted-foreground">
                   {s}
                 </div>
               </li>
@@ -335,7 +312,7 @@ const journey = [
 ];
 
 export function WorkflowJourney() {
-  const [i, select] = useCycle(journey.length, 2800);
+  const [i, select] = useState(0);
   const s = journey[i]!;
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
@@ -350,7 +327,7 @@ export function WorkflowJourney() {
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${k < i ? "bg-primary text-primary-foreground" : k === i ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"}`}
               >
-                {k < i ? <Check className="h-3.5 w-3.5" /> : k + 1}
+                {k + 1}
               </span>
               <span className="min-w-0 flex-1 font-medium">{j.t}</span>
               <span className="shrink-0 text-xs text-muted-foreground">
@@ -389,7 +366,7 @@ export function WorkflowJourney() {
             </div>
           </div>
           <div className="mt-5 rounded-xl border border-border bg-background/80 px-4 py-3 font-mono text-xs">
-            <span className="text-muted-foreground">evidence › </span>
+            <span className="text-muted-foreground">workflow control › </span>
             <span className="text-primary">{s.ev}</span>
           </div>
           <p className="mt-4 text-[11px] text-muted-foreground">

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/site/developers")({
   head: () =>
     meta(
       "Developers",
-      "One API for wallets, checkout, payouts and verified outcomes — idempotent requests, signed webhooks and a sandbox.",
+      "One API for wallets, checkout, payouts and verified outcomes — idempotent requests, signed webhooks and controlled beta access.",
       "/site/developers",
     ),
   component: Developers,
@@ -44,10 +44,10 @@ const links = [
     d: "Download the existing TypeScript SDK and inspect the REST contract.",
   },
   {
-    to: "/developers",
+    to: "/site/contact",
     icon: FlaskConical,
-    t: "Developer sandbox",
-    d: "API keys and available developer tools.",
+    t: "Request beta access",
+    d: "Tell us about your integration and request access.",
   },
   {
     to: "/docs",

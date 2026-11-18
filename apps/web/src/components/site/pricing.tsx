@@ -161,7 +161,7 @@ export function Pricing() {
                     >
                       {plan.id === "enterprise"
                         ? "Discuss your needs"
-                        : "Review in console"}
+                        : "Request beta access"}
                     </Link>
                   </article>
                 </Reveal>

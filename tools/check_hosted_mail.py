@@ -37,6 +37,7 @@ class MailFixture:
         self.password = password
         self.messages = []
         self.authenticated = 0
+        self.drop_ack = False
 
     async def handle(self, reader, writer):
         sender = None
@@ -81,8 +82,9 @@ class MailFixture:
                             raise ValueError('Invalid fixture DATA')
                         chunks.append(chunk[1:] if chunk.startswith(b'..') else chunk)
                     message = BytesParser(policy=policy.default).parsebytes(b''.join(chunks))
-                    self.messages.append({'id': str(message['Message-ID']), 'recipient': recipient, 'body': message.get_content(), 'tls': writer.get_extra_info('ssl_object') is not None})
-                    if recipient == 'mail-unknown@getazums.com':
+                    self.messages.append({'id': str(message['Message-ID']), 'recipient': recipient, 'body': message.get_content(), 'tls': writer.get_extra_info('ssl_object') is not None, 'reply_to': str(message['Reply-To']), 'subject': str(message['Subject'])})
+                    if recipient == 'mail-unknown@getazums.com' or self.drop_ack:
+                        self.drop_ack = False
                         # The provider accepted DATA, but its final ACK is lost.
                         writer.close()
                         return
@@ -101,7 +103,7 @@ class MailFixture:
             writer.close()
 
 
-async def main():
+async def main(website=False):
     subprocess.run(['cargo', 'build', '--bin', 'azums-api', '--locked', '--offline'], cwd=ROOT, check=True)
     run_id = uuid.uuid4().hex[:8]
     folder = ROOT / '.local/hosted-mail-qa' / run_id
@@ -149,7 +151,8 @@ async def main():
         server = await asyncio.start_server(fixture.handle, '127.0.0.1', smtp_port, ssl=tls)
         env = {k: v for k, v in os.environ.items() if not k.startswith('AZUMS_')}
         env.update(AZUMS_ENV='local', AZUMS_API_BIND=f'127.0.0.1:{api_port}', AZUMS_BROWSER_ORIGIN=origin, AZUMS_DATABASE_URL_FILE=str(folder / 'database_url'), AZUMS_SANDBOX_TOKEN_FILE=str(folder / 'sandbox_token'), AZUMS_IDENTITY_KEY_FILE=str(folder / 'identity_key'), AZUMS_MAIL_DELIVERY='smtp', AZUMS_SMTP_HOST='localhost', AZUMS_SMTP_PORT=str(smtp_port), AZUMS_SMTP_FIXTURE_CA_FILE=str(folder / 'ca.crt'), AZUMS_SMTP_USERNAME='founder@getazums.com', AZUMS_SMTP_FROM='support@getazums.com', AZUMS_SMTP_PASSWORD_FILE=str(folder / 'smtp_password'), AZUMS_MAIL_RECIPIENTS='mail-accepted@getazums.com,mail-expired@getazums.com,mail-superseded@getazums.com,mail-unknown@getazums.com,mail-crashed@getazums.com')
-        binary = ROOT / ('target/debug/azums-api.exe' if os.name == 'nt' else 'target/debug/azums-api')
+        binary = Path(os.environ.get('CARGO_TARGET_DIR', ROOT/'target')) / ('debug/azums-api.exe' if os.name == 'nt' else 'debug/azums-api')
+        if website: env['AZUMS_WEBSITE_LEADS_ENABLED']='true'
 
         def start(label, *args):
             handle = (folder / (label + '.log')).open('w', encoding='utf-8')
@@ -171,6 +174,12 @@ async def main():
             await asyncio.sleep(.25)
         else:
             raise RuntimeError('Isolated API readiness timed out')
+        if website:
+            from check_website_beta import scenario
+            report=await scenario(origin,sql,start,fixture,folder)
+            (folder/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
+            print(json.dumps(report,indent=2))
+            return
         clients = {}
         passwords = {}
 

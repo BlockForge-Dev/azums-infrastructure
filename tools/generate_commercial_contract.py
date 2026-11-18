@@ -4,6 +4,7 @@ import json
 from provider_frontend_contract import paths as provider_paths
 from staff_frontend_contract import paths as staff_paths
 from integrations_frontend_contract import paths as integration_paths
+from website_frontend_contract import paths as website_paths
 ROOT = Path(__file__).resolve().parents[1]
 
 def generate():
@@ -46,7 +47,8 @@ def generate():
     paths.update(provider_paths())
     paths.update(staff_paths())
     paths.update(integration_paths())
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.4.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    paths.update(website_paths())
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.6.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):

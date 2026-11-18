@@ -251,7 +251,7 @@ export const products: Product[] = [
     slug: "developer-platform",
     name: "Azums Developer Platform",
     icon: Code2,
-    tagline: "One API, SDKs, webhooks and a sandbox.",
+    tagline: "One API, SDKs, webhooks and controlled beta access.",
     problem:
       "Stitching five vendors means five auth models, five webhook formats and five bills.",
     solution:
@@ -259,7 +259,7 @@ export const products: Product[] = [
     points: [
       "REST API + TypeScript SDK",
       "Signed webhooks",
-      "Sandbox environment",
+      "Private beta access",
     ],
     useCase:
       "An engineering team ships wallets, checkout and payouts from one integration.",
@@ -345,7 +345,7 @@ export const solutions: Solution[] = [
     body: "Integrate wallets, payments and payouts without rebuilding the underlying blockchain infrastructure.",
     flow: [
       "API key issued",
-      "Sandbox requests",
+      "Beta requests",
       "Webhooks received",
       "Go-live review",
     ],
@@ -449,15 +449,15 @@ export const faqGroups: { name: string; items: [string, string][] }[] = [
         "The existing TypeScript SDK can be downloaded from the API documentation. Use the actual Rust contracts to determine current endpoint support.",
       ],
       [
-        "Is a sandbox available?",
-        "A private sandbox is available to pilot participants. Live transfers are not enabled.",
+        "How do I request beta access?",
+        "Use the Request beta access form to tell us about your business and workflow. We review requests and follow up by email. Access is not automatic.",
       ],
       [
         "Can I access webhooks?",
         "Production webhook delivery is not connected. Inspect the actual API documentation and current environment capabilities before relying on webhook delivery.",
       ],
       [
-        "How do I move from sandbox to production?",
+        "When can my business go live?",
         "Production access follows a go-live review. Private beta is targeted for May 2027.",
       ],
     ],

@@ -2,8 +2,12 @@
 # No provisioning policy, approval window or customer signing credential is added.
 # Apply alongside providers.staging.override.yaml only to azums-staging.
 services:
+  mailer:
+    environment:
+      AZUMS_WEBSITE_LEADS_ENABLED: "true"
   api:
     environment:
+      AZUMS_WEBSITE_LEADS_ENABLED: "true"
       AZUMS_NATIVE_WALLETS_ENABLED: "true"
       AZUMS_ALCHEMY_SETTINGS_FILE: /run/secrets/alchemy_staging
       AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE: /run/secrets/turnkey_platform_staging

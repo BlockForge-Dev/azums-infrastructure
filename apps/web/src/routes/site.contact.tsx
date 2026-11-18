@@ -1,19 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
 import { PageHero } from "@/components/site/ui";
 import { meta } from "@/components/site/meta";
 import {
   VOLUME_OPTIONS,
   contactSchema,
-  contactDraft,
+  submitEnquiry,
+  EnquiryError,
   type ContactInput,
 } from "@/components/site/contact";
 export const Route = createFileRoute("/site/contact")({
   head: () =>
     meta(
-      "Contact sales",
-      "Tell us what you are building and prepare an email enquiry.",
+      "Request beta access",
+      "Tell us what you are building and request beta access to Azums.",
       "/site/contact",
     ),
   component: Contact,
@@ -38,36 +39,80 @@ function Contact() {
     useCase: "",
     monthlyVolume: "",
     message: "",
+    consent: false,
+    companyFax: "",
   });
   const [errors, setErrors] = useState<
     Partial<Record<keyof ContactInput, string>>
   >({});
-  const [draft, setDraft] = useState<string>();
-  function submit(event: FormEvent) {
+  const [receipt, setReceipt] = useState<string>();
+  const [busy, setBusy] = useState(false),
+    [uncertain, setUncertain] = useState(false),
+    [failure, setFailure] = useState("");
+  const attempt = useRef<{ id: string; input: ContactInput } | null>(null),
+    inFlight = useRef(false);
+  async function submit(event: FormEvent) {
     event.preventDefault();
-    setDraft(undefined);
-    const parsed = contactSchema.safeParse(value);
-    if (!parsed.success) {
-      const next: Partial<Record<keyof ContactInput, string>> = {};
-      for (const issue of parsed.error.issues)
-        next[issue.path[0] as keyof ContactInput] ??= issue.message;
-      setErrors(next);
-      return;
+    if (inFlight.current || receipt) return;
+    let request = attempt.current;
+    if (!uncertain || !request) {
+      const parsed = contactSchema.safeParse(value);
+      if (!parsed.success) {
+        const next: Partial<Record<keyof ContactInput, string>> = {};
+        for (const issue of parsed.error.issues)
+          next[issue.path[0] as keyof ContactInput] ??= issue.message;
+        setErrors(next);
+        return;
+      }
+      request = { id: crypto.randomUUID(), input: parsed.data };
+      attempt.current = request;
     }
     setErrors({});
-    setDraft(contactDraft(parsed.data));
+    setFailure("");
+    setBusy(true);
+    inFlight.current = true;
+    try {
+      const result = await submitEnquiry(request.input, request.id);
+      setReceipt(result.id);
+      setUncertain(false);
+    } catch (e) {
+      setFailure(
+        e instanceof Error
+          ? e.message
+          : "Your request could not be confirmed. Please retry.",
+      );
+      setUncertain(!(e instanceof EnquiryError && e.status === 400));
+    } finally {
+      setBusy(false);
+      inFlight.current = false;
+    }
   }
-  function field(key: keyof ContactInput, text: string, type = "text") {
+  function field(
+    key: "businessName" | "workEmail" | "website",
+    text: string,
+    type = "text",
+  ) {
     return (
       <label className="grid gap-1.5 text-sm">
         <span className="font-medium">{text}</span>
         <input
+          disabled={busy || uncertain || !!receipt}
+          required={key !== "website"}
+          maxLength={key === "businessName" ? 120 : 254}
+          name={key}
+          autoComplete={
+            key === "workEmail"
+              ? "email"
+              : key === "businessName"
+                ? "organization"
+                : "url"
+          }
           type={type}
           aria-label={text}
           className={control}
           value={value[key]}
           onChange={(e) => {
-            setDraft(undefined);
+            setReceipt(undefined);
             setValue({ ...value, [key]: e.target.value });
           }}
           aria-invalid={!!errors[key]}
@@ -88,31 +133,32 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact sales"
+        eyebrow="Private beta"
         title={
           <>
-            Bring us your <em>payment workflow.</em>
+            Build with <em>Azums.</em>
           </>
         }
-        body="Tell us what you are building. Prepare an enquiry for support@getazums.com."
+        body="Tell us about your business and the payment workflow you want to build. Request beta access and we will follow up by email."
       />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.4fr_1fr]">
         <form
-          onSubmit={submit}
+          onSubmit={(event) => void submit(event)}
           noValidate
           className="grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2"
         >
-          {field("businessName", "Business name *")}
+          {field("businessName", "Business or project name *")}
           {field("workEmail", "Work email *", "email")}
           {field("website", "Company website", "url")}
           <label className="grid gap-1.5 text-sm">
             <span className="font-medium">Use case *</span>
             <select
+              disabled={busy || uncertain || !!receipt}
               className={control}
               aria-label="Use case *"
               value={value.useCase}
               onChange={(e) => {
-                setDraft(undefined);
+                setReceipt(undefined);
                 setValue({ ...value, useCase: e.target.value });
               }}
               aria-invalid={!!errors.useCase}
@@ -131,11 +177,12 @@ function Contact() {
           <label className="grid gap-1.5 text-sm">
             <span className="font-medium">Expected monthly volume *</span>
             <select
+              disabled={busy || uncertain || !!receipt}
               className={control}
               aria-label="Expected monthly volume *"
               value={value.monthlyVolume}
               onChange={(e) => {
-                setDraft(undefined);
+                setReceipt(undefined);
                 setValue({ ...value, monthlyVolume: e.target.value });
               }}
               aria-invalid={!!errors.monthlyVolume}
@@ -156,10 +203,13 @@ function Contact() {
             <textarea
               aria-label="Message *"
               rows={5}
+              maxLength={2000}
+              minLength={20}
+              disabled={busy || uncertain || !!receipt}
               className={control}
               value={value.message}
               onChange={(e) => {
-                setDraft(undefined);
+                setReceipt(undefined);
                 setValue({ ...value, message: e.target.value });
               }}
               aria-invalid={!!errors.message}
@@ -171,32 +221,86 @@ function Contact() {
             )}
           </label>
           <div className="space-y-3 sm:col-span-2">
-            <p className="text-sm text-muted-foreground">
-              This form prepares an email draft. Nothing is submitted or sent by
-              this page.
+            <label className="absolute -left-[10000px]" aria-hidden="true">
+              Company fax
+              <input
+                name="companyFax"
+                autoComplete="off"
+                tabIndex={-1}
+                value={value.companyFax}
+                onChange={(e) =>
+                  setValue({ ...value, companyFax: e.target.value })
+                }
+              />
+            </label>
+            <label className="flex items-start gap-3 text-sm leading-relaxed">
+              <input
+                disabled={busy || uncertain || !!receipt}
+                type="checkbox"
+                className="mt-1 accent-primary"
+                checked={value.consent}
+                onChange={(e) =>
+                  setValue({ ...value, consent: e.target.checked })
+                }
+                aria-invalid={!!errors.consent}
+              />
+              <span>
+                I have read the{" "}
+                <a
+                  href="/site/legal"
+                  className="text-primary underline underline-offset-4"
+                >
+                  website privacy notice
+                </a>{" "}
+                and agree to be contacted about this request.
+              </span>
+            </label>
+            {errors.consent && (
+              <p role="alert" className="text-xs text-destructive">
+                {errors.consent}
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground">
+              We use these details to review your application and reply. Please
+              leave out passwords and private keys.
             </p>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground"
-            >
-              <Mail className="h-4 w-4" />
-              Prepare email enquiry
-            </button>
-            {draft && (
+            {failure && (
+              <p
+                role="alert"
+                className="rounded-lg border border-destructive/30 p-3 text-sm text-destructive"
+              >
+                {failure}
+              </p>
+            )}
+            {!receipt && (
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground disabled:opacity-60 sm:w-auto"
+              >
+                <Mail className="h-4 w-4" />
+                {busy
+                  ? "Submitting your request..."
+                  : uncertain
+                    ? "Retry original request"
+                    : "Request beta access"}
+              </button>
+            )}
+            {receipt && (
               <div
                 role="status"
-                className="rounded-xl border border-border bg-background p-4"
+                className="rounded-xl border border-primary/30 bg-background p-5"
               >
-                <p>
-                  Email draft ready. Open it in your email app, review the
-                  details and send it yourself.
+                <h2 className="text-lg font-semibold">
+                  Your beta request is received.
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Thank you. We will review your request and reply to your work
+                  email with next steps.
                 </p>
-                <a
-                  href={draft}
-                  className="mt-3 inline-flex rounded-lg border border-border px-4 py-2 text-sm font-medium"
-                >
-                  Open email draft
-                </a>
+                <p className="mt-4 break-all font-mono text-xs text-muted-foreground">
+                  Reference: {receipt}
+                </p>
               </div>
             )}
           </div>
@@ -214,8 +318,9 @@ function Contact() {
           <div className="rounded-2xl border border-border bg-card p-6">
             <h2 className="font-semibold text-foreground">What happens next</h2>
             <p className="mt-1">
-              Once you send the email, we can review your workflow and follow up
-              about access and pilot terms.
+              We review your business and workflow, then reply to your work
+              email about beta access and next steps. A request does not create
+              an account or guarantee access.
             </p>
           </div>
         </aside>

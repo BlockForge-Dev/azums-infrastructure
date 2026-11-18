@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentProps, type ReactNode } from "react";
 import { Link as RouterLink } from "@tanstack/react-router";
-import { websiteOnly, sandboxHref } from "@/lib/public-site";
+
 const publicPaths = [
   "/site",
   "/site/products",
@@ -67,10 +67,7 @@ export const Link = forwardRef<HTMLAnchorElement, Props>(function Link(
   ];
   if (!known.includes(module))
     throw Error("Unmapped public navigation destination");
-  const base = websiteOnly
-    ? sandboxHref || "https://app.getazums.com/app"
-    : "/app";
-  // Cross-deployment console links use navigation, never shared customer credentials.
-  const { activeProps: _active, ...anchor } = props;
-  return <a {...anchor} ref={ref} href={base + (module ? "/" + module : "")} />;
+  // Public onboarding currently accepts beta requests. Login/signup navigation
+  // will be introduced when that public launch is approved.
+  return <RouterLink {...props} ref={ref} to="/site/contact" />;
 });

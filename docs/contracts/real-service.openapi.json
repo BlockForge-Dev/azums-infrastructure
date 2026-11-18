@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.4.0",
+    "version": "1.6.0",
     "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled."
   },
   "servers": [
@@ -6723,6 +6723,177 @@
             }
           }
         ]
+      }
+    },
+    "/v1/public/beta-requests": {
+      "post": {
+        "operationId": "post_v1_public_beta-requests",
+        "summary": "Submit a beta request to the fixed owned support inbox",
+        "security": [],
+        "x-permissions": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Azums-CSRF",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "businessName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "workEmail": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "website": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "useCase": {
+                    "enum": [
+                      "Wallets",
+                      "Collections",
+                      "Checkout",
+                      "Payouts",
+                      "Treasury",
+                      "Cross-chain",
+                      "Gas sponsorship",
+                      "Other"
+                    ]
+                  },
+                  "monthlyVolume": {
+                    "enum": [
+                      "Under $100k",
+                      "$100k\u2013$1M",
+                      "$1M\u2013$10M",
+                      "$10M\u2013$50M",
+                      "Over $50M",
+                      "Not sure yet"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 2000
+                  },
+                  "consent": {
+                    "const": true
+                  },
+                  "companyFax": {
+                    "type": "string",
+                    "maxLength": 0,
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "businessName",
+                  "workEmail",
+                  "website",
+                  "useCase",
+                  "monthlyVolume",
+                  "message",
+                  "consent"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Durably received beta enquiry; receipt does not assert SMTP acceptance or inbox delivery",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "status": {
+                      "const": "received"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Durably received beta enquiry; receipt does not assert SMTP acceptance or inbox delivery",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "status": {
+                      "const": "received"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid enquiry or missing idempotency key"
+          },
+          "403": {
+            "description": "Exact Origin, CSRF or trusted ingress rejected; API keys cannot submit"
+          },
+          "409": {
+            "description": "Original identifier reused with changed intent"
+          },
+          "429": {
+            "description": "Public request limit reached"
+          },
+          "503": {
+            "description": "Intake disabled, queue full or persistence unavailable"
+          }
+        }
       }
     }
   },

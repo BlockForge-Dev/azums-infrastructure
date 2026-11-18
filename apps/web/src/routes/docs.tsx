@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import contract from "../../../../docs/contracts/real-service.openapi.json";
-import { PublicHeader, PublicFooter } from "@/components/azums/public-chrome";
+import {
+  SiteHeader as PublicHeader,
+  SiteFooter as PublicFooter,
+} from "@/components/site/ui";
 export const Route = createFileRoute("/docs")({ component: Docs });
 function Docs() {
   const [search, setSearch] = useState("");

@@ -64,7 +64,7 @@ function SolutionPage() {
             to="/"
             className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60"
           >
-            Open the console
+            Request beta access
           </Link>
         </div>
       </PageHero>

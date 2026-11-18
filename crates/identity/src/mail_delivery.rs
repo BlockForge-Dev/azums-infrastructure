@@ -123,14 +123,14 @@ impl Settings {
 }
 
 #[derive(Clone, Copy)]
-enum Submission {
+pub(super) enum Submission {
     Accepted,
     Transient,
     Rejected,
     Unknown,
 }
 
-fn disposition(outcome: Submission, attempts: i32) -> (&'static str, &'static str) {
+pub(super) fn disposition(outcome: Submission, attempts: i32) -> (&'static str, &'static str) {
     match outcome {
         Submission::Accepted => ("accepted", "smtp_accepted"),
         Submission::Transient if attempts < 5 => ("queued", "smtp_transient"),
@@ -316,7 +316,11 @@ pub async fn run(pool: &PgPool, config: &Config) -> std::result::Result<(), &'st
     loop {
         tokio::select! {
             _=&mut shutdown => break,
-            _=interval.tick()=> if tick(pool,config,&settings,&smtp,owner).await.is_err(){tracing::warn!(event="identity_mail_worker_degraded",alert=true);}
+            _=interval.tick()=> {
+                let (identity,website)=tokio::join!(tick(pool,config,&settings,&smtp,owner),website_leads::tick(pool,config,&smtp,&settings.from,owner));
+                if identity.is_err(){tracing::warn!(event="identity_mail_worker_degraded",alert=true);}
+                if website.is_err(){tracing::warn!(event="website_mail_worker_degraded",alert=true);}
+            }
         }
     }
     Ok(())

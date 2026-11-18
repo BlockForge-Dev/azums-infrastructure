@@ -58,6 +58,7 @@ mod onboarding;
 mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
+mod website_leads;
 pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
     if config.environment != "staging" {
         return Err("integration diagnostics are staging-only");
@@ -616,6 +617,7 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/internal/auth/logout", post(handle))
         .route("/v1/internal/session", get(handle))
         .route("/v1/internal/overview", get(handle))
+        .route("/v1/public/beta-requests", post(handle))
         .route("/v1/internal/integrations", get(handle))
         .route("/v1/organizations/{org}/integrations", get(handle))
         .route("/v1/auth/logout", post(handle))
@@ -1203,6 +1205,7 @@ async fn handle(
             }
         }
         let implemented = staff::path(&path)
+            || path == website_leads::PATH
             || integrations::path(&path)
             || azums_platform::runtime::identity_path(&path)
             || paystack::path(&path)
@@ -1265,6 +1268,16 @@ async fn handle(
                 return Err(denied("CSRF header required"));
             }
         }
+        if path == website_leads::PATH {
+            if headers.contains_key("authorization") {
+                return Err(denied(
+                    "public website requests do not accept API credentials",
+                ));
+            }
+            let mut conn = state.pool.acquire().await?;
+            rate(&mut conn, &format!("website-beta:{peer}"), 5).await?;
+            rate(&mut conn, "website-beta:global", 30).await?;
+        }
         if (path.starts_with("/v1/auth/") || path.starts_with("/v1/internal/auth/"))
             && method != Method::GET
         {
@@ -1276,7 +1289,9 @@ async fn handle(
         } else {
             let bytes = to_bytes(
                 request.into_body(),
-                if path.ends_with("/solana-indexer/streams")
+                if path == website_leads::PATH {
+                    16384
+                } else if path.ends_with("/solana-indexer/streams")
                     || path.ends_with("/base-indexer/streams")
                     || path.ends_with("/pages")
                         && (path.contains("/solana-indexer/") || path.contains("/base-indexer/"))
@@ -1303,6 +1318,9 @@ async fn handle(
                 serde_json::from_slice(&bytes).map_err(|_| bad("valid JSON required"))?
             }
         };
+        if path == website_leads::PATH {
+            return website_leads::submit(&state, &headers, body).await;
+        }
         if method == Method::GET
             && let Some(token) = path.strip_prefix("/v1/checkout/")
         {
