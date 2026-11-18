@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_PRODUCTION_BROWSER_PASSWORD_MFA_AND_READS",
+  "checks": [
+    "Actual HTTPS sign-in renders without sandbox or sample financial presentation",
+    "Preserved account password, authenticator MFA and production session work",
+    "Production cookie is secure host-only HttpOnly SameSite Strict",
+    "Unconnected financial modules expose no sample balances or simulated action buttons",
+    "Billing shows no invented prices or successful payments while live configuration is missing",
+    "Unconfigured billing cannot initialize any purchase",
+    "Production session does not authenticate on staging",
+    "Mobile page fits the viewport",
+    "No browser JavaScript, CSP or hydration failures"
+  ],
+  "paystack_enabled": false,
+  "financial_providers_connected": false
+}

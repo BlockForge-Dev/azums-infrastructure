@@ -1,0 +1,84 @@
+{
+  "provider": "paystack",
+  "mode": "test",
+  "scope": "GENUINE_PROVIDER_TO_STAGING_AUTHENTICATED_WEBHOOK_PINGS_ONLY",
+  "destination": "https://staging.getazums.com/v1/billing/paystack/webhook",
+  "webhook_url_code": "WHK_69b8d54f",
+  "negative_authentication": [
+    {
+      "case": "unsigned",
+      "http_status": 401
+    },
+    {
+      "case": "invalid_signature",
+      "http_status": 401
+    }
+  ],
+  "genuine_provider_pings": [
+    {
+      "ok": true,
+      "http_status": null,
+      "latency_ms": null
+    },
+    {
+      "ok": true,
+      "http_status": null,
+      "latency_ms": null
+    }
+  ],
+  "delivery_passed": true,
+  "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+  "recorded_at": "2026-11-18T00:10:40.945674+00:00",
+  "subscription_checkout_tested": false,
+  "invoice_reconciliation_tested": false,
+  "live_payment_attempted": false,
+  "production_approved": false,
+  "provider_response_shape": {
+    "status": true,
+    "data": {
+      "ok": true
+    },
+    "http_status_field_returned": false
+  },
+  "additional_genuine_probe": {
+    "ok": true
+  },
+  "backend_post_observations": [
+    {
+      "timestamp": "2026-11-18T00:10:57.629860Z",
+      "status": 401,
+      "request_id": "a6eb0051-b7be-4330-8cf2-20ccea92231b"
+    },
+    {
+      "timestamp": "2026-11-18T00:10:58.245978Z",
+      "status": 401,
+      "request_id": "92617f49-5209-486b-b7a1-71c08ecaccdd"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:00.811578Z",
+      "status": 200,
+      "request_id": "d1bfc3b2-55d0-4f61-94bd-4002686a3cdf"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:01.932918Z",
+      "status": 200,
+      "request_id": "60bd7878-c56c-4c14-afd7-0d37f8c624d2"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:42.286431Z",
+      "status": 200,
+      "request_id": "b171ce1f-dc48-4c52-ae1c-7046c4af75f4"
+    }
+  ],
+  "final_staging_financial_state": {
+    "environment": "staging",
+    "users": 0,
+    "organizations": 0,
+    "migrations": 28,
+    "checkouts": 0,
+    "receipts": 0,
+    "grants": 0,
+    "webhook_inbox": 0
+  },
+  "verification_basis": "Genuine provider API successes plus three matching staging POST 200 observations, unsigned/forged POST 401 rejection, and unchanged PostgreSQL financial records. The provider returned no HTTP-status field."
+}

@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_PROVIDER_OBSERVATIONS_AUTHENTICATED_PINGS_AND_PRESERVED_FINANCIAL_STATE",
+  "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+  "stage_deployment": {
+    "status": "PASS",
+    "scope": "STAGING_PROVIDER_PREFLIGHT_AND_PROPOSED_PRICING_ONLY",
+    "release": "real_20261117T235752Z_3ee3b49c",
+    "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+    "backend_image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+    "renderer_image": "sha256:f4ba3b1fd25a22d3d04a4bdd12fb0fca27f8d8d0061432b8ce739d294a551497",
+    "production_unchanged": true,
+    "database_unchanged": true,
+    "staging_before": {
+      "environment": "staging",
+      "users": 0,
+      "organizations": 0,
+      "migrations": {
+        "1": "353719034a1d43807f861fa20bcb2fb4d50c55b39d50fcd4dd1a15247df50f70fa09def1b75a8aee97b155148c6f4819",
+        "2": "88637e60692595bb64b6abea867b5b63c47a23371051f0beb5af22b283800c1358f266b3ccace5526e310e8f3660b4ee",
+        "3": "cb0b1cb6b0af59d973b5865428af0162e715461c0751c9bc498f5db2168b000aff2427cd377057c4fea578e1745ab941",
+        "4": "25b03667022b464c6c82c667d86f58ef1d44b5aac7bbd48762a3eda20f0e11787227966c6b443e95f11aff27a7f5e9ba",
+        "5": "5dc8d5053eba188e3a210cd22a0e877eedf566938ac1e7f429802e802d3e5cc9a2afdad8abf7986f13f15dad15279455",
+        "6": "7d08e77d94c379d379396fa239e124fa99a6e2cbe6dda0a18b7d98b8f22ab086a95923af2f836cf5222d49fe74d3936b",
+        "7": "222efb78f4799455d2330bcd8645d9c549d0dfa6d2cbd1c34327398ed61d62dca69a9181dc471200b3a22a1eac1a7832",
+        "8": "39c5d409159e14e9cbc5b0a83063035be507c6e5db893fea098db6572efb93a99fca27797409f96fc5c6b339c4b2a46d",
+        "9": "7c4c2a0a070f09c37a7e6873c2aed3a21ff9c9052730066c482de46c2e9af1b0a1fdf50d9177efdc392cdfa8576e57f0",
+        "10": "36c32221d7228c1183df7b946476effd852533abd52e437906002d8e0cfabbe3b32b258d0a6822f0f9c27a1d474c00ea",
+        "11": "d1bd94eed4e5fdeea6f6338127021a0307fb2675e3f038061c91aa7306764acf67496a47c9c4a3554c54e644fbb203da",
+        "12": "717b9b4905c16e0b9f75dbf455ab7f4d333db03b814632843ae1d93353042e9983f2a9fb8c1f211894aaf8fbeec3be20",
+        "13": "884d86018598ea1b64a5e6f5000887629db3bc75865dbd8e8c81afd26378c10206f2b930d0f78fd2afd1b76afe150e4d",
+        "14": "192e13a94cb00e844253aa2033df3dadf29a6ac0ca044d2cbdaf9aff617ee3aeae8c4e7d895dfc42916224b7ab1322d3",
+        "15": "c2b09442c9a3e88b58a552358e9099597edc745e1b3570e8b327417f425befe248cc389be810b6ab45d3e9830d3f28ec",
+        "16": "a5aec8eb0a70d6871318f9024d81591b240499c790fe51ea39e10c4c6adbf80cddbc7a707ac964e2dd04994f55de0f0e",
+        "17": "be19e5471f46459ac3528027de8546921212b54c5c83c27c261ce364028d89e998d15b3f8f786f819b45977af22968ac",
+        "18": "97dffd270c6867c869d842cb2df01f0cfe196604e7d96bc1baae261ec03833beb6c6c48477a9503197a2fa57e3024afd",
+        "19": "663791f488a847def7cb401ef427fe683f4e043bc829d8a55d4a3b8882117a60e41b40092558ca690e5fb0a193595d8e",
+        "20": "d0fbbfc82a68b57932585c21c28939d51a14c8035a3bf9b7f8d04b45f5bbb3705071d07033b4e81aad1a31c84b517f41",
+        "21": "b35b5612faada7187bf5a3cce2079f6e0c7a7c0937702f3cb04e4e33a5c9ae4f500a0a335f5d6f89cbb37965b70c4cbe",
+        "22": "85fffde6bf7cb6636c98e664d71062848b96cdb6d1b1be11c2bbd955c3ffa9869d590e7d9e38223502c7003d1ac065ed",
+        "23": "f16c7b68b871af625a4fea54b331ee91c6255c0b86c5f2935c1b930ea612074a8b9dd68017654b45d372f17f844bd45c",
+        "24": "2cd844dcc25ff96072d580efb3a18811c3e553b021067e6f0620ba81fdda1a6a34917cb55cf18958a1a7cbe7a4f005ba",
+        "25": "227751afde7ce9ac785fb02ae1cfbf29cb63145eea13ab1e935542c0e0285b6089d678928a75c916a6128894aa63a0d0",
+        "26": "61d24f601d230e7aacf1a34918c6b9cdfe54f38312b68fdf02ff6b415093a2e58b689d600fa987d92eda31733ad79fc9",
+        "27": "219deb4da3971bfb5e5a55383e039659af60eda2fc030e19aca3b1d3f5168264c03ca0848da10c934287156390a178b7",
+        "28": "98964c71c3b38d0ddbd686100cce6e1e4a7e2c71c79ba76e6300c491301198573b05d48321177971b3fb45d82723898b"
+      },
+      "commercial_checkouts": 0,
+      "receipts": 0,
+      "grants": 0,
+      "wallets": 0,
+      "payouts": 0,
+      "orders": 0
+    },
+    "staging_after": {
+      "environment": "staging",
+      "users": 0,
+      "organizations": 0,
+      "migrations": {
+        "1": "353719034a1d43807f861fa20bcb2fb4d50c55b39d50fcd4dd1a15247df50f70fa09def1b75a8aee97b155148c6f4819",
+        "2": "88637e60692595bb64b6abea867b5b63c47a23371051f0beb5af22b283800c1358f266b3ccace5526e310e8f3660b4ee",
+        "3": "cb0b1cb6b0af59d973b5865428af0162e715461c0751c9bc498f5db2168b000aff2427cd377057c4fea578e1745ab941",
+        "4": "25b03667022b464c6c82c667d86f58ef1d44b5aac7bbd48762a3eda20f0e11787227966c6b443e95f11aff27a7f5e9ba",
+        "5": "5dc8d5053eba188e3a210cd22a0e877eedf566938ac1e7f429802e802d3e5cc9a2afdad8abf7986f13f15dad15279455",
+        "6": "7d08e77d94c379d379396fa239e124fa99a6e2cbe6dda0a18b7d98b8f22ab086a95923af2f836cf5222d49fe74d3936b",
+        "7": "222efb78f4799455d2330bcd8645d9c549d0dfa6d2cbd1c34327398ed61d62dca69a9181dc471200b3a22a1eac1a7832",
+        "8": "39c5d409159e14e9cbc5b0a83063035be507c6e5db893fea098db6572efb93a99fca27797409f96fc5c6b339c4b2a46d",
+        "9": "7c4c2a0a070f09c37a7e6873c2aed3a21ff9c9052730066c482de46c2e9af1b0a1fdf50d9177efdc392cdfa8576e57f0",
+        "10": "36c32221d7228c1183df7b946476effd852533abd52e437906002d8e0cfabbe3b32b258d0a6822f0f9c27a1d474c00ea",
+        "11": "d1bd94eed4e5fdeea6f6338127021a0307fb2675e3f038061c91aa7306764acf67496a47c9c4a3554c54e644fbb203da",
+        "12": "717b9b4905c16e0b9f75dbf455ab7f4d333db03b814632843ae1d93353042e9983f2a9fb8c1f211894aaf8fbeec3be20",
+        "13": "884d86018598ea1b64a5e6f5000887629db3bc75865dbd8e8c81afd26378c10206f2b930d0f78fd2afd1b76afe150e4d",
+        "14": "192e13a94cb00e844253aa2033df3dadf29a6ac0ca044d2cbdaf9aff617ee3aeae8c4e7d895dfc42916224b7ab1322d3",
+        "15": "c2b09442c9a3e88b58a552358e9099597edc745e1b3570e8b327417f425befe248cc389be810b6ab45d3e9830d3f28ec",
+        "16": "a5aec8eb0a70d6871318f9024d81591b240499c790fe51ea39e10c4c6adbf80cddbc7a707ac964e2dd04994f55de0f0e",
+        "17": "be19e5471f46459ac3528027de8546921212b54c5c83c27c261ce364028d89e998d15b3f8f786f819b45977af22968ac",
+        "18": "97dffd270c6867c869d842cb2df01f0cfe196604e7d96bc1baae261ec03833beb6c6c48477a9503197a2fa57e3024afd",
+        "19": "663791f488a847def7cb401ef427fe683f4e043bc829d8a55d4a3b8882117a60e41b40092558ca690e5fb0a193595d8e",
+        "20": "d0fbbfc82a68b57932585c21c28939d51a14c8035a3bf9b7f8d04b45f5bbb3705071d07033b4e81aad1a31c84b517f41",
+        "21": "b35b5612faada7187bf5a3cce2079f6e0c7a7c0937702f3cb04e4e33a5c9ae4f500a0a335f5d6f89cbb37965b70c4cbe",
+        "22": "85fffde6bf7cb6636c98e664d71062848b96cdb6d1b1be11c2bbd955c3ffa9869d590e7d9e38223502c7003d1ac065ed",
+        "23": "f16c7b68b871af625a4fea54b331ee91c6255c0b86c5f2935c1b930ea612074a8b9dd68017654b45d372f17f844bd45c",
+        "24": "2cd844dcc25ff96072d580efb3a18811c3e553b021067e6f0620ba81fdda1a6a34917cb55cf18958a1a7cbe7a4f005ba",
+        "25": "227751afde7ce9ac785fb02ae1cfbf29cb63145eea13ab1e935542c0e0285b6089d678928a75c916a6128894aa63a0d0",
+        "26": "61d24f601d230e7aacf1a34918c6b9cdfe54f38312b68fdf02ff6b415093a2e58b689d600fa987d92eda31733ad79fc9",
+        "27": "219deb4da3971bfb5e5a55383e039659af60eda2fc030e19aca3b1d3f5168264c03ca0848da10c934287156390a178b7",
+        "28": "98964c71c3b38d0ddbd686100cce6e1e4a7e2c71c79ba76e6300c491301198573b05d48321177971b3fb45d82723898b"
+      },
+      "commercial_checkouts": 0,
+      "receipts": 0,
+      "grants": 0,
+      "wallets": 0,
+      "payouts": 0,
+      "orders": 0
+    },
+    "backup_sha256": "c1c645912608ee539d7e713f098624d64ded582b224d5134589eed121fb74728",
+    "paystack_test_webhook_transport_only": true,
+    "subscription_purchases_enabled": false,
+    "real_money_enabled": false,
+    "customer_signing_credentials_uploaded": false,
+    "updated_at": "2026-11-18T00:10:04.833034+00:00"
+  },
+  "hosted_alchemy": {
+    "checks": [
+      {
+        "finalized_or_head_position": 523445099,
+        "identity": {
+          "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+          "network": "solana_devnet",
+          "provider": "alchemy",
+          "testnet": true
+        },
+        "independent_finality_certified": false,
+        "source": "genuine_alchemy_testnet_rpc"
+      },
+      {
+        "finalized_or_head_position": "0x3967ca6",
+        "identity": {
+          "identity": "0x14a34",
+          "network": "base_sepolia",
+          "provider": "alchemy",
+          "testnet": true
+        },
+        "independent_finality_certified": false,
+        "source": "genuine_alchemy_testnet_rpc"
+      }
+    ],
+    "production_approved": false,
+    "provider": "alchemy",
+    "subscriptions": [
+      {
+        "bytes_received": 174,
+        "network": "solana_devnet",
+        "notification_received": true,
+        "notification_sha256": "322b0bf69f94031714f63ca4b44f8ec3d229e2754b62729b6fc2de97b4077359",
+        "subscribed": true,
+        "subscription_closed": true
+      },
+      {
+        "bytes_received": 1930,
+        "network": "base_sepolia",
+        "notification_received": true,
+        "notification_sha256": "4d451e4f5482aceef75164541509773273c64c4e5d04b4af29358ea7027c7a48",
+        "subscribed": true,
+        "subscription_closed": true
+      }
+    ],
+    "token_observations": [
+      {
+        "asset": "USDC",
+        "commitment": "finalized",
+        "customer_balances_inferred": false,
+        "decimals": 6,
+        "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "network": "solana_devnet",
+        "total_supply_raw": "16286767227528765627",
+        "transaction": {
+          "execution_error": null,
+          "reported_confirmation_status": "finalized",
+          "response_sha256": "bc4a64ace4fdb34e3e21e13750f1bd7c64fcbdecbdab47f42b560b662ba55290",
+          "retrieved": true,
+          "signature": "4LDVF6xndKFyeWrfYn828DpJ49DJmgLSX1P4ULVbi92LonNkkxWy6mjLJTUfgYbaKGVmjvGVTyxWFThGAsuHQbd7",
+          "slot": 523445091,
+          "source": "public_testnet_mint_activity_not_an_azums_customer_payment"
+        },
+        "usdt_testnet_configured": false
+      },
+      {
+        "asset": "USDC",
+        "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "customer_balances_inferred": false,
+        "decimals": 6,
+        "finality_tag": "finalized",
+        "finalized_block_number": "0x39667b1",
+        "independent_finality_certified": false,
+        "network": "base_sepolia",
+        "transaction": {
+          "block_hash": "0x6a85f6cb85270a0c9c5d22b4bc19b2ad0ed76f06b4aa2c4468fcc9180ff13b75",
+          "block_number": "0x39667b1",
+          "execution_status": "0x1",
+          "response_sha256": "7b5038cb5aeae6dee7ac67d8b499f175b23e4235361c0426ef00ef562f940cac",
+          "retrieved": true,
+          "source": "public_testnet_block_activity_not_an_azums_customer_payment",
+          "transaction_hash": "0xe91dafa060ffdcd3c291964e82c10078146046d22d69673d8caea918002a0562"
+        }
+      }
+    ],
+    "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+    "backend_image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+    "scope": "GENUINE_ALCHEMY_TESTNET_READ_AND_WSS_DEMONSTRATION_FROM_STAGING_API",
+    "recorded_at": "2026-11-18T00:11:02.446706+00:00",
+    "customer_transfers_executed": false
+  },
+  "staging_financial_state": {
+    "environment": "staging",
+    "users": 0,
+    "organizations": 0,
+    "migrations": 28,
+    "checkouts": 0,
+    "receipts": 0,
+    "grants": 0,
+    "webhook_inbox": 0
+  },
+  "production_financial_state": {
+    "environment": "production",
+    "users": 2,
+    "organizations": 2,
+    "migrations": 28,
+    "checkouts": 0,
+    "receipts": 0,
+    "grants": 0,
+    "webhook_inbox": 0
+  },
+  "staging_post_observations": [
+    {
+      "timestamp": "2026-11-18T00:10:57.629860Z",
+      "status": 401,
+      "request_id": "a6eb0051-b7be-4330-8cf2-20ccea92231b"
+    },
+    {
+      "timestamp": "2026-11-18T00:10:58.245978Z",
+      "status": 401,
+      "request_id": "92617f49-5209-486b-b7a1-71c08ecaccdd"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:00.811578Z",
+      "status": 200,
+      "request_id": "d1bfc3b2-55d0-4f61-94bd-4002686a3cdf"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:01.932918Z",
+      "status": 200,
+      "request_id": "60bd7878-c56c-4c14-afd7-0d37f8c624d2"
+    },
+    {
+      "timestamp": "2026-11-18T00:11:42.286431Z",
+      "status": 200,
+      "request_id": "b171ce1f-dc48-4c52-ae1c-7046c4af75f4"
+    }
+  ],
+  "runtime": [
+    {
+      "container": "/azums-production-api-1",
+      "image": "sha256:7cb366088931fd29a55a4fb63b4601f05e1e93cb1f370bdc3af4d86f2e59ca40",
+      "environment": "production",
+      "fixture_services_enabled": false,
+      "paystack_test_transport_only": false,
+      "paystack_enabled": false
+    },
+    {
+      "container": "/azums-staging-api-1",
+      "image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+      "environment": "staging",
+      "fixture_services_enabled": false,
+      "paystack_test_transport_only": true,
+      "paystack_enabled": true
+    },
+    {
+      "container": "/azums-staging-payment-worker-1",
+      "image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+      "environment": "staging",
+      "fixture_services_enabled": false,
+      "paystack_test_transport_only": false,
+      "paystack_enabled": false
+    }
+  ],
+  "provider_end_to_end_customer_transfer_complete": false,
+  "production_approved": false,
+  "recorded_at": "2026-11-18T00:15:55.669730+00:00"
+}

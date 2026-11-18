@@ -1,0 +1,59 @@
+{
+  "recorded_at": "2026-11-18T00:36:14.955367+00:00",
+  "scope": "HOSTED_CI_SNAPSHOT_NOT_PROVIDER_ACCEPTANCE",
+  "deployed_application_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+  "branches": {
+    "main": {
+      "commit": "18ac0370cdf2c93b9685ae87a9d0be284013ec4d",
+      "checks": [
+        {
+          "name": "commercial",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204912401/job/134468256412"
+        },
+        {
+          "name": "rust",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204911902/job/134468254977"
+        },
+        {
+          "name": "stack",
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204911902/job/134468254569"
+        }
+      ],
+      "active_integration_step": [
+        "V2 M17 merchant and independent payer browser"
+      ]
+    },
+    "staging": {
+      "commit": "08664b2b396856fec61ca895979e2a0c5a9f6069",
+      "checks": [
+        {
+          "name": "rust",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204994155/job/134468532658"
+        },
+        {
+          "name": "stack",
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204994155/job/134468532249"
+        },
+        {
+          "name": "commercial",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44204994073/job/134468531480"
+        }
+      ],
+      "active_integration_step": [
+        "V2 M17 immutable orders and fixture checkout"
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "finalized_or_head_position": 523445099,
+      "identity": {
+        "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+        "network": "solana_devnet",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "independent_finality_certified": false,
+      "source": "genuine_alchemy_testnet_rpc"
+    },
+    {
+      "finalized_or_head_position": "0x3967ca6",
+      "identity": {
+        "identity": "0x14a34",
+        "network": "base_sepolia",
+        "provider": "alchemy",
+        "testnet": true
+      },
+      "independent_finality_certified": false,
+      "source": "genuine_alchemy_testnet_rpc"
+    }
+  ],
+  "production_approved": false,
+  "provider": "alchemy",
+  "subscriptions": [
+    {
+      "bytes_received": 174,
+      "network": "solana_devnet",
+      "notification_received": true,
+      "notification_sha256": "322b0bf69f94031714f63ca4b44f8ec3d229e2754b62729b6fc2de97b4077359",
+      "subscribed": true,
+      "subscription_closed": true
+    },
+    {
+      "bytes_received": 1930,
+      "network": "base_sepolia",
+      "notification_received": true,
+      "notification_sha256": "4d451e4f5482aceef75164541509773273c64c4e5d04b4af29358ea7027c7a48",
+      "subscribed": true,
+      "subscription_closed": true
+    }
+  ],
+  "token_observations": [
+    {
+      "asset": "USDC",
+      "commitment": "finalized",
+      "customer_balances_inferred": false,
+      "decimals": 6,
+      "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "network": "solana_devnet",
+      "total_supply_raw": "16286767227528765627",
+      "transaction": {
+        "execution_error": null,
+        "reported_confirmation_status": "finalized",
+        "response_sha256": "bc4a64ace4fdb34e3e21e13750f1bd7c64fcbdecbdab47f42b560b662ba55290",
+        "retrieved": true,
+        "signature": "4LDVF6xndKFyeWrfYn828DpJ49DJmgLSX1P4ULVbi92LonNkkxWy6mjLJTUfgYbaKGVmjvGVTyxWFThGAsuHQbd7",
+        "slot": 523445091,
+        "source": "public_testnet_mint_activity_not_an_azums_customer_payment"
+      },
+      "usdt_testnet_configured": false
+    },
+    {
+      "asset": "USDC",
+      "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "customer_balances_inferred": false,
+      "decimals": 6,
+      "finality_tag": "finalized",
+      "finalized_block_number": "0x39667b1",
+      "independent_finality_certified": false,
+      "network": "base_sepolia",
+      "transaction": {
+        "block_hash": "0x6a85f6cb85270a0c9c5d22b4bc19b2ad0ed76f06b4aa2c4468fcc9180ff13b75",
+        "block_number": "0x39667b1",
+        "execution_status": "0x1",
+        "response_sha256": "7b5038cb5aeae6dee7ac67d8b499f175b23e4235361c0426ef00ef562f940cac",
+        "retrieved": true,
+        "source": "public_testnet_block_activity_not_an_azums_customer_payment",
+        "transaction_hash": "0xe91dafa060ffdcd3c291964e82c10078146046d22d69673d8caea918002a0562"
+      }
+    }
+  ],
+  "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+  "backend_image": "sha256:cc525062c4c7c035824f808dd5f0a41072f4c01ac7ff7e673df48c283797a753",
+  "scope": "GENUINE_ALCHEMY_TESTNET_READ_AND_WSS_DEMONSTRATION_FROM_STAGING_API",
+  "recorded_at": "2026-11-18T00:11:02.446706+00:00",
+  "customer_transfers_executed": false
+}

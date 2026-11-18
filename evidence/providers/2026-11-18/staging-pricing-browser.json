@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_STAGING_BROWSER_WITH_REAL_RUST_CATALOG",
+  "url": "https://staging.getazums.com/pricing",
+  "catalog_version": "founder-proposed-v1-2026-11-17",
+  "checks": [
+    "five backend-priced plans render",
+    "monthly and annual exact USD amounts switch correctly",
+    "annual billing preserves monthly allowances",
+    "proposal and purchase-closed disclosure visible",
+    "no checkout purchase action",
+    "mobile fits viewport",
+    "no JavaScript CSP or hydration errors"
+  ],
+  "api_interception_used": false,
+  "purchases_enabled": false
+}

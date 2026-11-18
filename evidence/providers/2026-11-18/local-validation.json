@@ -30,7 +30,15 @@
       "exceptions": []
     }
   },
-  "exact_release_frontend_build": "required_by_packager_before_activation",
+  "exact_release_frontend_build": {
+    "status": "PASS",
+    "source_commit": "3ee3b49c87ceb0643e780454c0a9713cb8816993",
+    "targets": [
+      "application renderer",
+      "public website"
+    ],
+    "deployed_to": "staging application renderer only; public website build not deployed"
+  },
   "real_provider_end_to_end_complete": false,
   "real_money_execution_enabled": false,
   "production_approved": false
