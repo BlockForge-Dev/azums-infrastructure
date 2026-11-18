@@ -434,6 +434,16 @@ async fn main() -> Result<(), &'static str> {
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    if std::env::args().nth(1).as_deref() == Some("staff-access") {
+        let result = azums_identity::run_staff_access_operator(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await?;
+        println!("{result}");
+        return Ok(());
+    }
     if !config.real_service() {
         azums_registry::install(&pool).await?;
     }
@@ -487,6 +497,70 @@ async fn main() -> Result<(), &'static str> {
 mod tests {
     use super::*;
     use tower::ServiceExt;
+
+    #[tokio::test]
+    async fn staff_authentication_keeps_origin_csrf_and_api_key_boundaries() {
+        let boundary = azums_platform::browser::BrowserBoundary::configure(
+            "staging",
+            "https://staging.getazums.com",
+            Some("https://staging.getazums.com"),
+            Some("172.29.45.10"),
+        )
+        .unwrap_or_else(|_| panic!("trusted staff boundary"));
+        let app = app_in_environment("staging", boundary);
+        for (path, origin, csrf, bearer) in [
+            (
+                "/v1/internal/auth/login",
+                Some("https://other.example"),
+                Some("1"),
+                false,
+            ),
+            (
+                "/v1/internal/auth/login",
+                Some("https://staging.getazums.com"),
+                None,
+                false,
+            ),
+            ("/v1/internal/auth/login", None, Some("1"), false),
+            ("/v1/internal/session", None, None, true),
+            ("/v1/internal/auth/login", None, None, true),
+        ] {
+            let mut req = Request::builder()
+                .uri(path)
+                .method(if path.ends_with("session") {
+                    "GET"
+                } else {
+                    "POST"
+                });
+            req = req.header("x-azums-client-ip", "198.51.100.11");
+            if let Some(value) = origin {
+                req = req.header("origin", value);
+            }
+            if let Some(value) = csrf {
+                req = req.header("x-azums-csrf", value);
+            }
+            if bearer {
+                req = req.header(
+                    "authorization",
+                    format!("Bearer azums_staging_{}", "a".repeat(64)),
+                );
+            }
+            let mut req = req
+                .body(Body::from("{}"))
+                .unwrap_or_else(|_| panic!("bounded staff request"));
+            req.extensions_mut()
+                .insert(axum::extract::ConnectInfo(std::net::SocketAddr::from((
+                    [172, 29, 45, 10],
+                    12345,
+                ))));
+            let response = app
+                .clone()
+                .oneshot(req)
+                .await
+                .unwrap_or_else(|_| panic!("staff boundary response"));
+            assert_eq!(response.status(), StatusCode::FORBIDDEN, "{path}");
+        }
+    }
 
     fn app() -> Router {
         app_with_boundary(azums_platform::browser::BrowserBoundary::default())

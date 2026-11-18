@@ -59,7 +59,9 @@ mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod mail_delivery;
 mod operations;
+mod staff;
 pub use mail_delivery::run as run_mail_worker;
+pub use staff::access_operator as run_staff_access_operator;
 mod registry;
 mod signers;
 mod solana;
@@ -363,7 +365,7 @@ async fn session(
         &config.environment,
         config.browser_boundary.hosted,
     )?);
-    let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,u.email_verified,u.mfa_cipher IS NOT NULL AS mfa_enabled FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now()")
+    let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,u.email_verified,u.mfa_cipher IS NOT NULL AS mfa_enabled FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at>now() AND s.audience='customer'")
         .bind(hash).fetch_optional(conn).await?.ok_or_else(unauthorized)?;
     let result = Session {
         id: row.try_get("id")?,
@@ -602,6 +604,11 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/auth/register", post(handle))
         .route("/v1/auth/login", post(handle))
+        .route("/v1/internal/auth/login", post(handle))
+        .route("/v1/internal/auth/mfa", post(handle))
+        .route("/v1/internal/auth/logout", post(handle))
+        .route("/v1/internal/session", get(handle))
+        .route("/v1/internal/overview", get(handle))
         .route("/v1/auth/logout", post(handle))
         .route("/v1/auth/me", get(handle))
         .route("/v1/auth/verify-email", post(handle))
@@ -1176,7 +1183,18 @@ async fn handle(
                 .map_err(|_| bad("bounded webhook required"))?;
             return paystack::webhook(&state, &headers, &raw).await.map(ok);
         }
-        let implemented = azums_platform::runtime::identity_path(&path)
+        if staff::path(&path) {
+            if !staff::enabled(&state.config) {
+                return Err(missing());
+            }
+            if headers.contains_key("authorization") {
+                return Err(denied(
+                    "staff browser session required; API keys are not staff credentials",
+                ));
+            }
+        }
+        let implemented = staff::path(&path)
+            || azums_platform::runtime::identity_path(&path)
             || paystack::path(&path)
             || native_wallets::enabled(&state.config) && native_wallets::path(&path);
         if state.config.real_service() && !implemented {
@@ -1237,7 +1255,9 @@ async fn handle(
                 return Err(denied("CSRF header required"));
             }
         }
-        if path.starts_with("/v1/auth/") && method != Method::GET {
+        if (path.starts_with("/v1/auth/") || path.starts_with("/v1/internal/auth/"))
+            && method != Method::GET
+        {
             let mut conn = state.pool.acquire().await?;
             rate(&mut conn, &format!("auth:{peer}:{path}"), 30).await?;
         }

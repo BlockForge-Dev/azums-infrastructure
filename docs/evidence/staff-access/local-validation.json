@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_STAFF_AUTH_IMPLEMENTATION_AND_FINANCIAL_REGRESSION",
+  "rust_clippy_workspace_all_targets": "PASS",
+  "rust_workspace_tests": "PASS",
+  "frontend_tests": 43,
+  "frontend_typecheck": "PASS",
+  "contracts_and_router_parity": "PASS",
+  "secret_pattern_scan": "PASS",
+  "founder_password_reset_or_captured": false,
+  "postgres_reports": [
+    "postgres-auth.json",
+    "commercial-regression.json"
+  ],
+  "browser_scope": "Isolated loopback contract responses; not hosted founder authentication",
+  "production_changed": false
+}

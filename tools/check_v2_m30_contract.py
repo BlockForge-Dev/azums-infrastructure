@@ -12,7 +12,7 @@ historical={p:set(v)&methods for p,v in spec['paths'].items()}
 # rejecting every extension or silently ignoring undocumented routes.
 commercial=json.loads((R/'docs/contracts/real-service.openapi.json').read_text(encoding='utf-8'))
 extensions={p:set(v)&methods for p,v in commercial['paths'].items() if p not in historical and not p.startswith('/v1/pricing')}
-assert len(extensions)==16
+assert len(extensions)==21
 expected=historical|extensions
 assert actual==expected, {'missing':sorted(expected.keys()-actual.keys()),'undocumented':sorted(actual.keys()-expected.keys()),'changed_methods':[p for p in actual.keys()&expected.keys() if actual[p]!=expected[p]]}
 if '/v1/pricing' in commercial['paths']:
@@ -43,4 +43,4 @@ subprocess.run(['python','tools/package_v2_m30_sdk.py'],cwd=R,check=True);assert
 for name in ['apps/website/index.html','apps/developer/index.html']:
  text=(R/name).read_text(encoding='utf-8');assert '<html lang="en">' in text and 'name="viewport"' in text and 'Skip to content' in text
  assert not re.search(r'<script(?![^>]*\bsrc=)',text) and not re.search(r'\bonclick=',text)
-print('PASS M30: 209 historical paths / 255 operations plus 16 separately contracted commercial/provider identity paths, 27 read/write scopes, resolved schemas and exact deterministic SDK package/source bindings.')
+print('PASS M30: 209 historical paths / 255 operations plus 21 separately contracted commercial/provider identity paths, 27 read/write scopes, resolved schemas and exact deterministic SDK package/source bindings.')

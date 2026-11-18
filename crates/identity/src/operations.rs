@@ -127,6 +127,9 @@ pub(super) async fn execute(
     body: Value,
     request: Uuid,
 ) -> Result<Reply> {
+    if staff::path(path) {
+        return staff::route(state, method, path, headers, body, request).await;
+    }
     if native_wallets::enabled(&state.config) && native_wallets::path(path) {
         let parts: Vec<_> = path.trim_matches('/').split('/').collect();
         return native_wallets::route(

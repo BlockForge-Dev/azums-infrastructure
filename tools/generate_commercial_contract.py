@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from provider_frontend_contract import paths as provider_paths
+from staff_frontend_contract import paths as staff_paths
 ROOT = Path(__file__).resolve().parents[1]
 
 def generate():
@@ -42,7 +43,8 @@ def generate():
     paths['/v1/pricing']={'get':{'operationId':'get_v1_pricing','summary':'Read the proposed Rust-owned USD pricing catalog; does not authorize purchases','security':[],'responses':{'200':{'description':'Versioned founder proposal. Production purchases disabled.','content':{'application/json':{'schema':proposed_schema}}},'503':{'description':'Catalog unavailable; no substituted pricing'}}}}
     paths['/v1/billing/paystack/webhook']={'post':{'operationId':'post_v1_billing_paystack_webhook','summary':'Provider only: authenticate exact raw bytes, persist inbox, then reconcile','security':[],'x-authentication':'Paystack timestamped HMAC-SHA512 signing secret; legacy only without configured modern secret','responses':{'200':{'description':'Durably accepted'},'401':{'description':'Invalid signature'},'503':{'description':'Not accepted; provider should retry'}}}}
     paths.update(provider_paths())
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.1.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    paths.update(staff_paths())
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.2.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):
@@ -69,6 +71,7 @@ def generate():
         _,_,kind,key=ref.split('/')
         components.setdefault(kind,{})[key]=old['components'][kind][key]
     components['securitySchemes']={'BrowserSession':{'type':'apiKey','in':'cookie','name':'__Host-azums_session','description':'Production host-only secure HttpOnly session. Staging uses __Host-azums_staging_session. Email verification, MFA, exact Origin and X-Azums-CSRF: 1 required for browser mutations.'},'BearerAuth':{'type':'http','scheme':'bearer','description':'Environment-scoped API key; active membership and paid API access required. Keys cannot purchase plans.'}}
+    components['securitySchemes']['StaffSession']={'type':'apiKey','in':'cookie','name':'__Host-azums_staging_staff','description':'Staging-only staff audience, active host-operator grant, password and fresh MFA; 30 minute expiry. Customer cookies and API keys cannot authorize staff routes.'}
     result['components']=components
     for value in paths.values():
         for op in value.values():

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled."
   },
   "servers": [
@@ -5947,6 +5947,416 @@
           }
         }
       }
+    },
+    "/v1/internal/auth/login": {
+      "post": {
+        "operationId": "post_v1_internal_auth_login",
+        "summary": "Staging staff login; no financial or administrative writes",
+        "security": [],
+        "x-permissions": [],
+        "responses": {
+          "200": {
+            "description": "Server-authorized staff result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mfa_required": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "mfa_required"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid, expired, revoked or wrong-audience authentication"
+          },
+          "403": {
+            "description": "Staff grant, MFA, exact Origin or CSRF requirement not met"
+          },
+          "404": {
+            "description": "Not available on production"
+          },
+          "409": {
+            "description": "Already verified challenge"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Azums-CSRF",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/internal/auth/mfa": {
+      "post": {
+        "operationId": "post_v1_internal_auth_mfa",
+        "summary": "Staging staff mfa; no financial or administrative writes",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [],
+        "responses": {
+          "200": {
+            "description": "Server-authorized staff result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mfa_verified": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "mfa_verified"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid, expired, revoked or wrong-audience authentication"
+          },
+          "403": {
+            "description": "Staff grant, MFA, exact Origin or CSRF requirement not met"
+          },
+          "404": {
+            "description": "Not available on production"
+          },
+          "409": {
+            "description": "Already verified challenge"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  }
+                },
+                "required": [
+                  "code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Azums-CSRF",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/internal/auth/logout": {
+      "post": {
+        "operationId": "post_v1_internal_auth_logout",
+        "summary": "Staging staff logout; no financial or administrative writes",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [],
+        "responses": {
+          "200": {
+            "description": "Server-authorized staff result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "signed_out": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "signed_out"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid, expired, revoked or wrong-audience authentication"
+          },
+          "403": {
+            "description": "Staff grant, MFA, exact Origin or CSRF requirement not met"
+          },
+          "404": {
+            "description": "Not available on production"
+          },
+          "409": {
+            "description": "Already verified challenge"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Azums-CSRF",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/internal/session": {
+      "get": {
+        "operationId": "get_v1_internal_session",
+        "summary": "Staging staff session; no financial or administrative writes",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [
+          "internal.overview.read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-authorized staff result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "staff_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "const": "read_only_admin"
+                    },
+                    "permissions": {
+                      "type": "array",
+                      "items": {
+                        "const": "internal.overview.read"
+                      }
+                    },
+                    "mfa_verified": {
+                      "const": true
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging"
+                      ]
+                    },
+                    "expires_epoch": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "staff_id",
+                    "email",
+                    "name",
+                    "role",
+                    "permissions",
+                    "mfa_verified",
+                    "environment",
+                    "expires_epoch"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid, expired, revoked or wrong-audience authentication"
+          },
+          "403": {
+            "description": "Staff grant, MFA, exact Origin or CSRF requirement not met"
+          },
+          "404": {
+            "description": "Not available on production"
+          },
+          "409": {
+            "description": "Already verified challenge"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          }
+        }
+      }
+    },
+    "/v1/internal/overview": {
+      "get": {
+        "operationId": "get_v1_internal_overview",
+        "summary": "Staging staff overview; no financial or administrative writes",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [
+          "internal.overview.read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-authorized staff result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging"
+                      ]
+                    },
+                    "organizations": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "users": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallets": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "verified_test_payment_receipts": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "financial_execution_enabled": {
+                      "const": false
+                    },
+                    "administrative_writes_enabled": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "organizations",
+                    "users",
+                    "wallets",
+                    "verified_test_payment_receipts",
+                    "financial_execution_enabled",
+                    "administrative_writes_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid, expired, revoked or wrong-audience authentication"
+          },
+          "403": {
+            "description": "Staff grant, MFA, exact Origin or CSRF requirement not met"
+          },
+          "404": {
+            "description": "Not available on production"
+          },
+          "409": {
+            "description": "Already verified challenge"
+          },
+          "429": {
+            "description": "Rate limit reached"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6270,6 +6680,12 @@
         "type": "http",
         "scheme": "bearer",
         "description": "Environment-scoped API key; active membership and paid API access required. Keys cannot purchase plans."
+      },
+      "StaffSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-azums_staging_staff",
+        "description": "Staging-only staff audience, active host-operator grant, password and fresh MFA; 30 minute expiry. Customer cookies and API keys cannot authorize staff routes."
       }
     }
   }

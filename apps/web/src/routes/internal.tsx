@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LockedCommandCenter } from "@/components/internal/locked";
+import { StaffConsole } from "@/components/internal/console";
 export const Route = createFileRoute("/internal")({
   head: () => ({
     meta: [
@@ -7,5 +7,5 @@ export const Route = createFileRoute("/internal")({
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
-  component: LockedCommandCenter,
+  component: StaffConsole,
 });
