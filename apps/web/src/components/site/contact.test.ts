@@ -19,6 +19,15 @@ const input = {
 const id = "b9b6bb5c-eeb2-40e1-a630-294c4aa3033a";
 afterEach(() => vi.unstubAllGlobals());
 describe("real website request boundary", () => {
+  it("explains missing privacy acknowledgement in plain language", () => {
+    const parsed = contactSchema.safeParse({ ...input, consent: false });
+    expect(parsed.success).toBe(false);
+    if (!parsed.success)
+      expect(
+        parsed.error.issues.find((issue) => issue.path[0] === "consent")
+          ?.message,
+      ).toBe("Please read and accept the website privacy notice");
+  });
   it("uses the exact Rust use-case and volume values, including Unicode ranges", () => {
     const input =
       contract.paths["/v1/public/beta-requests"].post.requestBody.content[

@@ -62,9 +62,12 @@ export const contactSchema = z.object({
     .min(20, "Tell us a little more (20+ characters)")
     .max(2000)
     .refine((v) => !hasControls(v, true), "Enter a valid message"),
-  consent: z.literal(true, {
-    message: "Please read and accept the website privacy notice",
-  }),
+  consent: z
+    .boolean()
+    .refine((value) => value, {
+      message: "Please read and accept the website privacy notice",
+    })
+    .transform(() => true as const),
   companyFax: z.string().max(0).default(""),
 });
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -3,7 +3,7 @@
   "recorded_at": "2026-11-18T16:18:04.296512+00:00",
   "scope": "LOCAL_WEBSITE_AND_BACKEND_VERIFICATION_NOT_HOSTED_INBOX_DELIVERY",
   "rust_workspace_tests_passed": 119,
-  "frontend_tests_passed": 51,
+  "frontend_tests_passed": 52,
   "clippy": "PASS -D warnings",
   "isolated_database_tls_mail": "PASS",
   "existing_identity_mail": "PASS",

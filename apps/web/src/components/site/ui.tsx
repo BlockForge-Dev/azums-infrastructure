@@ -216,7 +216,7 @@ export function SiteFooter() {
       links: [
         { to: "/site/developers", label: "Overview" },
         { to: "/docs", label: "API docs" },
-        { to: "/developers", label: "Developer console" },
+        { to: "/site/contact", label: "Beta access" },
         { to: "/site/faq", label: "FAQ" },
       ],
     },
@@ -241,8 +241,8 @@ export function SiteFooter() {
             AZUMS
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-            Non-custodial stablecoin infrastructure. Private beta targeted for
-            May 2027.
+            Non-custodial stablecoin infrastructure. Request private beta
+            access.
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Private

@@ -51,6 +51,17 @@ function Contact() {
     [failure, setFailure] = useState("");
   const attempt = useRef<{ id: string; input: ContactInput } | null>(null),
     inFlight = useRef(false);
+  function change<K extends keyof typeof value>(
+    key: K,
+    next: (typeof value)[K],
+  ) {
+    setValue((previous) => ({ ...previous, [key]: next }));
+    setErrors((previous) => {
+      const next = { ...previous };
+      delete next[key];
+      return next;
+    });
+  }
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (inFlight.current || receipt) return;
@@ -113,7 +124,7 @@ function Contact() {
           value={value[key]}
           onChange={(e) => {
             setReceipt(undefined);
-            setValue({ ...value, [key]: e.target.value });
+            change(key, e.target.value);
           }}
           aria-invalid={!!errors[key]}
           aria-describedby={errors[key] ? `${key}-error` : undefined}
@@ -159,7 +170,7 @@ function Contact() {
               value={value.useCase}
               onChange={(e) => {
                 setReceipt(undefined);
-                setValue({ ...value, useCase: e.target.value });
+                change("useCase", e.target.value);
               }}
               aria-invalid={!!errors.useCase}
             >
@@ -183,7 +194,7 @@ function Contact() {
               value={value.monthlyVolume}
               onChange={(e) => {
                 setReceipt(undefined);
-                setValue({ ...value, monthlyVolume: e.target.value });
+                change("monthlyVolume", e.target.value);
               }}
               aria-invalid={!!errors.monthlyVolume}
             >
@@ -210,7 +221,7 @@ function Contact() {
               value={value.message}
               onChange={(e) => {
                 setReceipt(undefined);
-                setValue({ ...value, message: e.target.value });
+                change("message", e.target.value);
               }}
               aria-invalid={!!errors.message}
             />
@@ -228,9 +239,7 @@ function Contact() {
                 autoComplete="off"
                 tabIndex={-1}
                 value={value.companyFax}
-                onChange={(e) =>
-                  setValue({ ...value, companyFax: e.target.value })
-                }
+                onChange={(e) => change("companyFax", e.target.value)}
               />
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed">
@@ -239,9 +248,7 @@ function Contact() {
                 type="checkbox"
                 className="mt-1 accent-primary"
                 checked={value.consent}
-                onChange={(e) =>
-                  setValue({ ...value, consent: e.target.checked })
-                }
+                onChange={(e) => change("consent", e.target.checked)}
                 aria-invalid={!!errors.consent}
               />
               <span>
