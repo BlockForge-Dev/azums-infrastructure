@@ -26,14 +26,20 @@ function Docs() {
         </h1>
         <p className="my-5">
           Identity and commercial payments use the existing Rust backend and
-          PostgreSQL. Wallets, stablecoin checkout, payouts and other financial
-          products remain unavailable until genuine providers are connected.
+          PostgreSQL. Wallet setup capabilities and balance observations reflect
+          the connected testnet providers and current customer permissions.
+          Native checkout, payouts and other financial execution remain
+          unavailable where their providers and approval requirements are not
+          connected.
         </p>
-        <a
-          className="primary-link"
-          href="https://app.getazums.com/openapi.json"
-        >
+        <a className="primary-link" href="/openapi.json">
           Download current OpenAPI
+        </a>
+        <a
+          className="secondary-link ml-3"
+          href="https://getazums.com/sdk/azums-sdk.zip"
+        >
+          Download existing TypeScript SDK
         </a>
         <section className="panel my-7 p-6">
           <h2>Authentication and payment authority</h2>
@@ -51,9 +57,10 @@ function Docs() {
           </p>
           <p>
             Money is represented as exact integer strings. Plan prices use
-            currency minor units, with 100 minor units per major unit for the
-            supported currencies. Tokens, when connected, use their own asset
-            decimals. Never convert financial values through floating point.
+            provider minor units. XOF quotes must additionally represent whole
+            currency units. Tokens use their own asset decimals, including six
+            decimals for USDC. Never convert financial values through floating
+            point.
           </p>
           <p>
             Preserve the original request after an uncertain result. No
