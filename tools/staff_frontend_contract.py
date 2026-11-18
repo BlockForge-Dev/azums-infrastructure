@@ -12,6 +12,7 @@ def paths():
         ('/v1/internal/session','get',None,session),
         ('/v1/internal/overview','get',None,overview),
     ]:
+        response['properties']['request_id']={'type':'string','format':'uuid','description':'Server-generated IAM response envelope identifier'}
         op={'operationId':method+'_'+path.strip('/').replace('/','_'),'summary':'Staging staff '+path.split('/')[-1]+'; no financial or administrative writes','security':[] if path.endswith('/login') else [{'StaffSession':[]}],'x-permissions':[] if '/auth/' in path else ['internal.overview.read'],'responses':{'200':{'description':'Server-authorized staff result','content':{'application/json':{'schema':response}}},'400':{'description':'Invalid input'},'401':{'description':'Invalid, expired, revoked or wrong-audience authentication'},'403':{'description':'Staff grant, MFA, exact Origin or CSRF requirement not met'},'404':{'description':'Not available on production'},'409':{'description':'Already verified challenge'},'429':{'description':'Rate limit reached'}}}
         if request is not None:
             op['requestBody']={'required':True,'content':{'application/json':{'schema':request}}}

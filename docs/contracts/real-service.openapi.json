@@ -5964,6 +5964,11 @@
                   "properties": {
                     "mfa_required": {
                       "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Server-generated IAM response envelope identifier"
                     }
                   },
                   "required": [
@@ -6048,6 +6053,11 @@
                   "properties": {
                     "mfa_verified": {
                       "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Server-generated IAM response envelope identifier"
                     }
                   },
                   "required": [
@@ -6129,6 +6139,11 @@
                   "properties": {
                     "signed_out": {
                       "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Server-generated IAM response envelope identifier"
                     }
                   },
                   "required": [
@@ -6235,6 +6250,11 @@
                     "expires_epoch": {
                       "type": "integer",
                       "minimum": 0
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Server-generated IAM response envelope identifier"
                     }
                   },
                   "required": [
@@ -6321,6 +6341,11 @@
                     },
                     "administrative_writes_enabled": {
                       "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Server-generated IAM response envelope identifier"
                     }
                   },
                   "required": [
