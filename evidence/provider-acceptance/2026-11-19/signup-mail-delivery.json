@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "verify_email",
+    "state": "accepted",
+    "accepted": true,
+    "attempts": 1
+  },
+  {
+    "kind": "verify_email",
+    "state": "accepted",
+    "accepted": true,
+    "attempts": 1
+  },
+  {
+    "kind": "mfa_enrolled",
+    "state": "accepted",
+    "accepted": true,
+    "attempts": 1
+  }
+]

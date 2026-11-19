@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_HOSTED_SIGNUP_MFA_AND_WORKSPACE",
+  "api_interception_used": false,
+  "email": "support@getazums.com",
+  "user_id": "872e393a-a037-4fe7-ac84-ee03e08edf25",
+  "organization_id": "1b8a71b3-9762-4aca-9e13-2946df0a3666",
+  "qr_rendered": true,
+  "setup_key_hidden_by_default": true,
+  "explicit_key_download": true,
+  "recovery_codes_hidden_by_default": true,
+  "explicit_recovery_download": true,
+  "seed_removed_after_confirmation": true,
+  "requested_footer_removed": true,
+  "founder_account_changed": false,
+  "financial_operations": 0
+}

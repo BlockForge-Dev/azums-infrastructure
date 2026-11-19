@@ -5,6 +5,73 @@ use reqwest::{Client, StatusCode};
 use serde_json::{Value, json};
 use std::time::Duration;
 
+#[derive(Clone, Copy)]
+struct Acceptance {
+    org: uuid::Uuid,
+    expires: u64,
+}
+fn acceptance(
+    org: Option<&str>,
+    expires: Option<&str>,
+) -> Result<Option<Acceptance>, &'static str> {
+    let org = org.filter(|v| !v.is_empty());
+    let expires = expires.filter(|v| !v.is_empty());
+    match (org, expires) {
+        (None, None) => Ok(None),
+        (Some(org), Some(expires)) => {
+            let org =
+                uuid::Uuid::parse_str(org).map_err(|_| "invalid test acceptance workspace")?;
+            let expires = expires
+                .parse::<u64>()
+                .map_err(|_| "invalid test acceptance deadline")?;
+            if org.is_nil() || expires == 0 {
+                return Err("explicit test workspace and deadline required");
+            }
+            Ok(Some(Acceptance { org, expires }))
+        }
+        _ => Err("test acceptance workspace and deadline must be configured together"),
+    }
+}
+fn acceptance_config() -> Result<Option<Acceptance>, &'static str> {
+    acceptance(
+        std::env::var("AZUMS_PAYSTACK_TEST_ACCEPTANCE_ORGANIZATION_ID")
+            .ok()
+            .as_deref(),
+        std::env::var("AZUMS_PAYSTACK_TEST_ACCEPTANCE_EXPIRES_EPOCH")
+            .ok()
+            .as_deref(),
+    )
+}
+fn admitted(
+    environment: &str,
+    globally_ready: bool,
+    cohort: Option<Acceptance>,
+    org: uuid::Uuid,
+    now: u64,
+) -> bool {
+    environment == "staging"
+        && if let Some(cohort) = cohort {
+            cohort.org == org && now < cohort.expires
+        } else {
+            globally_ready
+        }
+}
+pub(super) fn purchase_allowed(config: &Config, org: uuid::Uuid) -> bool {
+    acceptance_config().is_ok_and(|cohort| {
+        admitted(
+            &config.environment,
+            std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() == Ok("true"),
+            cohort,
+            org,
+            super::now(),
+        )
+    })
+}
+pub(super) fn acceptance_restricted() -> bool {
+    // A malformed configuration must never advertise generally available purchases.
+    !matches!(acceptance_config(), Ok(None))
+}
+
 pub(super) enum Initialization {
     Ready(String),
     Rejected,
@@ -156,7 +223,10 @@ impl Paystack {
             // handling. Empty catalog, no initialization or paid entitlements.
             return Self::test_operator(std::path::Path::new(&path)).map(Some);
         }
-        if std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() != Ok("true") {
+        let cohort = acceptance_config()?;
+        if std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() != Ok("true")
+            && cohort.is_none()
+        {
             return Err(
                 "recurring subscription reconciliation has not passed its staging acceptance gates",
             );
@@ -552,6 +622,24 @@ impl Paystack {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn acceptance_is_tenant_bound_and_expiry_does_not_become_global_access() {
+        let org = uuid::Uuid::from_u128(1);
+        let other = uuid::Uuid::from_u128(2);
+        let cohort = Some(Acceptance { org, expires: 100 });
+        assert!(admitted("staging", false, cohort, org, 99));
+        assert!(!admitted("staging", true, cohort, other, 99));
+        assert!(!admitted("staging", true, cohort, org, 100));
+        assert!(!admitted("production", true, cohort, org, 99));
+        assert!(!admitted("staging", false, None, org, 99));
+        assert!(admitted("staging", true, None, org, 99));
+        assert!(acceptance(Some(&org.to_string()), Some("100")).is_ok());
+        assert!(acceptance(Some(&org.to_string()), None).is_err());
+        assert!(acceptance(None, Some("100")).is_err());
+        assert!(acceptance(Some("bad"), Some("100")).is_err());
+        assert!(acceptance(Some(&uuid::Uuid::nil().to_string()), Some("100")).is_err());
+        assert!(acceptance(Some(&org.to_string()), Some("0")).is_err());
+    }
     #[tokio::test]
     async fn webhook_only_transport_cannot_initialize_or_verify_a_purchase() {
         let http = Client::builder()

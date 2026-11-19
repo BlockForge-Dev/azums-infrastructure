@@ -273,7 +273,7 @@ pub(super) async fn assert_guard_boundaries(pool: &PgPool, org: Uuid, owner: Uui
             .await,
     );
     let expired = Uuid::new_v4();
-    need(db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,armed_at,expires_at) VALUES($1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,'{}',$6,'[]',$6,clock_timestamp()-interval '16 minutes',clock_timestamp()-interval '1 minute')").bind(expired).bind(second_org).bind(owner).bind(parent).bind(format!("Expired {expired}")).bind(&sha).execute(pool).await);
+    need(db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,armed_at,expires_at) VALUES($1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,'{}',$6,'[]',$6,statement_timestamp()-interval '16 minutes',statement_timestamp()-interval '1 minute')").bind(expired).bind(second_org).bind(owner).bind(parent).bind(format!("Expired {expired}")).bind(&sha).execute(pool).await);
     assert!(
         reserve(pool, expired, &sha).await.is_err(),
         "deadline denies dispatch even before cleanup runs"

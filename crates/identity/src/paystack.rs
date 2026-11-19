@@ -186,9 +186,14 @@ pub(super) async fn route(
         }
         ["billing", "plans"] if method == Method::GET => {
             match Paystack::load(&state.config).map_err(|_| unavailable())? {
-                Some(p) if !p.transport_only => Ok(
-                    json!({"configured":true,"catalog_version":p.catalog.version,"plans":p.catalog.plans,"environment":state.config.environment}),
-                ),
+                Some(p)
+                    if !p.transport_only
+                        && super::paystack_client::purchase_allowed(&state.config, org) =>
+                {
+                    Ok(
+                        json!({"configured":true,"catalog_version":p.catalog.version,"plans":p.catalog.plans,"environment":state.config.environment}),
+                    )
+                }
                 None | Some(_) => Ok(
                     json!({"configured":false,"plans":[],"environment":state.config.environment,"reason":"Production purchases are closed; supported currencies, proposed tariff approval and recurring-lifecycle acceptance are outstanding"}),
                 ),
@@ -261,6 +266,9 @@ async fn initialize(
     headers: &HeaderMap,
     body: Value,
 ) -> Result<Value> {
+    if !super::paystack_client::purchase_allowed(&state.config, org) {
+        return Err(unavailable());
+    }
     if body.get("offer_id").is_some() {
         return super::subscriptions::initialize(state, org, headers, body).await;
     }

@@ -28,9 +28,11 @@ pub(super) fn snapshot(config: &Config) -> Value {
     let custody = turnkey(config).is_some();
     let payment_provider = paystack(config);
     let payments = payment_provider.is_some();
+    let restricted_checkout = super::paystack_client::acceptance_restricted();
     let checkout = payment_provider
         .as_ref()
-        .is_some_and(|p| !p.transport_only && p.mode == "test");
+        .is_some_and(|p| !p.transport_only && p.mode == "test")
+        && !restricted_checkout;
     let wallets = native_wallets::enabled(config) && rpc && custody;
     // A configured provider cannot imply a currently authorized customer workflow.
     // In particular, neither local approval-file presence nor a paid provider
@@ -41,12 +43,12 @@ pub(super) fn snapshot(config: &Config) -> Value {
         "providers":[
             provider("alchemy",rpc,"RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",&["solana_devnet","base_sepolia"]),
             provider("turnkey",custody,"Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",&["solana_devnet","base_sepolia"]),
-            provider("paystack",payments,if checkout {"Test checkout and fixed renewal operations use Paystack test mode. No live payments are enabled."} else {"Provider credentials are configured for read-only test access; checkout configuration is incomplete."},&[])
+            provider("paystack",payments,if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Other customer purchases and all live collections remain closed."} else if checkout {"Test checkout and fixed renewal operations use Paystack test mode. No live payments are enabled."} else {"Provider credentials are configured for read-only test access; checkout configuration is incomplete."},&[])
         ],
         "modules":[
             module("account","Account and team","available","Azums login, email verification, MFA, invitations and member access are connected. New staging workspaces include the proposed two-seat Developer allowance.","/app/team"),
             module("wallets","Wallets and balances",if wallets {"limited"} else {"unavailable"},"Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.","/app/wallets"),
-            module("billing","Plans and billing",if checkout {"available"} else {"limited"},if checkout {"Paystack test checkout, verified receipts, fixed renewal consent, subscription status, invoices and cancellation are connected. Quotes disclose the actual NGN test charge; production tariff approval is separate."} else {"Proposed tariffs and existing records are available. Test checkout configuration is incomplete."},"/app/billing"),
+            module("billing","Plans and billing",if checkout {"available"} else {"limited"},if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Existing billing records and monitoring remain available."} else if checkout {"Paystack test checkout, verified receipts, fixed renewal consent, subscription status, invoices and cancellation are connected. Quotes disclose the actual NGN test charge; production tariff approval is separate."} else {"Proposed tariffs and existing records are available. Test checkout configuration is incomplete."},"/app/billing"),
             module("developers","API keys and webhooks","limited","Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.","/app/developers"),
             module("collections","Collections and merchant checkout","unavailable","Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.","/app/collections"),
             module("payouts","Payouts and treasury","unavailable","Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.","/app/payouts"),

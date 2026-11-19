@@ -54,10 +54,10 @@ pub(super) async fn route(
 ) -> Result<Value> {
     match parts {
         ["billing", "subscription-offers"] if method == Method::GET => match provider(state) {
-            Ok(p) => Ok(
+            Ok(p) if super::paystack_client::purchase_allowed(&state.config, org) => Ok(
                 json!({"configured":true,"environment":"staging","catalog_version":p.catalog.version,"plans":p.catalog.plans,"terms_version":model::TERMS,"disclosure":model::DISCLOSURE,"live_collections_enabled":false}),
             ),
-            Err(_) => Ok(
+            Err(_) | Ok(_) => Ok(
                 json!({"configured":false,"environment":state.config.environment,"plans":[],"reason":"Fixed subscription checkout is not connected","live_collections_enabled":false}),
             ),
         },
@@ -90,6 +90,9 @@ async fn create_offer(
     headers: &HeaderMap,
     body: Value,
 ) -> Result<Value> {
+    if !super::paystack_client::purchase_allowed(&state.config, org) {
+        return Err(unavailable());
+    }
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Input {
@@ -160,6 +163,9 @@ pub(super) async fn initialize(
     headers: &HeaderMap,
     body: Value,
 ) -> Result<Value> {
+    if !super::paystack_client::purchase_allowed(&state.config, org) {
+        return Err(unavailable());
+    }
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Input {

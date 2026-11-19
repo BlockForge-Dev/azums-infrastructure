@@ -7,10 +7,16 @@
   "fixture_ui_evidence_separate_from_hosted_signups": true,
   "real_signup_created": true,
   "real_signup_email": "support@getazums.com",
-  "real_signup_verified": false,
+  "real_signup_verified": true,
   "founder_credentials_changed": false,
   "turnkey_permission_created": false,
   "turnkey_oneoff_armed": false,
   "paystack_payment_completed": false,
-  "production_changed": false
+  "production_changed": false,
+  "hosted_mfa_enrollment": "PASS",
+  "ordinary_workspace_created": true,
+  "mfa_confirmation_smtp_accepted": true,
+  "staging_mfa_source_commit": "42f10ad13debf24519063bec4da40170ba1de83e",
+  "anchain_authenticated_request_completed": true,
+  "anchain_customer_risk_screening_accepted": false
 }
