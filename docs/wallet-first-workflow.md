@@ -67,3 +67,18 @@ the temporary one-off cannot be silently promoted into a reusable application gr
 Run the genuine customer/device steps only when the complete frozen intent and
 absolute expiry can be reviewed. Do not start the short-lived enrollment window
 while the creation method or device approval remains undecided.
+
+## Deployed wallet recovery checkpoint
+
+The wallet recovery UI is deployed from `a2706da0fd385cd8b6761aeebde7d6163ec926d2`
+on staging. TypeScript and all 80 frontend tests passed. Exact public asset bytes,
+OpenAPI, anonymous authentication gates, the three worker heartbeats and the
+independent watchdog passed hosted checks. Existing financial values, staff grants,
+production containers and all 40 migration checksums were preserved. See
+[hosted evidence](../evidence/full-workflow/2026-11-19/wallet-first-hosted.json).
+
+GitHub's jobs did not execute because of the account's billing/spending limit;
+[the recorded annotation](../evidence/full-workflow/2026-11-19/hosted-ci.json)
+is not a hosted CI pass. The founder Chrome login was verified before deployment;
+the updated interactive device flow has not been completed. No new enrollment,
+provider creation or connected wallet is claimed.
