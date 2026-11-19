@@ -299,6 +299,24 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                35,
+                Cow::Borrowed("turnkey oneoff creation guard"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0035_turnkey_oneoff_creation_guard.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                36,
+                Cow::Borrowed("mfa setup notices"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0036_mfa_setup_notices.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

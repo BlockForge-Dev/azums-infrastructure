@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "findings": {},
+  "tool": "bun 1.4.4 audit --json",
+  "fixed_versions": {
+    "zod": "4.6.7",
+    "vite": "8.1.7",
+    "vitest": "4.1.12",
+    "typescript-eslint": "8.73.0",
+    "seroval": "1.8.2",
+    "source-map-js": "1.2.3",
+    "js-yaml": "4.3.2",
+    "nanoid": "3.3.20"
+  },
+  "unused_build_plugin_removed": "@lovable.dev/vite-tanstack-config",
+  "advisory_exceptions_added": false
+}

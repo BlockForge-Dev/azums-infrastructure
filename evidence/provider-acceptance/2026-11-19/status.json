@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "frontend_tests": 62,
+  "frontend_typecheck": "PASS",
+  "auth_recovery_http_tls_smtp": "PASS",
+  "qr_independently_decoded": true,
+  "fixture_ui_evidence_separate_from_hosted_signups": true,
+  "real_signup_created": true,
+  "real_signup_email": "support@getazums.com",
+  "real_signup_verified": false,
+  "founder_credentials_changed": false,
+  "turnkey_permission_created": false,
+  "turnkey_oneoff_armed": false,
+  "paystack_payment_completed": false,
+  "production_changed": false
+}

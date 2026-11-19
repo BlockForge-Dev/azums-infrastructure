@@ -61,8 +61,10 @@ mod onboarding;
 mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
+mod provider_oneoff;
 mod website_leads;
 mod workspace_access;
+pub use provider_oneoff::run as run_provider_oneoff_operator;
 pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
     if config.environment != "staging" {
         return Err("integration diagnostics are staging-only");
@@ -432,7 +434,7 @@ async fn mail(
     recipient: &str,
     kind: &str,
     token: &str,
-) -> Result<()> {
+) -> Result<Uuid> {
     let id = Uuid::new_v4();
     let cipher = crypto::seal(
         &config.identity_key,
@@ -453,7 +455,7 @@ async fn mail(
             .execute(conn)
             .await?;
     }
-    Ok(())
+    Ok(id)
 }
 async fn billing_notice(conn: &mut PgConnection, config: &Config, recipient: &str) -> Result<Uuid> {
     let id = Uuid::new_v4();

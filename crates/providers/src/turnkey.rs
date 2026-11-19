@@ -244,6 +244,42 @@ impl Turnkey {
         )
         .await
     }
+    /// Read every child page before a manually authorized one-off operation.
+    /// No creation, approval, signing or credential mutation is performed.
+    pub async fn suborganization_snapshot(&self) -> Result<Vec<uuid::Uuid>> {
+        let mut children = std::collections::BTreeSet::new();
+        let mut cursor: Option<String> = None;
+        for _ in 0..100 {
+            let mut pagination = json!({"limit":"100"});
+            if let Some(ref after) = cursor {
+                pagination["after"] = json!(after);
+            }
+            let page = self
+                .request(
+                    "/public/v1/query/list_suborgs",
+                    json!({"organizationId":self.organization,"paginationOptions":pagination}),
+                )
+                .await?;
+            let ids = page["organizationIds"]
+                .as_array()
+                .filter(|v| v.len() <= 100)
+                .ok_or("bounded complete child page required")?;
+            for value in ids {
+                let id = value
+                    .as_str()
+                    .and_then(|s| uuid::Uuid::parse_str(s).ok())
+                    .ok_or("invalid provider child identity")?;
+                if id == self.organization || !children.insert(id) {
+                    return Err("provider pagination repeated an identity");
+                }
+            }
+            if ids.len() < 100 {
+                return Ok(children.into_iter().collect());
+            }
+            cursor = ids.last().and_then(Value::as_str).map(str::to_owned);
+        }
+        Err("child snapshot incomplete; do not authorize creation")
+    }
     pub async fn accounts(&self, organization: uuid::Uuid, wallet: uuid::Uuid) -> Result<Value> {
         self.request(
             "/public/v1/query/list_wallet_accounts",

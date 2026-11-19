@@ -885,6 +885,7 @@ mod integration_tests {
         super::super::payment_currencies::assert_quote_boundaries(&state, org, buyer).await;
         super::super::subscriptions::assert_lifecycle_boundaries(&stage, buyer).await;
         super::super::workspace_access::assert_identity_boundaries(&stage).await;
+        super::super::provider_oneoff::assert_guard_boundaries(&pool, org, buyer).await;
         pool.close().await;
     }
 }

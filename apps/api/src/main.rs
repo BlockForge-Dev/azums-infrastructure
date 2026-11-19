@@ -444,6 +444,14 @@ async fn main() -> Result<(), &'static str> {
     let pool = azums_platform::connect(&config)
         .await
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    if std::env::args().nth(1).as_deref() == Some("provider-oneoff") {
+        return azums_identity::run_provider_oneoff_operator(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
     if std::env::args().nth(1).as_deref() == Some("staff-access") {
         let result = azums_identity::run_staff_access_operator(
             &pool,

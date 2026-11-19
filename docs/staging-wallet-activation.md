@@ -1,17 +1,52 @@
-# Bounded staging wallet activation
+# One-off unfunded Turnkey creation: revised scope
 
-The previous temporary Turnkey permission was deleted after its unfunded control proof. This request is a fresh, temporary provisioning window for the already implemented staging customer-passkey workflow.
+Status: the local PostgreSQL dispatch fence is tested; customer-bound manual passkey handoff and the independent watchdog still require connection and verification. NOT armed; no permission or provider creation has been submitted. This supersedes the earlier one-hour reusable service-user proposal, which the founder did not approve.
 
-- Parent organization: `60d45888-5f74-48f4-bfcf-104c6ff09050`.
-- Service user: `e106882a-947b-4eb9-9da9-4cb6a3428642` (Azums Staging Provisioner).
-- Effect: `EFFECT_ALLOW`.
-- Consensus: `approvers.any(user, user.id == 'e106882a-947b-4eb9-9da9-4cb6a3428642')`.
-- Condition: `activity.type == 'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8'`.
-- Time: one hour, starting at submission; exact UTC timestamps are generated immediately before preparing the provider dialog and checked against Turnkey's recorded rule.
-- Application admission: one original customer workspace creation, enforced transactionally by the existing native provisioning approval record. An unresolved dispatch consumes that allowance.
-- Turnkey itself does not impose a creation-count cap in this rule. Unauthorized requests during the window could incur provider costs; the application admission cap is not a provider quota.
-- No signing, export, parent-root management or recovery permission is added. No mainnet transfer or real-money payment is authorized. The workspace starts unfunded.
-- The customer creates and controls the passkey on their own device. No customer signing credential is copied to Azums.
-- Delete the permission after one completed or uncertain creation, and verify its removal. Automatic expiry remains an independent boundary.
+## Bound customer and exact operation
 
-The operator prepares the provider form, but the founder must approve the policy using Turnkey's device/passkey prompt. The existing API subsequently verifies the exact parent, service user, policy ID and time rule before accepting the application approval file. Existing customer-control checks must pass before any accounts are exposed to the customer workspace. The deleted earlier permission is never silently restored.
+- Azums organization: `ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8` (Obinna Victor, existing active staging workspace).
+- Customer owner: `163af4f1-ed18-4aad-ba8f-a791e2464c2e` (`founder@getazums.com`, email verified and MFA enabled).
+- Turnkey parent: `60d45888-5f74-48f4-bfcf-104c6ff09050`.
+- Immutable attempt: `ff2cd097-f846-4453-b395-a2c944c85771`.
+- Exact allowed activity: `ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8`, submitted once to `POST https://api.turnkey.com/public/v1/submit/create_sub_organization`.
+- Exact child name: `Azums staging control proof ff2cd097-f846-4453-b395-a2c944c85771`.
+- Customer root: one customer-controlled passkey, quorum 1. No platform API key, service user, shared signing key, OAuth identity or recovery authority is added to the child.
+- The complete public credential attestation and parameters must be frozen, canonically hashed and displayed before dispatch. Until that customer credential exists, the operation is a draft and cannot be armed. Any mismatch in target, parent, child name, root user, accounts or request hash blocks dispatch.
+- Requested accounts, if the dashboard can bind the complete reviewed intent: Solana Devnet and Base Sepolia addresses only. No funding, transactions or signing operation forms part of this creation. Turnkey key material itself is not network-restricted; Azums enforces the test-network boundary. If the dashboard cannot express and show the exact customer-root intent, stop without creating an alternative workspace.
+
+## No reusable application permission
+
+Turnkey's current policy-language documentation does not expose create-suborganization parameters or a one-creation counter. We will not claim that a generic CREATE policy is one-time or customer-bound. No new `EFFECT_ALLOW` policy is granted to Azums Staging Provisioner, and no credential capable of creating a workspace is mounted into the application or workers. The previous permission remains deleted. Existing native automatic provisioning remains closed.
+
+The privileged operation must instead use the founder's existing Turnkey dashboard passkey/device flow, approving this exact creation. The existing founder root credential stays under the founder's control; it is never copied into Azums, an operator script, a browser automation profile or a repository. The operator may prepare the public intent and read results but cannot complete the device prompt.
+
+## Effective expiry and single attempt
+
+The guard is NOT armed now: there is no active start or expiry. Immediately before the ready-to-review device operation, one immutable arming record sets `armed_at` using PostgreSQL's clock and `expires_at = armed_at + 15 minutes`. The exact UTC and Lagos expiry must be shown before any dispatch. An expired window cannot be extended or reset. If customer/device setup is not ready, the window must not start.
+
+A staging PostgreSQL row binds the attempt, customer, owner, parent, exact request/intent hashes and the complete pre-operation child-ID snapshot. Unique constraints prevent another attempt being substituted for this customer. An atomic conditional update consumes the only dispatch allowance, and commits before the provider submit control can be invoked. Concurrent reservations admit one; a crash or lost provider reply consumes the allowance. Only read-only reconciliation of the original activity and child list is permitted afterward. No automatic retry, new name, new timestamp or replacement request is allowed.
+
+## Closure, revocation and timeout
+
+There is no new reusable provider permission to revoke in this design. On success, failure or uncertainty the local authorization closes immediately; the guarded state never returns to prepared. The absolute 15-minute check denies dispatch even if a cleanup process fails. A separately scheduled timeout closes the draft/dispatch record, records the reason and removes any one-off dispatch artifact. A pending provider activity must be rejected or independently observed terminal before acceptance; if its rejection requires device confirmation, the result stays unresolved and no further creation is permitted. Do not describe local timeout as cancellation of an already submitted provider activity.
+
+Before arming and after closure, authenticated Turnkey readback must verify that the service user has no creation/signing/export/recovery permission. If unexpected delegated permission exists, stop and revoke that exact grant with founder device approval before any creation. The application continues to have no create-capable credential even if provider cleanup is delayed. The founder's pre-existing root account is not revoked.
+
+## Evidence required for acceptance
+
+1. Record the complete paginated pre-operation child-ID set and its SHA-256; an incomplete snapshot blocks arming.
+2. Record exact reviewed intent, hashes, bound IDs, start/expiry, atomic reservation result and founder device-approval evidence.
+3. Read the original Turnkey activity ID, activity type, parent, intent, votes, result and suborganization ID from authenticated provider APIs. A screenshot or HTTP 200 alone is insufficient.
+4. Compare the complete post-operation child set: the only addition must be the single returned child. Additional or unexplained workspaces block acceptance; do not delete unrelated workspaces.
+5. Confirm customer-only root authority, zero platform signing/export access, no recovery grants and no funding/broadcast operation. Do not expose this child as a connected Azums wallet until its customer-control binding independently passes.
+6. Record closed guard state, any activity rejection, provider permission readback, and no-extra-workspace result. Keep secrets and reusable authorizations out of evidence and screenshots.
+
+No policy creation, wallet signing, private-key export, transaction broadcast, recovery execution, funding or live financial operation is authorized by this plan. The founder's conditional approval allows one attempt only after these controls are demonstrated and the exact final intent/expiry are shown.
+
+Sources: [Turnkey create-suborganization API](https://docs.turnkey.com/api-reference/activities/create-sub-organization), [policy evaluation](https://docs.turnkey.com/features/policies/overview), [exposed policy parameters](https://docs.turnkey.com/features/policies/language#activity-parameters).
+
+## Current implementation evidence and deliberate closure
+
+The isolated PostgreSQL regression exercised two concurrent reservations (one accepted), a changed intent, an attempted target change, an attempted expiry extension, a duplicate customer attempt, an uncertain result, deletion of retained evidence and an already expired window. These checks passed. The private `provider-oneoff` CLI contains no provider submit, policy creation, key export, signing or transfer method.
+
+Live arming is deliberately blocked unless the exact owner has an unexpired `awaiting_manual_approval` enrollment whose stored attestation hash matches the reviewed customer credential, and an independently verified timeout watchdog is ready. The current native enrollment UI does not yet produce that manual handoff state. No attempt was armed, so there is no effective expiry or provider creation to report. A draft guard is not permission to bypass those missing conditions. No Turnkey permission was restored or created.

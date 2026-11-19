@@ -396,8 +396,19 @@ async fn enroll(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     .map_err(|_| internal())?;
     db::query("UPDATE iam_users SET mfa_pending_cipher=$1,mfa_pending_until=now()+interval '10 minutes' WHERE id=$2").bind(cipher).bind(s.user_id).execute(&mut *tx).await?;
     tx.commit().await?;
+    let label: String = s
+        .email
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+                (b as char).to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
+        .collect();
     Ok(ok(
-        json!({"secret":secret,"otpauth_uri":format!("otpauth://totp/Azums:{}?secret={secret}&issuer=Azums&algorithm=SHA1&digits=6&period=30",s.user_id),"shown_once":true,"expires_in_seconds":600}),
+        json!({"secret":secret,"otpauth_uri":format!("otpauth://totp/Azums:{label}?secret={secret}&issuer=Azums&algorithm=SHA1&digits=6&period=30"),"shown_once":true,"expires_in_seconds":600}),
     ))
 }
 async fn confirm(
@@ -452,6 +463,19 @@ async fn confirm(
         json!({"recovery_codes_issued":8}),
     )
     .await?;
+    let notice = mail(
+        &mut tx,
+        &state.config,
+        &s.email,
+        "mfa_enrolled",
+        "mfa-enrolled-notice-v1",
+    )
+    .await?;
+    db::query("INSERT INTO iam_mfa_setup_notices(outbox_id,user_id) VALUES($1,$2)")
+        .bind(notice)
+        .bind(s.user_id)
+        .execute(&mut *tx)
+        .await?;
     tx.commit().await?;
     Ok(with_cookie(
         ok(json!({"mfa_verified":true,"recovery_codes":recovery,"shown_once":true})),

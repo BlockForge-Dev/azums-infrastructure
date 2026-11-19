@@ -6,6 +6,24 @@ use std::path::Path;
 
 pub async fn run(args: Vec<String>) -> Result<()> {
     match args.first().map(String::as_str) {
+        Some("anchain-score") if args.len() == 5 => {
+            let provider = crate::anchain::Anchain::load("staging", Path::new(&args[1]))?;
+            let protocol: crate::anchain::Protocol = serde_json::from_value(json!(args[2]))
+                .map_err(|_| "explicit supported mainnet intelligence protocol required")?;
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_err(|_| "system clock unavailable")?
+                .as_secs();
+            let value = provider.score(protocol, &args[3], now).await?;
+            save_report(
+                Path::new(&args[4]),
+                &serde_json::to_value(value).map_err(|_| "intelligence encoding unavailable")?,
+            )?;
+            println!(
+                "Provider intelligence saved privately. No financial clearance, signing, transfer or testnet substitution."
+            );
+            Ok(())
+        }
         Some("wallet-balances") if args.len() == 5 => {
             let provider = Alchemy::load("staging", Path::new(&args[1]))?;
             let sol = provider

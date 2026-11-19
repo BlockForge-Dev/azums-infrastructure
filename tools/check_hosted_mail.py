@@ -103,7 +103,7 @@ class MailFixture:
             writer.close()
 
 
-async def main(website=False):
+async def main(website=False, enrollment=False):
     subprocess.run(['cargo', 'build', '--bin', 'azums-api', '--locked', '--offline'], cwd=ROOT, check=True)
     run_id = uuid.uuid4().hex[:8]
     folder = ROOT / '.local/hosted-mail-qa' / run_id
@@ -174,6 +174,12 @@ async def main(website=False):
             await asyncio.sleep(.25)
         else:
             raise RuntimeError('Isolated API readiness timed out')
+        if enrollment:
+            from check_mfa_enrollment import scenario
+            report=await scenario(origin,sql,start,fixture,folder)
+            (folder/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
+            print(json.dumps(report,indent=2))
+            return
         if website:
             from check_website_beta import scenario
             report=await scenario(origin,sql,start,fixture,folder)
