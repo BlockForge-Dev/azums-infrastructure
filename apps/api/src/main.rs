@@ -556,10 +556,15 @@ mod tests {
             ("/v1/public/beta-requests", None, None, true),
             ("/v1/internal/session", None, None, true),
             ("/v1/internal/integrations", None, None, true),
+            ("/v1/internal/sections/organizations", None, None, true),
+            ("/v1/internal/sections/billing", None, None, true),
             ("/v1/internal/auth/login", None, None, true),
         ] {
             let mut req = Request::builder().uri(path).method(
-                if path.ends_with("session") || path.ends_with("integrations") {
+                if path.ends_with("session")
+                    || path.ends_with("integrations")
+                    || path.contains("/internal/sections/")
+                {
                     "GET"
                 } else {
                     "POST"

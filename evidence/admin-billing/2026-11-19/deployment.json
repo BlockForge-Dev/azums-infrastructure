@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_ALL_ADMIN_PAGES_AND_LOVABLE_BILLING",
+  "release": "real_20261119T104536Z_01002624",
+  "source_commit": "01002624964e3385f766c34c24d4cb168d3df0a3",
+  "frontend_source_commit": "01002624964e3385f766c34c24d4cb168d3df0a3",
+  "backend_source_commit": "01002624964e3385f766c34c24d4cb168d3df0a3",
+  "backend_image": "sha256:f7110b3faf9e92de97830e62618c85418b6d815a3c431b0c69c83a17d0a65da7",
+  "renderer_image": "sha256:d9cf39e378b881e2e5dcd5c76266126381fcdca272ae2b7411cc0679fefe5740",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "non_target_containers_predate_release": true,
+  "previous_release": "real_20261119T091640Z_53d39f47",
+  "old_migration_checksums_preserved": true,
+  "original_financial_values_and_states_unchanged": true,
+  "scheduler_metadata_changes": [
+    "commercial_checkouts.next_verify_at",
+    "commercial_checkouts.updated_at"
+  ],
+  "post_deployment_integrity_check_reconciled": true,
+  "migration_versions_added": [
+    37
+  ],
+  "migration_count": 37,
+  "staff_account": "founder@getazums.com",
+  "staff_role": "read_only_admin",
+  "staff_permissions": [
+    "internal.overview.read",
+    "internal.platform.read"
+  ],
+  "staff_password_changed": false,
+  "founder_mfa_changed": false,
+  "other_staff_grants_expanded": false,
+  "admin_navigation_pages": 13,
+  "financial_or_admin_writes_enabled": false,
+  "paystack_test_checkout_enabled": false,
+  "paystack_acceptance_expires_epoch": 1,
+  "billing_flags_preserved": true,
+  "turnkey_oneoff_armed": false,
+  "backup_sha256": "a5c24b2ccac915f04b07c7daf54c900e8952912511a5c52c57b62548a1df6748",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "updated_at": "2026-11-19T10:55:24.366630+00:00"
+}

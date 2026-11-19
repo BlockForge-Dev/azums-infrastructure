@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_AXUM_ROUTER_BOUNDARY",
+  "test": "tests::staff_authentication_keeps_origin_csrf_and_api_key_boundaries",
+  "new_staff_paths": [
+    "/v1/internal/sections/organizations",
+    "/v1/internal/sections/billing"
+  ],
+  "api_key_rejected": true,
+  "live_database_touched": false
+}

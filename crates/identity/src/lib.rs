@@ -641,6 +641,7 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/internal/auth/logout", post(handle))
         .route("/v1/internal/session", get(handle))
         .route("/v1/internal/overview", get(handle))
+        .route("/v1/internal/sections/{section}", get(handle))
         .route("/v1/public/beta-requests", post(handle))
         .route("/v1/internal/integrations", get(handle))
         .route("/v1/organizations/{org}/integrations", get(handle))
