@@ -248,6 +248,18 @@ mod tests {
                 .unwrap_or_else(|| panic!("field exists")) = json!(124);
             assert!(subscription(&changed, &p, 123).is_err());
         }
+        // The genuine hosted acceptance returned 13392100 for a subscription
+        // whose accepted plan and initial paid receipt are exactly 13392111.
+        // Parent-account evidence and a matching plan must not hide that loss.
+        let mut truncated_renewal = v.clone();
+        truncated_renewal["amount"] = json!(13392100);
+        assert!(subscription(&truncated_renewal, &p, 123).is_err());
+        let mut incomplete_embedded_identity = v.clone();
+        incomplete_embedded_identity["customer"]
+            .as_object_mut()
+            .unwrap_or_else(|| panic!("customer object"))
+            .remove("integration");
+        assert!(subscription(&incomplete_embedded_identity, &p, 123).is_err());
         let mut changed = v;
         changed["customer"] = json!({"email":"owner@example.test"});
         assert!(subscription(&changed, &p, 123).is_err());
