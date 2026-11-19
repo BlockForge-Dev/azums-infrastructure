@@ -1,0 +1,17 @@
+{
+  "state": "cancelled_unaccepted",
+  "currency": "NGN",
+  "checkout_id": "7e8342b5-f518-4933-a15a-0c9266b6896a",
+  "evidence_sha256": "6aa066249c2f4c522def9d2aeba9ad265fdf937496607baa38ed09c69ccac721",
+  "provider_status": "non-renewing",
+  "paid_term_changed": false,
+  "new_charge_attempted": false,
+  "accepted_amount_minor": "13392111",
+  "observed_amount_minor": "13392100",
+  "subscription_accepted": false,
+  "status": "PASS",
+  "scope": "GENUINE_AUTHENTICATED_ORIGINAL_PAYSTACK_SUBSCRIPTION_CLOSURE",
+  "financial_records_and_paid_terms_unchanged": true,
+  "idempotent_retained_readback": true,
+  "live_money_used": false
+}

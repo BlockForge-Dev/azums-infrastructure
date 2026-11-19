@@ -87,3 +87,42 @@ presentation. Deployment and hosted results are recorded separately after execut
 References: [Paystack subscription API](https://paystack.com/docs/api/subscription/),
 [AnChain provider-maintained endpoint definitions](https://github.com/AnChainAI/anchain-data-mcp),
 [Turnkey create-suborganization API](https://docs.turnkey.com/api-reference/activities/create-sub-organization).
+
+## Executed staging result
+
+Release `real_20261119T131201Z_d91cb0f0` is deployed on staging from application
+commit `d91cb0f014ec1a213caf003b8984d6deda46636d`, with backend and frontend built
+from the same source. Migration 0038 applied; all 37 earlier checksums and original
+financial values were preserved. A private database backup was created and its
+archive listing verified; a full backup restoration was not performed this run.
+Production containers and the public production contract remained unchanged.
+
+The original Paystack TEST dispatch is now `cancelled_unaccepted`, backed by a
+fresh authenticated `non-renewing` response. Accepted amount remains 13,392,111
+NGN minor units; observed mismatched subscription amount remains 13,392,100.
+Repeated closure returns retained evidence without another provider request.
+The one original receipt and paid-term grant remain; no subscription or renewal
+invoice was accepted. No wallet, provider workspace, signature or payment was
+created during this repair.
+
+Local verification passed: 128 Rust workspace tests; the two database tests that
+the workspace normally ignores were run separately and passed in disposable
+databases; 78 frontend tests in 15 files; TypeScript; both packaged frontend
+builds; gateway/renderer/website checks and generated API contracts.
+
+Hosted verification passed: exact published OpenAPI and frontend assets;
+anonymous rejection; authenticated reads for membership, access, integrations,
+wallet capabilities and billing; cross-tenant and staff-audience rejection;
+short-lived read-only QA API-key creation, scope checks, rotation and revocation;
+metadata excludes the key secrets. All QA keys were revoked. The initial key test
+incorrectly expected HTTP 200 for creation; the API correctly returned 201. That
+original test key was reconciled and revoked before the corrected test ran.
+
+Actual Overview, Wallets, Billing, Developers and Team screens were captured with
+the task-created QA session, without response interception or mock data. There
+were no uncaught browser errors. Billing shows the original exact verified
+receipt and paid term and no longer shows the cancelled setup as pending.
+
+GitHub Actions did **not** execute its jobs: GitHub's annotation reports failed
+account payments or an insufficient spending limit. Hosted CI is not a pass and
+remains separate from the executed local and staging evidence.

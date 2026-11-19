@@ -10,7 +10,7 @@
     "typescript": "PASS",
     "tests": 78,
     "suites": 15,
-    "production_build": "PASS_before_final_presentation_helper; packaged build repeated before deployment"
+    "production_build": "PASS; both packaged presentation variants and hosted images built from d91cb0f"
   },
   "gateway_renderer_website": {
     "tests": 6,
