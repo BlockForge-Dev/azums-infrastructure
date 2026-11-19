@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_RENDERED_LAYOUT_AND_INTERACTIONS",
+  "billing_data": "Authenticated read-only responses from the task-created staging workspace",
+  "billing_api_reads": 20,
+  "staff_data": "Isolated local contract fixtures; no hosted staff session or grant used",
+  "admin_pages": [
+    "overview",
+    "organizations",
+    "payments",
+    "outcomes",
+    "support",
+    "risk",
+    "compliance",
+    "enforcement",
+    "audit",
+    "infrastructure",
+    "wallets",
+    "billing",
+    "providers"
+  ],
+  "admin_navigation_links": 13,
+  "disabled_admin_navigation": 0,
+  "billing_metric_cards": 4,
+  "billing_plan_cards": 5,
+  "invoice_search": true,
+  "csv_exact_minor_units": true,
+  "receipt_not_mislabelled_invoice": true,
+  "plan_dialog": true,
+  "mobile_width": 390,
+  "geometry": {
+    "font": "Geist, \"Helvetica Neue\", sans-serif",
+    "size": "27px"
+  },
+  "financial_mutations": 0,
+  "api_interception_used_for_local_qa": true
+}

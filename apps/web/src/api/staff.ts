@@ -7,7 +7,9 @@ export const staffSession: z.ZodType<
   email: z.string().email(),
   name: z.string(),
   role: z.literal("read_only_admin"),
-  permissions: z.array(z.literal("internal.overview.read")),
+  permissions: z.array(
+    z.enum(["internal.overview.read", "internal.platform.read"]),
+  ),
   mfa_verified: z.literal(true),
   environment: z.enum(["local", "sandbox", "staging"]),
   expires_epoch: z.number().int().positive(),
@@ -36,11 +38,71 @@ export class StaffError extends Error {
     );
   }
 }
+export const staffSectionIds = [
+  "organizations",
+  "payments",
+  "outcomes",
+  "support",
+  "risk",
+  "compliance",
+  "enforcement",
+  "audit",
+  "infrastructure",
+  "wallets",
+  "billing",
+] as const;
+export type StaffSectionId = (typeof staffSectionIds)[number];
+export const staffSection: z.ZodType<
+  ProviderOperations["get_v1_internal_sections_section"]["response"]
+> = z
+  .object({
+    section: z.enum(staffSectionIds),
+    title: z.string(),
+    description: z.string(),
+    environment: z.enum(["local", "sandbox", "staging"]),
+    data_state: z.enum(["available", "not_connected"]),
+    columns: z.array(
+      z.object({
+        key: z.string(),
+        label: z.string(),
+        kind: z.enum(["text", "money"]),
+      }),
+    ),
+    rows: z.array(z.record(z.string(), z.string())).max(50),
+    total_count: z.number().int().nonnegative().safe().nullable(),
+    limit: z.literal(50),
+    note: z.string(),
+    administrative_writes_enabled: z.literal(false),
+    financial_execution_enabled: z.literal(false),
+  })
+  .superRefine((value, ctx) => {
+    const keys = new Set(value.columns.map((c) => c.key));
+    for (const row of value.rows)
+      if (!row["id"] || Object.keys(row).some((k) => !keys.has(k)))
+        ctx.addIssue({
+          code: "custom",
+          message: "Unexpected staff record projection",
+        });
+    for (const row of value.rows)
+      for (const column of value.columns)
+        if (
+          column.kind === "money" &&
+          (!/^[0-9]+$/.test(row[column.key] ?? "") ||
+            !["USD", "NGN", "GHS", "ZAR", "KES", "XOF"].includes(
+              row["currency"] ?? "",
+            ))
+        )
+          ctx.addIssue({
+            code: "custom",
+            message: "Invalid exact financial record",
+          });
+  });
 export async function staffRequest<T>(
   path:
     | "session"
     | "overview"
     | "integrations"
+    | `sections/${StaffSectionId}`
     | "auth/login"
     | "auth/mfa"
     | "auth/logout",

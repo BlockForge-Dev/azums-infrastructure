@@ -1,0 +1,16 @@
+{
+  "design_source": "azums-source-v2.zip",
+  "archive_sha256": "546261f6d7045f0622cf99ec3915b94f69e7957ee4b76ebe575bf2d9f13f53da",
+  "reference_component": "src/components/azums/billing-screen.tsx",
+  "retained_structure": [
+    "PageHeader",
+    "four MetricCard components",
+    "usage rail rows",
+    "policy-grid plan cards",
+    "wallet-toolbar invoice filters",
+    "data-table",
+    "InvoiceDialog presentation"
+  ],
+  "preview_client_imported": false,
+  "mock_financial_actions_imported": false
+}

@@ -317,6 +317,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                37,
+                Cow::Borrowed("staff platform reads"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0037_staff_platform_reads.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

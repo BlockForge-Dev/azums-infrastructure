@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   commercial,
@@ -14,11 +15,19 @@ import {
 } from "@/api/subscriptions";
 import { useSession, ErrorNotice } from "./session";
 
-export function RecurringBilling() {
+export function RecurringBilling({
+  initialPlan,
+  initialInterval = "monthly",
+}: {
+  initialPlan?: string | undefined;
+  initialInterval?: "monthly" | "annually";
+}) {
   const { org, session, expired } = useSession();
   const cache = useQueryClient();
   const root = [session.user.id, org.environment, org.id, "commercial"];
-  const [interval, setInterval] = useState<"monthly" | "annually">("monthly");
+  const [interval, setInterval] = useState<"monthly" | "annually">(
+    initialInterval,
+  );
   const [offer, setOffer] = useState<FixedOffer>();
   const [currencyConsent, setCurrencyConsent] = useState(false);
   const [renewalConsent, setRenewalConsent] = useState(false);
@@ -150,27 +159,33 @@ export function RecurringBilling() {
             the displayed charge currency and exact fixed renewal fee require
             your confirmation.
           </p>
-          <div
-            className="flex gap-2"
-            role="group"
-            aria-label="Billing interval"
-          >
-            <button
-              aria-pressed={interval === "monthly"}
-              onClick={() => setInterval("monthly")}
+          {!initialPlan && (
+            <div
+              className="flex gap-2"
+              role="group"
+              aria-label="Billing interval"
             >
-              Monthly
-            </button>
-            <button
-              aria-pressed={interval === "annually"}
-              onClick={() => setInterval("annually")}
-            >
-              Yearly · charged upfront
-            </button>
-          </div>
+              <Button
+                aria-pressed={interval === "monthly"}
+                onClick={() => setInterval("monthly")}
+              >
+                Monthly
+              </Button>
+              <Button
+                aria-pressed={interval === "annually"}
+                onClick={() => setInterval("annually")}
+              >
+                Yearly · charged upfront
+              </Button>
+            </div>
+          )}
           <div className="grid gap-4 md:grid-cols-3">
             {offers.data.plans
-              .filter((p) => p.interval === interval)
+              .filter(
+                (p) =>
+                  p.interval === interval &&
+                  (!initialPlan || p.id === `${initialPlan}_${interval}`),
+              )
               .map((p) => (
                 <section className="rounded-xl border p-5" key={p.id}>
                   <h3>{p.name}</h3>
@@ -182,12 +197,12 @@ export function RecurringBilling() {
                       ? "Every month"
                       : "Every year, upfront"}
                   </p>
-                  <button
+                  <Button
                     disabled={busy || !canWrite}
                     onClick={() => quote(p.id, p.currency)}
                   >
                     Review exact fee and renewal
-                  </button>
+                  </Button>
                 </section>
               ))}
           </div>
@@ -242,7 +257,7 @@ export function RecurringBilling() {
               pass-through fees are excluded.
             </span>
           </label>
-          <button
+          <Button
             disabled={
               busy ||
               !canWrite ||
@@ -253,7 +268,7 @@ export function RecurringBilling() {
             onClick={purchase}
           >
             Continue to Paystack test checkout
-          </button>
+          </Button>
         </section>
       )}
       {status.isPending && <p role="status">Loading subscription records…</p>}
@@ -296,18 +311,18 @@ export function RecurringBilling() {
             Paid access continues through its verified term.
           </p>
           <div className="flex gap-2">
-            <button
+            <Button
               disabled={busy || !canWrite}
               onClick={() => reconcile(s.id)}
             >
               Refresh verified status
-            </button>
-            <button
+            </Button>
+            <Button
               disabled={busy || !canWrite || s.cancellation_state !== null}
               onClick={() => reconcile(s.id, true)}
             >
               Cancel future renewal
-            </button>
+            </Button>
           </div>
           {s.cancellation_state === "unknown" && (
             <p>

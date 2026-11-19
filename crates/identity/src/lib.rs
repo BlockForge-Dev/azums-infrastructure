@@ -62,6 +62,7 @@ mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
 mod provider_oneoff;
+mod staff_sections;
 mod website_leads;
 mod workspace_access;
 pub use provider_oneoff::run as run_provider_oneoff_operator;

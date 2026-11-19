@@ -36,10 +36,13 @@ import {
   passwordAccepted,
   mfaAccepted,
   signedOut,
+  StaffError,
+  type StaffSectionId,
 } from "@/api/staff";
 import { BrandMark } from "../brand";
 import { integrationsSchema, type Integrations } from "@/api/integrations";
 import { ConnectionsView } from "../connected/connections";
+import { StaffSectionRecords } from "./section-records";
 type Staff = z.infer<typeof staffSession>;
 type Overview = z.infer<typeof staffOverview>;
 const sections = [
@@ -74,9 +77,21 @@ export function StaffConsole() {
     epoch.current++;
   }, []);
   const pathname = useLocation({ select: (location) => location.pathname });
+  const selectedSection =
+    pathname.replace(/^\/internal\/?/, "").replace(/\/$/, "") || "overview";
+  const currentSection = sections.find((s) => s[3] === selectedSection);
+  const expireStaff = useCallback(() => {
+    invalidateRequests();
+    setStaff(null);
+    setOverview(undefined);
+    setConnections(undefined);
+    setPhase("password");
+    setMessage("Your staff session expired. Sign in again.");
+  }, [invalidateRequests]);
   const refresh = useCallback(
     async (signal?: AbortSignal, checkProviders = true) => {
       const current = epoch.current;
+      let verifiedSession = false;
       try {
         const session = await staffRequest(
           "session",
@@ -88,6 +103,7 @@ export function StaffConsole() {
         if (session.expires_epoch * 1000 <= Date.now())
           throw Error("Staff session expired. Sign in again.");
         setStaff(session);
+        verifiedSession = true;
         const data = await staffRequest(
           "overview",
           staffOverview,
@@ -107,6 +123,20 @@ export function StaffConsole() {
         }
       } catch (error) {
         if (current === epoch.current && !signal?.aborted) {
+          if (
+            verifiedSession &&
+            !(
+              error instanceof StaffError &&
+              (error.status === 401 || error.status === 403)
+            )
+          ) {
+            setMessage(
+              error instanceof Error
+                ? error.message
+                : "Some records could not be refreshed.",
+            );
+            return;
+          }
           setStaff(null);
           setOverview(undefined);
           setConnections(undefined);
@@ -297,39 +327,19 @@ export function StaffConsole() {
             {group}
           </p>
           {sections
-            .filter((item) => item[0] === group)
-            .map(([, label, Icon, id]) =>
-              id === "overview" || id === "providers" ? (
-                <a
-                  key={id}
-                  href={id === "overview" ? "/internal" : "/internal/providers"}
-                  onClick={() => setMobile(false)}
-                  aria-current={
-                    (
-                      id === "providers"
-                        ? pathname === "/internal/providers"
-                        : pathname === "/internal" || pathname === "/internal/"
-                    )
-                      ? "page"
-                      : undefined
-                  }
-                  className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] font-medium ${(id === "providers" ? pathname === "/internal/providers" : pathname === "/internal" || pathname === "/internal/") ? "bg-primary/12 text-primary" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  <Icon size={15} />
-                  {label}
-                </a>
-              ) : (
-                <button
-                  key={id}
-                  disabled
-                  title="Not connected"
-                  className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[13px] text-muted-foreground disabled:opacity-50"
-                >
-                  <Icon size={15} />
-                  {label}
-                </button>
-              ),
-            )}
+            .filter((s) => s[0] === group)
+            .map(([, label, Icon, id]) => (
+              <a
+                key={id}
+                href={id === "overview" ? "/internal" : `/internal/${id}`}
+                onClick={() => setMobile(false)}
+                aria-current={selectedSection === id ? "page" : undefined}
+                className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors ${selectedSection === id ? "bg-primary/12 text-primary" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}
+              >
+                <Icon size={15} />
+                {label}
+              </a>
+            ))}
         </div>
       ))}
     </nav>
@@ -340,7 +350,7 @@ export function StaffConsole() {
       <div>
         <p className="text-sm font-semibold">Azums Command Center</p>
         <p className="text-[10px] uppercase tracking-widest text-destructive">
-          Restricted · Read-only staff
+          Restricted ? Staff only
         </p>
       </div>
     </div>
@@ -392,11 +402,9 @@ export function StaffConsole() {
             >
               <Menu size={18} />
             </button>
-            <h1 className="flex-1 text-sm font-medium">
-              {pathname === "/internal/providers"
-                ? "Provider Integrations"
-                : "Command Overview"}
-            </h1>
+            <p className="flex-1 text-sm font-medium">
+              {currentSection?.[1] ?? "Section not found"}
+            </p>
             <span className="rounded-full border border-border px-3 py-1 text-xs">
               {staff.environment}
             </span>
@@ -410,115 +418,133 @@ export function StaffConsole() {
             </button>
           </header>
           <main className="mx-auto max-w-[1400px] space-y-5 p-4 md:p-6">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-primary">
-                Platform operations
+            {message && (
+              <p role="alert" className="text-sm text-destructive">
+                {message}
               </p>
-              <h2 className="mt-2 text-2xl font-semibold">
-                Welcome, {staff.name}
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Verified staff access. Counts below come from this staging
-                database.
-              </p>
-            </div>
-            {pathname !== "/internal" &&
-              pathname !== "/internal/" &&
-              pathname !== "/internal/providers" && (
-                <section className="cc-card p-5">
-                  <h3 className="font-semibold">
-                    This section is not connected
-                  </h3>
+            )}
+            {!currentSection ? (
+              <section className="cc-card p-6">
+                <h2 className="font-semibold">Section not found</h2>
+                <a href="/internal" className="mt-3 inline-block text-primary">
+                  Open overview
+                </a>
+              </section>
+            ) : selectedSection !== "overview" &&
+              selectedSection !== "providers" ? (
+              <StaffSectionRecords
+                key={`${staff.staff_id}:${selectedSection}`}
+                id={selectedSection as StaffSectionId}
+                environment={staff.environment}
+                canRead={staff.permissions.includes("internal.platform.read")}
+                onExpired={expireStaff}
+              />
+            ) : (
+              <>
+                <div>
+                  <p className="text-xs uppercase tracking-widest text-primary">
+                    Platform operations
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold">
+                    {selectedSection === "providers"
+                      ? "Provider Integrations"
+                      : `Welcome, ${staff.name}`}
+                  </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Your current access covers the read-only overview.
-                    Additional administrative capabilities are unavailable.
+                    Verified records from this {staff.environment} environment.
+                  </p>
+                </div>
+                {selectedSection === "overview" &&
+                  (overview ? (
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                      {[
+                        ["Organizations", overview.organizations, Building2],
+                        ["Registered users", overview.users, Users],
+                        ["Customer testnet wallets", overview.wallets, Wallet],
+                        [
+                          "Verified test payment receipts",
+                          overview.verified_test_payment_receipts,
+                          ReceiptText,
+                        ],
+                      ].map(([label, count, Icon]) => {
+                        const I = Icon as typeof Wallet;
+                        return (
+                          <article
+                            key={label as string}
+                            className="cc-card p-5"
+                          >
+                            <p className="flex items-center justify-between text-xs text-muted-foreground">
+                              {label as string}
+                              <I size={16} />
+                            </p>
+                            <p className="mt-3 text-3xl font-semibold">
+                              {(count as number).toLocaleString("en-US")}
+                            </p>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p role="status">Loading the verified overview…</p>
+                  ))}
+                <section className="cc-card p-5">
+                  <h3 className="mb-4 flex items-center gap-2 font-semibold">
+                    <PlugZap size={18} className="text-primary" />
+                    Connected platform
+                  </h3>
+                  {connections ? (
+                    <ConnectionsView data={connections} />
+                  ) : (
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Checking provider connections...
+                    </p>
+                  )}
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Read-only checks are cached for up to one minute. RPC
+                    network identity, Turnkey non-root identity and Paystack
+                    test API access are checked. Signing, provisioning,
+                    subscriptions, WebSockets and payments are not exercised.
                   </p>
                   <a
-                    href="/internal"
-                    className="mt-3 inline-block text-primary"
+                    className="mt-4 mr-4 inline-block text-sm text-primary"
+                    href="/site"
                   >
-                    Open overview
+                    Public website
+                  </a>
+                  <a
+                    className="mt-4 inline-block text-sm text-primary"
+                    href="/app"
+                  >
+                    Customer workspace
                   </a>
                 </section>
-              )}
-            {overview ? (
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {[
-                  ["Organizations", overview.organizations, Building2],
-                  ["Registered users", overview.users, Users],
-                  ["Customer testnet wallets", overview.wallets, Wallet],
-                  [
-                    "Verified test payment receipts",
-                    overview.verified_test_payment_receipts,
-                    ReceiptText,
-                  ],
-                ].map(([label, count, Icon]) => {
-                  const I = Icon as typeof Wallet;
-                  return (
-                    <article key={label as string} className="cc-card p-5">
-                      <p className="flex items-center justify-between text-xs text-muted-foreground">
-                        {label as string}
-                        <I size={16} />
-                      </p>
-                      <p className="mt-3 text-3xl font-semibold">
-                        {(count as number).toLocaleString("en-US")}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <p role="status">Loading the verified overview…</p>
+                <section className="cc-card p-5">
+                  <h3 className="flex items-center gap-2 font-semibold">
+                    <ShieldCheck size={18} className="text-primary" />
+                    Your access
+                  </h3>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Password and MFA verified ?{" "}
+                    {staff.permissions.includes("internal.platform.read")
+                      ? "Platform record visibility"
+                      : "Overview access"}{" "}
+                    ? Session expires at{" "}
+                    {new Date(staff.expires_epoch * 1000).toLocaleTimeString()}.
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Financial execution, account enforcement, signing, billing
+                    changes and other administrative writes are unavailable.
+                  </p>
+                  <button
+                    onClick={() => void refresh()}
+                    className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm"
+                  >
+                    <RefreshCw size={14} />
+                    Refresh verified data
+                  </button>
+                </section>
+              </>
             )}
-            <section className="cc-card p-5">
-              <h3 className="mb-4 flex items-center gap-2 font-semibold">
-                <PlugZap size={18} className="text-primary" />
-                Connected platform
-              </h3>
-              {connections ? (
-                <ConnectionsView data={connections} />
-              ) : (
-                <p role="status" className="text-sm text-muted-foreground">
-                  Checking provider connections...
-                </p>
-              )}
-              <p className="mt-4 text-xs text-muted-foreground">
-                Read-only checks are cached for up to one minute. RPC network
-                identity, Turnkey non-root identity and Paystack test API access
-                are checked. Signing, provisioning, subscriptions, WebSockets
-                and payments are not exercised.
-              </p>
-              <a
-                className="mt-4 mr-4 inline-block text-sm text-primary"
-                href="/site"
-              >
-                Public website
-              </a>
-              <a className="mt-4 inline-block text-sm text-primary" href="/app">
-                Customer workspace
-              </a>
-            </section>
-            <section className="cc-card p-5">
-              <h3 className="flex items-center gap-2 font-semibold">
-                <ShieldCheck size={18} className="text-primary" />
-                Your access
-              </h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Password and MFA verified · Read-only overview · Session expires
-                at {new Date(staff.expires_epoch * 1000).toLocaleTimeString()}.
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Financial execution, account enforcement, signing, billing
-                changes and other administrative writes are unavailable.
-              </p>
-              <button
-                onClick={() => void refresh()}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm"
-              >
-                <RefreshCw size={14} />
-                Refresh verified data
-              </button>
-            </section>
           </main>
         </div>
       </div>

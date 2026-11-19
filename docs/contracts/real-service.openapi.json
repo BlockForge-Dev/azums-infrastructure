@@ -8576,7 +8576,10 @@
                     "permissions": {
                       "type": "array",
                       "items": {
-                        "const": "internal.overview.read"
+                        "enum": [
+                          "internal.overview.read",
+                          "internal.platform.read"
+                        ]
                       }
                     },
                     "mfa_verified": {
@@ -8721,6 +8724,176 @@
           },
           "429": {
             "description": "Rate limit reached"
+          }
+        }
+      }
+    },
+    "/v1/internal/sections/{section}": {
+      "get": {
+        "operationId": "get_v1_internal_sections_section",
+        "summary": "Explicitly granted, bounded staff record projection; no administrative writes",
+        "security": [
+          {
+            "StaffSession": []
+          }
+        ],
+        "x-permissions": [
+          "internal.platform.read"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "section",
+            "required": true,
+            "schema": {
+              "enum": [
+                "organizations",
+                "payments",
+                "outcomes",
+                "support",
+                "risk",
+                "compliance",
+                "enforcement",
+                "audit",
+                "infrastructure",
+                "wallets",
+                "billing"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current environment only; genuine allowlisted records or explicit unconnected state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "section": {
+                      "enum": [
+                        "organizations",
+                        "payments",
+                        "outcomes",
+                        "support",
+                        "risk",
+                        "compliance",
+                        "enforcement",
+                        "audit",
+                        "infrastructure",
+                        "wallets",
+                        "billing"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging"
+                      ]
+                    },
+                    "data_state": {
+                      "enum": [
+                        "available",
+                        "not_connected"
+                      ]
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "text",
+                              "money"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "maxItems": 50,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "total_count": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "limit": {
+                      "const": 50
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "administrative_writes_enabled": {
+                      "const": false
+                    },
+                    "financial_execution_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "section",
+                    "title",
+                    "description",
+                    "environment",
+                    "data_state",
+                    "columns",
+                    "rows",
+                    "total_count",
+                    "limit",
+                    "note",
+                    "administrative_writes_enabled",
+                    "financial_execution_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Staff session or MFA required"
+          },
+          "403": {
+            "description": "Explicit platform-read grant required"
+          },
+          "404": {
+            "description": "Unknown section or production access"
+          },
+          "429": {
+            "description": "Read rate limit"
           }
         }
       }

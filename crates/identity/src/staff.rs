@@ -4,15 +4,16 @@ use super::*;
 use serde::Deserialize;
 
 pub(super) fn path(path: &str) -> bool {
-    matches!(
-        path,
-        "/v1/internal/auth/login"
-            | "/v1/internal/auth/mfa"
-            | "/v1/internal/auth/logout"
-            | "/v1/internal/session"
-            | "/v1/internal/overview"
-            | "/v1/internal/integrations"
-    )
+    staff_sections::section(path).is_some()
+        || matches!(
+            path,
+            "/v1/internal/auth/login"
+                | "/v1/internal/auth/mfa"
+                | "/v1/internal/auth/logout"
+                | "/v1/internal/session"
+                | "/v1/internal/overview"
+                | "/v1/internal/integrations"
+        )
 }
 pub(super) fn enabled(config: &Config) -> bool {
     matches!(config.environment.as_str(), "local" | "sandbox" | "staging")
@@ -87,7 +88,7 @@ async fn record(
     config: &Config,
     verified: bool,
 ) -> Result<db::postgres::PgRow> {
-    let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,u.email,u.display_name,extract(epoch FROM s.expires_at)::bigint AS expires_epoch FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id JOIN iam_staff_access a ON a.user_id=u.id AND a.active AND a.role='read_only_admin' WHERE s.token_hash=$1 AND s.audience='staff' AND s.expires_at>now() AND u.email_verified AND u.mfa_cipher IS NOT NULL")
+    let row=db::query("SELECT s.id,s.user_id,s.mfa_verified,a.platform_read,u.email,u.display_name,extract(epoch FROM s.expires_at)::bigint AS expires_epoch FROM iam_sessions s JOIN iam_users u ON u.id=s.user_id JOIN iam_staff_access a ON a.user_id=u.id AND a.active AND a.role='read_only_admin' WHERE s.token_hash=$1 AND s.audience='staff' AND s.expires_at>now() AND u.email_verified AND u.mfa_cipher IS NOT NULL")
         .bind(crypto::hash(token(headers,config)?)).fetch_optional(conn).await?.ok_or_else(unauthorized)?;
     if verified && !row.try_get::<bool, _>("mfa_verified")? {
         return Err(denied("staff MFA verification required"));
@@ -319,9 +320,30 @@ pub(super) async fn route(
     let mut tx = state.pool.begin().await?;
     let row = record(&mut tx, headers, &state.config, true).await?;
     let user: Uuid = row.try_get("user_id")?;
+    if let Some(section) = staff_sections::section(path) {
+        if method != Method::GET {
+            return Err(missing());
+        }
+        db::query("SELECT user_id FROM iam_staff_access WHERE user_id=$1 AND active AND platform_read FOR SHARE").bind(user).fetch_optional(&mut *tx).await?.ok_or_else(|| denied("platform record visibility requires an explicit staff grant"))?;
+        rate(&mut tx, &format!("staff-records:{user}"), 60).await?;
+        let value = staff_sections::read(&mut tx, &state.config, section).await?;
+        record(&mut tx, headers, &state.config, true).await?;
+        audit(
+            &mut tx,
+            None,
+            user,
+            "staff.platform_records_read",
+            user,
+            request,
+            json!({"section":section,"environment":state.config.environment}),
+        )
+        .await?;
+        tx.commit().await?;
+        return Ok(ok(value));
+    }
     let value = match (method, path) {
         (&Method::GET, "/v1/internal/session") => {
-            json!({"staff_id":user,"email":row.try_get::<String,_>("email")?,"name":row.try_get::<String,_>("display_name")?,"role":"read_only_admin","permissions":["internal.overview.read"],"mfa_verified":true,"environment":state.config.environment,"expires_epoch":row.try_get::<i64,_>("expires_epoch")?})
+            json!({"staff_id":user,"email":row.try_get::<String,_>("email")?,"name":row.try_get::<String,_>("display_name")?,"role":"read_only_admin","permissions":if row.try_get::<bool,_>("platform_read")? {vec!["internal.overview.read","internal.platform.read"]}else{vec!["internal.overview.read"]},"mfa_verified":true,"environment":state.config.environment,"expires_epoch":row.try_get::<i64,_>("expires_epoch")?})
         }
         (&Method::GET, "/v1/internal/overview") => {
             let counts=db::query("SELECT (SELECT count(*) FROM organizations) AS organizations,(SELECT count(*) FROM iam_users) AS users,(SELECT count(*) FROM native_wallet_accounts) AS wallets,(SELECT count(*) FROM commercial_payment_receipts r JOIN commercial_checkouts c ON c.id=r.checkout_id WHERE c.state='paid') AS payment_receipts").fetch_one(&mut *tx).await?;
@@ -354,21 +376,25 @@ pub async fn access_operator(
 ) -> std::result::Result<Value, &'static str> {
     if config.environment != "staging"
         || args.len() != 2
-        || !matches!(args[0].as_str(), "grant-readonly" | "revoke")
+        || !matches!(
+            args[0].as_str(),
+            "grant-readonly" | "grant-platform-readonly" | "revoke"
+        )
     {
         return Err(
-            "usage on staging only: staff-access <grant-readonly|revoke> <existing verified email>",
+            "usage on staging only: staff-access <grant-readonly|grant-platform-readonly|revoke> <existing verified email>",
         );
     }
     let email = email(&args[1]).map_err(|_| "valid existing email required")?;
     let result:Result<Value>=async {
         let mut tx=pool.begin().await?;
         let user:Uuid=db::query_scalar("SELECT id FROM iam_users WHERE email=$1 AND email_verified AND mfa_cipher IS NOT NULL FOR UPDATE").bind(email).fetch_optional(&mut *tx).await?.ok_or_else(||denied("existing verified email and MFA required"))?;
-        let grant=args[0]=="grant-readonly";
-        db::query("INSERT INTO iam_staff_access(user_id,role,active) VALUES($1,'read_only_admin',$2) ON CONFLICT(user_id) DO UPDATE SET active=excluded.active").bind(user).bind(grant).execute(&mut *tx).await?;
-        db::query("DELETE FROM iam_sessions WHERE user_id=$1 AND audience='staff'").bind(user).execute(&mut *tx).await?;
-        audit(&mut tx,None,user,if grant{"staff.readonly_granted_by_host_operator"}else{"staff.access_revoked_by_host_operator"},user,Uuid::new_v4(),json!({"permissions":if grant {vec!["internal.overview.read"]}else{vec![]},"environment":"staging"})).await?;
-        tx.commit().await?;Ok(json!({"user_id":user,"active":grant,"role":"read_only_admin","environment":"staging","financial_or_admin_writes":false}))
+        let grant=args[0]!="revoke";
+        let platform=args[0]=="grant-platform-readonly";
+        db::query("INSERT INTO iam_staff_access(user_id,role,active,platform_read) VALUES($1,'read_only_admin',$2,$3) ON CONFLICT(user_id) DO UPDATE SET active=excluded.active,platform_read=excluded.platform_read").bind(user).bind(grant).bind(platform).execute(&mut *tx).await?;
+        if !platform { db::query("DELETE FROM iam_sessions WHERE user_id=$1 AND audience='staff'").bind(user).execute(&mut *tx).await?; }
+        audit(&mut tx,None,user,if platform{"staff.platform_readonly_granted_by_host_operator"}else if grant{"staff.readonly_granted_by_host_operator"}else{"staff.access_revoked_by_host_operator"},user,Uuid::new_v4(),json!({"permissions":if platform {vec!["internal.overview.read","internal.platform.read"]}else if grant {vec!["internal.overview.read"]}else{vec![]},"environment":"staging"})).await?;
+        tx.commit().await?;Ok(json!({"user_id":user,"active":grant,"role":"read_only_admin","environment":"staging","financial_or_admin_writes":false,"platform_records_read":platform}))
     }.await;
     result.map_err(|_| "staff access change failed; verify existing verified account and database")
 }
@@ -695,6 +721,113 @@ mod tests {
             .await
             .is_err()
         );
+        // Viewing the console never confers platform record access implicitly.
+        assert!(
+            route(
+                &state,
+                &Method::GET,
+                "/v1/internal/sections/organizations",
+                &headers,
+                json!({}),
+                Uuid::new_v4()
+            )
+            .await
+            .is_err()
+        );
+        need(
+            access_operator(
+                &pool,
+                &state.config,
+                vec![
+                    "grant-platform-readonly".into(),
+                    "staff@example.test".into(),
+                ],
+            )
+            .await,
+        );
+        let granted = need(
+            route(
+                &state,
+                &Method::GET,
+                "/v1/internal/session",
+                &headers,
+                json!({}),
+                Uuid::new_v4(),
+            )
+            .await,
+        );
+        assert_eq!(
+            granted.body["permissions"],
+            json!(["internal.overview.read", "internal.platform.read"])
+        );
+        for section in staff_sections::SECTIONS {
+            let path = format!("/v1/internal/sections/{section}");
+            let result = need(
+                route(
+                    &state,
+                    &Method::GET,
+                    &path,
+                    &headers,
+                    json!({}),
+                    Uuid::new_v4(),
+                )
+                .await,
+            );
+            assert_eq!(result.body["section"], *section);
+            assert_eq!(result.body["environment"], "staging");
+            assert_eq!(result.body["administrative_writes_enabled"], false);
+            assert_eq!(result.body["financial_execution_enabled"], false);
+            let rows = result.body["rows"]
+                .as_array()
+                .unwrap_or_else(|| panic!("bounded records"));
+            assert!(rows.len() <= 50);
+            let serialized = result.body.to_string();
+            assert!(!serialized.contains(password));
+            for row in rows {
+                let values = row
+                    .as_object()
+                    .unwrap_or_else(|| panic!("projection object"));
+                for key in values.keys() {
+                    assert!(
+                        ![
+                            "password_hash",
+                            "mfa_cipher",
+                            "payload_cipher",
+                            "token_hash",
+                            "authorization_url",
+                            "cancellation_token_cipher",
+                            "attestation_cipher"
+                        ]
+                        .contains(&key.as_str())
+                    );
+                }
+            }
+            assert!(
+                route(
+                    &state,
+                    &Method::GET,
+                    &path,
+                    &customer_headers,
+                    json!({}),
+                    Uuid::new_v4()
+                )
+                .await
+                .is_err()
+            );
+            assert!(
+                route(
+                    &state,
+                    &Method::POST,
+                    &path,
+                    &headers,
+                    json!({}),
+                    Uuid::new_v4()
+                )
+                .await
+                .is_err()
+            );
+        }
+        assert!(!path("/v1/internal/sections/not-a-section"));
         // Expiry is authoritative, not just a client-side timeout.
         need(
             db::query(
