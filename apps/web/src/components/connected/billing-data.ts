@@ -2,6 +2,14 @@ import { z } from "zod";
 import { receiptsSchema } from "@/api/commercial";
 import { subscriptionStatusSchema } from "@/api/subscriptions";
 
+export function pendingRenewals(
+  dispatches: z.infer<typeof subscriptionStatusSchema>["dispatches"],
+) {
+  return dispatches.filter(
+    (d) => d.state === "dispatching" || d.state === "unknown",
+  );
+}
+
 export type BillingRecord = {
   id: string;
   kind: "Invoice" | "Payment";

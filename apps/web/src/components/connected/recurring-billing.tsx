@@ -14,6 +14,7 @@ import {
   type FixedOffer,
 } from "@/api/subscriptions";
 import { useSession, ErrorNotice } from "./session";
+import { pendingRenewals } from "./billing-data";
 
 export function RecurringBilling({
   initialPlan,
@@ -272,18 +273,16 @@ export function RecurringBilling({
         </section>
       )}
       {status.isPending && <p role="status">Loading subscription records…</p>}
-      {status.data?.dispatches
-        .filter((d) => d.state !== "connected")
-        .map((d) => (
-          <section className="panel" key={d.checkout_id}>
-            <h2>Renewal setup: {d.state}</h2>
-            <p>
-              The original setup is retained. An uncertain provider response
-              does not authorize another subscription creation. Contact support
-              with checkout {d.checkout_id}.
-            </p>
-          </section>
-        ))}
+      {pendingRenewals(status.data?.dispatches ?? []).map((d) => (
+        <section className="panel" key={d.checkout_id}>
+          <h2>Renewal setup: {d.state}</h2>
+          <p>
+            The original setup is retained. An uncertain provider response does
+            not authorize another subscription creation. Contact support with
+            checkout {d.checkout_id}.
+          </p>
+        </section>
+      ))}
       {status.data?.subscriptions.map((s) => (
         <section className="panel space-y-3" key={s.id}>
           <h2>{s.plan.name}</h2>

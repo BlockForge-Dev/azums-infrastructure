@@ -347,7 +347,10 @@ export function RecordsProvider({
     detail: unavailable,
   }));
   const providers: Provider[] = (connections?.providers ?? []).map((p) => ({
-    provider: p.id.replace(/\b\w/g, (c) => c.toUpperCase()),
+    provider:
+      p.id === "anchain"
+        ? "AnChain"
+        : p.id.replace(/\b\w/g, (c) => c.toUpperCase()),
     scope:
       p.id === "alchemy"
         ? "Solana & Base RPC"
@@ -355,7 +358,7 @@ export function RecordsProvider({
           ? "Wallets & signing"
           : p.id === "paystack"
             ? "Subscription payments"
-            : "Screening",
+            : "Mainnet address intelligence",
     state: !p.configured
       ? "Not configured"
       : p.connection === "connected" &&
@@ -372,14 +375,16 @@ export function RecordsProvider({
         ? "Connection verified"
         : !p.configured
           ? "Not connected"
-          : "Connection check unavailable",
+          : p.id === "anchain"
+            ? "Mainnet intelligence only; screening acceptance pending"
+            : "Connection check unavailable",
   }));
   for (const slot of [
     { provider: "Alchemy", scope: "Solana & Base RPC" },
     { provider: "Turnkey", scope: "Wallets & signing" },
     { provider: "Paystack", scope: "Azums subscription payments" },
     { provider: "Circle CCTP", scope: "Cross-chain USDC attestations" },
-    { provider: "KYT provider", scope: "Sanctions & transaction screening" },
+    { provider: "AnChain", scope: "Mainnet address intelligence" },
   ])
     if (!providers.some((p) => p.provider === slot.provider))
       providers.push({

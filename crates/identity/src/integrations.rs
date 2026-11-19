@@ -1,7 +1,7 @@
 //! One capability view for the customer workspace and read-only staff console.
 //! Connectivity is independent of product readiness. No financial dispatch here.
 use super::*;
-use azums_providers::{Network, alchemy::Alchemy, turnkey::Turnkey};
+use azums_providers::{Network, alchemy::Alchemy, anchain::Anchain, turnkey::Turnkey};
 use std::{path::Path, time::Duration};
 
 fn alchemy(config: &Config) -> Option<Alchemy> {
@@ -17,8 +17,23 @@ fn paystack(config: &Config) -> Option<super::paystack_client::Paystack> {
         .ok()
         .flatten()
 }
+fn anchain(config: &Config) -> bool {
+    std::env::var("AZUMS_ANCHAIN_SETTINGS_FILE")
+        .ok()
+        .is_some_and(|p| Anchain::load(&config.environment, Path::new(&p)).is_ok())
+}
 fn provider(id: &str, configured: bool, detail: &str, networks: &[&str]) -> Value {
     json!({"id":id,"configured":configured,"mode":"test","connection":"not_checked","checked_at_epoch":null,"detail":detail,"networks":networks,"production_approved":false})
+}
+fn anchain_status(config: &Config) -> Value {
+    let mut p = provider(
+        "anchain",
+        anchain(config),
+        "Read-only Ethereum and Solana mainnet intelligence. No automatic credit-consuming probe, testnet clearance, Base coverage or sanctions decision is implied.",
+        &["solana_mainnet", "ethereum_mainnet"],
+    );
+    p["mode"] = json!("read_only_intelligence");
+    p
 }
 fn module(id: &str, title: &str, status: &str, detail: &str, href: &str) -> Value {
     json!({"id":id,"title":title,"status":status,"detail":detail,"href":href})
@@ -29,6 +44,7 @@ pub(super) fn snapshot(config: &Config) -> Value {
     let payment_provider = paystack(config);
     let payments = payment_provider.is_some();
     let restricted_checkout = super::paystack_client::acceptance_restricted();
+    let acceptance_open = super::paystack_client::acceptance_open();
     let checkout = payment_provider
         .as_ref()
         .is_some_and(|p| !p.transport_only && p.mode == "test")
@@ -43,12 +59,13 @@ pub(super) fn snapshot(config: &Config) -> Value {
         "providers":[
             provider("alchemy",rpc,"RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",&["solana_devnet","base_sepolia"]),
             provider("turnkey",custody,"Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",&["solana_devnet","base_sepolia"]),
-            provider("paystack",payments,if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Other customer purchases and all live collections remain closed."} else if checkout {"Test checkout and fixed renewal operations use Paystack test mode. No live payments are enabled."} else {"Provider credentials are configured for read-only test access; checkout configuration is incomplete."},&[])
+            provider("paystack",payments,if restricted_checkout && !acceptance_open {"Test purchases are closed. Existing verified receipts, paid terms and reconciliation remain available."} else if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Other customer purchases and all live collections remain closed."} else if checkout {"Test checkout and fixed renewal operations use Paystack test mode. No live payments are enabled."} else {"Provider credentials are configured for read-only test access; checkout configuration is incomplete."},&[]),
+            anchain_status(config)
         ],
         "modules":[
             module("account","Account and team","available","Azums login, email verification, MFA, invitations and member access are connected. New staging workspaces include the proposed two-seat Developer allowance.","/app/team"),
             module("wallets","Wallets and balances",if wallets {"limited"} else {"unavailable"},"Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.","/app/wallets"),
-            module("billing","Plans and billing",if checkout {"available"} else {"limited"},if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Existing billing records and monitoring remain available."} else if checkout {"Paystack test checkout, verified receipts, fixed renewal consent, subscription status, invoices and cancellation are connected. Quotes disclose the actual NGN test charge; production tariff approval is separate."} else {"Proposed tariffs and existing records are available. Test checkout configuration is incomplete."},"/app/billing"),
+            module("billing","Plans and billing",if checkout {"available"} else {"limited"},if restricted_checkout && !acceptance_open {"Test purchases are closed pending renewal acceptance. Existing billing records, paid terms and monitoring remain available."} else if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Existing billing records and monitoring remain available."} else if checkout {"Paystack test checkout, verified receipts, fixed renewal consent, subscription status, invoices and cancellation are connected. Quotes disclose the actual NGN test charge; production tariff approval is separate."} else {"Proposed tariffs and existing records are available. Test checkout configuration is incomplete."},"/app/billing"),
             module("developers","API keys and webhooks","limited","Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.","/app/developers"),
             module("collections","Collections and merchant checkout","unavailable","Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.","/app/collections"),
             module("payouts","Payouts and treasury","unavailable","Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.","/app/payouts"),

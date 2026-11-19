@@ -71,6 +71,12 @@ pub(super) fn acceptance_restricted() -> bool {
     // A malformed configuration must never advertise generally available purchases.
     !matches!(acceptance_config(), Ok(None))
 }
+pub(super) fn acceptance_open() -> bool {
+    acceptance_config()
+        .ok()
+        .flatten()
+        .is_some_and(|a| super::now() < a.expires)
+}
 
 pub(super) enum Initialization {
     Ready(String),

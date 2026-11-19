@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { billingRecords, billingCsv, catalogPlanId } from "./billing-data";
+import {
+  billingRecords,
+  billingCsv,
+  catalogPlanId,
+  pendingRenewals,
+} from "./billing-data";
 const receipt = {
   id: "receipt",
   checkout_id: "checkout",
@@ -24,6 +29,25 @@ const invoice = {
   observed_at: "2026-11-19T09:00:00Z",
 };
 describe("genuine billing document presentation", () => {
+  it("does not present cancelled or rejected renewal setup as pending", () => {
+    const states = [
+      "dispatching",
+      "unknown",
+      "connected",
+      "rejected",
+      "cancelled_before_dispatch",
+      "cancelled_unaccepted",
+    ] as const;
+    const rows = states.map((state) => ({
+      checkout_id: "checkout",
+      dispatch_at: "2026-11-19T09:00:00Z",
+      state,
+    }));
+    expect(pendingRenewals(rows).map((d) => d.state)).toEqual([
+      "dispatching",
+      "unknown",
+    ]);
+  });
   it("keeps a standalone purchase a payment receipt, without inventing an invoice", () => {
     const rows = billingRecords([], [receipt]);
     expect(rows).toHaveLength(1);

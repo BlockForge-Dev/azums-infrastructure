@@ -741,6 +741,7 @@ pub(super) async fn require_new_chargeable(
 
 #[cfg(test)]
 pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uuid) {
+    #[track_caller]
     fn need<T, E>(value: std::result::Result<T, E>) -> T {
         value.unwrap_or_else(|_| panic!("isolated recurring lifecycle regression"))
     }
@@ -1045,4 +1046,5 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
             .is_err(),
         "a reversed renewal cannot retain grace"
     );
+    super::subscription_closure::assert_storage_boundaries(pool, original, quoted, other).await;
 }

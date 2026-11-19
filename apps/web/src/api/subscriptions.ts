@@ -103,6 +103,7 @@ export const subscriptionStatusSchema: z.ZodType<
         "connected",
         "rejected",
         "cancelled_before_dispatch",
+        "cancelled_unaccepted",
       ]),
       dispatch_at: z.string(),
     }),

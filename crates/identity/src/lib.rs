@@ -9,10 +9,12 @@ mod paystack_model;
 mod paystack_operator;
 mod paystack_probe;
 pub mod pricing;
+mod subscription_closure;
 mod subscription_model;
 mod subscriptions;
 pub use paystack::run_worker as run_payment_worker;
 pub use paystack_operator::run as run_paystack_test_operator;
+pub use subscription_closure::run as run_unaccepted_subscription_closure;
 pub fn validate_commercial_configuration(config: &Config) -> std::result::Result<(), &'static str> {
     paystack_client::Paystack::load(config).map(|_| ())
 }

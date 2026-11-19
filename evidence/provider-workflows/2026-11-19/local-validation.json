@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "rust_workspace": {
+    "passed": 128,
+    "failed": 0,
+    "ignored": 2,
+    "command": "cargo test --workspace --locked --offline"
+  },
+  "frontend": {
+    "typescript": "PASS",
+    "tests": 78,
+    "suites": 15,
+    "production_build": "PASS_before_final_presentation_helper; packaged build repeated before deployment"
+  },
+  "gateway_renderer_website": {
+    "tests": 6,
+    "status": "PASS"
+  },
+  "contracts": "PASS",
+  "real_provider_requests_in_local_tests": 0,
+  "genuine_provider_evidence_separate": true,
+  "isolated_database_tests": {
+    "commercial_accounting": "PASS",
+    "staff_authorization": "PASS",
+    "runs_separately_from_two_ignored_workspace_tests": true
+  },
+  "secret_pattern_scan": "PASS"
+}

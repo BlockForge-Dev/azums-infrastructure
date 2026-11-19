@@ -3,7 +3,7 @@ def paths():
     def obj(properties):
         return {'type':'object','properties':properties,'required':list(properties),'additionalProperties':False}
     string={'type':'string'}
-    provider=obj({'id':{'enum':['alchemy','turnkey','paystack']},'configured':{'type':'boolean'},'mode':{'const':'test'},'connection':{'enum':['not_checked','connected','unavailable']},'checked_at_epoch':{'type':['integer','null'],'minimum':0},'detail':string,'networks':{'type':'array','items':{'enum':['solana_devnet','base_sepolia']}},'production_approved':{'const':False}})
+    provider=obj({'id':{'enum':['alchemy','turnkey','paystack','anchain']},'configured':{'type':'boolean'},'mode':{'enum':['test','read_only_intelligence']},'connection':{'enum':['not_checked','connected','unavailable']},'checked_at_epoch':{'type':['integer','null'],'minimum':0},'detail':string,'networks':{'type':'array','items':{'enum':['solana_devnet','base_sepolia','solana_mainnet','ethereum_mainnet']}},'production_approved':{'const':False}})
     module=obj({'id':string,'title':string,'status':{'enum':['available','limited','unavailable']},'detail':string,'href':{'type':'string','pattern':'^/app(/[-a-z]+)?$'}})
     schema=obj({'environment':{'enum':['local','sandbox','staging','production']},'generated_at_epoch':{'type':'integer','minimum':0},'real_money_enabled':{'const':False},'providers':{'type':'array','items':provider},'modules':{'type':'array','items':module}})
     schema['properties']['request_id']={'type':'string','format':'uuid'}

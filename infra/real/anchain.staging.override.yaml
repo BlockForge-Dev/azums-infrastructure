@@ -1,0 +1,11 @@
+# Optional staging intelligence adapter. No per-page billable provider probe,
+# financial clearance, testnet coverage or transfer authority is enabled.
+services:
+  api:
+    environment:
+      AZUMS_ANCHAIN_SETTINGS_FILE: /run/secrets/anchain_staging
+    secrets:
+      - anchain_staging
+secrets:
+  anchain_staging:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY:?Private staging provider directory required}/anchain-staging.json

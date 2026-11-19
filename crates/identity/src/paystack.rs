@@ -704,7 +704,7 @@ mod integration_tests {
             migrations: std::borrow::Cow::Owned(
                 all.migrations
                     .iter()
-                    .filter(|m| m.version != 31)
+                    .filter(|m| m.version != 31 && m.version != 38)
                     .cloned()
                     .collect(),
             ),
@@ -719,7 +719,7 @@ mod integration_tests {
         need(all.run(&pool).await);
         let after: Vec<(i64, Vec<u8>)> = need(
             db::query_as(
-                "SELECT version,checksum FROM _sqlx_migrations WHERE version<>31 ORDER BY version",
+                "SELECT version,checksum FROM _sqlx_migrations WHERE version NOT IN (31,38) ORDER BY version",
             )
             .fetch_all(&pool)
             .await,

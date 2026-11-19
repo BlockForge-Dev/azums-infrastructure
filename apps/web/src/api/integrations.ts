@@ -9,13 +9,20 @@ export const integrationsSchema: z.ZodType<
   real_money_enabled: z.literal(false),
   providers: z.array(
     z.object({
-      id: z.enum(["alchemy", "turnkey", "paystack"]),
+      id: z.enum(["alchemy", "turnkey", "paystack", "anchain"]),
       configured: z.boolean(),
-      mode: z.literal("test"),
+      mode: z.enum(["test", "read_only_intelligence"]),
       connection: z.enum(["not_checked", "connected", "unavailable"]),
       checked_at_epoch: z.number().int().nonnegative().safe().nullable(),
       detail: z.string(),
-      networks: z.array(z.enum(["solana_devnet", "base_sepolia"])),
+      networks: z.array(
+        z.enum([
+          "solana_devnet",
+          "base_sepolia",
+          "solana_mainnet",
+          "ethereum_mainnet",
+        ]),
+      ),
       production_approved: z.literal(false),
     }),
   ),

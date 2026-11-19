@@ -7397,7 +7397,8 @@
                               "unknown",
                               "connected",
                               "rejected",
-                              "cancelled_before_dispatch"
+                              "cancelled_before_dispatch",
+                              "cancelled_unaccepted"
                             ]
                           },
                           "dispatch_at": {
@@ -7725,7 +7726,8 @@
                               "unknown",
                               "connected",
                               "rejected",
-                              "cancelled_before_dispatch"
+                              "cancelled_before_dispatch",
+                              "cancelled_unaccepted"
                             ]
                           },
                           "dispatch_at": {
@@ -8057,7 +8059,8 @@
                               "unknown",
                               "connected",
                               "rejected",
-                              "cancelled_before_dispatch"
+                              "cancelled_before_dispatch",
+                              "cancelled_unaccepted"
                             ]
                           },
                           "dispatch_at": {
@@ -8942,14 +8945,18 @@
                             "enum": [
                               "alchemy",
                               "turnkey",
-                              "paystack"
+                              "paystack",
+                              "anchain"
                             ]
                           },
                           "configured": {
                             "type": "boolean"
                           },
                           "mode": {
-                            "const": "test"
+                            "enum": [
+                              "test",
+                              "read_only_intelligence"
+                            ]
                           },
                           "connection": {
                             "enum": [
@@ -8973,7 +8980,9 @@
                             "items": {
                               "enum": [
                                 "solana_devnet",
-                                "base_sepolia"
+                                "base_sepolia",
+                                "solana_mainnet",
+                                "ethereum_mainnet"
                               ]
                             }
                           },
@@ -9109,14 +9118,18 @@
                             "enum": [
                               "alchemy",
                               "turnkey",
-                              "paystack"
+                              "paystack",
+                              "anchain"
                             ]
                           },
                           "configured": {
                             "type": "boolean"
                           },
                           "mode": {
-                            "const": "test"
+                            "enum": [
+                              "test",
+                              "read_only_intelligence"
+                            ]
                           },
                           "connection": {
                             "enum": [
@@ -9140,7 +9153,9 @@
                             "items": {
                               "enum": [
                                 "solana_devnet",
-                                "base_sepolia"
+                                "base_sepolia",
+                                "solana_mainnet",
+                                "ethereum_mainnet"
                               ]
                             }
                           },

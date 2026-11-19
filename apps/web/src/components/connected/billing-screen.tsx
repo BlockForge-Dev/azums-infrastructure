@@ -40,6 +40,7 @@ import {
   billingRecords,
   catalogPlanId,
   downloadBilling,
+  pendingRenewals,
   type BillingRecord,
 } from "./billing-data";
 
@@ -158,8 +159,7 @@ export function BillingScreen() {
           Number((BigInt(seats) * 10000n) / BigInt(includedSeats)),
         )
       : null;
-  const pending =
-    subscriptions.data?.dispatches.filter((d) => d.state !== "connected") ?? [];
+  const pending = pendingRenewals(subscriptions.data?.dispatches ?? []);
   const selectedOrder = selected?.checkoutId
     ? orders.data?.checkouts.find((o) => o.id === selected.checkoutId)
     : undefined;

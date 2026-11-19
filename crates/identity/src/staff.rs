@@ -634,7 +634,7 @@ mod tests {
             .await,
         );
         assert_eq!(result.body["real_money_enabled"], false);
-        assert_eq!(result.body["providers"].as_array().map(Vec::len), Some(3));
+        assert_eq!(result.body["providers"].as_array().map(Vec::len), Some(4));
         assert!(
             result.body["providers"]
                 .as_array()

@@ -326,6 +326,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                38,
+                Cow::Borrowed("unaccepted subscription closure"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0038_unaccepted_subscription_closure.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

@@ -43,7 +43,7 @@ def main():
             target=(package/'source'/item.name).resolve();assert target.is_relative_to(package/'source')
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.extractfile(item).read())
-    for item in ['compose.yaml','Caddyfile','paystack.override.yaml','providers.staging.override.yaml','native-wallets.staging.override.yaml']:shutil.copyfile(ROOT/'infra/real'/item,package/item)
+    for item in ['compose.yaml','Caddyfile','paystack.override.yaml','providers.staging.override.yaml','native-wallets.staging.override.yaml','workflows.staging.override.yaml','anchain.staging.override.yaml']:shutil.copyfile(ROOT/'infra/real'/item,package/item)
     manifest={p.relative_to(package).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(package.rglob('*')) if p.is_file()}
     report={'release':name,'source_commit':commit,'images':{'backend':'azums-real:'+name,'renderer':'azums-app:'+name,'website':'azums-website:'+name},'files_sha256':manifest,'paystack_enabled':False,'fixture_services':False}
     (package/'release.json').write_text(json.dumps(report,indent=2)+'\n')
