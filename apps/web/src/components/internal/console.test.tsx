@@ -6,6 +6,25 @@ const state = vi.hoisted(() => ({
   permissions: ["internal.overview.read", "internal.platform.read"],
 }));
 vi.mock("@tanstack/react-router", () => ({
+  Link: ({
+    to,
+    params,
+    children,
+    ...props
+  }: {
+    to: string;
+    params?: { section?: string };
+    children: React.ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a
+      {...props}
+      href={to === "/internal/$section" ? `/internal/${params?.section}` : to}
+    >
+      {children}
+    </a>
+  ),
+  useNavigate: () => vi.fn(),
   useLocation: ({ select }: { select: (l: { pathname: string }) => string }) =>
     select({ pathname: state.path }),
 }));
@@ -53,10 +72,34 @@ vi.mock("@/api/staff", async (original) => ({
           { key: "amount", label: "Amount", kind: "money" },
           { key: "currency", label: "Currency", kind: "text" },
         ],
-        rows: [{ id: "original", amount: "13392111", currency: "NGN" }],
+        rows: [
+          {
+            id: "original",
+            organization: "Actual-shaped organization",
+            amount: "13392111",
+            currency: "NGN",
+            state: "paid",
+            verified: new Date().toISOString(),
+          },
+        ],
         total_count: 1,
         limit: 50,
         note: "Verified records",
+        administrative_writes_enabled: false,
+        financial_execution_enabled: false,
+      };
+    if (path.startsWith("sections/"))
+      return {
+        section: path.split("/").pop(),
+        title: "Organizations",
+        description: "Registered workspaces",
+        environment: "staging",
+        data_state: "available",
+        columns: [],
+        rows: [],
+        total_count: 0,
+        limit: 50,
+        note: "",
         administrative_writes_enabled: false,
         financial_execution_enabled: false,
       };
@@ -70,7 +113,7 @@ beforeEach(() => {
 afterEach(cleanup);
 it("opens all thirteen admin sections through links instead of disabled navigation", async () => {
   render(<StaffConsole />);
-  await screen.findByText("Welcome, Test staff");
+  await screen.findByRole("heading", { name: "Command Overview" });
   const nav = screen.getByRole("navigation", { name: "Command Center" });
   const links = within(nav).getAllByRole("link");
   expect(links).toHaveLength(13);
@@ -83,8 +126,8 @@ it("opens all thirteen admin sections through links instead of disabled navigati
 it("renders the selected admin page and genuine-shaped financial records rather than the overview fallback", async () => {
   state.path = "/internal/billing";
   render(<StaffConsole />);
-  await screen.findByText("Verified receipts");
-  expect(screen.getByText("NGN 133,921.11")).toBeTruthy();
+  await screen.findByText("NGN 133,921.11");
+  expect(screen.getByText("Invoice / payment")).toBeTruthy();
   expect(screen.queryByText("This section is not connected")).toBeNull();
   expect(
     screen
@@ -96,9 +139,7 @@ it("keeps navigation viewable while refusing detailed records without a platform
   state.path = "/internal/billing";
   state.permissions = ["internal.overview.read"];
   render(<StaffConsole />);
-  await screen.findByText(
-    "Detailed records require an explicit platform-read staff grant.",
-  );
+  await screen.findByText("You don't have access to this action.");
   expect(screen.queryByText("NGN 133,921.11")).toBeNull();
   expect(
     within(

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_ORIGINAL_EXPORT_VERSUS_CONNECTED_LOVABLE_LAYOUT",
+  "reference_data": "Original export visual examples on loopback only; excluded from deployments",
+  "connected_data": "Private snapshot of genuine bounded staging read projections; local contract session only",
+  "hosted_authentication_claimed": false,
+  "compared": {
+    "reference": {
+      "sidebar": 240,
+      "headerRows": 2,
+      "headingFont": "Geist, \"Helvetica Neue\", sans-serif",
+      "headingSize": "20px",
+      "headingWeight": "600",
+      "navFont": "13px",
+      "headerHeight": 102,
+      "tableFilters": 0,
+      "organizationHeaders": 12
+    },
+    "connected": {
+      "sidebar": 240,
+      "headerRows": 2,
+      "headingFont": "Geist, \"Helvetica Neue\", sans-serif",
+      "headingSize": "20px",
+      "headingWeight": "600",
+      "navFont": "13px",
+      "headerHeight": 102,
+      "tableFilters": 0,
+      "organizationHeaders": 12
+    }
+  },
+  "sections": [
+    "overview",
+    "organizations",
+    "payments",
+    "outcomes",
+    "support",
+    "risk",
+    "compliance",
+    "enforcement",
+    "audit",
+    "infrastructure",
+    "wallets",
+    "billing",
+    "providers"
+  ],
+  "financial_mutations": 0,
+  "mobile_width": 390
+}

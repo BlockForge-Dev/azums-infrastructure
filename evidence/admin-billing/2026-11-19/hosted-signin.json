@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_HOSTED_REJECTED_SIGN_IN_UI",
+  "screens": [
+    "admin",
+    "customer"
+  ],
+  "credential_message": "Incorrect email or password.",
+  "raw_diagnostics_visible": false,
+  "server_rejections_verified": true,
+  "existing_account_credentials_used": false,
+  "mfa_bypassed": false,
+  "financial_requests": 0,
+  "api_interception_used": false,
+  "mock_responses_used": false
+}

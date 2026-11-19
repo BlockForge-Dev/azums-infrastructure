@@ -4,6 +4,7 @@
   "billing_data": "Authenticated read-only responses from the task-created staging workspace",
   "billing_api_reads": 12,
   "staff_session_exercised": false,
+  "customer_session_denied_staff_sections": 11,
   "billing_metric_cards": 4,
   "billing_plan_cards": 5,
   "invoice_search": true,

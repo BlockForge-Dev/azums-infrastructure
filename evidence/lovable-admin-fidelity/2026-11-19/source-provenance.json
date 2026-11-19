@@ -1,0 +1,36 @@
+{
+  "source": "azums-source-v2.zip",
+  "archive_sha256": "546261f6d7045f0622cf99ec3915b94f69e7957ee4b76ebe575bf2d9f13f53da",
+  "original_components_sha256": {
+    "shell.tsx": "97b5350ad3a9bed746f2a2332c4517dd2db93bd34d15686b6d86763509deba1c",
+    "kit.tsx": "acdea52fbc4e1dad5823929962a288751e261f5b2e1e5dbd8623dcbb9369132b",
+    "sections.tsx": "4c64ff19ad42dd508f4b65fe8347a72e99b499512dd258cc4f9e67983d85c089",
+    "org-profile.tsx": "c1272b701742c538dbbd7b02166c2030b20e60b416eec8e8fbd7d95494508aff",
+    "enforcement-form.tsx": "5503e2aaab67582c5024f10a2e5dd86d9ae4574ce8e8e5422b3535c225cdb565"
+  },
+  "restored_location": "apps/web/src/components/internal/lovable",
+  "retained": [
+    "original shell JSX and Tailwind classes",
+    "two-row toolbar and command palette",
+    "original twelve-card overview layout",
+    "original table toolbar, filters, sorting, selection and pagination",
+    "original section card grids",
+    "original twelve-tab profile drawer",
+    "original enforcement form layout"
+  ],
+  "integration_changes": [
+    "actual staff cookie/password/MFA boundary retained",
+    "server environment replaces preview environment switch",
+    "server role replaces preview impersonation",
+    "actual allowlisted records replace sample rows",
+    "unknown metrics retain original card and chart space",
+    "backend catalog replaces proposed frontend prices",
+    "integer-string amounts and BigInt sorting replace USD numeric formatting",
+    "unimplemented privileged submission has no dispatch",
+    "saved table filters stay in session memory",
+    "technical endpoint/permission diagnostics omitted from product copy"
+  ],
+  "mock_runtime_imports": false,
+  "reference_preview_excluded_from_release": true,
+  "rust_modified_for_restoration": false
+}

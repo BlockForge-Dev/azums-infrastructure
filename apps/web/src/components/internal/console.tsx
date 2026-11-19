@@ -5,29 +5,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { useLocation } from "@tanstack/react-router";
-import {
-  Lock,
-  ShieldCheck,
-  Building2,
-  Users,
-  Wallet,
-  ReceiptText,
-  LayoutDashboard,
-  Activity,
-  BadgeCheck,
-  LifeBuoy,
-  Radar,
-  Ban,
-  ScrollText,
-  Server,
-  PlugZap,
-  FileSearch,
-  LogOut,
-  Menu,
-  X,
-  RefreshCw,
-} from "lucide-react";
+import { Lock } from "lucide-react";
 import { z } from "zod";
 import {
   staffSession,
@@ -37,30 +15,12 @@ import {
   mfaAccepted,
   signedOut,
   StaffError,
-  type StaffSectionId,
 } from "@/api/staff";
-import { BrandMark } from "../brand";
 import { integrationsSchema, type Integrations } from "@/api/integrations";
-import { ConnectionsView } from "../connected/connections";
-import { StaffSectionRecords } from "./section-records";
+import { LovableAdminShell } from "./lovable/shell";
 import { displayError } from "@/api/display-error";
 type Staff = z.infer<typeof staffSession>;
 type Overview = z.infer<typeof staffOverview>;
-const sections = [
-  ["Operate", "Command Overview", LayoutDashboard, "overview"],
-  ["Operate", "Organizations", Building2, "organizations"],
-  ["Operate", "Payments Monitoring", Activity, "payments"],
-  ["Operate", "Outcomes & Recovery", FileSearch, "outcomes"],
-  ["Operate", "Support & Incidents", LifeBuoy, "support"],
-  ["Govern", "Risk Intelligence", Radar, "risk"],
-  ["Govern", "Compliance & KYB", BadgeCheck, "compliance"],
-  ["Govern", "Account Enforcement", Ban, "enforcement"],
-  ["Govern", "Audit & Security", ScrollText, "audit"],
-  ["Platform", "Infrastructure", Server, "infrastructure"],
-  ["Platform", "Wallets & Signing", Wallet, "wallets"],
-  ["Platform", "Provider Integrations", PlugZap, "providers"],
-  ["Platform", "Billing & Revenue", ReceiptText, "billing"],
-] as const;
 export function StaffConsole() {
   const [staff, setStaff] = useState<Staff | null>(null),
     [overview, setOverview] = useState<Overview>(),
@@ -71,16 +31,11 @@ export function StaffConsole() {
     [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
     [code, setCode] = useState(""),
-    [message, setMessage] = useState(""),
-    [mobile, setMobile] = useState(false);
+    [message, setMessage] = useState("");
   const epoch = useRef(0);
   const invalidateRequests = useCallback(() => {
     epoch.current++;
   }, []);
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const selectedSection =
-    pathname.replace(/^\/internal\/?/, "").replace(/\/$/, "") || "overview";
-  const currentSection = sections.find((s) => s[3] === selectedSection);
   const expireStaff = useCallback(() => {
     invalidateRequests();
     setStaff(null);
@@ -313,235 +268,18 @@ export function StaffConsole() {
         </a>
       </Gate>
     );
-  const navigation = (
-    <nav className="flex flex-col gap-4 p-3" aria-label="Command Center">
-      {["Operate", "Govern", "Platform"].map((group) => (
-        <div key={group}>
-          <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-            {group}
-          </p>
-          {sections
-            .filter((s) => s[0] === group)
-            .map(([, label, Icon, id]) => (
-              <a
-                key={id}
-                href={id === "overview" ? "/internal" : `/internal/${id}`}
-                onClick={() => setMobile(false)}
-                aria-current={selectedSection === id ? "page" : undefined}
-                className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors ${selectedSection === id ? "bg-primary/12 text-primary" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}
-              >
-                <Icon size={15} />
-                {label}
-              </a>
-            ))}
-        </div>
-      ))}
-    </nav>
-  );
-  const brand = (
-    <div className="flex items-center gap-2.5 border-b border-border px-4 py-3.5">
-      <BrandMark />
-      <div>
-        <p className="text-sm font-semibold">Azums Command Center</p>
-        <p className="text-[10px] uppercase tracking-widest text-destructive">
-          Restricted ? Staff only
-        </p>
-      </div>
-    </div>
-  );
   return (
-    <div className="dark">
-      <div className="cc-root min-h-screen text-foreground">
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-border bg-sidebar lg:flex">
-          {brand}
-          <div className="flex-1 overflow-y-auto">{navigation}</div>
-          <div className="border-t border-border p-4 text-xs">
-            <p>{staff.name}</p>
-            <p className="mt-1 text-muted-foreground">{staff.email}</p>
-            <p className="mt-1 text-muted-foreground">
-              Read-only administrator
-            </p>
-            <a className="mt-3 inline-block text-primary" href="/app">
-              Customer workspace
-            </a>
-          </div>
-        </aside>
-        {mobile && (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <button
-              aria-label="Dismiss navigation"
-              className="absolute inset-0 bg-overlay"
-              onClick={() => setMobile(false)}
-            />
-            <aside className="relative flex h-full w-64 flex-col border-r border-border bg-sidebar">
-              {brand}
-              <div className="min-h-0 flex-1 overflow-y-auto">{navigation}</div>
-              <button
-                aria-label="Close navigation"
-                onClick={() => setMobile(false)}
-                className="m-3 flex items-center gap-2"
-              >
-                <X size={16} />
-                Close
-              </button>
-            </aside>
-          </div>
-        )}
-        <div className="lg:pl-60">
-          <header className="cc-header flex items-center gap-3 px-4 py-3">
-            <button
-              className="lg:hidden"
-              aria-label="Open navigation"
-              onClick={() => setMobile(true)}
-            >
-              <Menu size={18} />
-            </button>
-            <p className="flex-1 text-sm font-medium">
-              {currentSection?.[1] ?? "Section not found"}
-            </p>
-            <span className="rounded-full border border-border px-3 py-1 text-xs">
-              {staff.environment}
-            </span>
-            <button
-              disabled={busy}
-              onClick={() => void logout()}
-              aria-label="Sign out of admin"
-              className="rounded-lg border border-border p-2"
-            >
-              <LogOut size={16} />
-            </button>
-          </header>
-          <main className="mx-auto max-w-[1400px] space-y-5 p-4 md:p-6">
-            {message && (
-              <p role="alert" className="text-sm text-destructive">
-                {message}
-              </p>
-            )}
-            {!currentSection ? (
-              <section className="cc-card p-6">
-                <h2 className="font-semibold">Section not found</h2>
-                <a href="/internal" className="mt-3 inline-block text-primary">
-                  Open overview
-                </a>
-              </section>
-            ) : selectedSection !== "overview" &&
-              selectedSection !== "providers" ? (
-              <StaffSectionRecords
-                key={`${staff.staff_id}:${selectedSection}`}
-                id={selectedSection as StaffSectionId}
-                environment={staff.environment}
-                canRead={staff.permissions.includes("internal.platform.read")}
-                onExpired={expireStaff}
-              />
-            ) : (
-              <>
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-primary">
-                    Platform operations
-                  </p>
-                  <h2 className="mt-2 text-2xl font-semibold">
-                    {selectedSection === "providers"
-                      ? "Provider Integrations"
-                      : `Welcome, ${staff.name}`}
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Verified records from this {staff.environment} environment.
-                  </p>
-                </div>
-                {selectedSection === "overview" &&
-                  (overview ? (
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                      {[
-                        ["Organizations", overview.organizations, Building2],
-                        ["Registered users", overview.users, Users],
-                        ["Customer testnet wallets", overview.wallets, Wallet],
-                        [
-                          "Verified test payment receipts",
-                          overview.verified_test_payment_receipts,
-                          ReceiptText,
-                        ],
-                      ].map(([label, count, Icon]) => {
-                        const I = Icon as typeof Wallet;
-                        return (
-                          <article
-                            key={label as string}
-                            className="cc-card p-5"
-                          >
-                            <p className="flex items-center justify-between text-xs text-muted-foreground">
-                              {label as string}
-                              <I size={16} />
-                            </p>
-                            <p className="mt-3 text-3xl font-semibold">
-                              {(count as number).toLocaleString("en-US")}
-                            </p>
-                          </article>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <p role="status">Loading the verified overview…</p>
-                  ))}
-                <section className="cc-card p-5">
-                  <h3 className="mb-4 flex items-center gap-2 font-semibold">
-                    <PlugZap size={18} className="text-primary" />
-                    Connected platform
-                  </h3>
-                  {connections ? (
-                    <ConnectionsView data={connections} />
-                  ) : (
-                    <p role="status" className="text-sm text-muted-foreground">
-                      Checking provider connections...
-                    </p>
-                  )}
-                  <p className="mt-4 text-xs text-muted-foreground">
-                    Read-only checks are cached for up to one minute. RPC
-                    network identity, Turnkey non-root identity and Paystack
-                    test API access are checked. Signing, provisioning,
-                    subscriptions, WebSockets and payments are not exercised.
-                  </p>
-                  <a
-                    className="mt-4 mr-4 inline-block text-sm text-primary"
-                    href="/site"
-                  >
-                    Public website
-                  </a>
-                  <a
-                    className="mt-4 inline-block text-sm text-primary"
-                    href="/app"
-                  >
-                    Customer workspace
-                  </a>
-                </section>
-                <section className="cc-card p-5">
-                  <h3 className="flex items-center gap-2 font-semibold">
-                    <ShieldCheck size={18} className="text-primary" />
-                    Your access
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground">
-                    Signed in. Your session expires at{" "}
-                    {new Date(staff.expires_epoch * 1000).toLocaleTimeString()}.
-                  </p>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {staff.permissions.includes("internal.platform.read")
-                      ? "You can view platform records."
-                      : "You can view the platform overview."}
-                  </p>
-                  <button
-                    onClick={() => void refresh()}
-                    className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm"
-                  >
-                    <RefreshCw size={14} />
-                    Refresh verified data
-                  </button>
-                </section>
-              </>
-            )}
-          </main>
-        </div>
-      </div>
-    </div>
+    <LovableAdminShell
+      key={`${staff.staff_id}:${staff.environment}`}
+      staff={staff}
+      overview={overview}
+      connections={connections}
+      onExpired={expireStaff}
+      onLogout={() => void logout()}
+    />
   );
 }
+
 function Gate({ children }: { children: React.ReactNode }) {
   return (
     <div className="dark">

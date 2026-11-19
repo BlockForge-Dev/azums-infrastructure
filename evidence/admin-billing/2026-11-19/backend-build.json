@@ -1,17 +1,14 @@
 {
   "status": "PASS",
   "images": {
-    "backend": "sha256:f7110b3faf9e92de97830e62618c85418b6d815a3c431b0c69c83a17d0a65da7",
-    "renderer": "sha256:d9cf39e378b881e2e5dcd5c76266126381fcdca272ae2b7411cc0679fefe5740",
-    "website": "sha256:cf03483a285d28ba51d61903b7e8a10951088690a7e12e1e6d2585c1806ed4df"
+    "backend": "sha256:83221d1cf07eefdb923dd90d7f787e437073dd1598bebb51ea280e7e25ca1cc5",
+    "renderer": "sha256:7c5bd85f387f9f967312a32652649cc76a393434dd3dd164a2e6f946f464c666",
+    "website": "sha256:7529d707f61e1570b24c107432b956eced0777330d8c62b85319be6c02b5f6fd"
   },
-  "dependency_cache_seed_commit": "8b58ae4afa8b68d5f1e6ccfa8973c789faff5cb8",
+  "backend_source_commit": "51573ef35c79ae6b0fa623fb32b891bc6603723e",
+  "backend_inputs_match_frontend_commit": true,
+  "backend_reused_from_identical_inputs": true,
   "backend_recipe_sha256": "080d8f46bfead34da4acb3cb6c898655dd7d1f59d1c755b2d517c4d9d7f3a68e",
   "api_clean_rebuilt_for_current_contract": true,
-  "changed_crates_clean_rebuilt": [
-    "azums-platform",
-    "azums-providers",
-    "azums-identity",
-    "azums-api"
-  ]
+  "api_route_regression_tested": true
 }
