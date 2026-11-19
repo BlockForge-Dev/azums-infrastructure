@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_HOSTED_AUTHENTICATED_CUSTOMER_BILLING",
+  "billing_data": "Authenticated read-only responses from the task-created staging workspace",
+  "billing_api_reads": 12,
+  "staff_session_exercised": false,
+  "customer_session_denied_staff_sections": 11,
+  "billing_metric_cards": 4,
+  "billing_plan_cards": 5,
+  "invoice_search": true,
+  "csv_exact_minor_units": true,
+  "receipt_not_mislabelled_invoice": true,
+  "plan_dialog": true,
+  "mobile_width": 390,
+  "geometry": {
+    "font": "Geist, \"Helvetica Neue\", sans-serif",
+    "size": "27px"
+  },
+  "financial_mutations": 0,
+  "api_interception_used": false,
+  "mock_responses_used": false
+}

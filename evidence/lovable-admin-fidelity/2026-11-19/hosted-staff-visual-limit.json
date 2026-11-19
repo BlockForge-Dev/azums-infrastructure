@@ -1,0 +1,9 @@
+{
+  "status": "NOT_COMPLETED",
+  "scope": "FRESH_AUTHENTICATED_CHROME_ADMIN_VISUAL_CHECK",
+  "reason": "Existing Chrome tab did not expose a document through the available UIAutomation interface after reload. No credential read, cookie extraction, session fabrication or MFA bypass was attempted.",
+  "local_original_export_comparison": "PASS",
+  "hosted_exact_admin_assets": "PASS",
+  "hosted_admin_html_destinations": 13,
+  "authenticated_customer_billing": "PASS"
+}
