@@ -102,3 +102,38 @@ the visibly rendered window disagreed during the operator-console readiness
 check, so keyboard input was stopped before opening an enrollment window or
 submitting any provider operation. Browser security and authenticator controls
 were not disabled or replaced. This software change is not proof of a new wallet.
+
+## Hosted creator-resume acceptance, 19 November 2026
+
+Staging now runs `0ec3492835cb030abba9cb33857433d1ce36f127`. The first resume
+deployment exposed a missing Axum GET registration and returned 405. That was
+corrected, an HTTP-level GET/POST/DELETE regression test was added, and the
+corrected deployment passed the actual authenticated creator lookup with the
+task-owned QA account. Other tenants and staff routes rejected that customer
+session. No API interception or virtual authenticator was used. Exact deployed
+frontend assets and OpenAPI also match the source.
+
+Validation recorded 132 passing Rust tests, 81 frontend tests, warnings-denied
+Clippy, TypeScript, generated contracts and both isolated database suites.
+See [acceptance evidence](../evidence/wallet-resume/2026-11-19/).
+
+The actual staging backup was restored into a temporary, networkless PostgreSQL
+container. Financial/staff fingerprints and all 40 migration checksums matched;
+the temporary container was removed. An initial restore failed; the checker now
+waits for the permanent TCP listener, avoiding the initialization server, and
+the corrected checker passed. An interrupted SSH verification was reconciled
+before repeating this isolated drill. This proves the bounded database-data
+restore, not role/ACL restoration, offsite backup, full service recovery or
+customer wallet-key recovery.
+
+A separately controlled, visibly headed Chrome window was opened for the real
+founder login because the original desktop controls did not match the visible
+window. No founder session was copied, browser sandbox disabled, or device
+authenticator replaced. The founder has not yet completed sign-in in that new
+window at this checkpoint. No short enrollment window, provider creation,
+reusable permission, signing or money movement has been activated. The pending
+customer/device proof remains an acceptance requirement.
+
+GitHub's current source jobs did not start because of the account billing or
+spending limit, as recorded in `hosted-ci.json`; local and hosted application
+checks remain separate evidence.

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_HOSTED_CUSTOMER_LOGIN_AND_CREATOR_SETUP_READ",
+  "source_commit": "0ec3492835cb030abba9cb33857433d1ce36f127",
+  "api_interception_used": false,
+  "virtual_authenticator_used": false,
+  "task_owned_qa_account_only": true,
+  "founder_credentials_accessed": false,
+  "customer_mfa_verified": true,
+  "pending_setup_status": 200,
+  "empty_pending_set_from_postgres": true,
+  "cross_tenant_status": 404,
+  "customer_cookie_staff_rejected": true,
+  "uncaught_browser_errors": 0,
+  "actual_wallet_dialog_checked": true,
+  "screenshot_captured": true,
+  "provider_creation_attempted": false,
+  "enrollment_window_opened": false,
+  "financial_execution_attempted": false,
+  "recorded_at": "2026-11-19T16:11:55.825Z"
+}
