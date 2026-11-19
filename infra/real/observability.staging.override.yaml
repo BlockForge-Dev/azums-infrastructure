@@ -16,6 +16,7 @@ services:
       AZUMS_ENV: staging
       AZUMS_BROWSER_ORIGIN: https://${AZUMS_APP_HOST}
       AZUMS_HOSTED_ORIGIN: https://${AZUMS_APP_HOST}
+      AZUMS_TRUSTED_PROXY_IP: 172.29.45.10
       AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
       AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
       AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
