@@ -532,7 +532,10 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
-        .route("/v1/organizations/{org}/wallet-enrollments", post(handle))
+        .route(
+            "/v1/organizations/{org}/wallet-enrollments",
+            get(handle).post(handle),
+        )
         .route(
             "/v1/organizations/{org}/wallet-enrollments/{enrollment}",
             get(handle),

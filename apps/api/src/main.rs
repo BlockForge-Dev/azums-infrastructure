@@ -883,6 +883,38 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn wallet_setup_methods_reach_the_identity_boundary() {
+        for method in ["GET", "POST"] {
+            let request = Request::builder()
+                .method(method)
+                .uri("/v1/organizations/11111111-1111-4111-8111-111111111111/wallet-enrollments")
+                // A mismatched realm is rejected by the real HTTP handler before
+                // any database access. Missing method registration returns 405.
+                .header("x-azums-environment", "production")
+                .body(Body::empty())
+                .unwrap_or_else(|_| panic!("bounded wallet request"));
+            let response = app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet HTTP boundary"));
+            assert_eq!(response.status(), StatusCode::FORBIDDEN, "{method}");
+        }
+        let request = Request::builder()
+            .method("DELETE")
+            .uri("/v1/organizations/11111111-1111-4111-8111-111111111111/wallet-enrollments")
+            .body(Body::empty())
+            .unwrap_or_else(|_| panic!("unsupported wallet method"));
+        assert_eq!(
+            app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet HTTP boundary"))
+                .status(),
+            StatusCode::METHOD_NOT_ALLOWED
+        );
+    }
+
+    #[tokio::test]
     async fn request_ids_are_server_generated_not_client_supplied() {
         let request = Request::builder()
             .uri("/health/live")

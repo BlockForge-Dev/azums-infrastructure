@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "scope": "LOCAL_CREATOR_ONLY_WALLET_RESUME",
-  "rust_workspace_tests": 131,
+  "rust_workspace_tests": 132,
   "rust_ignored_tests": 2,
   "rust_clippy_all_targets_warnings_denied": "PASS",
   "typescript": "PASS",
@@ -13,5 +13,8 @@
   "enrollment_window_opened": false,
   "recorded_at": "2026-11-19T15:42:32.029768+00:00",
   "isolated_database_suites_passed": 2,
-  "credential_pattern_gate": "PASS"
+  "credential_pattern_gate": "PASS",
+  "http_route_registration_regression": "PASS",
+  "http_get_post_reach_handler": true,
+  "http_delete_rejected": true
 }
