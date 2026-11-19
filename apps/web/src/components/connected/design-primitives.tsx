@@ -3,8 +3,8 @@ import { Wallet, CircleDashed, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Pure presentation is shared with the original Lovable export; no preview client.
-export { PageHeader, MetricCard, TokenIcon } from "../azums/presentation";
-import { NetworkIcon as OriginalNetworkIcon } from "../azums/presentation";
+export { PageHeader, MetricCard, TokenIcon } from "../ui/azums-presentation";
+import { NetworkIcon as OriginalNetworkIcon } from "../ui/azums-presentation";
 export function NetworkIcon({
   network,
   small = false,

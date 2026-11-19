@@ -49,7 +49,7 @@ def main():
                 assert not response.headers.get('Set-Cookie')
                 assert 'no-transform' in response.headers.get('Cache-Control', '')
                 row['hashed_script_csp'] = True
-            source = {'/openapi.json': 'docs/contracts/real-service.openapi.json', '/sdk/azums-sdk.zip': 'apps/developer/azums-sdk.zip'}.get(path)
+            source = {'/openapi.json': 'docs/contracts/real-service.openapi.json', '/sdk/azums-sdk.zip': 'sdk/typescript/azums-sdk.zip'}.get(path)
             if source:
                 assert body == (ROOT / source).read_bytes(), 'Published document differs: ' + path
                 row['matches_repository_bytes'] = True

@@ -1,7 +1,7 @@
 """Package only SDK source, declarations and runtime; never local credentials or node_modules."""
 from pathlib import Path
 import zipfile,hashlib
-R=Path(__file__).resolve().parents[1];root=R/'sdk/typescript';out=R/'apps/developer/azums-sdk.zip'
+R=Path(__file__).resolve().parents[1];root=R/'sdk/typescript';out=R/'sdk/typescript/azums-sdk.zip'
 paths=sorted([*root.glob('src/*.ts'),*root.glob('dist/*.js'),*root.glob('dist/*.d.ts'),root/'package.json',root/'tsconfig.json',root/'README.md',root/'package-lock.json'])
 paths=[p for p in paths if 'typecheck_examples' not in p.name]
 assert all(p.is_file() for p in paths) and (root/'dist/index.js') in paths

@@ -248,41 +248,49 @@ async fn missing(Extension(id): Extension<RequestId>) -> Response {
 }
 
 async fn dashboard() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../dashboard/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/dashboard/index.html"
+    ))
 }
 async fn dashboard_js() -> impl IntoResponse {
     (
         [("content-type", "text/javascript; charset=utf-8")],
-        include_str!("../../dashboard/app.js"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/app.js"),
     )
 }
 async fn dashboard_css() -> impl IntoResponse {
     (
         [("content-type", "text/css; charset=utf-8")],
-        include_str!("../../dashboard/app.css"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/app.css"),
     )
 }
 
 async fn checkout_page() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../dashboard/checkout.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/dashboard/checkout.html"
+    ))
 }
 async fn checkout_js() -> impl IntoResponse {
     (
         [("content-type", "text/javascript; charset=utf-8")],
-        include_str!("../../dashboard/checkout.js"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/checkout.js"),
     )
 }
 async fn checkout_css() -> impl IntoResponse {
     (
         [("content-type", "text/css; charset=utf-8")],
-        include_str!("../../dashboard/checkout.css"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/checkout.css"),
     )
 }
 async fn public_site() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../website/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/website/index.html"
+    ))
 }
 async fn developer_site() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../developer/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/developer/index.html"
+    ))
 }
 async fn openapi_document() -> impl IntoResponse {
     (
@@ -317,15 +325,15 @@ async fn public_asset(Path(name): Path<String>) -> Response {
     let (mime, data): (&str, &'static [u8]) = match name.as_str() {
         "public.css" => (
             "text/css; charset=utf-8",
-            include_bytes!("../../website/public.css"),
+            include_bytes!("../../../tests/fixtures/legacy-web/website/public.css"),
         ),
         "website.js" => (
             "text/javascript; charset=utf-8",
-            include_bytes!("../../website/website.js"),
+            include_bytes!("../../../tests/fixtures/legacy-web/website/website.js"),
         ),
         "developer.js" => (
             "text/javascript; charset=utf-8",
-            include_bytes!("../../developer/developer.js"),
+            include_bytes!("../../../tests/fixtures/legacy-web/developer/developer.js"),
         ),
         _ => return StatusCode::NOT_FOUND.into_response(),
     };
@@ -359,7 +367,7 @@ async fn sdk_asset(Path(name): Path<String>) -> Response {
         ),
         "azums-sdk.zip" => (
             "application/zip",
-            include_bytes!("../../developer/azums-sdk.zip"),
+            include_bytes!("../../../sdk/typescript/azums-sdk.zip"),
         ),
         _ => return StatusCode::NOT_FOUND.into_response(),
     };

@@ -25,7 +25,7 @@ def main():
             public=output/'public';public.mkdir(exist_ok=True)
             shutil.copyfile(ROOT/'docs/contracts/real-service.openapi.json',public/'openapi.json')
             (public/'sdk').mkdir(exist_ok=True)
-            shutil.copyfile(ROOT/'apps/developer/azums-sdk.zip',public/'sdk/azums-sdk.zip')
+            shutil.copyfile(ROOT/'sdk/typescript/azums-sdk.zip',public/'sdk/azums-sdk.zip')
         target=package/kind;target.mkdir();shutil.copytree(output,target/'output');(target/'tools').mkdir()
         for tool in ['frontend-html-policy.mjs','hosted-renderer.mjs' if kind=='renderer' else 'website-server.mjs']:
             shutil.copyfile(ROOT/'tools'/tool,target/'tools'/tool)
@@ -33,7 +33,7 @@ def main():
         if kind=='website':
             for item in ['compose.yaml','Caddyfile']:shutil.copyfile(ROOT/'infra/website'/item,target/item)
             (target/'.env').write_text(f'AZUMS_DOMAIN=getazums.com\nAZUMS_ACME_EMAIL=support@getazums.com\nAZUMS_WEBSITE_IMAGE=azums-website:{name}\n')
-    prefixes=('crates/','apps/api/','apps/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','apps/website/','apps/developer/','migrations/','docs/contracts/','sdk/typescript/')
+    prefixes=('crates/','apps/api/','tests/fixtures/legacy-web/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','tests/fixtures/legacy-web/website/','tests/fixtures/legacy-web/developer/','migrations/','docs/contracts/','sdk/typescript/')
     paths=['Cargo.toml','Cargo.lock','infra/Dockerfile',*[p.rstrip('/') for p in prefixes]]
     archive=subprocess.check_output(['git','archive','--format=tar',commit,*paths],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as source:

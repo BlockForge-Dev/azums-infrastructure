@@ -32,7 +32,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { MetricCard, PageHeader } from "./design-primitives";
-import { EmptyState } from "../azums/presentation";
+import { EmptyState } from "../ui/azums-presentation";
 import { useSession, ErrorNotice } from "./session";
 import { RecurringBilling } from "./recurring-billing";
 import { CurrencyQuotes } from "./currency-quotes";

@@ -33,7 +33,7 @@ def main():
  wait_ready(LOCAL)
  def public():
   base='http://127.0.0.1:'+LOCAL['AZUMS_API_PORT'];opener=urllib.request.build_opener(urllib.request.ProxyHandler({}));captures={}
-  for path,file in [('/site','apps/website/index.html'),('/developers','apps/developer/index.html'),('/openapi.json','docs/contracts/v2-m30.openapi.json'),('/sdk/index.js','sdk/typescript/dist/index.js'),('/sdk/azums-sdk.zip','apps/developer/azums-sdk.zip')]:
+  for path,file in [('/site','tests/fixtures/legacy-web/website/index.html'),('/developers','tests/fixtures/legacy-web/developer/index.html'),('/openapi.json','docs/contracts/v2-m30.openapi.json'),('/sdk/index.js','sdk/typescript/dist/index.js'),('/sdk/azums-sdk.zip','sdk/typescript/azums-sdk.zip')]:
    with opener.open(base+path) as r:data=r.read();assert r.status==200 and r.headers.get('x-request-id');assert data==(R/file).read_bytes();captures[path]=hashlib.sha256(data).hexdigest()
   SAMPLES['served_public_sha256']=captures
  check('public capability/docs/SDK bytes match the checkout, require no credential and expose no live activation',public)
