@@ -190,6 +190,140 @@ pub(super) async fn assert_storage_boundaries(stage: &IdentityState) {
     );
     let id = need(uid(need(begin["id"].as_str().ok_or(()))));
     assert_eq!(begin["state"], "awaiting_credential");
+    let resumed = need(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            org,
+            &["wallet-enrollments"],
+            &headers,
+            json!({}),
+            Uuid::new_v4(),
+        )
+        .await,
+    );
+    assert_eq!(resumed["enrollments"][0]["id"], begin["id"]);
+    assert_eq!(resumed["enrollments"].as_array().map(Vec::len), Some(1));
+    assert!(resumed["enrollments"][0].get("creation_options").is_none());
+    assert!(
+        resumed["enrollments"][0]
+            .get("attestation_cipher")
+            .is_none()
+    );
+    assert!(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            Uuid::new_v4(),
+            &["wallet-enrollments"],
+            &headers,
+            json!({}),
+            Uuid::new_v4()
+        )
+        .await
+        .is_err()
+    );
+    need(
+        db::query("UPDATE iam_sessions SET mfa_verified=false WHERE token_hash=$1")
+            .bind(crypto::hash(&token))
+            .execute(pool)
+            .await,
+    );
+    assert!(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            org,
+            &["wallet-enrollments"],
+            &headers,
+            json!({}),
+            Uuid::new_v4()
+        )
+        .await
+        .is_err()
+    );
+    need(
+        db::query("UPDATE iam_sessions SET mfa_verified=true WHERE token_hash=$1")
+            .bind(crypto::hash(&token))
+            .execute(pool)
+            .await,
+    );
+    let other = Uuid::new_v4();
+    need(db::query("INSERT INTO iam_users(id,email,display_name,password_hash,email_verified,mfa_cipher) VALUES($1,'resume-reader@example.test','Resume reader','unusable-isolated-hash',true,$2)").bind(other).bind(vec![1u8]).execute(pool).await);
+    need(
+        db::query(
+            "INSERT INTO iam_memberships(organization_id,user_id,role) VALUES($1,$2,'admin')",
+        )
+        .bind(org)
+        .bind(other)
+        .execute(pool)
+        .await,
+    );
+    let other_token = crypto::random_token();
+    need(
+        db::query(
+            "INSERT INTO iam_sessions(id,user_id,token_hash,mfa_verified) VALUES($1,$2,$3,true)",
+        )
+        .bind(Uuid::new_v4())
+        .bind(other)
+        .bind(crypto::hash(&other_token))
+        .execute(pool)
+        .await,
+    );
+    let mut other_headers = headers.clone();
+    other_headers.insert(
+        "cookie",
+        need(format!("__Host-azums_staging_session={other_token}").parse()),
+    );
+    let hidden = need(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            org,
+            &["wallet-enrollments"],
+            &other_headers,
+            json!({}),
+            Uuid::new_v4(),
+        )
+        .await,
+    );
+    assert_eq!(
+        hidden["enrollments"],
+        json!([]),
+        "another member cannot resume the creator's enrollment"
+    );
+    let api_token = format!("azums_staging_{}", crypto::random_token());
+    need(db::query("INSERT INTO iam_api_keys(id,organization_id,created_by,name,token_hash,prefix,scopes,expires_at,environment) VALUES($1,$2,$3,'Isolated resume scope',$4,$5,$6,now()+interval '5 minutes','staging')").bind(Uuid::new_v4()).bind(org).bind(other).bind(crypto::hash(&api_token)).bind(&api_token[..20]).bind(vec!["organization:read".to_string(),"wallets:read".to_string()]).execute(pool).await);
+    let mut mixed = headers.clone();
+    mixed.insert("authorization", need(format!("Bearer {api_token}").parse()));
+    assert!(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            org,
+            &["wallets"],
+            &mixed,
+            json!({}),
+            Uuid::new_v4()
+        )
+        .await
+        .is_ok(),
+        "key is valid for ordinary wallet reads"
+    );
+    assert!(
+        super::native_wallets::route(
+            &state,
+            &Method::GET,
+            org,
+            &["wallet-enrollments"],
+            &mixed,
+            json!({}),
+            Uuid::new_v4()
+        )
+        .await
+        .is_err(),
+        "a different API principal cannot borrow the creator cookie to resume setup"
+    );
     assert!(!need(available(&state, &headers, org).await));
     let replay = need(
         super::native_wallets::route(

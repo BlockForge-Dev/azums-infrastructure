@@ -105,6 +105,30 @@ export const enrollmentSchema: z.ZodType<
   mainnet_enabled: z.literal(false),
 });
 export type WalletEnrollment = z.infer<typeof enrollmentSchema>;
+export const pendingWalletEnrollments: z.ZodType<
+  ProviderOperations["get_v1_organizations_org_wallet-enrollments"]["response"]
+> = z.object({
+  environment: z.enum(["staging", "production"]),
+  limit: z.literal(20),
+  enrollments: z.array(
+    z.object({
+      id: uuid,
+      customer_reference: z.string(),
+      state: z.enum([
+        "awaiting_credential",
+        "awaiting_manual_approval",
+        "dispatching",
+        "unknown_outcome",
+        "connected",
+        "quarantined",
+        "expired",
+        "cancelled_authorization",
+      ]),
+      expires_at: z.string(),
+      unexpired: z.boolean(),
+    }),
+  ),
+});
 const credentialBytes = z.string().regex(/^[A-Za-z0-9_-]+$/);
 export const walletCredentialSchema: z.ZodType<
   ProviderOperations["post_v1_organizations_org_wallet-enrollments_enrollment_credential"]["request"]

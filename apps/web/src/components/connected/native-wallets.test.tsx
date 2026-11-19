@@ -96,6 +96,24 @@ vi.mock("@/api/native-wallets", async (original) => {
         if (path === "wallets")
           return { environment: "staging", limit: 200, wallets: [] };
         if (path === "wallet-enrollments") {
+          if (body === undefined)
+            return {
+              environment: "staging",
+              limit: 20,
+              enrollments: state.admitted
+                ? [
+                    {
+                      id: "11111111-1111-4111-8111-111111111111",
+                      customer_reference: "business_wallet",
+                      state: state.connected
+                        ? "awaiting_manual_approval"
+                        : "awaiting_credential",
+                      expires_at: new Date(Date.now() + 600000).toISOString(),
+                      unexpired: true,
+                    },
+                  ]
+                : [],
+            };
           state.admitted = true;
           if (state.lostBegin) {
             state.lostBegin = false;
@@ -171,7 +189,9 @@ it("recovers a lost setup response after reload using the same reference and key
     await screen.findByRole("button", { name: "Find my wallet setup" }),
   );
   await screen.findByRole("button", { name: "Create wallet passkey" });
-  const requests = state.calls.filter((c) => c.path === "wallet-enrollments");
+  const requests = state.calls.filter(
+    (c) => c.path === "wallet-enrollments" && c.body !== undefined,
+  );
   expect(requests).toHaveLength(2);
   expect(requests[0]?.body).toEqual(requests[1]?.body);
   expect(requests[0]?.key).toBe(requests[1]?.key);
@@ -199,6 +219,24 @@ it("replays the original public attestation after a lost acknowledgement without
     Object.keys(sessionStorage).some((k) => k.includes(":public-attestation:")),
   ).toBe(false);
   expect(
-    state.calls.filter((c) => c.path === "wallet-enrollments"),
+    state.calls.filter(
+      (c) => c.path === "wallet-enrollments" && c.body !== undefined,
+    ),
   ).toHaveLength(1);
+});
+
+it("resumes the creator's durable setup after browser storage is cleared without a new creation request", async () => {
+  state.admitted = true;
+  mount();
+  fireEvent.click(await screen.findByRole("button", { name: "Create wallet" }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Continue business_wallet" }),
+  );
+  await screen.findByRole("button", { name: "Create wallet passkey" });
+  expect(
+    state.calls.filter(
+      (c) => c.path === "wallet-enrollments" && c.body !== undefined,
+    ),
+  ).toHaveLength(0);
+  expect(state.passkeys).toBe(0);
 });

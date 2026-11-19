@@ -248,16 +248,20 @@ pub(super) async fn assert_storage_boundaries(
         attempt: Uuid,
         org: Uuid,
         enrollment: Uuid,
-        activity: Uuid,
-        child: Uuid,
-        wallet: Uuid,
+        provider_ids: (Uuid, Uuid, Uuid),
         sha: &str,
     ) -> std::result::Result<(), db::Error> {
+        let (activity, child, wallet) = provider_ids;
         db::query("INSERT INTO turnkey_oneoff_resolutions(attempt_id,organization_id,enrollment_id,provider_activity,provider_child,provider_wallet,response_sha256,control_sha256,after_child_ids,after_sha256,device_evidence_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$7,$8::text::jsonb,$7,$7)").bind(attempt).bind(org).bind(enrollment).bind(activity).bind(child).bind(wallet).bind(sha).bind(json!([child]).to_string()).execute(pool).await.map(|_|())
     }
     assert!(
         insert(
-            pool, attempt, org, enrollment, activity, child, wallet, &sha
+            pool,
+            attempt,
+            org,
+            enrollment,
+            (activity, child, wallet),
+            &sha
         )
         .await
         .is_err(),
@@ -286,9 +290,7 @@ pub(super) async fn assert_storage_boundaries(
             attempt,
             Uuid::new_v4(),
             enrollment,
-            activity,
-            child,
-            wallet,
+            (activity, child, wallet),
             &sha
         )
         .await
@@ -298,13 +300,23 @@ pub(super) async fn assert_storage_boundaries(
     assert!(db::query("UPDATE native_wallet_enrollments SET state='connected',provider_suborganization=$2,provider_wallet=$3,provider_customer_root=$4,provider_activity=$5 WHERE id=$1").bind(enrollment).bind(child).bind(wallet).bind(Uuid::new_v4()).bind(activity).execute(pool).await.is_err(),"manual wallet cannot activate without retained resolution");
     need(
         insert(
-            pool, attempt, org, enrollment, activity, child, wallet, &sha,
+            pool,
+            attempt,
+            org,
+            enrollment,
+            (activity, child, wallet),
+            &sha,
         )
         .await,
     );
     assert!(
         insert(
-            pool, attempt, org, enrollment, activity, child, wallet, &sha
+            pool,
+            attempt,
+            org,
+            enrollment,
+            (activity, child, wallet),
+            &sha
         )
         .await
         .is_err()

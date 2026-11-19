@@ -44,6 +44,8 @@ def paths():
     for suffix in ['wallets','wallets/{wallet}','wallets/{wallet}/balances']:route(suffix,'get',wallet_list,wallet=True)
     route('wallets/{wallet}/reconcile','post',wallet_list,obj({}),wallet=True)
     route('wallet-enrollments','post',enrollment,obj({'customer_reference':{'type':'string','pattern':'^[A-Za-z0-9_-]{2,80}$'}}),True,wallet=True)
+    route('wallet-enrollments','get',obj({'environment':env,'limit':{'const':20},'enrollments':arr(obj({k:enrollment['properties'][k] for k in ['id','customer_reference','state','expires_at','unexpired']}))}),wallet=True)
+    result['/v1/organizations/{org}/wallet-enrollments']['get']['x-permissions'].append('human_mfa')
     route('wallet-enrollments/{enrollment}','get',enrollment,wallet=True)
     route('wallet-enrollments/{enrollment}/credential','post',enrollment,attestation,wallet=True)
     route('wallet-enrollments/{enrollment}/reconcile','post',enrollment,obj({}),wallet=True)

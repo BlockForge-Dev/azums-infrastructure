@@ -4689,6 +4689,117 @@
             }
           }
         }
+      },
+      "get": {
+        "operationId": "get_v1_organizations_org_wallet-enrollments",
+        "summary": "Customer-controlled testnet wallet-enrollments",
+        "security": [
+          {
+            "BrowserSession": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "wallets:read",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Actual server response; no simulated provider values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "limit": {
+                      "const": 20
+                    },
+                    "enrollments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "customer_reference": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "awaiting_credential",
+                              "awaiting_manual_approval",
+                              "dispatching",
+                              "unknown_outcome",
+                              "connected",
+                              "quarantined",
+                              "expired",
+                              "cancelled_authorization"
+                            ]
+                          },
+                          "expires_at": {
+                            "type": "string"
+                          },
+                          "unexpired": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "customer_reference",
+                          "state",
+                          "expires_at",
+                          "unexpired"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "limit",
+                    "enrollments"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Tenant, MFA or scope rejected"
+          },
+          "404": {
+            "description": "No record in this tenant"
+          },
+          "409": {
+            "description": "Original request conflict"
+          },
+          "503": {
+            "description": "Provider, permission window or feature unavailable"
+          }
+        },
+        "x-environment": "staging only; AZUMS_NATIVE_WALLETS_ENABLED=true; real provider settings required"
       }
     },
     "/v1/organizations/{org}/wallet-enrollments/{enrollment}": {

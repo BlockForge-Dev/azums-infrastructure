@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_CREATOR_ONLY_WALLET_RESUME",
+  "rust_workspace_tests": 131,
+  "rust_ignored_tests": 2,
+  "rust_clippy_all_targets_warnings_denied": "PASS",
+  "typescript": "PASS",
+  "frontend_full_suite_tests": 81,
+  "final_wallet_ui_regression_tests": 3,
+  "contracts": "PASS",
+  "provider_creation_attempted": false,
+  "native_browser_visible_target_mismatch_detected": true,
+  "enrollment_window_opened": false,
+  "recorded_at": "2026-11-19T15:42:32.029768+00:00",
+  "isolated_database_suites_passed": 2,
+  "credential_pattern_gate": "PASS"
+}

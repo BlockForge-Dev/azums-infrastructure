@@ -34,6 +34,7 @@ import {
   walletList,
   walletCsv,
   walletCredentialSchema,
+  pendingWalletEnrollments,
   type WalletEnrollment,
 } from "@/api/native-wallets";
 import { formatUnits } from "@/api/amounts";
@@ -72,6 +73,21 @@ export function NativeWallets() {
         signal,
       ),
     retry: false,
+  });
+  const pending = useQuery({
+    queryKey: [...root, "pending-setups"],
+    enabled: canWrite,
+    queryFn: ({ signal }) =>
+      nativeWalletApi(
+        org.id,
+        "wallet-enrollments",
+        pendingWalletEnrollments,
+        undefined,
+        undefined,
+        signal,
+      ),
+    retry: false,
+    refetchInterval: 30000,
   });
   const wallets = useQuery({
     queryKey: [...root, "wallets"],
@@ -494,8 +510,37 @@ export function NativeWallets() {
           {canWrite && (
             <section className="wallet-enrollment-content">
               <ErrorNotice
-                error={error || enrollment.error || capabilities.error}
+                error={
+                  error ||
+                  enrollment.error ||
+                  capabilities.error ||
+                  pending.error
+                }
               />
+              {!enrollmentId && !!pending.data?.enrollments.length && (
+                <div className="space-y-3">
+                  <p>
+                    Your wallet setup is saved. Continue an existing request.
+                  </p>
+                  {pending.data.enrollments.map((value) => (
+                    <Button
+                      key={value.id}
+                      variant="outline"
+                      disabled={busy}
+                      onClick={() => {
+                        sessionStorage.setItem(storage, value.id);
+                        setEnrollmentId(value.id);
+                        sessionStorage.removeItem(
+                          `${storage}:pending-reference`,
+                        );
+                        setPendingReference(undefined);
+                      }}
+                    >
+                      Continue {value.customer_reference}
+                    </Button>
+                  ))}
+                </div>
+              )}
               {!capabilities.data?.provisioning_available &&
                 !capabilities.data?.manual_enrollment_available && (
                   <p>
@@ -522,39 +567,54 @@ export function NativeWallets() {
                   </Button>
                 </div>
               )}
-              {!enrollmentId && !pendingReference && (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    begin();
-                  }}
-                >
-                  <label className="block">
-                    Wallet reference
-                    <input
-                      className="mt-2 block w-full rounded-lg border bg-transparent px-3 py-2"
-                      value={reference}
-                      onChange={(e) => setReference(e.target.value)}
-                      required
-                      minLength={2}
-                      maxLength={80}
-                      pattern="[A-Za-z0-9_-]+"
-                    />
-                  </label>
-                  <button
-                    className="mt-4"
-                    disabled={
-                      busy ||
-                      !(
-                        capabilities.data?.provisioning_available ||
-                        capabilities.data?.manual_enrollment_available
-                      )
-                    }
-                  >
-                    Continue
-                  </button>
-                </form>
+              {!enrollmentId && !pendingReference && pending.isPending && (
+                <p role="status">Checking your saved wallet setup...</p>
               )}
+              {!enrollmentId && pending.isError && (
+                <Button
+                  variant="outline"
+                  disabled={busy || pending.isFetching}
+                  onClick={() => void pending.refetch()}
+                >
+                  Check saved wallet setup
+                </Button>
+              )}
+              {!enrollmentId &&
+                !pendingReference &&
+                pending.isSuccess &&
+                pending.data.enrollments.length === 0 && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      begin();
+                    }}
+                  >
+                    <label className="block">
+                      Wallet reference
+                      <input
+                        className="mt-2 block w-full rounded-lg border bg-transparent px-3 py-2"
+                        value={reference}
+                        onChange={(e) => setReference(e.target.value)}
+                        required
+                        minLength={2}
+                        maxLength={80}
+                        pattern="[A-Za-z0-9_-]+"
+                      />
+                    </label>
+                    <button
+                      className="mt-4"
+                      disabled={
+                        busy ||
+                        !(
+                          capabilities.data?.provisioning_available ||
+                          capabilities.data?.manual_enrollment_available
+                        )
+                      }
+                    >
+                      Continue
+                    </button>
+                  </form>
+                )}
               {enrollment.isPending && enrollmentId && (
                 <p role="status">Looking up your original enrollment…</p>
               )}

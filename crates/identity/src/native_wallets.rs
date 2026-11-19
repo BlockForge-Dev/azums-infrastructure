@@ -227,6 +227,20 @@ pub(super) async fn route(
         ["wallet-enrollments"] if method == Method::POST => {
             begin(state, headers, org, body, request).await
         }
+        ["wallet-enrollments"] if method == Method::GET => {
+            let mut tx = state.pool.begin().await?;
+            let principal = authenticate_org(&mut tx, headers, org, &state.config).await?;
+            require(&principal, "wallets:read", true)?;
+            let owner = session(&mut tx, headers, true, &state.config).await?;
+            // Resume only this authenticated creator's original work. An API key,
+            // staff session or another organization member cannot resume it.
+            let rows: Vec<(Uuid, String, String, String, bool)> = db::query_as("SELECT id,customer_reference,state,to_char(expires_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'),expires_at>now() FROM native_wallet_enrollments WHERE organization_id=$1 AND created_by=$2 AND environment=$3 AND state IN ('awaiting_credential','awaiting_manual_approval','dispatching','unknown_outcome') ORDER BY created_at DESC,id DESC LIMIT 20")
+                .bind(org).bind(owner.user_id).bind(&state.config.environment).fetch_all(&mut *tx).await?;
+            tx.commit().await?;
+            Ok(
+                json!({"environment":state.config.environment,"limit":20,"enrollments":rows.into_iter().map(|(id,customer_reference,state,expires_at,unexpired)| json!({"id":id,"customer_reference":customer_reference,"state":state,"expires_at":expires_at,"unexpired":unexpired})).collect::<Vec<_>>()}),
+            )
+        }
         ["wallet-enrollments", id] if method == Method::GET => {
             enrollment(state, org, uid(id)?).await
         }
