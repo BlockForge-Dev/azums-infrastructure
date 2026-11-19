@@ -764,6 +764,22 @@ export function InfrastructureSection() {
   const measured = raw.infrastructure?.rows ?? [];
   const db = measured.find((r) => r["id"] === "Database");
   const queue = measured.find((r) => r["id"] === "Email delivery queue");
+  const workers = measured.filter((r) =>
+    ["Payment worker", "Mail worker", "Native observer"].includes(
+      r["id"] ?? "",
+    ),
+  );
+  const workerState =
+    workers.length !== 3
+      ? "Unknown"
+      : workers.some((r) => r["state"] === "Degraded")
+        ? "Degraded"
+        : workers.some((r) => r["state"] === "Stale")
+          ? "Stale"
+          : workers.every((r) => r["state"] === "Healthy")
+            ? "Healthy"
+            : "Not observed";
+  const alchemy = providers.find((p) => p.provider === "Alchemy");
   const rows: [string, string, string][] = [
     [
       "Rust API",
@@ -775,19 +791,42 @@ export function InfrastructureSection() {
       db ? "Connected" : "Unknown",
       db ? "Query completed" : unavailable,
     ],
-    ["Workers", "Unknown", unavailable],
+    [
+      "Workers",
+      workerState,
+      `${workers.filter((r) => r["state"] === "Healthy").length} of 3 recent successful polls`,
+    ],
     [
       "Queue depth",
       queue ? "Measured" : "Unknown",
       queue ? `${queue["value"]} email requests` : unavailable,
     ],
     ["Failed jobs (24h)", "Unknown", unavailable],
-    ["Solana RPC", "Unknown", unavailable],
-    ["Base RPC", "Unknown", unavailable],
+    [
+      "Solana RPC",
+      alchemy?.state === "Connected" ? "Connected" : "Not verified",
+      "Alchemy network identity check",
+    ],
+    [
+      "Base RPC",
+      alchemy?.state === "Connected" ? "Connected" : "Not verified",
+      "Alchemy network identity check",
+    ],
     ["Indexer lag", "Unknown", unavailable],
     ["CCTP attestations", "Unknown", unavailable],
     ["Webhook failures", "Unknown", unavailable],
     ["Backups", "Unknown", unavailable],
+    ...[
+      "Payment worker",
+      "Mail worker",
+      "Native observer",
+      "Wallet approvals",
+      "Approval watchdog",
+      "Uncertain provider requests",
+    ].map((id): [string, string, string] => {
+      const row = measured.find((r) => r["id"] === id);
+      return [id, row?.["state"] ?? "Unknown", row?.["value"] ?? unavailable];
+    }),
   ];
 
   return (

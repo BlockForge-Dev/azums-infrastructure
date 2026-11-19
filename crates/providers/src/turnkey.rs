@@ -237,6 +237,13 @@ impl Turnkey {
         )
         .await
     }
+    pub async fn read_activity(&self, id: uuid::Uuid) -> Result<Value> {
+        self.request(
+            "/public/v1/query/get_activity",
+            json!({"organizationId":self.organization,"activityId":id}),
+        )
+        .await
+    }
     pub async fn policies(&self) -> Result<Value> {
         self.request(
             "/public/v1/query/list_policies",

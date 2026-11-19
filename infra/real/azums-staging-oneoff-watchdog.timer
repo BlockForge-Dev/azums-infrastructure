@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Azums staging one-off approval expiry every 15 seconds
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=azums-staging-oneoff-watchdog.service
+
+[Install]
+WantedBy=timers.target

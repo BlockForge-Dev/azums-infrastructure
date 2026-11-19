@@ -1,0 +1,45 @@
+//! Bounded service metadata only. No payload, credential or financial authority.
+use super::*;
+pub(super) async fn record(
+    pool: &PgPool,
+    config: &Config,
+    service: &str,
+    instance: Uuid,
+    success: bool,
+    code: &str,
+) -> Result<()> {
+    if !config.real_service() {
+        return Ok(());
+    }
+    db::query("INSERT INTO service_heartbeats(environment,service,instance_id,last_check_success,detail_code,consecutive_failures) VALUES($1,$2,$3,$4,$5,CASE WHEN $4 THEN 0 ELSE 1 END) ON CONFLICT(environment,service) DO UPDATE SET instance_id=excluded.instance_id,observed_at=clock_timestamp(),last_check_success=excluded.last_check_success,detail_code=excluded.detail_code,consecutive_failures=CASE WHEN excluded.last_check_success THEN 0 WHEN service_heartbeats.instance_id=excluded.instance_id THEN service_heartbeats.consecutive_failures+1 ELSE 1 END")
+        .bind(&config.environment).bind(service).bind(instance).bind(success).bind(code).execute(pool).await?;
+    Ok(())
+}
+pub async fn run_native_observer(
+    pool: &PgPool,
+    config: &Config,
+) -> std::result::Result<(), &'static str> {
+    if config.environment != "staging" || !super::native_wallets::enabled(config) {
+        return Err("native observer requires the staging native-wallet configuration");
+    }
+    let state = IdentityState {
+        pool: pool.clone(),
+        config: Arc::new(config.clone()),
+    };
+    let instance = Uuid::new_v4();
+    loop {
+        let observed = super::native_wallets::observe_tick(&state).await;
+        let (success, code) = match observed {
+            Ok(0) => (true, "no_customer_wallets"),
+            Ok(_) => (true, "observations_complete"),
+            Err(_) => (false, "provider_deferred"),
+        };
+        if record(pool, config, "native-observer", instance, success, code)
+            .await
+            .is_err()
+        {
+            tracing::warn!(event = "native_observer_heartbeat_unavailable");
+        }
+        tokio::select! {_=azums_platform::shutdown()=>return Ok(()),_=tokio::time::sleep(std::time::Duration::from_secs(30))=>{}}
+    }
+}

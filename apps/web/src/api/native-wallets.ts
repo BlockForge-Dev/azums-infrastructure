@@ -16,6 +16,7 @@ export const walletCapabilities: z.ZodType<
   balance_provider_configured: z.boolean(),
   provisioning_window_configured: z.boolean(),
   provisioning_available: z.boolean(),
+  manual_enrollment_available: z.boolean(),
   networks: z.array(z.enum(["solana_devnet", "base_sepolia"])),
   assets: z.array(z.literal("USDC")),
   customer_private_keys_required_by_server: z.literal(false),
@@ -84,6 +85,7 @@ export const enrollmentSchema: z.ZodType<
   customer_reference: z.string(),
   state: z.enum([
     "awaiting_credential",
+    "awaiting_manual_approval",
     "dispatching",
     "unknown_outcome",
     "connected",

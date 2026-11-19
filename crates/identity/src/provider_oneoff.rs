@@ -2,10 +2,10 @@
 //! credential, wallet, activity, signature or transaction. Device submission is
 //! separate and must consume the original reservation first.
 use super::*;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::path::Path;
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Plan {
     id: Uuid,
@@ -35,6 +35,13 @@ fn valid_intent(p: &Plan) -> std::result::Result<String, &'static str> {
         .filter(|u| u.len() == 1)
         .ok_or("one customer root required")?;
     let user = &users[0];
+    if user.as_object().is_none_or(|o| {
+        o.keys().any(|k| {
+            !["userName", "apiKeys", "authenticators", "oauthProviders"].contains(&k.as_str())
+        })
+    }) {
+        return Err("unreviewed customer root parameter");
+    }
     if user["apiKeys"] != json!([])
         || user["oauthProviders"] != json!([])
         || user["authenticators"]
@@ -58,6 +65,14 @@ fn valid_intent(p: &Plan) -> std::result::Result<String, &'static str> {
         &data_encoding::BASE64URL_NOPAD.encode(&bytes),
         "https://staging.getazums.com",
     )?;
+    let expected_authenticator =
+        attestation.root_authenticator(&data_encoding::BASE64URL_NOPAD.encode(&bytes))?;
+    if authenticator != &expected_authenticator
+        || user
+            != &json!({"userName":"Customer wallet owner","apiKeys":[],"authenticators":[expected_authenticator],"oauthProviders":[]})
+    {
+        return Err("only the original exact customer root and public authenticator are allowed");
+    }
     let allowed = [
         "subOrganizationName",
         "rootQuorumThreshold",
@@ -87,7 +102,7 @@ async fn reserve(pool: &PgPool, id: Uuid, sha: &str) -> std::result::Result<(), 
         .begin()
         .await
         .map_err(|_| "guard storage unavailable")?;
-    let changed=db::query("UPDATE turnkey_oneoff_creations SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at")
+    let changed=db::query("UPDATE turnkey_oneoff_creations g SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at AND EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp()) AND EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent AND e.state='awaiting_manual_approval' AND e.dispatch_attempts=0 AND e.expires_at>clock_timestamp())")
         .bind(id).bind(sha).execute(&mut *tx).await.map_err(|_|"reservation rejected")?.rows_affected();
     if changed != 1 {
         return Err("original allowance consumed, expired or changed; reconcile without retry");
@@ -106,8 +121,18 @@ pub async fn run(
         return Err("one-off operator is staging-only");
     }
     match args.first().map(String::as_str) {
+        Some("reconcile") if args.len() == 3 => {
+            super::manual_reconciliation::run(pool, config, &args[1], &args[2]).await
+        }
+        Some("export-intent") if args.len() == 3 => {
+            export_intent(pool, config, &args[1], Path::new(&args[2])).await
+        }
+        Some("watchdog") if args.len() == 1 => super::manual_wallets::watchdog(pool, config).await,
         Some("prepare") if args.len() == 2 => {
-            if std::env::var("AZUMS_ONEOFF_TIMEOUT_WATCHDOG_READY").as_deref() != Ok("true") {
+            let watchdog:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp())").fetch_one(pool).await.map_err(|_|"watchdog verification unavailable")?;
+            if !watchdog
+                || std::env::var("AZUMS_ONEOFF_TIMEOUT_WATCHDOG_READY").as_deref() != Ok("true")
+            {
                 return Err("install and verify the independent timeout watchdog before arming");
             }
             let raw = std::fs::read(&args[1]).map_err(|_| "private reviewed plan unavailable")?;
@@ -125,8 +150,8 @@ pub async fn run(
                 &plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"],
             )
             .map_err(|_| "customer attestation encoding failed")?;
-            let customer_bound: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>now())")
-                .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&attestation)).fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")?;
+            let customer_bound: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>clock_timestamp() AND manual_attempt_id=$5 AND manual_parent=$6)")
+                .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&attestation)).bind(plan.id).bind(plan.provider_parent).fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")?;
             if !customer_bound {
                 return Err(
                     "customer-bound manual passkey handoff is not ready; no arming or provider creation permitted",
@@ -138,6 +163,17 @@ pub async fn run(
             provider.validate_platform_identity().await?;
             if provider.organization != plan.provider_parent {
                 return Err("parent differs from reviewed plan");
+            }
+            let parent_config = provider.configs(plan.provider_parent).await?;
+            let roots = parent_config
+                .pointer("/configs/quorum/userIds")
+                .and_then(Value::as_array)
+                .filter(|v| v.len() == 1)
+                .ok_or("one reviewed parent device owner required")?;
+            let provider_root = Uuid::parse_str(roots[0].as_str().ok_or("parent root missing")?)
+                .map_err(|_| "invalid parent root")?;
+            if provider_root.to_string() != "97c7d707-69c2-4a17-9bca-0e9b5cf67f2e" {
+                return Err("original founder provider device owner changed");
             }
             let policies = provider.policies().await?;
             if policies["policies"]
@@ -157,7 +193,7 @@ pub async fn run(
             if !owner {
                 return Err("reviewed active owner with verified email and MFA required");
             }
-            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at) VALUES($1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,clock_timestamp()+interval '15 minutes')").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
+            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at,provider_root) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,LEAST(clock_timestamp()+interval '15 minutes',expires_at),$11 FROM native_wallet_enrollments WHERE id=$10 AND expires_at>clock_timestamp()").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).bind(plan.enrollment_id).bind(provider_root).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
             db::query("INSERT INTO turnkey_oneoff_events(attempt_id,event,evidence_sha256) VALUES($1,'armed',$2)").bind(plan.id).bind(sha).execute(&mut *tx).await.map_err(|_|"arming audit unavailable")?;
             tx.commit()
                 .await
@@ -198,6 +234,72 @@ pub async fn run(
         }
     }
 }
+async fn export_intent(
+    pool: &PgPool,
+    config: &Config,
+    enrollment: &str,
+    path: &Path,
+) -> std::result::Result<(), &'static str> {
+    let id = Uuid::parse_str(enrollment).map_err(|_| "original enrollment id required")?;
+    let row=db::query("SELECT * FROM native_wallet_enrollments WHERE id=$1 AND manual_attempt_id IS NOT NULL AND environment='staging' AND state='awaiting_manual_approval' AND expires_at>clock_timestamp() AND dispatch_attempts=0")
+        .bind(id).fetch_optional(pool).await.map_err(|_|"original enrollment unavailable")?.ok_or("customer passkey handoff required")?;
+    let org: Uuid = row
+        .try_get("organization_id")
+        .map_err(|_| "organization missing")?;
+    let owner: Uuid = row.try_get("created_by").map_err(|_| "owner missing")?;
+    let (scope, sha) = super::manual_wallets::target(config, org, owner)
+        .ok_or("bounded manual scope unavailable")?;
+    if row
+        .try_get::<Option<String>, _>("manual_scope_sha256")
+        .map_err(|_| "scope missing")?
+        .as_deref()
+        != Some(&sha)
+    {
+        return Err("original scope changed");
+    }
+    let encrypted: Vec<u8> = row
+        .try_get("attestation_cipher")
+        .map_err(|_| "customer attestation missing")?;
+    let bytes = crypto::unseal(
+        &config.identity_key,
+        &format!("wallet-attestation:{org}:{id}"),
+        &encrypted,
+    )?;
+    let attestation: azums_providers::passkey::Attestation =
+        serde_json::from_slice(&bytes).map_err(|_| "customer attestation invalid")?;
+    let challenge: String = row.try_get("challenge").map_err(|_| "challenge missing")?;
+    attestation.validate(&challenge, &config.browser_origin)?;
+    let parameters = json!({"subOrganizationName":format!("Azums staging control proof {}",scope.attempt_id),"rootQuorumThreshold":1,"rootUsers":[{"userName":"Customer wallet owner","apiKeys":[],"authenticators":[attestation.root_authenticator(&challenge)?],"oauthProviders":[]}],"disableEmailRecovery":true,"disableEmailAuth":true,"disableSmsAuth":true,"disableOtpEmailAuth":true,"wallet":{"walletName":"Customer wallets","accounts":[{"curve":"CURVE_ED25519","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/501'/0'/0'","addressFormat":"ADDRESS_FORMAT_SOLANA"},{"curve":"CURVE_SECP256K1","pathFormat":"PATH_FORMAT_BIP32","path":"m/44'/60'/0'/0/0","addressFormat":"ADDRESS_FORMAT_ETHEREUM"}]}});
+    let plan = Plan {
+        id: scope.attempt_id,
+        enrollment_id: id,
+        organization_id: org,
+        owner_id: owner,
+        provider_parent: scope.provider_parent,
+        parameters,
+    };
+    let intent = valid_intent(&plan)?;
+    use std::io::Write;
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options
+        .open(path)
+        .map_err(|_| "new private intent destination required; do not overwrite original")?;
+    file.write_all(&serde_json::to_vec_pretty(&plan).map_err(|_| "intent encoding failed")?)
+        .map_err(|_| "intent persistence unavailable")?;
+    file.sync_all()
+        .map_err(|_| "intent persistence uncertain")?;
+    println!(
+        "{}",
+        json!({"attempt_id":plan.id,"enrollment_id":id,"intent_sha256":crypto::hash(&intent),"provider_permission_granted":false,"provider_request_submitted":false})
+    );
+    Ok(())
+}
 async fn print_status(pool: &PgPool, id: Uuid) -> std::result::Result<(), &'static str> {
     let raw:String=db::query_scalar("SELECT jsonb_build_object('id',id,'organization_id',organization_id,'provider_parent',provider_parent,'activity_type',activity_type,'child_name',child_name,'intent_sha256',intent_sha256,'armed_at_utc',armed_at AT TIME ZONE 'UTC','expires_at_utc',expires_at AT TIME ZONE 'UTC','expires_at_lagos',(expires_at AT TIME ZONE 'Africa/Lagos'),'state',state,'dispatch_attempts',dispatch_attempts,'closed_at',closed_at,'dispatch_eligible',state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()<expires_at,'new_provider_permission_granted',false,'provider_creation_submitted_by_operator',false)::text FROM turnkey_oneoff_creations WHERE id=$1").bind(id).fetch_one(pool).await.map_err(|_|"original guard record unavailable")?;
     println!("{raw}");
@@ -216,6 +318,13 @@ pub(super) async fn assert_guard_boundaries(pool: &PgPool, org: Uuid, owner: Uui
     let id = Uuid::new_v4();
     let parent = Uuid::new_v4();
     let sha = crypto::hash("isolated intent");
+    need(
+        db::query("INSERT INTO turnkey_oneoff_watchdog_ticks(id) VALUES($1)")
+            .bind(Uuid::new_v4())
+            .execute(pool)
+            .await,
+    );
+    need(db::query("INSERT INTO native_wallet_enrollments(id,organization_id,created_by,environment,customer_reference,idempotency_hash,request_sha256,challenge,expected_origin,state,manual_attempt_id,manual_parent,manual_scope_sha256,credential_id,attestation_sha256,attestation_cipher) VALUES($1,$2,$3,'staging',$4,$5,$5,'isolated-challenge','https://staging.getazums.com','awaiting_manual_approval',$6,$7,$5,$4,$5,$8)").bind(Uuid::new_v4()).bind(org).bind(owner).bind(id.to_string()).bind(&sha).bind(id).bind(parent).bind(vec![1u8]).execute(pool).await);
     need(db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at) VALUES($1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,'{}',$6,'[]',$6,clock_timestamp()+interval '15 minutes')").bind(id).bind(org).bind(owner).bind(parent).bind(format!("Isolated one-off {id}")).bind(&sha).execute(pool).await);
     assert!(
         reserve(pool, id, &crypto::hash("changed intent"))

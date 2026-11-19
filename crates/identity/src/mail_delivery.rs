@@ -334,6 +334,8 @@ pub async fn run(pool: &PgPool, config: &Config) -> std::result::Result<(), &'st
                 let (identity,website)=tokio::join!(tick(pool,config,&settings,&smtp,owner),website_leads::tick(pool,config,&smtp,&settings.from,owner));
                 if identity.is_err(){tracing::warn!(event="identity_mail_worker_degraded",alert=true);}
                 if website.is_err(){tracing::warn!(event="website_mail_worker_degraded",alert=true);}
+                let healthy=identity.is_ok()&&website.is_ok();
+                if super::worker_health::record(pool,config,"mail-worker",owner,healthy,if healthy{"poll_complete"}else{"delivery_deferred"}).await.is_err(){tracing::warn!(event="mail_worker_heartbeat_unavailable");}
             }
         }
     }

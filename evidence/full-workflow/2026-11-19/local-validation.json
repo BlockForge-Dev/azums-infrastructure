@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_MANUAL_WALLET_AND_WORKER_OBSERVABILITY",
+  "rust_tests": 131,
+  "ignored_database_tests_run_separately": 2,
+  "frontend_tests": 78,
+  "typescript": "PASS",
+  "gateway_renderer_website_tests": 6,
+  "hosted_wallet_creation_accepted": false,
+  "provider_creation_or_signing_attempted": false
+}

@@ -1,0 +1,26 @@
+# Read-only native observations and service liveness. No transaction dispatch.
+services:
+  native-observer:
+    image: ${AZUMS_BACKEND_IMAGE}
+    command: [azums-api, native-observer]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend, provider-egress]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AZUMS_ENV: staging
+      AZUMS_BROWSER_ORIGIN: https://${AZUMS_APP_HOST}
+      AZUMS_HOSTED_ORIGIN: https://${AZUMS_APP_HOST}
+      AZUMS_DATABASE_URL_FILE: /run/secrets/database_url
+      AZUMS_IDENTITY_KEY_FILE: /run/secrets/identity_key
+      AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/sandbox_token
+      AZUMS_NATIVE_WALLETS_ENABLED: "true"
+      AZUMS_PAYSTACK_ENABLED: "false"
+      AZUMS_ALCHEMY_SETTINGS_FILE: /run/secrets/alchemy_staging
+      AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE: /run/secrets/turnkey_platform_staging
+    secrets: [database_url, identity_key, sandbox_token, alchemy_staging, turnkey_platform_staging]

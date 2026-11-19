@@ -619,15 +619,25 @@ pub async fn run_worker(pool: &PgPool, config: &Config) -> std::result::Result<(
         pool: pool.clone(),
         config: Arc::new(config.clone()),
     };
+    let instance = Uuid::new_v4();
     loop {
-        match Paystack::load(config) {
+        let (healthy, code) = match Paystack::load(config) {
             Ok(Some(p)) => {
                 if tick(&state, &p).await.is_err() {
                     tracing::warn!(event = "commercial_reconciliation_deferred");
+                    (false, "provider_deferred")
+                } else {
+                    (true, "poll_complete")
                 }
             }
-            Ok(None) => {}
+            Ok(None) => (false, "not_configured"),
             Err(_) => return Err("invalid live billing configuration"),
+        };
+        if super::worker_health::record(pool, config, "payment-worker", instance, healthy, code)
+            .await
+            .is_err()
+        {
+            tracing::warn!(event = "payment_worker_heartbeat_unavailable");
         }
         tokio::select! {_ = azums_platform::shutdown()=>return Ok(()),_ = tokio::time::sleep(std::time::Duration::from_secs(10))=>{}}
     }
@@ -894,6 +904,7 @@ mod integration_tests {
         super::super::subscriptions::assert_lifecycle_boundaries(&stage, buyer).await;
         super::super::workspace_access::assert_identity_boundaries(&stage).await;
         super::super::provider_oneoff::assert_guard_boundaries(&pool, org, buyer).await;
+        super::super::manual_wallets::assert_storage_boundaries(&stage).await;
         pool.close().await;
     }
 }

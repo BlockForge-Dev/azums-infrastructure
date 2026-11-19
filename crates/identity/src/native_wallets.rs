@@ -201,6 +201,7 @@ pub(super) async fn route(
     tx.commit().await?;
     match rest {
         ["wallets", "capabilities"] if method == Method::GET => {
+            let manual_available = super::manual_wallets::available(state, headers, org).await?;
             let available = if let Ok((_, a, _)) = approved_provider(&state.config).await {
                 let used: i64 = db::query_scalar("SELECT count(*) FROM native_wallet_enrollments WHERE approval_id=$1 AND dispatch_attempts=1")
                     .bind(a.id).fetch_one(&state.pool).await?;
@@ -209,7 +210,7 @@ pub(super) async fn route(
                 false
             };
             Ok(
-                json!({"environment":state.config.environment,"mode":"customer_passkey_testnet","wallet_provider_configured":provider(&state.config).is_ok(),"balance_provider_configured":alchemy(&state.config).is_ok(),"provisioning_window_configured":approval().is_ok(),"provisioning_available":available,"networks":["solana_devnet","base_sepolia"],"assets":["USDC"],"customer_private_keys_required_by_server":false,"mainnet_enabled":false,"balance_is_ledger_credit":false}),
+                json!({"environment":state.config.environment,"mode":"customer_passkey_testnet","wallet_provider_configured":provider(&state.config).is_ok(),"balance_provider_configured":alchemy(&state.config).is_ok(),"provisioning_window_configured":approval().is_ok(),"provisioning_available":available,"manual_enrollment_available":manual_available,"networks":["solana_devnet","base_sepolia"],"assets":["USDC"],"customer_private_keys_required_by_server":false,"mainnet_enabled":false,"balance_is_ledger_credit":false}),
             )
         }
         ["wallets"] if method == Method::GET => wallets(state, org, None).await,
@@ -266,7 +267,23 @@ async fn begin(
         tx.commit().await?;return enrollment(state,org,id).await;
     }
     super::subscriptions::require_new_chargeable(&mut tx, &state.config, org).await?;
-    approved_provider(&state.config).await?;
+    let manual = super::manual_wallets::target(&state.config, org, s.user_id);
+    if let Some((scope, _)) = &manual {
+        let consumed: bool = db::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1)",
+        )
+        .bind(scope.attempt_id)
+        .fetch_one(&mut *tx)
+        .await?;
+        if consumed {
+            return Err(conflict(
+                "inspect the original manually approved customer enrollment",
+            ));
+        }
+    }
+    if manual.is_none() {
+        approved_provider(&state.config).await?;
+    }
     db::query("UPDATE native_wallet_enrollments SET state='expired',last_code='credential_window_expired',updated_at=now() WHERE organization_id=$1 AND state='awaiting_credential' AND expires_at<=now()").bind(org).execute(&mut *tx).await?;
     let existing:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE organization_id=$1 AND customer_reference=$2 AND state NOT IN ('expired','cancelled_authorization'))").bind(org).bind(&input.customer_reference).fetch_one(&mut *tx).await?;
     if existing {
@@ -275,7 +292,7 @@ async fn begin(
     let id = Uuid::new_v4();
     let challenge = BASE64URL_NOPAD
         .encode(&azums_providers::native::unhex(&crypto::random_token()).map_err(|_| internal())?);
-    db::query("INSERT INTO native_wallet_enrollments(id,organization_id,created_by,environment,customer_reference,idempotency_hash,request_sha256,challenge,expected_origin,state) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,'awaiting_credential')").bind(id).bind(org).bind(s.user_id).bind(&state.config.environment).bind(&input.customer_reference).bind(key).bind(sha).bind(challenge).bind(&state.config.browser_origin).execute(&mut *tx).await?;
+    db::query("INSERT INTO native_wallet_enrollments(id,organization_id,created_by,environment,customer_reference,idempotency_hash,request_sha256,challenge,expected_origin,state,manual_attempt_id,manual_parent,manual_scope_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,'awaiting_credential',$10,$11,$12)").bind(id).bind(org).bind(s.user_id).bind(&state.config.environment).bind(&input.customer_reference).bind(key).bind(sha).bind(challenge).bind(&state.config.browser_origin).bind(manual.as_ref().map(|(s,_)|s.attempt_id)).bind(manual.as_ref().map(|(s,_)|s.provider_parent)).bind(manual.as_ref().map(|(_,sha)|sha)).execute(&mut *tx).await?;
     audit(
         &mut tx,
         Some(org),
@@ -316,7 +333,7 @@ async fn provision(
     let mut tx = state.pool.begin().await?;
     authorize(&mut tx, state, headers, org, true).await?;
     let s = session(&mut tx, headers, true, &state.config).await?;
-    let row=db::query("SELECT state,created_by,challenge,expected_origin,attestation_sha256,expires_at>now() AS unexpired FROM native_wallet_enrollments WHERE organization_id=$1 AND id=$2 FOR UPDATE").bind(org).bind(id).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
+    let row=db::query("SELECT state,created_by,challenge,expected_origin,attestation_sha256,manual_attempt_id,manual_parent,manual_scope_sha256,expires_at>now() AS unexpired FROM native_wallet_enrollments WHERE organization_id=$1 AND id=$2 FOR UPDATE").bind(org).bind(id).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
     if row.try_get::<Uuid, _>("created_by")? != s.user_id {
         return Err(denied("original customer enrollment session required"));
     }
@@ -337,6 +354,30 @@ async fn provision(
     let challenge: String = row.try_get("challenge")?;
     let origin: String = row.try_get("expected_origin")?;
     attestation.validate(&challenge, &origin).map_err(bad)?;
+    if let Some(attempt) = row.try_get::<Option<Uuid>, _>("manual_attempt_id")? {
+        let (scope, scope_sha) =
+            super::manual_wallets::target(&state.config, org, s.user_id).ok_or_else(unavailable)?;
+        if scope.attempt_id != attempt
+            || row.try_get::<Option<Uuid>, _>("manual_parent")? != Some(scope.provider_parent)
+            || row
+                .try_get::<Option<String>, _>("manual_scope_sha256")?
+                .as_deref()
+                != Some(&scope_sha)
+        {
+            return Err(conflict("original manual enrollment scope differs"));
+        }
+        let cipher = crypto::seal(
+            &state.config.identity_key,
+            &format!("wallet-attestation:{org}:{id}"),
+            encoded.as_bytes(),
+        )
+        .map_err(|_| internal())?;
+        db::query("UPDATE native_wallet_enrollments SET state='awaiting_manual_approval',credential_id=$3,attestation_sha256=$4,attestation_cipher=$5,last_code='customer_passkey_ready_for_manual_approval',updated_at=now() WHERE organization_id=$1 AND id=$2 AND state='awaiting_credential'")
+            .bind(org).bind(id).bind(&attestation.credential_id).bind(sha).bind(cipher).execute(&mut *tx).await?;
+        audit(&mut tx,Some(org),s.user_id,"wallet.manual_passkey_ready",id,request,json!({"attempt_id":attempt,"provider_creation_submitted":false,"signing_authority_granted":false})).await?;
+        tx.commit().await?;
+        return enrollment(state, org, id).await;
+    }
     // Original responses remain replayable after the bounded permission ends.
     // A fresh provider check is required only before the one external dispatch.
     super::subscriptions::require_new_chargeable(&mut tx, &state.config, org).await?;
@@ -390,6 +431,7 @@ async fn provision(
                 child,
                 wallet: Some(wallet),
                 credential: &attestation.credential_id,
+                manual_resolution: None,
                 request,
             },
         )
@@ -403,6 +445,7 @@ struct CustomerBinding<'a> {
     child: Uuid,
     wallet: Option<Uuid>,
     credential: &'a str,
+    manual_resolution: Option<(Uuid, Uuid)>,
     request: Uuid,
 }
 async fn bind_verified(
@@ -417,6 +460,7 @@ async fn bind_verified(
         child,
         wallet,
         credential,
+        manual_resolution,
         request,
     } = binding;
     let verified = p
@@ -428,7 +472,7 @@ async fn bind_verified(
         .ok_or_else(unavailable)?)?;
     let root = uid(verified["customer_root"].as_str().ok_or_else(unavailable)?)?;
     let accounts = verified["accounts"].as_array().ok_or_else(unavailable)?;
-    for account in accounts {
+    for account in accounts.iter().filter(|_| manual_resolution.is_none()) {
         let address = account["address"].as_str().ok_or_else(unavailable)?;
         let keccak = account["network"] == "base_sepolia";
         p.test_platform_signature_denial(
@@ -446,6 +490,14 @@ async fn bind_verified(
     let creator:Uuid=db::query_scalar("SELECT created_by FROM native_wallet_enrollments WHERE organization_id=$1 AND id=$2 FOR UPDATE").bind(org).bind(id).fetch_one(&mut *tx).await?;
     if creator != s.user_id {
         return Err(denied("original customer enrollment authority required"));
+    }
+    if let Some((attempt, activity)) = manual_resolution {
+        let resolved:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM turnkey_oneoff_resolutions r JOIN native_wallet_enrollments e ON e.id=r.enrollment_id AND e.organization_id=r.organization_id WHERE r.attempt_id=$1 AND r.organization_id=$2 AND r.enrollment_id=$3 AND r.provider_activity=$4 AND r.provider_child=$5 AND r.provider_wallet=$6 AND e.manual_attempt_id=r.attempt_id AND e.manual_parent=$7)")
+            .bind(attempt).bind(org).bind(id).bind(activity).bind(child).bind(wallet).bind(p.organization).fetch_one(&mut *tx).await?;
+        if !resolved {
+            return Err(conflict("verified original manual resolution is required"));
+        }
+        db::query("UPDATE native_wallet_enrollments SET provider_activity=$3 WHERE organization_id=$1 AND id=$2").bind(org).bind(id).bind(activity).execute(&mut *tx).await?;
     }
     for account in accounts {
         let provider_account = uid(account["provider_account_id"]
@@ -466,7 +518,7 @@ async fn bind_verified(
             ));
         }
     }
-    db::query("UPDATE native_wallet_enrollments SET state='connected',provider_suborganization=$3,provider_wallet=$4,provider_customer_root=$5,last_code='customer_root_and_platform_denials_verified',updated_at=now() WHERE organization_id=$1 AND id=$2 AND state IN ('dispatching','unknown_outcome','connected')").bind(org).bind(id).bind(child).bind(wallet).bind(root).execute(&mut *tx).await?;
+    db::query("UPDATE native_wallet_enrollments SET state='connected',provider_suborganization=$3,provider_wallet=$4,provider_customer_root=$5,last_code=$6,updated_at=now() WHERE organization_id=$1 AND id=$2 AND state IN ('dispatching','unknown_outcome','connected','awaiting_manual_approval')").bind(org).bind(id).bind(child).bind(wallet).bind(root).bind(if manual_resolution.is_some(){"customer_root_and_manual_device_approval_verified"}else{"customer_root_and_platform_denials_verified"}).execute(&mut *tx).await?;
     audit(
         &mut tx,
         Some(org),
@@ -488,7 +540,31 @@ async fn reconcile(
     request: Uuid,
 ) -> Result<Value> {
     let p = provider(&state.config)?;
-    let row=db::query("SELECT state,credential_id,provider_suborganization,provider_wallet FROM native_wallet_enrollments WHERE organization_id=$1 AND id=$2 AND environment=$3").bind(org).bind(id).bind(&state.config.environment).fetch_optional(&state.pool).await?.ok_or_else(missing)?;
+    let row=db::query("SELECT state,credential_id,provider_suborganization,provider_wallet,manual_attempt_id FROM native_wallet_enrollments WHERE organization_id=$1 AND id=$2 AND environment=$3").bind(org).bind(id).bind(&state.config.environment).fetch_optional(&state.pool).await?.ok_or_else(missing)?;
+    if let Some(attempt) = row.try_get::<Option<Uuid>, _>("manual_attempt_id")? {
+        let result:Option<(Uuid,Uuid,Uuid)>=db::query_as("SELECT provider_activity,provider_child,provider_wallet FROM turnkey_oneoff_resolutions WHERE attempt_id=$1 AND organization_id=$2 AND enrollment_id=$3").bind(attempt).bind(org).bind(id).fetch_optional(&state.pool).await?;
+        if let Some((activity, child, wallet)) = result {
+            let credential: String = row
+                .try_get::<Option<String>, _>("credential_id")?
+                .ok_or_else(unavailable)?;
+            bind_verified(
+                state,
+                headers,
+                &p,
+                CustomerBinding {
+                    org,
+                    id,
+                    child,
+                    wallet: Some(wallet),
+                    credential: &credential,
+                    manual_resolution: Some((attempt, activity)),
+                    request,
+                },
+            )
+            .await?;
+        }
+        return enrollment(state, org, id).await;
+    }
     let status: String = row.try_get("state")?;
     if !matches!(
         status.as_str(),
@@ -530,6 +606,7 @@ async fn reconcile(
                 child,
                 wallet: row.try_get("provider_wallet")?,
                 credential: &credential,
+                manual_resolution: None,
                 request,
             },
         )
@@ -611,6 +688,54 @@ async fn refresh_balance(
     .await?;
     tx.commit().await?;
     wallets(state, org, Some(id)).await
+}
+
+/// Poll previously admitted customer accounts. No provisioning, signature,
+/// broadcasting, spendability calculation or ledger write is possible here.
+pub(super) async fn observe_tick(state: &IdentityState) -> Result<usize> {
+    let rows=db::query("SELECT w.id,w.organization_id,w.network,w.address,e.id AS enrollment_id,e.credential_id,e.provider_suborganization,e.provider_wallet FROM native_wallet_accounts w JOIN native_wallet_enrollments e ON e.organization_id=w.organization_id AND e.id=w.enrollment_id WHERE w.environment='staging' AND e.state='connected' AND NOT EXISTS(SELECT 1 FROM native_wallet_observations o WHERE o.wallet_id=w.id AND o.organization_id=w.organization_id AND o.observed_at>now()-interval '1 minute') ORDER BY COALESCE((SELECT max(observed_at) FROM native_wallet_observations o WHERE o.wallet_id=w.id),'-infinity'::timestamptz),w.id LIMIT 2").fetch_all(&state.pool).await?;
+    if rows.is_empty() {
+        return Ok(0);
+    }
+    let rpc = alchemy(&state.config)?;
+    let custody = provider(&state.config)?;
+    let mut completed = 0;
+    for row in rows {
+        let org: Uuid = row.try_get("organization_id")?;
+        let id: Uuid = row.try_get("id")?;
+        let child: Uuid = row.try_get("provider_suborganization")?;
+        let wallet: Uuid = row.try_get("provider_wallet")?;
+        let credential: String = row.try_get("credential_id")?;
+        if let Err(reason) = custody
+            .inspect_passkey_customer(child, &credential, Some(wallet))
+            .await
+        {
+            if matches!(
+                reason,
+                "customer-exclusive root quorum not verified"
+                    | "unexpected alternate customer authorization credential"
+                    | "customer passkey differs from original enrollment"
+                    | "customer recovery override detected"
+                    | "original customer wallet changed"
+                    | "customer account binding mismatch"
+            ) {
+                db::query("UPDATE native_wallet_enrollments SET state='quarantined',last_code='customer_control_changed',updated_at=now() WHERE organization_id=$1 AND id=$2 AND state='connected'").bind(org).bind(row.try_get::<Uuid,_>("enrollment_id")?).execute(&state.pool).await?;
+            }
+            return Err(unavailable());
+        }
+        let network: Network = serde_json::from_value(json!(row.try_get::<String, _>("network")?))
+            .map_err(|_| internal())?;
+        let address: String = row.try_get("address")?;
+        let observation = rpc
+            .wallet_balances(network, &address)
+            .await
+            .map_err(|_| unavailable())?;
+        let doc = serde_json::to_string(&observation).map_err(|_| internal())?;
+        let inserted=db::query("INSERT INTO native_wallet_observations(id,organization_id,wallet_id,document,document_sha256) SELECT $1,$2,$3,$4,$5 WHERE EXISTS(SELECT 1 FROM native_wallet_accounts w JOIN native_wallet_enrollments e ON e.organization_id=w.organization_id AND e.id=w.enrollment_id WHERE w.id=$3 AND w.organization_id=$2 AND w.address=$6 AND e.state='connected' AND e.provider_suborganization=$7 AND e.provider_wallet=$8 AND e.credential_id=$9)")
+            .bind(Uuid::new_v4()).bind(org).bind(id).bind(&doc).bind(crypto::hash(&doc)).bind(address).bind(child).bind(wallet).bind(credential).execute(&state.pool).await?.rows_affected();
+        completed += inserted as usize;
+    }
+    Ok(completed)
 }
 
 #[cfg(test)]

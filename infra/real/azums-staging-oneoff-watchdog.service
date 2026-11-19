@@ -1,0 +1,14 @@
+[Unit]
+Description=Azums staging one-off approval expiry watchdog
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/azums/staging/oneoff-watchdog.py
+TimeoutStartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/azums/staging/provider-probes/turnkey-oneoff

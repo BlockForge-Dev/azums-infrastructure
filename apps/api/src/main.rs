@@ -485,6 +485,9 @@ async fn main() -> Result<(), &'static str> {
         azums_identity::run_payment_worker(&pool, &config).await?;
         return Ok(());
     }
+    if std::env::args().nth(1).as_deref() == Some("native-observer") {
+        return azums_identity::run_native_observer(&pool, &config).await;
+    }
     if std::env::args().nth(1).as_deref() == Some("mail-worker") {
         azums_identity::run_mail_worker(&pool, &config).await?;
         return Ok(());

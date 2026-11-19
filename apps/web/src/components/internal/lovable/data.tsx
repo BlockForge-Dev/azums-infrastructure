@@ -212,6 +212,17 @@ export function RecordsProvider({
     [version, setVersion] = useState(0),
     [pricing, setPricing] = useState<ProposedPricing | null>(null);
   useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") setVersion((v) => v + 1);
+    };
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  useEffect(() => {
     const controller = new AbortController();
     let active = true;
     const needs: StaffSectionId[] = canRead

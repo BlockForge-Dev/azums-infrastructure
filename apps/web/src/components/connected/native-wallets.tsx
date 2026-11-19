@@ -80,6 +80,7 @@ export function NativeWallets() {
         signal,
       ),
     retry: false,
+    refetchInterval: 30000,
   });
   const enrollment = useQuery({
     queryKey: [...root, "enrollment", enrollmentId],
@@ -446,10 +447,17 @@ export function NativeWallets() {
           {canWrite && (
             <section className="wallet-enrollment-content">
               <h2>Wallet owner enrollment</h2>
-              {!capabilities.data?.provisioning_available && (
+              {!capabilities.data?.provisioning_available &&
+                !capabilities.data?.manual_enrollment_available && (
+                  <p>
+                    New enrollment requires an approved provider provisioning
+                    window. Existing wallet records remain available.
+                  </p>
+                )}
+              {capabilities.data?.manual_enrollment_available && (
                 <p>
-                  New enrollment requires an approved provider provisioning
-                  window. Existing wallet records remain available.
+                  Create your wallet passkey first. Wallet creation then
+                  requires a separate device approval.
                 </p>
               )}
               {!enrollmentId && (
@@ -474,7 +482,11 @@ export function NativeWallets() {
                   <button
                     className="mt-4"
                     disabled={
-                      busy || !capabilities.data?.provisioning_available
+                      busy ||
+                      !(
+                        capabilities.data?.provisioning_available ||
+                        capabilities.data?.manual_enrollment_available
+                      )
                     }
                   >
                     Start wallet enrollment
@@ -488,7 +500,20 @@ export function NativeWallets() {
                 <div className="space-y-3">
                   <p>
                     <strong>{enrollment.data.customer_reference}</strong> ·{" "}
-                    {enrollment.data.state.replaceAll("_", " ")}
+                    {
+                      (
+                        {
+                          awaiting_credential: "Passkey required",
+                          awaiting_manual_approval: "Awaiting wallet approval",
+                          dispatching: "Setting up your wallet",
+                          unknown_outcome: "Checking your original request",
+                          connected: "Connected",
+                          quarantined: "Needs review",
+                          expired: "Setup expired",
+                          cancelled_authorization: "Setup cancelled",
+                        } as const
+                      )[enrollment.data.state]
+                    }
                   </p>
                   {enrollment.data.state === "awaiting_credential" &&
                     enrollment.data.unexpired && (
@@ -514,6 +539,22 @@ export function NativeWallets() {
                       <button disabled={busy} onClick={lookup}>
                         Look up original request
                       </button>
+                    </>
+                  )}
+                  {enrollment.data.state === "awaiting_manual_approval" && (
+                    <>
+                      <p role="status">
+                        Your passkey is ready. Your wallet will appear here
+                        after the separate approval and ownership checks are
+                        complete. No transfer has been authorized.
+                      </p>
+                      <Button
+                        variant="outline"
+                        disabled={busy}
+                        onClick={lookup}
+                      >
+                        Check wallet approval
+                      </Button>
                     </>
                   )}
                   {enrollment.data.state === "connected" && (

@@ -3358,6 +3358,9 @@
                     "provisioning_available": {
                       "type": "boolean"
                     },
+                    "manual_enrollment_available": {
+                      "type": "boolean"
+                    },
                     "networks": {
                       "type": "array",
                       "items": {
@@ -3390,6 +3393,7 @@
                     "balance_provider_configured",
                     "provisioning_window_configured",
                     "provisioning_available",
+                    "manual_enrollment_available",
                     "networks",
                     "assets",
                     "customer_private_keys_required_by_server",
@@ -4463,6 +4467,7 @@
                     "state": {
                       "enum": [
                         "awaiting_credential",
+                        "awaiting_manual_approval",
                         "dispatching",
                         "unknown_outcome",
                         "connected",
@@ -4737,6 +4742,7 @@
                     "state": {
                       "enum": [
                         "awaiting_credential",
+                        "awaiting_manual_approval",
                         "dispatching",
                         "unknown_outcome",
                         "connected",
@@ -4993,6 +4999,7 @@
                     "state": {
                       "enum": [
                         "awaiting_credential",
+                        "awaiting_manual_approval",
                         "dispatching",
                         "unknown_outcome",
                         "connected",
@@ -5290,6 +5297,7 @@
                     "state": {
                       "enum": [
                         "awaiting_credential",
+                        "awaiting_manual_approval",
                         "dispatching",
                         "unknown_outcome",
                         "connected",

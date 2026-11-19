@@ -84,6 +84,10 @@ mod signers;
 mod solana;
 pub use base::tick as base_tick;
 pub use solana::tick as solana_tick;
+mod manual_reconciliation;
+mod worker_health;
+pub use worker_health::run_native_observer;
+mod manual_wallets;
 mod native_wallets;
 mod wallets;
 use axum::{

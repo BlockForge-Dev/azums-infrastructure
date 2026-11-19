@@ -335,6 +335,24 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                39,
+                Cow::Borrowed("manual wallet handoff"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0039_manual_wallet_handoff.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                40,
+                Cow::Borrowed("worker observability"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0040_worker_observability.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
