@@ -105,6 +105,28 @@ export const enrollmentSchema: z.ZodType<
   mainnet_enabled: z.literal(false),
 });
 export type WalletEnrollment = z.infer<typeof enrollmentSchema>;
+const credentialBytes = z.string().regex(/^[A-Za-z0-9_-]+$/);
+export const walletCredentialSchema: z.ZodType<
+  ProviderOperations["post_v1_organizations_org_wallet-enrollments_enrollment_credential"]["request"]
+> = z
+  .object({
+    credentialId: credentialBytes.min(20).max(2048),
+    clientDataJson: credentialBytes.min(20).max(16384),
+    attestationObject: credentialBytes.min(40).max(32768),
+    transports: z
+      .array(
+        z.enum([
+          "AUTHENTICATOR_TRANSPORT_BLE",
+          "AUTHENTICATOR_TRANSPORT_INTERNAL",
+          "AUTHENTICATOR_TRANSPORT_NFC",
+          "AUTHENTICATOR_TRANSPORT_USB",
+          "AUTHENTICATOR_TRANSPORT_HYBRID",
+          "AUTHENTICATOR_TRANSPORT_SMART_CARD",
+        ]),
+      )
+      .max(6),
+  })
+  .strict();
 
 export async function nativeWalletApi<T>(
   org: string,
@@ -203,7 +225,7 @@ export async function createWalletPasskey(
     hybrid: "AUTHENTICATOR_TRANSPORT_HYBRID",
     "smart-card": "AUTHENTICATOR_TRANSPORT_SMART_CARD",
   };
-  return {
+  return walletCredentialSchema.parse({
     credentialId: encoded(credential.rawId),
     clientDataJson: encoded(credential.response.clientDataJSON),
     attestationObject: encoded(credential.response.attestationObject),
@@ -211,7 +233,7 @@ export async function createWalletPasskey(
       if (!transports[v]) throw Error("Unsupported passkey transport");
       return transports[v];
     }),
-  };
+  });
 }
 
 export async function walletAssertion(

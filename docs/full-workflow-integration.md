@@ -5,6 +5,11 @@ genuine customer/provider flows, authoritative Rust financial state, exact asset
 amounts, visible failure/reconciliation states, and matching customer/admin views.
 Passing unit tests or a connected provider credential is not that completion.
 
+Current priority: complete the [wallet-first customer flow](wallet-first-workflow.md)
+before continuing billing or the other financial products. The founder's reply
+prioritizing wallets was not treated as approval to execute the alternative device
+helper. No new enrollment scope or provider creation has been armed.
+
 ## Implemented in this slice
 
 - Customer session, verified email, MFA and exact-owner checks protect the new

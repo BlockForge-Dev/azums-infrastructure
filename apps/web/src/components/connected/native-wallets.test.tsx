@@ -1,0 +1,204 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { NativeWallets } from "./native-wallets";
+const state = vi.hoisted(() => ({
+  admitted: false,
+  lostBegin: false,
+  lostCredential: false,
+  failLookup: false,
+  connected: false,
+  calls: [] as { path: string; body: unknown; key: string | undefined }[],
+  passkeys: 0,
+}));
+vi.mock("./session", () => ({
+  useSession: () => ({
+    org: {
+      id: "22222222-2222-4222-8222-222222222222",
+      environment: "staging",
+      permissions: ["wallets:read", "wallets:write"],
+    },
+    session: { user: { id: "33333333-3333-4333-8333-333333333333" } },
+    expired: vi.fn(),
+  }),
+  ErrorNotice: ({ error }: { error: unknown }) =>
+    error ? <div role="alert">Please check your request.</div> : null,
+}));
+vi.mock("@/api/native-wallets", async (original) => {
+  const actual = await original<typeof import("@/api/native-wallets")>();
+  function enrollment() {
+    return {
+      id: "11111111-1111-4111-8111-111111111111",
+      customer_reference: "business_wallet",
+      state: state.connected
+        ? "awaiting_manual_approval"
+        : "awaiting_credential",
+      credential_id: state.connected ? "A".repeat(44) : null,
+      provider_suborganization: null,
+      provider_wallet: null,
+      dispatch_attempts: 0,
+      last_code: "isolated",
+      expires_at: new Date(Date.now() + 600000).toISOString(),
+      unexpired: true,
+      testnet: true,
+      mainnet_enabled: false,
+      creation_options: state.connected
+        ? null
+        : {
+            challenge: "A".repeat(43),
+            rp: { id: "localhost", name: "Isolated test" },
+            user: {
+              id: "A".repeat(24),
+              name: "Isolated customer",
+              displayName: "Isolated customer",
+            },
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+            authenticatorSelection: {
+              residentKey: "required",
+              userVerification: "required",
+            },
+            attestation: "none",
+            timeout: 60000,
+          },
+    };
+  }
+  return {
+    ...actual,
+    createWalletPasskey: vi.fn(async () => {
+      state.passkeys++;
+      return {
+        credentialId: "A".repeat(44),
+        clientDataJson: "B".repeat(60),
+        attestationObject: "C".repeat(80),
+        transports: ["AUTHENTICATOR_TRANSPORT_INTERNAL"],
+      };
+    }),
+    nativeWalletApi: vi.fn(
+      async (
+        _org: string,
+        path: string,
+        _schema: unknown,
+        body: unknown,
+        key?: string,
+      ) => {
+        state.calls.push({ path, body, key });
+        if (path === "wallets/capabilities")
+          return {
+            provisioning_available: false,
+            manual_enrollment_available: !state.admitted,
+          };
+        if (path === "wallets")
+          return { environment: "staging", limit: 200, wallets: [] };
+        if (path === "wallet-enrollments") {
+          state.admitted = true;
+          if (state.lostBegin) {
+            state.lostBegin = false;
+            throw new Error("Isolated lost setup response");
+          }
+          return enrollment();
+        }
+        if (path.endsWith("/credential")) {
+          state.connected = true;
+          if (state.lostCredential) {
+            state.lostCredential = false;
+            state.failLookup = true;
+            throw new Error("Isolated lost credential response");
+          }
+          state.failLookup = false;
+          return enrollment();
+        }
+        if (
+          path === `wallet-enrollments/11111111-1111-4111-8111-111111111111`
+        ) {
+          if (state.failLookup) throw new Error("Isolated unavailable lookup");
+          return enrollment();
+        }
+        throw new Error("Unexpected isolated operation");
+      },
+    ),
+  };
+});
+const clients: QueryClient[] = [];
+function mount() {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
+  clients.push(client);
+  return render(
+    <QueryClientProvider client={client}>
+      <NativeWallets />
+    </QueryClientProvider>,
+  );
+}
+beforeEach(() => {
+  sessionStorage.clear();
+  state.admitted = false;
+  state.lostBegin = false;
+  state.lostCredential = false;
+  state.failLookup = false;
+  state.connected = false;
+  state.calls = [];
+  state.passkeys = 0;
+  vi.stubGlobal("crypto", {
+    randomUUID: () => "original-setup-idempotency-key",
+  });
+});
+afterEach(() => {
+  cleanup();
+  clients.splice(0).forEach((c) => c.clear());
+  vi.unstubAllGlobals();
+});
+async function open() {
+  fireEvent.click(await screen.findByRole("button", { name: "Create wallet" }));
+  await screen.findByRole("button", { name: "Continue" });
+}
+it("recovers a lost setup response after reload using the same reference and key even after admission closes", async () => {
+  state.lostBegin = true;
+  const first = mount();
+  await open();
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  await screen.findByRole("button", { name: "Find my wallet setup" });
+  first.unmount();
+  mount();
+  fireEvent.click(await screen.findByRole("button", { name: "Create wallet" }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Find my wallet setup" }),
+  );
+  await screen.findByRole("button", { name: "Create wallet passkey" });
+  const requests = state.calls.filter((c) => c.path === "wallet-enrollments");
+  expect(requests).toHaveLength(2);
+  expect(requests[0]?.body).toEqual(requests[1]?.body);
+  expect(requests[0]?.key).toBe(requests[1]?.key);
+  expect(state.passkeys).toBe(0);
+});
+it("replays the original public attestation after a lost acknowledgement without a second passkey prompt", async () => {
+  state.lostCredential = true;
+  mount();
+  await open();
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Create wallet passkey" }),
+  );
+  const resume = await screen.findByRole("button", {
+    name: "Continue original setup",
+  });
+  await waitFor(() => expect(resume).not.toBeDisabled());
+  fireEvent.click(resume);
+  await screen.findByRole("button", { name: "Check wallet approval" });
+  const requests = state.calls.filter((c) => c.path.endsWith("/credential"));
+  expect(requests).toHaveLength(2);
+  expect(requests[0]?.body).toEqual(requests[1]?.body);
+  expect(state.passkeys).toBe(1);
+  expect(
+    Object.keys(sessionStorage).some((k) => k.includes(":public-attestation:")),
+  ).toBe(false);
+  expect(
+    state.calls.filter((c) => c.path === "wallet-enrollments"),
+  ).toHaveLength(1);
+});

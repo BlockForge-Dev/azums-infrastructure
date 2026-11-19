@@ -33,6 +33,7 @@ import {
   walletCapabilities,
   walletList,
   walletCsv,
+  walletCredentialSchema,
   type WalletEnrollment,
 } from "@/api/native-wallets";
 import { formatUnits } from "@/api/amounts";
@@ -44,6 +45,8 @@ export function NativeWallets() {
   const root = [session.user.id, org.environment, org.id, "native-wallets"];
   const storage = `azums-wallet-enrollment:${session.user.id}:${org.environment}:${org.id}`;
   const [enrollmentId, setEnrollmentId] = useState<string>();
+  const [pendingReference, setPendingReference] = useState<string>();
+  const [savedCredential, setSavedCredential] = useState(false);
   const [reference, setReference] = useState("business_wallet");
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
@@ -54,6 +57,8 @@ export function NativeWallets() {
   useEffect(() => {
     const id = sessionStorage.getItem(storage);
     if (id) setEnrollmentId(id);
+    const pending = sessionStorage.getItem(`${storage}:pending-reference`);
+    if (pending) setPendingReference(pending);
   }, [storage]);
   const capabilities = useQuery({
     queryKey: [...root, "capabilities"],
@@ -96,10 +101,23 @@ export function NativeWallets() {
       ),
     retry: false,
     refetchInterval: (query) =>
-      ["dispatching", "unknown_outcome"].includes(query.state.data?.state ?? "")
+      ["awaiting_manual_approval", "dispatching", "unknown_outcome"].includes(
+        query.state.data?.state ?? "",
+      )
         ? 5000
         : false,
   });
+  useEffect(() => {
+    if (!enrollmentId) return;
+    const key = `${storage}:public-attestation:${enrollmentId}`;
+    const value = enrollment.data;
+    if (value && value.state !== "awaiting_credential") {
+      // Only the public enrollment attestation was retained. No signing key or
+      // transaction assertion is ever stored here.
+      sessionStorage.removeItem(key);
+      setSavedCredential(false);
+    } else setSavedCredential(sessionStorage.getItem(key) !== null);
+  }, [storage, enrollmentId, enrollment.data]);
   async function action(work: () => Promise<void>) {
     setBusy(true);
     setError(undefined);
@@ -115,38 +133,63 @@ export function NativeWallets() {
       setBusy(false);
     }
   }
-  function begin() {
+  function begin(originalReference = reference) {
     void action(async () => {
-      const keyName = `${storage}:request:${reference}`;
+      const keyName = `${storage}:request:${originalReference}`;
       let key = sessionStorage.getItem(keyName);
       if (!key) {
         key = crypto.randomUUID();
         sessionStorage.setItem(keyName, key);
       }
+      sessionStorage.setItem(`${storage}:pending-reference`, originalReference);
+      setPendingReference(originalReference);
       const value = await nativeWalletApi(
         org.id,
         "wallet-enrollments",
         enrollmentSchema,
-        { customer_reference: reference },
+        { customer_reference: originalReference },
         key,
       );
       sessionStorage.setItem(storage, value.id);
       setEnrollmentId(value.id);
+      sessionStorage.removeItem(`${storage}:pending-reference`);
+      setPendingReference(undefined);
     });
   }
   function connect(value: WalletEnrollment | undefined) {
     if (!value?.creation_options) return;
     // The passkey prompt begins directly from the user's gesture, after the
     // challenge has already arrived. No private credential is read or uploaded.
-    const passkey = createWalletPasskey(value.creation_options);
+    const key = `${storage}:public-attestation:${value.id}`;
+    const retained = sessionStorage.getItem(key);
+    const options = value.creation_options;
+    // Recovery submits the exact original public attestation. It cannot open a
+    // second passkey prompt after a lost server response.
+    const passkey = retained ? undefined : createWalletPasskey(options);
     void action(async () => {
-      const credential = await passkey;
+      const credential = walletCredentialSchema.parse(
+        retained
+          ? (() => {
+              const saved = JSON.parse(retained);
+              if (saved.challenge !== options.challenge)
+                throw Error("Your original wallet setup needs a status check.");
+              return saved.credential;
+            })()
+          : await passkey,
+      );
+      sessionStorage.setItem(
+        key,
+        JSON.stringify({ challenge: options.challenge, credential }),
+      );
+      setSavedCredential(true);
       await nativeWalletApi(
         org.id,
         `wallet-enrollments/${value.id}/credential`,
         enrollmentSchema,
         credential,
       );
+      sessionStorage.removeItem(key);
+      setSavedCredential(false);
     });
   }
   function lookup() {
@@ -249,7 +292,11 @@ export function NativeWallets() {
         />
       </div>
       <ErrorNotice
-        error={error ?? capabilities.error ?? wallets.error ?? enrollment.error}
+        error={
+          setupOpen
+            ? undefined
+            : (error ?? capabilities.error ?? wallets.error ?? enrollment.error)
+        }
       />
       <div className="section-heading">
         <div>
@@ -440,18 +487,20 @@ export function NativeWallets() {
           <DialogHeader>
             <DialogTitle>Set up a customer-owned wallet</DialogTitle>
             <DialogDescription>
-              Create a signing passkey for this business. Your Azums login stays
-              in place.
+              Secure this business wallet with your own passkey. Your Azums
+              account and wallet approval are separate.
             </DialogDescription>
           </DialogHeader>
           {canWrite && (
             <section className="wallet-enrollment-content">
-              <h2>Wallet owner enrollment</h2>
+              <ErrorNotice
+                error={error || enrollment.error || capabilities.error}
+              />
               {!capabilities.data?.provisioning_available &&
                 !capabilities.data?.manual_enrollment_available && (
                   <p>
-                    New enrollment requires an approved provider provisioning
-                    window. Existing wallet records remain available.
+                    Wallet setup is not available for this workspace yet. You
+                    can still view existing wallet records.
                   </p>
                 )}
               {capabilities.data?.manual_enrollment_available && (
@@ -460,7 +509,20 @@ export function NativeWallets() {
                   requires a separate device approval.
                 </p>
               )}
-              {!enrollmentId && (
+              {!enrollmentId && pendingReference && (
+                <div className="space-y-3">
+                  <p role="status">
+                    Your original wallet setup needs a status check.
+                  </p>
+                  <Button
+                    disabled={busy}
+                    onClick={() => begin(pendingReference)}
+                  >
+                    Find my wallet setup
+                  </Button>
+                </div>
+              )}
+              {!enrollmentId && !pendingReference && (
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -468,7 +530,7 @@ export function NativeWallets() {
                   }}
                 >
                   <label className="block">
-                    Customer reference
+                    Wallet reference
                     <input
                       className="mt-2 block w-full rounded-lg border bg-transparent px-3 py-2"
                       value={reference}
@@ -489,7 +551,7 @@ export function NativeWallets() {
                       )
                     }
                   >
-                    Start wallet enrollment
+                    Continue
                   </button>
                 </form>
               )}
@@ -517,16 +579,25 @@ export function NativeWallets() {
                   </p>
                   {enrollment.data.state === "awaiting_credential" &&
                     enrollment.data.unexpired && (
-                      <button
-                        disabled={busy}
-                        onClick={() => connect(enrollment.data)}
-                      >
-                        <Fingerprint
-                          className="mr-2 inline h-4 w-4"
-                          aria-hidden="true"
-                        />
-                        Create wallet passkey
-                      </button>
+                      <>
+                        <p>
+                          Save your passkey in a passkey manager you can
+                          recover. Azums cannot replace it or move funds for
+                          you.
+                        </p>
+                        <button
+                          disabled={busy}
+                          onClick={() => connect(enrollment.data)}
+                        >
+                          <Fingerprint
+                            className="mr-2 inline h-4 w-4"
+                            aria-hidden="true"
+                          />
+                          {savedCredential
+                            ? "Continue original setup"
+                            : "Create wallet passkey"}
+                        </button>
+                      </>
                     )}
                   {["dispatching", "unknown_outcome"].includes(
                     enrollment.data.state,
@@ -559,8 +630,8 @@ export function NativeWallets() {
                   )}
                   {enrollment.data.state === "connected" && (
                     <p className="text-primary">
-                      Customer root and platform signing restrictions verified.
-                      Your accounts are listed below.
+                      Your customer-owned wallet is connected. Your accounts are
+                      ready to view.
                     </p>
                   )}
                   {enrollment.data.state === "quarantined" && (
@@ -584,7 +655,10 @@ export function NativeWallets() {
                         setEnrollmentId(undefined);
                       }}
                     >
-                      Start a new enrollment
+                      {capabilities.data?.provisioning_available ||
+                      capabilities.data?.manual_enrollment_available
+                        ? "Start a new setup"
+                        : "Close setup"}
                     </button>
                   )}
                 </div>

@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_HTTP_AND_EXACT_DEPLOYED_ASSETS",
+  "source_commit": "12dca6a0b087ecfaceb2f411294137d8eabb4ebd",
+  "recorded_at": "2026-11-19T14:33:46.002393+00:00",
+  "routes": [
+    {
+      "path": "/app",
+      "status": 200
+    },
+    {
+      "path": "/app/wallets",
+      "status": 200
+    },
+    {
+      "path": "/app/billing",
+      "status": 200
+    },
+    {
+      "path": "/app/developers",
+      "status": 200
+    },
+    {
+      "path": "/app/team",
+      "status": 200
+    },
+    {
+      "path": "/internal",
+      "status": 200
+    },
+    {
+      "path": "/site",
+      "status": 200
+    },
+    {
+      "path": "/v1/internal/session",
+      "status": 401
+    },
+    {
+      "path": "/v1/internal/integrations",
+      "status": 401
+    },
+    {
+      "path": "/v1/organizations/11111111-1111-4111-8111-111111111111/integrations",
+      "status": 401
+    },
+    {
+      "path": "/v1/organizations/11111111-1111-4111-8111-111111111111/wallets",
+      "status": 401
+    },
+    {
+      "path": "/v1/organizations/11111111-1111-4111-8111-111111111111/billing/subscriptions",
+      "status": 401
+    },
+    {
+      "path": "/v1/organizations/11111111-1111-4111-8111-111111111111/keys",
+      "status": 401
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/app-KbzQLlWz.js",
+      "sha256": "4ed1de2bc763c5c2c91c0d9392fb870c55220948c2863314559fa2a5764ec856"
+    },
+    {
+      "path": "/assets/app._module-cAnVTWK7.js",
+      "sha256": "e59928c53e5b2edb906c36bb9b32fd5ab2d14ac6fa394f830a693de59b014e44"
+    },
+    {
+      "path": "/assets/badge-check-Cvsqcvbi.js",
+      "sha256": "5369b92c464d219b0ab6bb85c553e707837a9f4301d685ee0247e435d5bbf347"
+    },
+    {
+      "path": "/assets/brand-2NZmPKJT.js",
+      "sha256": "cc3757df76d40695bf996f6c4525892dd8f479d1c9ccaa34c884554beb271229"
+    },
+    {
+      "path": "/assets/content-D-mcYUol.js",
+      "sha256": "5ed1deadf3c07c431b2b55d2b2bc7c5a19d0aa37a8468109868f97e1b577d2de"
+    },
+    {
+      "path": "/assets/createLucideIcon-Bsi8MwWX.js",
+      "sha256": "1f42c3854d1401815fdb7e5bcdba3bab1248393f50db285cec7f6a106b82f2fb"
+    },
+    {
+      "path": "/assets/dialog-C8IhTlMG.js",
+      "sha256": "031e6f5b3c863bd920a6783d0192954a14379528f20bb4b915b3e89013ecd189"
+    },
+    {
+      "path": "/assets/fuel-C2Mfl3Aj.js",
+      "sha256": "b61851e97945c5a5313adb17bd03a93bd777a6bfa39518083d7021f57045de06"
+    },
+    {
+      "path": "/assets/index-CPwZ1ZGj.js",
+      "sha256": "4e69f914ea7b94e945f2d7bd43f1e7e3239af5be70f0d2c880f2c23f6f482b92"
+    },
+    {
+      "path": "/assets/layout-dashboard-G-OTzpgj.js",
+      "sha256": "40e0918b8a1488b20041ee14c16e843beb449be9f622a4966de6b669642f2180"
+    },
+    {
+      "path": "/assets/link-S7LRuTfm.js",
+      "sha256": "6224fe12d0d5aa5ea63c28acaa4a5c49d82b3a137b986781e8821f4541f5fc3d"
+    },
+    {
+      "path": "/assets/matchContext-BXEE_eYU.js",
+      "sha256": "af4efb8dc0eae2b450692d16d15643e64a6c859e885bd9a05a83db51f0da6a81"
+    },
+    {
+      "path": "/assets/meta-C1aW9RFX.js",
+      "sha256": "63dfa9a669821ce3330b8d55d11520e5ce5f4837d6438fb9ceffb199817ca031"
+    },
+    {
+      "path": "/assets/module-screen-DbIrIRCh.js",
+      "sha256": "3fe17b16d7d6473f862818d06ab767fea6184ee7ad5bcd2df296da4a596c366d"
+    },
+    {
+      "path": "/assets/modules-BR_87Lsa.js",
+      "sha256": "5557910bbfd73c9a9baaee960635e956e9c7b79b5f6e340e2e7a8519c1f80a58"
+    },
+    {
+      "path": "/assets/native-wallets-2yAqMmoE.js",
+      "sha256": "f9de61a29fac93f0ed1be06aa298cd8552acb82ac62bdda0ac4e7adcfb36f4ba"
+    },
+    {
+      "path": "/assets/not-found-i5RsCZif.js",
+      "sha256": "57d667bbd7d641de6b5996a24f079c309a620ddba01e59f53cde4a86f16390f0"
+    },
+    {
+      "path": "/assets/preload-helper-BPuYPiQL.js",
+      "sha256": "a26718cfb1bf6930cb59257ac122e9a6de66727f6ecf2d911b93cbd881c6bccc"
+    },
+    {
+      "path": "/assets/root-DLTE-HSj.js",
+      "sha256": "2eb1d17f334d79f5c2b7c68aa45a2b50b46a7b2416a9a0f5e7de6ff7f2430322"
+    },
+    {
+      "path": "/assets/search-BEbVDSyT.js",
+      "sha256": "3e102f28ce37986bb432dc22e3ce9c44e61a66f7d9518c5262cdebce32c0d496"
+    },
+    {
+      "path": "/assets/session-DV0ZpQOp.js",
+      "sha256": "69b244b303937aa679617d2abd1d471f9ddbdf47fc55a82a7a5c2cc9f5aa117c"
+    },
+    {
+      "path": "/assets/shield-check-DjBB42nb.js",
+      "sha256": "c4af1a01b580539e88963634069dd978565c345bc3636f3f18e3cd39f3078957"
+    },
+    {
+      "path": "/assets/shopping-bag-BIWSipJX.js",
+      "sha256": "b54d2e27363e7f1a489c8351af0e7c5e0cf4fc6ee55c6628dfe0419af4cb86c0"
+    },
+    {
+      "path": "/assets/styles-Bt9Z1ykF.css",
+      "sha256": "a02193150d09e65d0ffe14334f5cb720162b18c6ed287fd7cb8385870dd131cc"
+    },
+    {
+      "path": "/assets/sun-DTjNeNIZ.js",
+      "sha256": "fd0f759fc45d5a17313c257df9bb96318d6a9383448e47813b642245abc60048"
+    },
+    {
+      "path": "/assets/useMatch-GpuG7FY3.js",
+      "sha256": "e8d1f6c25a33a698cd14c1b36767e02d028a26a522e2f8ecd387c0e5bae8f5eb"
+    },
+    {
+      "path": "/assets/useQuery-Bn6pDeS5.js",
+      "sha256": "11ed4d843739b2e70c77dae1c2582796fd1f2439e10a41f7f831e7b3934d270e"
+    },
+    {
+      "path": "/assets/users-Bk-2_-b0.js",
+      "sha256": "86dc4cf23568789eeadf763f50a4402edd337800277f25530c1accb315a19980"
+    },
+    {
+      "path": "/assets/wallet-BIxu80wm.js",
+      "sha256": "bbffaee64fa4a4ebc6f365ba37f1d1f6048f8358ffdf51e76a6853c8fee68c6c"
+    },
+    {
+      "path": "/assets/x-BYtanFxK.js",
+      "sha256": "5a240ae841f254563331e39f311cac78372c3f275517c70d9d3d6356254c8917"
+    }
+  ],
+  "production_contract_unchanged": true,
+  "financial_mutations_attempted": false
+}

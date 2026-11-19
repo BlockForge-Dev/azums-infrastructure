@@ -1,6 +1,6 @@
 # One-off unfunded Turnkey creation: revised scope
 
-Status: the dispatch fence, customer-bound manual passkey handoff, watchdog command, immutable result reconciliation and read-only wallet observer are implemented and locally tested. Hosted device approval and the new one-off creation have not occurred. NOT armed; no permission or provider creation has been submitted. See [full workflow implementation](full-workflow-integration.md) for exact scope and evidence boundaries. This supersedes the earlier one-hour reusable service-user proposal, which the founder did not approve.
+Status: the dispatch fence, customer-bound manual passkey handoff, watchdog command, immutable result reconciliation and read-only wallet observer are deployed to staging. All three worker heartbeats and the independent expiry timer passed hosted checks. Hosted device approval and the new one-off creation have not occurred. NOT armed; no permission or provider creation has been submitted. The separate device helper below is prepared for review and has not been executed. See [full workflow implementation](full-workflow-integration.md) for exact scope and evidence boundaries. This supersedes the earlier one-hour reusable service-user proposal, which the founder did not approve.
 
 ## Bound customer and exact operation
 
@@ -12,7 +12,7 @@ Status: the dispatch fence, customer-bound manual passkey handoff, watchdog comm
 - Exact child name: `Azums staging control proof ff2cd097-f846-4453-b395-a2c944c85771`.
 - Customer root: one customer-controlled passkey, quorum 1. No platform API key, service user, shared signing key, OAuth identity or recovery authority is added to the child.
 - The complete public credential attestation and parameters must be frozen, canonically hashed and displayed before dispatch. Until that customer credential exists, the operation is a draft and cannot be armed. Any mismatch in target, parent, child name, root user, accounts or request hash blocks dispatch.
-- Requested accounts, if the dashboard can bind the complete reviewed intent: Solana Devnet and Base Sepolia addresses only. No funding, transactions or signing operation forms part of this creation. Turnkey key material itself is not network-restricted; Azums enforces the test-network boundary. If the dashboard cannot express and show the exact customer-root intent, stop without creating an alternative workspace.
+- Requested accounts: Solana Devnet and Base Sepolia addresses only. No funding, transactions or signing operation forms part of this creation. Turnkey key material itself is not network-restricted; Azums enforces the test-network boundary. The ordinary dashboard was inspected and offers browsing but no exact customer-attestation creation form. Do not use a different root or create an alternative workspace. The operator device helper below requires separate review before use.
 
 ## No reusable application permission
 
@@ -44,6 +44,45 @@ Before arming and after closure, authenticated Turnkey readback must verify that
 No policy creation, wallet signing, private-key export, transaction broadcast, recovery execution, funding or live financial operation is authorized by this plan. The founder's conditional approval allows one attempt only after these controls are demonstrated and the exact final intent/expiry are shown.
 
 Sources: [Turnkey create-suborganization API](https://docs.turnkey.com/api-reference/activities/create-sub-organization), [policy evaluation](https://docs.turnkey.com/features/policies/overview), [exposed policy parameters](https://docs.turnkey.com/features/policies/language#activity-parameters).
+
+## Prepared device helper: review required before use
+
+The ordinary dashboard cannot express the full customer-root intent. The proposed
+alternative is the private [device helper](../tools/turnkey-oneoff-device.mjs),
+prepared with [this public-input packager](../tools/prepare-turnkey-device-snippet.mjs).
+This is an operator utility, not a replacement product UI or a Turnkey feature.
+It is not bundled into the website, customer app, admin app or server image.
+
+After a genuine customer passkey handoff, the Rust operator freezes the exact
+intent, verifies provider state and commits its only reservation. Only then can a
+private browser expression be prepared from that original record and the existing
+root user's public credential identifiers. It runs once in the existing top-level
+`https://app.turnkey.com` tab using the normal developer console, with a clearly
+labelled review prompt followed by native WebAuthn user verification. Its request
+hash/stamp format follows Turnkey's [official WebAuthn stamper](https://github.com/tkhq/sdk/blob/main/packages/webauthn-stamper/src/index.ts).
+
+The helper sends one exact `CREATE_SUB_ORGANIZATION_V8` directly to Turnkey. It
+does not read cookies, browser storage credentials, private keys, sessions or API
+tokens. The device assertion is held in memory for that single request and never
+written into Azums or evidence. Only a consumed-attempt marker is stored in that
+tab. A changed digest, late approval, different credential, missing user
+verification, duplicate invocation or expired reservation prevents submission.
+Any lost reply remains unknown with no retry. Rust independently reads the
+original provider activity and accepts neither this helper's text nor HTTP 200
+as wallet-creation proof. No new provider permission exists to revoke.
+
+The existing root passkey is inherently capable of broader actions; neither this
+helper nor a Turnkey policy restricts that pre-existing root authority. The one
+attempt guarantee belongs to the durable Azums admission and controlled operator
+procedure, not a provider creation counter. Do not weaken browser security,
+disable self-XSS protections, copy a root credential, or use an automated virtual
+authenticator. If Chrome refuses normal execution, stop and continue other work.
+
+Six isolated local tests cover changed targets, digests and scope; review decline;
+device cancellation; wrong RP, challenge or user verification; expiry; exact
+request binding; duplicate invocation; and lost provider replies. They do not
+constitute a real provider/device test. Founder review is needed because this
+operator-assisted request is different from the dashboard form described earlier.
 
 ## Current implementation evidence and deliberate closure
 

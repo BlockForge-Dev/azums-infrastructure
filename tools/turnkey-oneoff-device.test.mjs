@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createContext, runInContext} from 'node:vm';
+import {webcrypto, createHash} from 'node:crypto';
+import {approveOneoff} from './turnkey-oneoff-device.mjs';
+
+// Isolated operator tests. These do not contact Turnkey, create a real passkey,
+// authenticate a customer, or provide evidence of a hosted provider operation.
+const epoch = Date.parse('2026-11-19T15:00:00Z');
+const digest = v => createHash('sha256').update(v).digest('hex');
+const canonical = v => JSON.stringify(v, (_, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k,x[k]])) : x);
+const credentialId = Buffer.alloc(32,7).toString('base64url');
+function review() {
+  const id='ff2cd097-f846-4453-b395-a2c944c85771', org='ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8', parent='60d45888-5f74-48f4-bfcf-104c6ff09050';
+  const parameters={subOrganizationName:`Azums staging control proof ${id}`,rootQuorumThreshold:1,rootUsers:[{userName:'Customer wallet owner',apiKeys:[],oauthProviders:[],authenticators:[{authenticatorName:'Isolated public attestation fixture'}]}],disableEmailRecovery:true,disableEmailAuth:true,disableSmsAuth:true,disableOtpEmailAuth:true,wallet:{walletName:'Customer wallets',accounts:[{curve:'CURVE_ED25519',pathFormat:'PATH_FORMAT_BIP32',path:"m/44'/501'/0'/0'",addressFormat:'ADDRESS_FORMAT_SOLANA'},{curve:'CURVE_SECP256K1',pathFormat:'PATH_FORMAT_BIP32',path:"m/44'/60'/0'/0/0",addressFormat:'ADDRESS_FORMAT_ETHEREUM'}]}};
+  return {plan:{id,organization_id:org,owner_id:'163af4f1-ed18-4aad-ba8f-a791e2464c2e',provider_parent:parent,parameters},reservation:{id,organization_id:org,provider_parent:parent,activity_type:'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',state:'reserved',dispatch_attempts:1,closed_at:null,new_provider_permission_granted:false,armed_at_utc:'2026-11-19T14:59:00',expires_at_utc:'2026-11-19T15:10:00',intent_sha256:digest(canonical(parameters))},rootCredentials:[credentialId]};
+}
+function harness(options={}) {
+  const seen={get:0,fetch:[],out:[],confirm:0}, storage=new Map();
+  let clock=epoch;
+  const window={location:{origin:options.origin ?? 'https://app.turnkey.com'},confirm:() => {seen.confirm++;return options.confirm ?? true;}};window.top=window;
+  const realm={window,TextEncoder,TextDecoder,crypto:webcrypto,atob,btoa,Uint8Array,AbortSignal,
+    Date:class extends Date {static now(){return clock;}},
+    sessionStorage:{getItem:k=>storage.get(k) ?? null,setItem:(k,v)=>storage.set(k,v)},
+    document:{createElement:()=>({}),body:{prepend:o=>seen.out.push(o.textContent)}},
+    navigator:{credentials:{get:async ({publicKey:p})=>{
+      seen.get++;if(options.cancel)throw new Error('Isolated device cancellation');
+      assert.equal(p.rpId,'turnkey.com');assert.equal(p.userVerification,'required');
+      if(options.late)clock=epoch+900_000;
+      const auth=Buffer.concat([createHash('sha256').update(options.wrongRp?'wrong.example':'turnkey.com').digest(),Buffer.from([options.noUV?1:5,0,0,0,1])]);
+      const client=Buffer.from(JSON.stringify({type:'webauthn.get',origin:'https://app.turnkey.com',challenge:options.wrongChallenge?'wrong':Buffer.from(p.challenge).toString('base64url'),crossOrigin:false}));
+      return {id:credentialId,response:{authenticatorData:auth,clientDataJSON:client,signature:Buffer.alloc(72,8)}};
+    }}},fetch:async (url,args)=>{
+      seen.fetch.push({url,args});if(options.unknown)throw new Error('Isolated lost reply');
+      return {ok:true,text:async()=>JSON.stringify({activity:{id:'11111111-1111-4111-8111-111111111111'}})};
+    }};
+  const context=createContext(realm);runInContext('globalThis.run='+approveOneoff.toString(),context);
+  return {run:v=>context.run(v),seen,storage};
+}
+test('rejects wrong origins, changed frozen targets, expired guards and unexpected parameters without device or provider calls',async()=>{
+  for(const change of [v=>{v.plan.owner_id='wrong';},v=>{v.plan.parameters.rootUsers[0].apiKeys=[{publicKey:'unapproved'}];},v=>{v.plan.parameters.extra='unapproved';},v=>{v.plan.parameters.wallet.accounts[0].path="m/44'/501'/9'/0'";},v=>{v.reservation.state='prepared';},v=>{v.reservation.dispatch_attempts=0;},v=>{v.reservation.expires_at_utc='2026-11-19T14:59:59';},v=>{v.reservation.expires_at_utc='2026-11-19T16:00:00';},v=>{v.reservation.intent_sha256='a'.repeat(64);}]){
+    const h=harness(),v=review();change(v);await assert.rejects(h.run(v));assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);
+  }
+  const outside=harness({origin:'https://staging.getazums.com'});await assert.rejects(outside.run(review()));assert.equal(outside.seen.get,0);
+});
+test('review decline never requests a credential or consumes a browser attempt',async()=>{
+  const h=harness({confirm:false});assert.equal((await h.run(review())).state,'not_submitted');assert.equal(h.storage.size,0);assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);
+});
+test('cancelled device approval consumes this original browser attempt and never retries',async()=>{
+  const h=harness({cancel:true});assert.equal((await h.run(review())).state,'not_submitted_device_unavailable');await assert.rejects(h.run(review()),/already opened/);assert.equal(h.seen.get,1);assert.equal(h.seen.fetch.length,0);
+});
+test('wrong RP, missing verification, changed challenge or approval after expiry cannot submit',async()=>{
+  for(const options of [{wrongRp:true},{noUV:true},{wrongChallenge:true},{late:true}]){
+    const h=harness(options);assert.equal((await h.run(review())).state,'not_submitted_device_unavailable');assert.equal(h.seen.fetch.length,0);
+  }
+});
+test('one exact WebAuthn-approved body uses the fixed provider endpoint and retains only reconciliation metadata',async()=>{
+  const h=harness(),v=review(),result=await h.run(v);assert.equal(result.state,'submitted_requires_rust_reconciliation');assert.equal(h.seen.fetch.length,1);
+  const {url,args}=h.seen.fetch[0];assert.equal(url,'https://api.turnkey.com/public/v1/submit/create_sub_organization');assert.equal(args.method,'POST');assert.equal(args.credentials,'omit');assert.equal(args.redirect,'error');
+  const body=JSON.parse(args.body);assert.equal(body.type,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8');assert.equal(body.organizationId,v.plan.provider_parent);assert.equal(canonical(body.parameters),canonical(v.plan.parameters));assert.equal(result.request_sha256,digest(args.body));
+  assert(!h.seen.out.join().includes('signature'));assert(![...h.storage.values()].join().includes('authenticatorData'));
+  await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.fetch.length,1);
+});
+test('a lost provider reply is unknown and cannot be retried',async()=>{
+  const h=harness({unknown:true});assert.equal((await h.run(review())).state,'unknown_outcome');await assert.rejects(h.run(review()),/already opened/);assert.equal(h.seen.fetch.length,1);
+});
