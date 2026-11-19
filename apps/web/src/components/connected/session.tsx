@@ -19,6 +19,7 @@ import { z } from "zod";
 import type { OperationId } from "@/api/generated";
 import { BrandMark } from "../brand";
 import { PendingRequests } from "@/api/pending";
+import { displayError } from "@/api/display-error";
 import {
   AuthenticatorSetup,
   RecoveryCodes,
@@ -40,20 +41,17 @@ export function useSession() {
   if (!value) throw new Error("Session required");
   return value;
 }
-export function ErrorNotice({ error }: { error: unknown }) {
+export function ErrorNotice({
+  error,
+  context = "request",
+}: {
+  error: unknown;
+  context?: "request" | "login" | "verification";
+}) {
   if (!error) return null;
   return (
     <div className="connected-alert" role="alert">
-      <strong>
-        {error instanceof Error ? error.message : "Request unavailable"}
-      </strong>
-      {error instanceof ApiError && (
-        <small>
-          {error.code}
-          {error.requestId ? ` · Request ${error.requestId}` : ""}
-          {error.retryAfter ? ` · Retry-After: ${error.retryAfter}` : ""}
-        </small>
-      )}
+      <strong>{displayError(error, context)}</strong>
     </div>
   );
 }
@@ -476,7 +474,20 @@ export function ActionForm({
           />
         </label>
       ))}
-      <ErrorNotice error={error} />
+      <ErrorNotice
+        error={error}
+        context={
+          operation === "post_v1_auth_login"
+            ? "login"
+            : [
+                  "post_v1_auth_mfa_verify",
+                  "post_v1_auth_mfa_confirm",
+                  "post_v1_auth_verify-email",
+                ].includes(operation)
+              ? "verification"
+              : "request"
+        }
+      />
       <button type="submit" disabled={busy}>
         {busy ? "Working…" : label}
       </button>

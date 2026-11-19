@@ -10,6 +10,7 @@ import {
 import { money } from "@/api/commercial";
 import { Button } from "@/components/ui/button";
 import { csvCell } from "../connected/billing-data";
+import { displayError } from "@/api/display-error";
 type Data = z.infer<typeof staffSection>;
 export function StaffSectionRecords({
   id,
@@ -57,10 +58,7 @@ export function StaffSectionRecords({
         if (active) {
           setData(null);
           if (e instanceof StaffError && e.status === 401) onExpired();
-          else
-            setError(
-              e instanceof Error ? e.message : "Unable to load these records.",
-            );
+          else setError(displayError(e));
         }
       })
       .finally(() => {

@@ -31,9 +31,9 @@ export class StaffError extends Error {
       status === 429
         ? "Too many attempts. Wait a minute before retrying."
         : status === 401
-          ? "Sign-in failed or expired. Check your credentials and staff access."
+          ? "Please sign in again."
           : status === 403
-            ? "Staff authorization, MFA or browser-origin requirements were not met."
+            ? "You don't have access to this action."
             : "The staff service is unavailable. Try again later.",
     );
   }
@@ -125,7 +125,11 @@ export async function staffRequest<T>(
     ...(signal ? { signal } : {}),
   });
   if (!response.ok) throw new StaffError(response.status);
-  return schema.parse(await response.json());
+  try {
+    return schema.parse(await response.json());
+  } catch {
+    throw new StaffError(502);
+  }
 }
 export const passwordAccepted = z.object({ mfa_required: z.literal(true) });
 export const mfaAccepted = z.object({ mfa_verified: z.literal(true) });

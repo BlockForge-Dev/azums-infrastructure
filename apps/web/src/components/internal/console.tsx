@@ -43,6 +43,7 @@ import { BrandMark } from "../brand";
 import { integrationsSchema, type Integrations } from "@/api/integrations";
 import { ConnectionsView } from "../connected/connections";
 import { StaffSectionRecords } from "./section-records";
+import { displayError } from "@/api/display-error";
 type Staff = z.infer<typeof staffSession>;
 type Overview = z.infer<typeof staffOverview>;
 const sections = [
@@ -130,18 +131,16 @@ export function StaffConsole() {
               (error.status === 401 || error.status === 403)
             )
           ) {
-            setMessage(
-              error instanceof Error
-                ? error.message
-                : "Some records could not be refreshed.",
-            );
+            setMessage(displayError(error));
             return;
           }
           setStaff(null);
           setOverview(undefined);
           setConnections(undefined);
           setMessage(
-            error instanceof Error ? error.message : "Staff sign-in required.",
+            error instanceof StaffError && [401, 403].includes(error.status)
+              ? ""
+              : displayError(error),
           );
         }
       } finally {
@@ -188,9 +187,7 @@ export function StaffConsole() {
       }
     } catch (error) {
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Sign-in could not be completed.",
+        displayError(error, phase === "password" ? "login" : "verification"),
       );
     } finally {
       setPassword("");
@@ -233,11 +230,11 @@ export function StaffConsole() {
             ? "Azums admin sign-in"
             : "Verify your authenticator"}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {phase === "password"
-            ? "Use your existing Azums password. Staff access requires an explicit grant and MFA."
-            : "Enter the six-digit code from your Azums authenticator. This verification expires after five minutes."}
-        </p>
+        {phase === "mfa" && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            Enter the six-digit code from your authenticator.
+          </p>
+        )}
         {message && (
           <p role="alert" className="mt-4 text-sm text-destructive">
             {message}
@@ -250,7 +247,7 @@ export function StaffConsole() {
           {phase === "password" ? (
             <>
               <label className="grid gap-1.5 text-sm">
-                Staff email
+                Email
                 <input
                   required
                   type="email"
@@ -311,9 +308,6 @@ export function StaffConsole() {
             </button>
           )}
         </form>
-        <p className="mt-6 text-xs text-muted-foreground">
-          Staging staff access · Customer ownership does not grant admin access.
-        </p>
         <a href="/app" className="mt-3 inline-block text-sm text-primary">
           Customer workspace
         </a>
@@ -524,16 +518,13 @@ export function StaffConsole() {
                     Your access
                   </h3>
                   <p className="mt-3 text-sm text-muted-foreground">
-                    Password and MFA verified ?{" "}
-                    {staff.permissions.includes("internal.platform.read")
-                      ? "Platform record visibility"
-                      : "Overview access"}{" "}
-                    ? Session expires at{" "}
+                    Signed in. Your session expires at{" "}
                     {new Date(staff.expires_epoch * 1000).toLocaleTimeString()}.
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Financial execution, account enforcement, signing, billing
-                    changes and other administrative writes are unavailable.
+                    {staff.permissions.includes("internal.platform.read")
+                      ? "You can view platform records."
+                      : "You can view the platform overview."}
                   </p>
                   <button
                     onClick={() => void refresh()}

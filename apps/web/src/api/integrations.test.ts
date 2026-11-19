@@ -85,7 +85,7 @@ describe("shared connection boundary", () => {
     await expect(customerIntegrations(org)).rejects.toThrow("authorization");
     await expect(
       staffRequest("integrations", integrationsSchema),
-    ).rejects.toThrow("expired");
+    ).rejects.toMatchObject({ status: 401 });
   });
   it("validates the staff response using the same contract", async () => {
     const fetch = vi
