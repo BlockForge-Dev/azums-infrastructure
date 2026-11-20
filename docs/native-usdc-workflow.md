@@ -92,3 +92,15 @@ payment destinations are introduced by this module.
 The provider code is locally validated work pending deployment; the hosted wallet
 correction is separately recorded at source `436b5aa1283597d8eddb257211be90a654259b69`.
 See [local native validation](../evidence/native-usdc/2026-11-20/local-validation.json).
+
+Local validation reports 147 passing Rust tests, three explicitly ignored
+database suites, 25 provider tests (13 new USDC tests), warnings-denied workspace
+Clippy, formatting, generated contract checks and the credential-pattern gate.
+Committed source bytes match the recorded validation hashes.
+
+The implementation was published as
+[`cd8318e`](https://github.com/BlockForge-Dev/azums-infrastructure/commit/cd8318e6e3d4f46ff9360ff02d9f2f4b8444023d).
+GitHub created five runs with seven jobs for that exact source, but all seven
+were blocked before executing a step by the account billing/spending-limit
+condition. This is not a hosted CI pass. Account settings and runner permissions
+were not changed. See [hosted check evidence](../evidence/native-usdc/2026-11-20/hosted-ci.json).
