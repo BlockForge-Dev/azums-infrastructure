@@ -409,7 +409,7 @@ pub(super) async fn assert_guard_boundaries(pool: &PgPool, org: Uuid, owner: Uui
             .await,
     );
     need(db::query("INSERT INTO native_wallet_enrollments(id,organization_id,created_by,environment,customer_reference,idempotency_hash,request_sha256,challenge,expected_origin,state,manual_attempt_id,manual_parent,manual_scope_sha256,credential_id,attestation_sha256,attestation_cipher) VALUES($1,$2,$3,'staging',$4,$5,$5,'isolated-challenge','https://staging.getazums.com','awaiting_manual_approval',$6,$7,$5,$4,$5,$8)").bind(Uuid::new_v4()).bind(org).bind(owner).bind(id.to_string()).bind(&sha).bind(id).bind(parent).bind(vec![1u8]).execute(pool).await);
-    need(db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at) VALUES($1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,'{}',$6,'[]',$6,clock_timestamp()+interval '15 minutes')").bind(id).bind(org).bind(owner).bind(parent).bind(format!("Isolated one-off {id}")).bind(&sha).execute(pool).await);
+    need(db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,armed_at,expires_at) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,'{}',$6,'[]',$6,stamp,stamp+interval '15 minutes' FROM (SELECT clock_timestamp() AS stamp) instant").bind(id).bind(org).bind(owner).bind(parent).bind(format!("Isolated one-off {id}")).bind(&sha).execute(pool).await);
     assert!(
         reserve(pool, id, &crypto::hash("changed intent"))
             .await

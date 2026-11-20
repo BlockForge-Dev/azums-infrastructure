@@ -90,6 +90,7 @@ mod manual_reconciliation;
 mod worker_health;
 pub use worker_health::run_native_observer;
 mod manual_wallets;
+mod native_financial;
 mod native_observer;
 mod native_wallets;
 mod wallets;
@@ -1046,6 +1047,75 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/treasury/events", get(handle))
         .route("/v1/checkout/{token}", get(handle))
+        .route("/v1/native-checkout/{token}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/policy",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/payouts/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signing-request",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/sign",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signature",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/dispatch",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections/{id}/observe",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/orders",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/orders/{id}", get(handle))
+        .route("/v1/organizations/{org}/native/records", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/batches",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/batches/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/batches/{id}/items/{index}/prepare",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/treasury",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/treasury/{id}/sweep",
+            post(handle),
+        )
         .route(
             "/v1/organizations/{org}/obligations",
             get(handle).post(handle),
@@ -1271,7 +1341,9 @@ async fn handle(
                 ));
             }
         }
-        let implemented = workspace_access::path(&path)
+        let implemented = (native_financial::enabled(&state.config)
+            && native_financial::path(&path))
+            || workspace_access::path(&path)
             || staff::path(&path)
             || path == website_leads::PATH
             || integrations::path(&path)

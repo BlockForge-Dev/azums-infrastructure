@@ -906,6 +906,7 @@ mod integration_tests {
         super::super::provider_oneoff::assert_guard_boundaries(&pool, org, buyer).await;
         super::super::manual_wallets::assert_storage_boundaries(&stage).await;
         super::super::workflows::assert_storage_boundaries(&stage).await;
+        super::super::native_financial::tests::assert_storage_boundaries(&stage).await;
         pool.close().await;
     }
 }

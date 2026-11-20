@@ -1,0 +1,4021 @@
+{
+  "get_v1_organizations_org_native_collections": {
+    "path": "/v1/organizations/{org}/native/collections",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "owner_address": {
+                "type": "string"
+              },
+              "activation_position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "last_success_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified_deposits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "received_raw": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "receiving_address",
+              "owner_address",
+              "activation_position",
+              "created_at",
+              "monitoring_status",
+              "last_success_at",
+              "verified_deposits",
+              "received_raw",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "collections",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_collections": {
+    "path": "/v1/organizations/{org}/native/collections",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "wallet_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "token_account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "wallet_id"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "owner_address": {
+                "type": "string"
+              },
+              "activation_position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "last_success_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified_deposits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "received_raw": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "receiving_address",
+              "owner_address",
+              "activation_position",
+              "created_at",
+              "monitoring_status",
+              "last_success_at",
+              "verified_deposits",
+              "received_raw",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "collections",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_collections_id": {
+    "path": "/v1/organizations/{org}/native/collections/{id}",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "owner_address": {
+                "type": "string"
+              },
+              "activation_position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "last_success_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified_deposits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "received_raw": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "receiving_address",
+              "owner_address",
+              "activation_position",
+              "created_at",
+              "monitoring_status",
+              "last_success_at",
+              "verified_deposits",
+              "received_raw",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "collections",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_collections_id_observe": {
+    "path": "/v1/organizations/{org}/native/collections/{id}/observe",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "transaction_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "transaction_id"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "owner_address": {
+                "type": "string"
+              },
+              "activation_position": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "last_success_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified_deposits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "received_raw": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "receiving_address",
+              "owner_address",
+              "activation_position",
+              "created_at",
+              "monitoring_status",
+              "last_success_at",
+              "verified_deposits",
+              "received_raw",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "collections",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_orders": {
+    "path": "/v1/organizations/{org}/native/orders",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "amount_decimal": {
+                "type": "string"
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "qr_payload": {
+                "type": "string"
+              },
+              "qr_kind": {
+                "enum": [
+                  "checkout_link",
+                  "receiving_address"
+                ]
+              },
+              "merchant_name": {
+                "type": "string"
+              },
+              "business_identity_verified": {
+                "const": false
+              },
+              "state": {
+                "enum": [
+                  "awaiting_payment",
+                  "partially_paid",
+                  "paid",
+                  "overpaid",
+                  "late_payment",
+                  "expired",
+                  "review",
+                  "pending_finality",
+                  "wrong_asset"
+                ]
+              },
+              "finalized_on_time_raw": {
+                "type": "string"
+              },
+              "late_observed_raw": {
+                "type": "string"
+              },
+              "remaining_raw": {
+                "type": "string"
+              },
+              "overpaid_raw": {
+                "type": "string"
+              },
+              "review_required": {
+                "type": "boolean"
+              },
+              "expires_at_epoch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "server_now_epoch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "finality": {
+                "const": "single_provider_reported_finalized"
+              },
+              "independent_finality_certified": {
+                "const": false
+              },
+              "ledger_credit_created": {
+                "const": false
+              },
+              "business_fulfillment_asserted": {
+                "const": false
+              },
+              "real_money_enabled": {
+                "const": false
+              },
+              "collection_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "checkout_path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "amount_raw",
+              "amount_decimal",
+              "receiving_address",
+              "qr_payload",
+              "qr_kind",
+              "merchant_name",
+              "business_identity_verified",
+              "state",
+              "finalized_on_time_raw",
+              "late_observed_raw",
+              "remaining_raw",
+              "overpaid_raw",
+              "review_required",
+              "expires_at_epoch",
+              "server_now_epoch",
+              "monitoring_status",
+              "testnet",
+              "finality",
+              "independent_finality_certified",
+              "ledger_credit_created",
+              "business_fulfillment_asserted",
+              "real_money_enabled",
+              "collection_id",
+              "merchant_reference",
+              "checkout_path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "orders",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_orders": {
+    "path": "/v1/organizations/{org}/native/orders",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "collection_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "merchant_reference": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "amount_raw": {
+          "type": "string"
+        },
+        "expires_in_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "collection_id",
+        "merchant_reference",
+        "title",
+        "amount_raw",
+        "expires_in_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "network": {
+          "enum": [
+            "solana_devnet",
+            "base_sepolia"
+          ]
+        },
+        "asset": {
+          "const": "USDC"
+        },
+        "token_identifier": {
+          "type": "string"
+        },
+        "decimals": {
+          "const": 6
+        },
+        "amount_raw": {
+          "type": "string"
+        },
+        "amount_decimal": {
+          "type": "string"
+        },
+        "receiving_address": {
+          "type": "string"
+        },
+        "qr_payload": {
+          "type": "string"
+        },
+        "qr_kind": {
+          "enum": [
+            "checkout_link",
+            "receiving_address"
+          ]
+        },
+        "merchant_name": {
+          "type": "string"
+        },
+        "business_identity_verified": {
+          "const": false
+        },
+        "state": {
+          "enum": [
+            "awaiting_payment",
+            "partially_paid",
+            "paid",
+            "overpaid",
+            "late_payment",
+            "expired",
+            "review",
+            "pending_finality",
+            "wrong_asset"
+          ]
+        },
+        "finalized_on_time_raw": {
+          "type": "string"
+        },
+        "late_observed_raw": {
+          "type": "string"
+        },
+        "remaining_raw": {
+          "type": "string"
+        },
+        "overpaid_raw": {
+          "type": "string"
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "expires_at_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "server_now_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "monitoring_status": {
+          "type": "string"
+        },
+        "testnet": {
+          "const": true
+        },
+        "finality": {
+          "const": "single_provider_reported_finalized"
+        },
+        "independent_finality_certified": {
+          "const": false
+        },
+        "ledger_credit_created": {
+          "const": false
+        },
+        "business_fulfillment_asserted": {
+          "const": false
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "collection_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "merchant_reference": {
+          "type": "string"
+        },
+        "checkout_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "network",
+        "asset",
+        "token_identifier",
+        "decimals",
+        "amount_raw",
+        "amount_decimal",
+        "receiving_address",
+        "qr_payload",
+        "qr_kind",
+        "merchant_name",
+        "business_identity_verified",
+        "state",
+        "finalized_on_time_raw",
+        "late_observed_raw",
+        "remaining_raw",
+        "overpaid_raw",
+        "review_required",
+        "expires_at_epoch",
+        "server_now_epoch",
+        "monitoring_status",
+        "testnet",
+        "finality",
+        "independent_finality_certified",
+        "ledger_credit_created",
+        "business_fulfillment_asserted",
+        "real_money_enabled",
+        "collection_id",
+        "merchant_reference",
+        "checkout_path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_orders_id": {
+    "path": "/v1/organizations/{org}/native/orders/{id}",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "token_identifier": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "amount_decimal": {
+                "type": "string"
+              },
+              "receiving_address": {
+                "type": "string"
+              },
+              "qr_payload": {
+                "type": "string"
+              },
+              "qr_kind": {
+                "enum": [
+                  "checkout_link",
+                  "receiving_address"
+                ]
+              },
+              "merchant_name": {
+                "type": "string"
+              },
+              "business_identity_verified": {
+                "const": false
+              },
+              "state": {
+                "enum": [
+                  "awaiting_payment",
+                  "partially_paid",
+                  "paid",
+                  "overpaid",
+                  "late_payment",
+                  "expired",
+                  "review",
+                  "pending_finality",
+                  "wrong_asset"
+                ]
+              },
+              "finalized_on_time_raw": {
+                "type": "string"
+              },
+              "late_observed_raw": {
+                "type": "string"
+              },
+              "remaining_raw": {
+                "type": "string"
+              },
+              "overpaid_raw": {
+                "type": "string"
+              },
+              "review_required": {
+                "type": "boolean"
+              },
+              "expires_at_epoch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "server_now_epoch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "monitoring_status": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "finality": {
+                "const": "single_provider_reported_finalized"
+              },
+              "independent_finality_certified": {
+                "const": false
+              },
+              "ledger_credit_created": {
+                "const": false
+              },
+              "business_fulfillment_asserted": {
+                "const": false
+              },
+              "real_money_enabled": {
+                "const": false
+              },
+              "collection_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "checkout_path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "network",
+              "asset",
+              "token_identifier",
+              "decimals",
+              "amount_raw",
+              "amount_decimal",
+              "receiving_address",
+              "qr_payload",
+              "qr_kind",
+              "merchant_name",
+              "business_identity_verified",
+              "state",
+              "finalized_on_time_raw",
+              "late_observed_raw",
+              "remaining_raw",
+              "overpaid_raw",
+              "review_required",
+              "expires_at_epoch",
+              "server_now_epoch",
+              "monitoring_status",
+              "testnet",
+              "finality",
+              "independent_finality_certified",
+              "ledger_credit_created",
+              "business_fulfillment_asserted",
+              "real_money_enabled",
+              "collection_id",
+              "merchant_reference",
+              "checkout_path"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "orders",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_policy": {
+    "path": "/v1/organizations/{org}/native/policy",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "max_operation_raw": {
+                  "type": "string"
+                },
+                "max_daily_raw": {
+                  "type": "string"
+                },
+                "recipients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "wallet_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "testnet_unscreened_acknowledged": {
+                  "const": true
+                },
+                "expires_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "enabled",
+                "max_operation_raw",
+                "max_daily_raw",
+                "recipients",
+                "wallet_ids",
+                "testnet_unscreened_acknowledged",
+                "expires_at"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "external_compliance_clearance": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "policy",
+        "dispatch_enabled",
+        "real_money_enabled",
+        "external_compliance_clearance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_policy": {
+    "path": "/v1/organizations/{org}/native/policy",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "max_operation_raw": {
+          "type": "string"
+        },
+        "max_daily_raw": {
+          "type": "string"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wallet_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "testnet_unscreened_acknowledged": {
+          "const": true
+        },
+        "valid_for_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "expected_revision",
+        "enabled",
+        "max_operation_raw",
+        "max_daily_raw",
+        "recipients",
+        "wallet_ids",
+        "testnet_unscreened_acknowledged",
+        "valid_for_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "max_operation_raw": {
+                  "type": "string"
+                },
+                "max_daily_raw": {
+                  "type": "string"
+                },
+                "recipients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "wallet_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "testnet_unscreened_acknowledged": {
+                  "const": true
+                },
+                "expires_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "revision",
+                "enabled",
+                "max_operation_raw",
+                "max_daily_raw",
+                "recipients",
+                "wallet_ids",
+                "testnet_unscreened_acknowledged",
+                "expires_at"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "external_compliance_clearance": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "policy",
+        "dispatch_enabled",
+        "real_money_enabled",
+        "external_compliance_clearance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_payouts": {
+    "path": "/v1/organizations/{org}/native/payouts",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts": {
+    "path": "/v1/organizations/{org}/native/payouts",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "wallet_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "merchant_reference": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "amount_raw": {
+          "type": "string"
+        },
+        "max_fee_raw": {
+          "type": "string"
+        },
+        "source_token_account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination_token_account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "wallet_id",
+        "merchant_reference",
+        "recipient",
+        "amount_raw",
+        "max_fee_raw"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_payouts_id": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_payouts_id_signing-request": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/signing-request",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "original_body": {
+          "type": "string"
+        },
+        "credential_id": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "rp_id": {
+          "const": "staging.getazums.com"
+        },
+        "requires_customer_passkey": {
+          "const": true
+        },
+        "platform_can_sign": {
+          "const": false
+        }
+      },
+      "required": [
+        "id",
+        "original_body",
+        "credential_id",
+        "intent",
+        "rp_id",
+        "requires_customer_passkey",
+        "platform_can_sign"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_sign": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/sign",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "credentialId": {
+          "type": "string"
+        },
+        "authenticatorData": {
+          "type": "string"
+        },
+        "clientDataJson": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "credentialId",
+        "authenticatorData",
+        "clientDataJson",
+        "signature"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_signature": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/signature",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string"
+        },
+        "s": {
+          "type": "string"
+        },
+        "v": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "r",
+        "s",
+        "v"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_dispatch": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/dispatch",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_reconcile": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/reconcile",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_cancel": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/cancel",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_batches": {
+    "path": "/v1/organizations/{org}/native/batches",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "intent": {
+                      "type": "object",
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "merchant_reference": {
+                          "type": "string"
+                        },
+                        "recipient": {
+                          "type": "string"
+                        },
+                        "amount_raw": {
+                          "type": "string"
+                        },
+                        "max_fee_raw": {
+                          "type": "string"
+                        },
+                        "source_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "destination_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "wallet_id",
+                        "merchant_reference",
+                        "recipient",
+                        "amount_raw",
+                        "max_fee_raw"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "transfer_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "intent",
+                    "transfer_id",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "testnet": {
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "created_at",
+              "items",
+              "testnet"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "batches",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_batches": {
+    "path": "/v1/organizations/{org}/native/batches",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "source_token_account": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "destination_token_account": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "wallet_id",
+              "merchant_reference",
+              "recipient",
+              "amount_raw",
+              "max_fee_raw"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "intent": {
+                      "type": "object",
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "merchant_reference": {
+                          "type": "string"
+                        },
+                        "recipient": {
+                          "type": "string"
+                        },
+                        "amount_raw": {
+                          "type": "string"
+                        },
+                        "max_fee_raw": {
+                          "type": "string"
+                        },
+                        "source_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "destination_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "wallet_id",
+                        "merchant_reference",
+                        "recipient",
+                        "amount_raw",
+                        "max_fee_raw"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "transfer_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "intent",
+                    "transfer_id",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "testnet": {
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "created_at",
+              "items",
+              "testnet"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "batches",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_batches_id": {
+    "path": "/v1/organizations/{org}/native/batches/{id}",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "intent": {
+                      "type": "object",
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "merchant_reference": {
+                          "type": "string"
+                        },
+                        "recipient": {
+                          "type": "string"
+                        },
+                        "amount_raw": {
+                          "type": "string"
+                        },
+                        "max_fee_raw": {
+                          "type": "string"
+                        },
+                        "source_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "destination_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "wallet_id",
+                        "merchant_reference",
+                        "recipient",
+                        "amount_raw",
+                        "max_fee_raw"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "transfer_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "intent",
+                    "transfer_id",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "testnet": {
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "created_at",
+              "items",
+              "testnet"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "batches",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_batches_id_items_index_prepare": {
+    "path": "/v1/organizations/{org}/native/batches/{id}/items/{index}/prepare",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "intent": {
+                      "type": "object",
+                      "properties": {
+                        "wallet_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "merchant_reference": {
+                          "type": "string"
+                        },
+                        "recipient": {
+                          "type": "string"
+                        },
+                        "amount_raw": {
+                          "type": "string"
+                        },
+                        "max_fee_raw": {
+                          "type": "string"
+                        },
+                        "source_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "destination_token_account": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "wallet_id",
+                        "merchant_reference",
+                        "recipient",
+                        "amount_raw",
+                        "max_fee_raw"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "transfer_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "intent",
+                    "transfer_id",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "testnet": {
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "created_at",
+              "items",
+              "testnet"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "batches",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_treasury": {
+    "path": "/v1/organizations/{org}/native/treasury",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "address": {
+                "type": "string"
+              },
+              "control_state": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "label",
+              "network",
+              "address",
+              "control_state",
+              "created_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "destinations",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_treasury": {
+    "path": "/v1/organizations/{org}/native/treasury",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "wallet_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "wallet_id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "address": {
+                "type": "string"
+              },
+              "control_state": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "label",
+              "network",
+              "address",
+              "control_state",
+              "created_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "destinations",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_treasury_id_sweep": {
+    "path": "/v1/organizations/{org}/native/treasury/{id}/sweep",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "source_wallet_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "merchant_reference": {
+          "type": "string"
+        },
+        "amount_raw": {
+          "type": "string"
+        },
+        "max_fee_raw": {
+          "type": "string"
+        },
+        "source_token_account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination_token_account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_wallet_id",
+        "merchant_reference",
+        "amount_raw",
+        "max_fee_raw"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_records": {
+    "path": "/v1/organizations/{org}/native/records",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "source_kind": {
+                "type": "string"
+              },
+              "source_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "event_type": {
+                "type": "string"
+              },
+              "evidence_sha256": {
+                "type": "string"
+              },
+              "recorded_at": {
+                "type": "string"
+              },
+              "facts": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "source_kind",
+              "source_id",
+              "event_type",
+              "evidence_sha256",
+              "recorded_at",
+              "facts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "recovery": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "state": {
+                "type": "string"
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recorded_at": {
+                "type": "string"
+              },
+              "replacement_authorized": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "network",
+              "amount_raw",
+              "decimals",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "recorded_at",
+              "replacement_authorized"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "finalized_deposits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "finalized_transfers": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "completed_checkout_operations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved_transfers": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "finalized_deposits",
+            "finalized_transfers",
+            "completed_checkout_operations",
+            "unresolved_transfers"
+          ],
+          "additionalProperties": false
+        },
+        "limit": {
+          "const": 100
+        },
+        "signed_receipts_available": {
+          "const": false
+        },
+        "business_fulfillment_asserted": {
+          "const": false
+        },
+        "ledger_credit_created": {
+          "const": false
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "events",
+        "recovery",
+        "counts",
+        "limit",
+        "signed_receipts_available",
+        "business_fulfillment_asserted",
+        "ledger_credit_created",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_native_checkout_token": {
+    "path": "/v1/native-checkout/{token}",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "network": {
+          "enum": [
+            "solana_devnet",
+            "base_sepolia"
+          ]
+        },
+        "asset": {
+          "const": "USDC"
+        },
+        "token_identifier": {
+          "type": "string"
+        },
+        "decimals": {
+          "const": 6
+        },
+        "amount_raw": {
+          "type": "string"
+        },
+        "amount_decimal": {
+          "type": "string"
+        },
+        "receiving_address": {
+          "type": "string"
+        },
+        "qr_payload": {
+          "type": "string"
+        },
+        "qr_kind": {
+          "enum": [
+            "checkout_link",
+            "receiving_address"
+          ]
+        },
+        "merchant_name": {
+          "type": "string"
+        },
+        "business_identity_verified": {
+          "const": false
+        },
+        "state": {
+          "enum": [
+            "awaiting_payment",
+            "partially_paid",
+            "paid",
+            "overpaid",
+            "late_payment",
+            "expired",
+            "review",
+            "pending_finality",
+            "wrong_asset"
+          ]
+        },
+        "finalized_on_time_raw": {
+          "type": "string"
+        },
+        "late_observed_raw": {
+          "type": "string"
+        },
+        "remaining_raw": {
+          "type": "string"
+        },
+        "overpaid_raw": {
+          "type": "string"
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "expires_at_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "server_now_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "monitoring_status": {
+          "type": "string"
+        },
+        "testnet": {
+          "const": true
+        },
+        "finality": {
+          "const": "single_provider_reported_finalized"
+        },
+        "independent_finality_certified": {
+          "const": false
+        },
+        "ledger_credit_created": {
+          "const": false
+        },
+        "business_fulfillment_asserted": {
+          "const": false
+        },
+        "real_money_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "network",
+        "asset",
+        "token_identifier",
+        "decimals",
+        "amount_raw",
+        "amount_decimal",
+        "receiving_address",
+        "qr_payload",
+        "qr_kind",
+        "merchant_name",
+        "business_identity_verified",
+        "state",
+        "finalized_on_time_raw",
+        "late_observed_raw",
+        "remaining_raw",
+        "overpaid_raw",
+        "review_required",
+        "expires_at_epoch",
+        "server_now_epoch",
+        "monitoring_status",
+        "testnet",
+        "finality",
+        "independent_finality_certified",
+        "ledger_credit_created",
+        "business_fulfillment_asserted",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

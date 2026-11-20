@@ -30,5 +30,8 @@ sha1 = "=0.10.6"
 data-encoding = "=2.11.1"
 tracing.workspace = true
 
+[dev-dependencies]
+secp256k1.workspace = true
+
 [lints]
 workspace = true

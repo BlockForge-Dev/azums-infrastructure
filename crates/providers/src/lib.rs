@@ -3,6 +3,7 @@
 pub mod alchemy;
 pub mod anchain;
 pub mod balances;
+pub mod collections;
 pub mod fx;
 pub mod native;
 pub mod operator;

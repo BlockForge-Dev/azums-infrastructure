@@ -362,6 +362,24 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                42,
+                Cow::Borrowed("native receiving and orders"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0042_native_receiving_and_orders.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                43,
+                Cow::Borrowed("native transfer admission"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0043_native_transfer_admission.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

@@ -143,6 +143,11 @@ pub(super) async fn execute(
     if workflows::path(path) {
         return workflows::route(state, method, path, headers).await.map(ok);
     }
+    if native_financial::enabled(&state.config) && native_financial::path(path) {
+        return native_financial::route(state, method, path, headers, body, request)
+            .await
+            .map(ok);
+    }
     if native_wallets::enabled(&state.config) && native_wallets::path(path) {
         let parts: Vec<_> = path.trim_matches('/').split('/').collect();
         return native_wallets::route(

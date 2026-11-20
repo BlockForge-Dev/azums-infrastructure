@@ -114,7 +114,8 @@ impl BaseUsdcTransfer {
 
 /// A read of one existing token account. Construction is restricted to this
 /// adapter after RPC network verification; it is not a transferable authority.
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct TokenAccount {
     address: String,
     owner: String,
@@ -165,7 +166,8 @@ impl TokenAccount {
 
 /// One legacy TransferChecked instruction between two genuine existing accounts.
 /// No ATA derivation, account creation, delegation or native-value transfer.
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SolanaUsdcTransfer {
     source: TokenAccount,
     destination: TokenAccount,
@@ -231,6 +233,7 @@ impl SolanaUsdcTransfer {
             json!({"network":"solana_devnet","asset":"USDC","token_identifier":SOL_USDC,
             "decimals":DECIMALS,"sender":self.source.owner,"recipient":self.destination.owner,
             "source_token_account":self.source.address,"destination_token_account":self.destination.address,
+            "source_balance_raw":self.source.amount.to_string(),
             "amount_raw":self.amount_raw,"recent_blockhash":self.recent_blockhash,
             "last_valid_block_height":self.last_valid_block_height,
             "source_observation_slot":self.source.slot,"destination_observation_slot":self.destination.slot,

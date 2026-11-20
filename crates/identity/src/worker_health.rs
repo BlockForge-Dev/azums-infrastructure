@@ -41,6 +41,30 @@ pub async fn run_native_observer(
         {
             tracing::warn!(event = "native_observer_heartbeat_unavailable");
         }
+        let financial = super::native_financial::polling::tick(&state).await;
+        let (healthy, detail) = match financial {
+            Ok(0) => (success, code),
+            Ok(_) => (success, "receiving_observations_complete"),
+            Err(_) => (false, "receiving_provider_deferred"),
+        };
+        if record(pool, config, "native-observer", instance, healthy, detail)
+            .await
+            .is_err()
+        {
+            tracing::warn!(event = "native_observer_heartbeat_unavailable");
+        }
+        let transfers = super::native_financial::transfers::tick(&state).await;
+        if transfers.is_err() {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "native_reconciliation_deferred",
+            )
+            .await;
+        }
         tokio::select! {_=azums_platform::shutdown()=>return Ok(()),_=tokio::time::sleep(std::time::Duration::from_secs(30))=>{}}
     }
 }

@@ -81,6 +81,7 @@ impl Alchemy {
             Network::SolanaDevnet => matches!(
                 method,
                 "getGenesisHash"
+                    | "getFeeForMessage"
                     | "getHealth"
                     | "getVersion"
                     | "getSlot"

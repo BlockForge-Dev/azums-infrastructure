@@ -6,9 +6,30 @@ import { Overview } from "./overview";
 import { ProductScreen } from "./product-screen";
 import { BillingScreen } from "./billing-screen";
 import { ServiceGuide } from "./service-guide";
+import { NativeCollections, NativePayouts } from "./native-payments";
+import { NativeTreasury } from "./native-treasury";
+import { NativeRecords } from "./native-records";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org } = useSession();
+  if (org.environment === "staging") {
+    if (name === "collections" || name === "checkout")
+      return (
+        <NativeCollections
+          key={`${org.id}:${name}`}
+          checkout={name === "checkout"}
+        />
+      );
+    if (name === "payouts") return <NativePayouts key={org.id} />;
+    if (name === "treasury") return <NativeTreasury key={org.id} />;
+    if (name === "outcomes" || name === "recovery")
+      return (
+        <NativeRecords
+          key={`${org.id}:${name}`}
+          recovery={name === "recovery"}
+        />
+      );
+  }
   if (name === "wallets")
     return (
       <>

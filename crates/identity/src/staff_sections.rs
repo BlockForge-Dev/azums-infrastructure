@@ -63,20 +63,22 @@ pub(super) async fn read(conn: &mut PgConnection, config: &Config, id: &str) -> 
         },
         "payments" => View {
             title: "Payments Monitoring",
-            description: "Genuine plan purchases and their backend payment status.",
+            description: "Genuine subscription purchases and native testnet payment requests.",
             columns: &[
                 ("id", "Purchase", "text"),
                 ("organization", "Organization", "text"),
-                ("amount", "Amount", "money"),
+                ("amount", "Amount", "text"),
                 ("currency", "Currency", "text"),
                 ("state", "Status", "text"),
                 ("created", "Created", "text"),
             ],
             query: Some(
-                "SELECT jsonb_build_object('id',c.id::text,'organization',o.name,'amount',c.amount_minor::text,'currency',c.currency,'state',c.state,'created',c.created_at::text)::text FROM commercial_checkouts c JOIN organizations o ON o.id=c.organization_id ORDER BY c.created_at DESC,c.id LIMIT 50",
+                "WITH items AS(SELECT c.id,c.organization_id,(c.amount_minor::numeric/100)::text AS amount,c.currency,'Subscription: '||c.state AS state,c.created_at FROM commercial_checkouts c UNION ALL SELECT t.id,t.organization_id,(t.amount_raw/1000000)::text,'USDC ('||t.network||')',t.kind||': '||t.state,t.created_at FROM native_transfers t UNION ALL SELECT p.id,p.organization_id,(p.amount_raw/1000000)::text,'USDC ('||r.network||')','Checkout order',p.created_at FROM native_payment_orders p JOIN native_receiving_accounts r ON r.id=p.receiving_id AND r.organization_id=p.organization_id) SELECT jsonb_build_object('id',i.id::text,'organization',o.name,'amount',i.amount,'currency',i.currency,'state',i.state,'created',i.created_at::text)::text FROM items i JOIN organizations o ON o.id=i.organization_id ORDER BY i.created_at DESC,i.id LIMIT 50",
             ),
-            count: Some("SELECT count(*) FROM commercial_checkouts"),
-            note: "These are subscription purchases, not stablecoin transfers. Native collections and payout monitoring appear only after genuine financial processing is connected.",
+            count: Some(
+                "SELECT (SELECT count(*) FROM commercial_checkouts)+(SELECT count(*) FROM native_transfers)+(SELECT count(*) FROM native_payment_orders)",
+            ),
+            note: "Subscription charges and native USDC requests remain distinct. A checkout order is not payment evidence; its customer payment view retains partial, late and overpayment states. No customer signing authority is granted by this view.",
         },
         "billing" => View {
             title: "Billing & Revenue",
@@ -106,10 +108,10 @@ pub(super) async fn read(conn: &mut PgConnection, config: &Config, id: &str) -> 
                 ("created", "Recorded", "text"),
             ],
             query: Some(
-                "WITH items AS (SELECT d.checkout_id AS id,d.organization_id,'Subscription renewal setup'::text AS kind,d.state,d.dispatch_at AS created FROM commercial_subscription_dispatches d WHERE d.state IN ('dispatching','unknown') UNION ALL SELECT n.id,n.organization_id,'Wallet enrollment',n.state,n.created_at FROM native_wallet_enrollments n WHERE n.state IN ('awaiting_manual_approval','unknown_outcome','quarantined','dispatching')) SELECT jsonb_build_object('id',i.id::text,'organization',o.name,'kind',i.kind,'state',i.state,'created',i.created::text)::text FROM items i JOIN organizations o ON o.id=i.organization_id ORDER BY i.created DESC,i.id LIMIT 50",
+                "WITH items AS (SELECT d.checkout_id AS id,d.organization_id,'Subscription renewal setup'::text AS kind,d.state,d.dispatch_at AS created FROM commercial_subscription_dispatches d WHERE d.state IN ('dispatching','unknown') UNION ALL SELECT n.id,n.organization_id,'Wallet enrollment',n.state,n.created_at FROM native_wallet_enrollments n WHERE n.state IN ('awaiting_manual_approval','unknown_outcome','quarantined','dispatching') UNION ALL SELECT t.id,t.organization_id,'Native USDC transfer',t.state,t.created_at FROM native_transfers t WHERE t.state IN ('signing','signing_unknown','dispatching','unknown_outcome')) SELECT jsonb_build_object('id',i.id::text,'organization',o.name,'kind',i.kind,'state',i.state,'created',i.created::text)::text FROM items i JOIN organizations o ON o.id=i.organization_id ORDER BY i.created DESC,i.id LIMIT 50",
             ),
             count: Some(
-                "SELECT (SELECT count(*) FROM commercial_subscription_dispatches WHERE state IN ('dispatching','unknown'))+(SELECT count(*) FROM native_wallet_enrollments WHERE state IN ('awaiting_manual_approval','unknown_outcome','quarantined','dispatching'))",
+                "SELECT (SELECT count(*) FROM commercial_subscription_dispatches WHERE state IN ('dispatching','unknown'))+(SELECT count(*) FROM native_wallet_enrollments WHERE state IN ('awaiting_manual_approval','unknown_outcome','quarantined','dispatching'))+(SELECT count(*) FROM native_transfers WHERE state IN ('signing','signing_unknown','dispatching','unknown_outcome'))",
             ),
             note: "Original outcomes are retained. An uncertain or rejected provider result never authorizes another creation or movement of funds. Recovery execution is a separate capability.",
         },
