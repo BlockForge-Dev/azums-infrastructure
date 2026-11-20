@@ -27,6 +27,7 @@ import {
   type MemberChange,
 } from "@/api/identity";
 import { ApiError } from "@/api/client";
+import { nativeCall } from "@/api/native-financial";
 import { useSession, ErrorNotice } from "./session";
 import {
   PageHeader,
@@ -66,6 +67,19 @@ export function IdentityScreen({ name }: { name: "team" | "developers" }) {
     queryFn: ({ signal }) => identity.keys(org.id, signal),
     enabled: !team && allowed,
     retry: false,
+  });
+  const canReadWebhooks = org.permissions.includes("webhooks:read");
+  const webhooks = useQuery({
+    queryKey: [session.user.id, org.environment, org.id, "native-webhooks"],
+    queryFn: ({ signal }) =>
+      nativeCall(
+        "get_v1_organizations_org_native_webhooks",
+        { org: org.id },
+        { signal },
+      ),
+    enabled: !team && org.environment === "staging" && canReadWebhooks,
+    retry: false,
+    refetchInterval: 15000,
   });
   const access = useQuery({
     queryKey: [...root, "access"],
@@ -289,9 +303,22 @@ export function IdentityScreen({ name }: { name: "team" | "developers" }) {
               footnote="Scopes available to your role"
             />
             <MetricCard
-              label="Webhook delivery"
+              label="Webhook endpoints"
+              value={
+                org.environment === "staging" && canReadWebhooks
+                  ? webhooks.data
+                    ? webhooks.data.endpoints.length.toString()
+                    : webhooks.isPending
+                      ? "Loading..."
+                      : "Unavailable"
+                  : "Restricted"
+              }
               icon={<Webhook />}
-              footnote="Requires a connected event-producing workflow"
+              footnote={
+                webhooks.data?.endpoints.length === 0
+                  ? "No receiver configured. Delivery details below."
+                  : "Signed delivery history below."
+              }
             />
           </>
         )}

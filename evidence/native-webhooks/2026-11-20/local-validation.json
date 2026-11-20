@@ -97,5 +97,7 @@
   "clippy_warnings_denied_passed": true,
   "sdk_build_passed": true,
   "sdk_independent_hmac_test_passed": true,
-  "hosted_ci_passed": false
+  "hosted_ci_passed": false,
+  "frontend_lint_errors": 0,
+  "frontend_lint_existing_warnings": 20
 }

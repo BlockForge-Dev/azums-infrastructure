@@ -117,7 +117,9 @@ Local isolated tests are protocol evidence, not genuine provider acceptance. Fin
 
 ## Hosted acceptance
 
-Release `real_20261120T103930Z_090646a0` runs backend and frontend commit `090646a05bc95bed132d4e9969d503182fd0badf`. [Evidence](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
+Release `real_20261120T112123Z_0b3cf3f1` runs backend and frontend commit `0b3cf3f158c65d879f945cac605dc59b345fe396`. [Earlier native acceptance](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
+
+The webhook release and its isolated, migration and hosted checks are recorded separately in [webhook evidence](../evidence/native-webhooks/2026-11-20/README.md). External destinations remain unconfigured.
 
 The hosted test uses the task-owned QA account and real empty native records. It performs no provider financial action. Native wallets and deposits remain zero; the one-off creation guard stays closed. This verifies the presentation and API wiring, not the outstanding provider acceptance described above. GitHub CI could not start and remains a separate gap.
 

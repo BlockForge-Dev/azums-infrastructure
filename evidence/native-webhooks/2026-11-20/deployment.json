@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_NATIVE_WEBHOOK_INFRASTRUCTURE_AND_SIGNING_READS",
+  "release": "real_20261120T112123Z_0b3cf3f1",
+  "source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "frontend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "backend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "backend_image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+  "renderer_image": "sha256:a14484fa052533639f7dfd0083a50eb4f3dc9315794505c8c15f71146c88a364",
+  "previous_release": "real_20261120T103930Z_090646a0",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "migration_count": 45,
+  "old_migration_checksums_preserved": true,
+  "original_financial_values_and_states_unchanged": true,
+  "verification_scheduler_timestamps_excluded_from_fingerprint": true,
+  "billing_and_provider_flags_preserved": true,
+  "external_webhook_configured": false,
+  "external_delivery_acceptance": false,
+  "manual_enrollment_scope_armed": false,
+  "turnkey_oneoff_armed": false,
+  "worker_heartbeats": [
+    {
+      "fresh": true,
+      "detail": "poll_complete",
+      "service": "mail-worker",
+      "success": true
+    },
+    {
+      "fresh": true,
+      "detail": "no_wallets_due",
+      "service": "native-observer",
+      "success": true
+    },
+    {
+      "fresh": true,
+      "detail": "poll_complete",
+      "service": "payment-worker",
+      "success": true
+    }
+  ],
+  "independent_watchdog_active": true,
+  "backup_sha256": "95699ce7b2f6771d8630ec8fe87aa60e6647aeb11c0626931a9d0f283e2fbf2e",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "updated_at": "2026-11-20T11:27:16.371420+00:00"
+}

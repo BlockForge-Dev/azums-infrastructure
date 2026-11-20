@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "COMMITTED_RENDERER_AND_WEBSITE_BUILDS",
+  "source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "renderer_build_passed": true,
+  "website_build_passed": true,
+  "source_archive_sha256": "20858ec6e1104a651b97375ede236fd40b8b4b43a2f9562d25cbe4def469e179",
+  "production_deployment_changed": false
+}
