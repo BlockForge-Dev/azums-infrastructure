@@ -55,7 +55,7 @@ def generate():
     paths.update(identity_paths())
     paths.update(workflow_paths())
     paths.update(native_paths())
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.10.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.10.1','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):

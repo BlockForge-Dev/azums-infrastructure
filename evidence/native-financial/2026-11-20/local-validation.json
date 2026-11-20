@@ -97,12 +97,12 @@
   "frontend": {
     "typecheck": "PASS",
     "vitest_files_passed": 20,
-    "vitest_tests_passed": 96,
+    "vitest_tests_passed": 97,
     "build": "PASS"
   },
   "source_sha256": {
     "Cargo.lock": "9ba09516a489f2edcac18a1b41b8b2ee8827eb5a8d525d35707221087e6fcfb3",
-    "apps/web/src/api/provider-generated.ts": "d13b356264f04ebb8cbc7a697805f64723f4561658f47450d71869dc49617d8a",
+    "apps/web/src/api/provider-generated.ts": "92cd587b20bdf5d95ac3278fc55cfc1fc90444db229857b05b18dcfff4b21ed1",
     "apps/web/src/components/connected/checkout.tsx": "e4c1db6bfc0bdd79ea43c9dcb63359b11eb6745c855f3b5e3851ad3c730cb822",
     "apps/web/src/components/connected/real-screen.tsx": "1ca8ee52d0f50d8acec3444b9f17846499a3655257aa28c01c45e34a70f7806b",
     "crates/identity/Cargo.toml": "7946319b53905ab09992f7136f3d46acaba95a03d03043b87ee696e3117b5cb5",
@@ -117,17 +117,17 @@
     "crates/providers/src/alchemy.rs": "336ed37270c0d316399bf4b785412a0d85bdaf9d4d3ec0d915f4f2f413efe222",
     "crates/providers/src/lib.rs": "cfa31a171fa140d032d3078cc406d2efad64ac6467d5b6dadfb81a0f6885d07d",
     "crates/providers/src/native/usdc.rs": "718bea4152fbbe9714d05092506d7f7afa3c774bf7c96c7c4b60e124357b3845",
-    "docs/contracts/real-service.openapi.json": "fa400dd5e157631d28a0c94feb0cc25472dfb17b9ab3904c4a67d4be25bf18c5",
+    "docs/contracts/real-service.openapi.json": "dac2f12f4654e69e4ee0f90260baa134e01578183522138a3638da9f1789a844",
     "docs/platform-service-implementation.md": "eb1399243a205c42cecedb9b64295dd3705d2c349d078c268c2c4c0ee8c7b6c1",
     "tools/check_commercial_payments.py": "6a0aafca2d9fcdc6203f387195c15e25ef89c83f80c11a56c80386e8c521e2cb",
-    "tools/generate_commercial_contract.py": "03f94956b40c8d76f4e28161886b5c770394e063b3f4d34807d6be513673554d",
+    "tools/generate_commercial_contract.py": "c2186eff87b9bb1cd12e40a3a2af551a5185a65b24fc524804a7a37a1c494072",
     "tools/generate_provider_frontend.py": "2ba7ea1ac78b99653745cb63d62d075ef1ad3fa270d7aff070db57b9d4b5b150",
-    "apps/web/src/api/native-contract.json": "fdf48824f453474af74d4af0077515e9368e0bc100b8fb9acd6d495cd36ddcf8",
-    "apps/web/src/api/native-financial.test.ts": "8b073616ccba0d0c447bcad574201e98f90b54189ae7f4d35db2bd76d0d1f966",
+    "apps/web/src/api/native-contract.json": "31e0bf9d291535a989486ad594ab3c85c4a00d5bd2e0b5e23d19dbd9185cf34f",
+    "apps/web/src/api/native-financial.test.ts": "1e985a658ebe60f2b2df93bb86966b086f1faad4dd95a2fe166dc0be70062697",
     "apps/web/src/api/native-financial.ts": "0d8a88491ac100349336929e50533ec16f05bde6ea9cac9aa0b72103685ee36a",
     "apps/web/src/components/connected/checkout.test.tsx": "356a5ea724797c963a4230d580b2501ae34040f5b266c9eded7a8b492df7950c",
     "apps/web/src/components/connected/native-batches.tsx": "553932016fcb9a29064f74f9fda5ae8ce6fc51df652f7f253fcdb86b1b133ee9",
-    "apps/web/src/components/connected/native-payments.tsx": "ec598a4f443922241d0abe8e5b064a15ed27423dc69f57785dc621a5d2fb7aa2",
+    "apps/web/src/components/connected/native-payments.tsx": "2254240f720a74fb677601e65100795cd67a60ae92027f08658a45b59f0013ea",
     "apps/web/src/components/connected/native-records.tsx": "1a158de129e425c781a86f93c72d43a1c90df57a8cd6832e3254215fb634cbac",
     "apps/web/src/components/connected/native-treasury.tsx": "35f7c61cd598e5255e9ab543a409bd5ea5369f46909ed66e8262e550db69d26f",
     "crates/identity/src/native_financial.rs": "70b44be2166642e53824c653584a23786a4f465c2a76d7be4abf7c27714c5b55",
@@ -142,10 +142,10 @@
     "crates/identity/src/native_financial/treasury.rs": "c282d6d40f88ef4df7f793cf2c306d682ba0dcbe006ce6f29fcacbb9c632bc1a",
     "crates/providers/src/collections.rs": "6a50dc19d81f954355cc3b1ce80be61b216ab29e773ed9392216e902b8498c33",
     "crates/providers/src/collections/tests.rs": "4669d4923e99efaf42f703669c263e9b9f610b1318c9543f5a3e8dad6ae28a9d",
-    "docs/native-financial-integration.md": "cd21be35c0fe1935281b1f1a1761ee580198d7f06fe0d4fae3f771c01580a234",
+    "docs/native-financial-integration.md": "ce2975ac9269721d0b432ee80851bdf0313f1a368804ef0376c9c6b973da89ea",
     "migrations/0042_native_receiving_and_orders.sql": "de2557177b0a29d21daec14f8e02edee4e571bf56fd86112eadc928073adc21f",
     "migrations/0043_native_transfer_admission.sql": "265bbb2ec0106b1804a43ce6018728edbfc2a555363f304b9759b2de923d919f",
-    "tools/native_financial_contract.py": "31dbe8904286a326ad77fad904daacd986ef8287db2391e6890cf12ac460950e"
+    "tools/native_financial_contract.py": "f17cccbaa015e532fbda2ecc3ccefb3ecd88ee550a90b7114f767d1ae3c95072"
   },
   "scope_note": "Default Rust suite: 154 passed, 3 ignored. Commercial/native and staff PostgreSQL suites separately executed. Final commercial/native suite repeated after the test-only suspension update. These are isolated protocol checks; provider acceptance remains false.",
   "final_clippy_recheck": "PASS after the test-only suspension update",
@@ -153,5 +153,10 @@
     "workspace_tests": "PASS",
     "clippy": "PASS",
     "note": "A pending transfer or lookup now reports deferred observation; it never implies success or retry."
+  },
+  "hosted_wire_fix": {
+    "test": "PASS",
+    "version": "1.10.1",
+    "note": "HTTP response request ID is explicitly modeled; no arbitrary fields are stripped."
   }
 }

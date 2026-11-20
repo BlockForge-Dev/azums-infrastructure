@@ -35,9 +35,11 @@ def paths():
   if '{index}' in path:parameters.append({'name':'index','in':'path','required':True,'schema':{'type':'integer','minimum':0,'maximum':19}})
   if '{id}' in path:parameters.append({'name':'id','in':'path','required':True,'schema':uuid})
   if method=='post' and (suffix in ['collections','orders','payouts','batches'] or suffix.endswith('/sweep')):parameters.append({'name':'Idempotency-Key','in':'header','required':True,'schema':s})
+  response['properties']['request_id']=uuid
   op={'operationId':method+'_'+path.strip('/').replace('/','_').replace('{','').replace('}',''),'summary':'Native testnet '+suffix,'description':'Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.','security':[{'BrowserSession':[]},{'BearerAuth':[]}],'x-permissions':['organization:read',scope]+(['human_mfa'] if method=='post' else []),'parameters':parameters,'responses':{'200':{'description':'Original authorized state','content':{'application/json':{'schema':response}}},'400':{'description':'Invalid exact intent'},'401':{'description':'Authentication required'},'403':{'description':'Scope, customer control, operator gate or financial policy denied'},'404':{'description':'No authorized original'},'409':{'description':'Original intent or unknown effect cannot be replaced'},'429':{'description':'Rate bound exceeded'},'503':{'description':'Provider evidence is incomplete; do not infer absence or retry an economic effect'}}}
   if body is not None:op['requestBody']={'required':True,'content':{'application/json':{'schema':body}}}
   result.setdefault(path,{})[method]=op
+ public_order['properties']['request_id']=uuid
  path='/v1/native-checkout/{token}'
  result[path]={'get':{'operationId':'get_v1_native_checkout_token','summary':'Read a genuine native payment order','security':[],'parameters':[{'name':'token','in':'path','required':True,'schema':{'type':'string','pattern':'^[a-f0-9]{64}$'}}],'responses':{'200':{'description':'Minimal public payer view','content':{'application/json':{'schema':public_order}}},'404':{'description':'Unavailable public order'},'429':{'description':'Read rate exceeded'}}}}
  return result

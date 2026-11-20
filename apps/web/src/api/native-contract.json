@@ -108,6 +108,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -251,6 +255,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -372,6 +380,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -504,6 +516,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -648,6 +664,10 @@
               },
               "checkout_path": {
                 "type": "string"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid"
               }
             },
             "required": [
@@ -691,6 +711,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -853,6 +877,10 @@
         },
         "checkout_path": {
           "type": "string"
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1023,6 +1051,10 @@
               },
               "checkout_path": {
                 "type": "string"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid"
               }
             },
             "required": [
@@ -1066,6 +1098,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1161,6 +1197,10 @@
         },
         "external_compliance_clearance": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1306,6 +1346,10 @@
         },
         "external_compliance_clearance": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1460,6 +1504,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1662,6 +1710,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1816,6 +1868,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -1859,6 +1915,10 @@
         },
         "platform_can_sign": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2037,6 +2097,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2210,6 +2274,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2369,6 +2437,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2528,6 +2600,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2687,6 +2763,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -2827,6 +2907,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3028,6 +3112,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3167,6 +3255,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3311,6 +3403,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3387,6 +3483,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3479,6 +3579,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3676,6 +3780,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3856,6 +3964,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [
@@ -3983,6 +4095,10 @@
         },
         "real_money_enabled": {
           "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
         }
       },
       "required": [

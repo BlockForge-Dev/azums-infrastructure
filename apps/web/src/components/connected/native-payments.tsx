@@ -252,14 +252,14 @@ export function NativeCollections({
           value={String(
             (checkout
               ? orders.data?.orders.length
-              : collections.data?.collections.length) ?? "â€”",
+              : collections.data?.collections.length) ?? "—",
           )}
           icon={<LinkIcon size={18} />}
           footnote="Latest 100 records"
         />
         <MetricCard
           label="Observed USDC"
-          value={total === undefined ? "â€”" : formatUnits(total.toString(), 6)}
+          value={total === undefined ? "—" : formatUnits(total.toString(), 6)}
           icon={<ArrowDownLeft size={18} />}
           footnote="Testnet finalized observations"
         />
@@ -361,7 +361,7 @@ export function NativeCollections({
                     <select name="collection" required>
                       {available.map((c) => (
                         <option key={c.id} value={c.id}>
-                          {c.network} Â· {c.receiving_address}
+                          {c.network} · {c.receiving_address}
                         </option>
                       ))}
                     </select>
@@ -395,7 +395,7 @@ export function NativeCollections({
                     <select name="wallet" required>
                       {p.connected.map((w) => (
                         <option key={w.id} value={w.id}>
-                          {w.customer_reference} Â· {w.network}
+                          {w.customer_reference} · {w.network}
                         </option>
                       ))}
                     </select>
@@ -679,7 +679,7 @@ export function NativePayouts() {
       <div className="metrics-grid">
         <MetricCard
           label="Transfers"
-          value={String(transfers.data?.transfers.length ?? "â€”")}
+          value={String(transfers.data?.transfers.length ?? "—")}
           footnote="Latest 100 original intents"
           icon={<ArrowUpRight size={18} />}
         />
@@ -690,7 +690,7 @@ export function NativePayouts() {
               ? policy.data.policy?.enabled
                 ? "Active"
                 : "Paused"
-              : "â€”"
+              : "—"
           }
           footnote={
             policy.data?.policy
@@ -770,7 +770,7 @@ export function NativePayouts() {
                 <select name="wallet" required>
                   {p.connected.map((w) => (
                     <option key={w.id} value={w.id}>
-                      {w.customer_reference} Â· {w.network}
+                      {w.customer_reference} · {w.network}
                     </option>
                   ))}
                 </select>
@@ -827,7 +827,7 @@ export function NativePayouts() {
                       w.id,
                     )}
                   />
-                  {w.customer_reference} Â· {w.network}
+                  {w.customer_reference} · {w.network}
                 </label>
               ))}
             </Field>

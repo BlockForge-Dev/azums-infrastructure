@@ -34,7 +34,7 @@ The first node is still an external acceptance prerequisite. No sample accounts,
 
 ## Actual HTTP contracts
 
-The additive contract is `docs/contracts/real-service.openapi.json`, version **1.10.0**. Existing historical M30 contracts remain unchanged. `tools/native_financial_contract.py` describes actual Rust handlers and generates `provider-generated.ts` plus browser validation metadata `native-contract.json` through the existing generators. Browser code is `apps/web/src/api/native-financial.ts`.
+The additive contract is `docs/contracts/real-service.openapi.json`, version **1.10.1**. Existing historical M30 contracts remain unchanged. `tools/native_financial_contract.py` describes actual Rust handlers and generates `provider-generated.ts` plus browser validation metadata `native-contract.json` through the existing generators. Browser code is `apps/web/src/api/native-financial.ts`.
 
 All organization paths below start with `/v1/organizations/{org}/native/`. Every request requires the existing organization authorization. Reads accept appropriately scoped existing API keys. Mutations require an existing verified human MFA session; an API key cannot borrow a human cookie.
 

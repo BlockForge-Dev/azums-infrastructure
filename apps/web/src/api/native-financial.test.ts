@@ -5,6 +5,23 @@ const collection = "22222222-2222-4222-8222-222222222222";
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+it("accepts the actual HTTP envelope, including the server-generated request ID", async () => {
+  const payload = {
+    organization_id: org,
+    environment: "staging",
+    collections: [],
+    limit: 100,
+    real_money_enabled: false,
+    request_id: "33333333-3333-4333-8333-333333333333",
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(new Response(JSON.stringify(payload))),
+  );
+  await expect(
+    nativeCall("get_v1_organizations_org_native_collections", { org }),
+  ).resolves.toEqual(payload);
+});
 it("keeps six decimal input exact and rejects rounding, exponents and out of bounds", () => {
   expect(usdcRaw("1.000001")).toBe("1000001");
   expect(usdcRaw("0.000001")).toBe("1");
