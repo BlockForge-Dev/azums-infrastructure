@@ -1,0 +1,282 @@
+{
+  "format": "azums-platform-financial-proof-v1",
+  "started_at": "2026-11-20T08:25:02.108962+00:00",
+  "finished_at": "2026-11-20T08:30:49.914636+00:00",
+  "status": "PASS",
+  "scope": "ISOLATED_FROZEN_ENGINEERING_RUNTIME",
+  "runtime_image_id": "sha256:7c3c92fe222a9d48886fb4699370ebdc8a673cedcbebaf43e97444ff368ed0a6",
+  "runtime_source_commit": "d1270845c42b3a37b0bf8ac538bbc20272779888",
+  "current_source_commit": "fb18d3d1c40cc5c11fa1a0d5e507883526dac3b1",
+  "current_source_uncommitted": true,
+  "real_provider_requests": 0,
+  "hosted_databases_touched": false,
+  "native_chain_verified": false,
+  "production_pilot_passed": false,
+  "containers_stopped": true,
+  "volumes_retained": true,
+  "organization_id": "fc62189f-b146-4055-b8fd-2896db14a1fd",
+  "private_original_report_sha256": "96846051e566f3a824cf29d05de19a3968071a037e05c8f1a3fa5b11d3cb4398",
+  "checks": [
+    {
+      "name": "100 customer fixture wallets retain unique original mappings",
+      "status": "PASS",
+      "elapsed_seconds": 13.006,
+      "evidence": {
+        "wallet_ids": [
+          "c07cea1e-e95b-45b3-b887-087ea214b89f",
+          "6521d42f-d93a-4c9e-b87a-b841aa5e060c",
+          "ab38e24c-7865-493f-a215-c942efc2d1f6",
+          "8bdccdc0-3dc0-4ab3-b5ab-601b2b7eed36",
+          "3414c913-db8f-4c74-a659-b97f4dcefd78",
+          "31ba2b51-2966-4589-a17b-b4f750a9d969",
+          "9f1a1a65-6709-4dcd-b919-c48d2e6e05f3",
+          "db19f35f-b696-4b41-bc9c-77834535dcae",
+          "0a60fbbb-d952-4230-98f8-f195cadcfcd8",
+          "0c2b7e57-ac52-4496-885a-0af308087cc1",
+          "611f66a3-49bb-4a65-9685-959effc284ac",
+          "53c6ef9f-b37f-48fe-b23b-2117910d107e",
+          "e4474e88-a9f3-4d4e-965c-3d966863d694",
+          "07de1d3e-82fd-4d6f-b0a5-8eec7764bfc6",
+          "740603e7-42ca-4257-8480-415e1c10d16b",
+          "3ceec11d-110f-4dce-96cc-5917dedc5675",
+          "b25f4577-661e-4a70-bcb4-0978fef47648",
+          "628ff6bd-ecf2-41bc-be37-604fe34a5514",
+          "e60fd2fe-d26e-48de-b890-156e5e7efe5e",
+          "23f10919-59b2-44d0-ac3a-cb7eab76f4c8",
+          "7c4693f4-0e7a-47a1-9173-bafc4941bef5",
+          "cfcf3412-dcbf-4fb6-9ad5-38ee0b3eec8b",
+          "9616a2b7-c90e-4117-9dc1-f2c554a7e19b",
+          "36ebe81e-644a-475c-9258-10d337cee8fa",
+          "1cea1d71-faa9-4dbb-bed3-d4f17b493120",
+          "5a31021f-136e-4851-a09e-285599b13e2d",
+          "63c8fafd-72e5-44c1-a4da-30af8ab664e3",
+          "c54c1397-56d6-461f-918e-6f7807f6292f",
+          "5fe2ae49-63a7-472a-ba5d-64d9a7177b90",
+          "2d802ea0-6e71-4e19-8411-a58531fb3109",
+          "79120ed4-8e20-4b3c-b22f-c74755f9aac8",
+          "f6f40e93-5d9f-4d10-9bec-20c971fa3a19",
+          "44411391-9c37-4697-abeb-72b34113c253",
+          "36be8e0b-4bfb-414d-8dfb-910c45426e7b",
+          "fc95f054-48c6-4ef1-b93a-51b2c4eadeec",
+          "d034d559-b8f8-4169-843c-fdc57ba82341",
+          "1c3509fe-93e3-4f5a-bfee-82fa7c1e5f08",
+          "feb01af5-3031-41d2-b46f-d8e1f38d9706",
+          "2119cb6c-3ba0-4ff2-b95e-2c41fd32fe94",
+          "f9efd253-453f-4b19-9153-49ba581e9d70",
+          "abd64154-ca24-4ca6-9c44-e7d9dcbb7b37",
+          "e6bb0f86-0125-4e40-8365-17027f0e2a60",
+          "91f5956b-8737-465d-a187-e18ab597febd",
+          "7c95d83f-b08f-4878-9538-ae533286d0af",
+          "5c97343b-d95e-4f05-b1c2-a7f8f8c9b6d5",
+          "c88b2384-038b-4f65-88f5-f6c3dc93378b",
+          "5cdcea40-e335-4e08-8ed1-48fb354be5fb",
+          "1bffca88-804c-4d5d-b90b-b09b16bbf5df",
+          "d6345c1c-413a-49e7-9890-07c0e8c44090",
+          "ddeb2c79-a852-407d-9400-97643a4825a8",
+          "bf975c74-6ecf-466a-954c-d118266410fd",
+          "8f310971-77ab-4329-8022-8f2e0f492c2c",
+          "6bd0ecd6-4ec4-48f6-a795-b53aa2444818",
+          "880e75e3-ddeb-4756-bf7c-a6871c489efa",
+          "9f8c753b-9982-47dd-9c2c-d650a07ae9d0",
+          "ba4961a8-bf4e-41e8-a9c3-877a272cc89b",
+          "97aebd7f-00d3-4cc9-9464-93f8f10e04bf",
+          "10612800-8727-4f8f-b87f-e1b95509c50c",
+          "62e04eb1-229d-4f7e-9554-a165e689d3ac",
+          "7af60a3b-bc51-43e0-9e85-754f9777a01a",
+          "9b1fc6fa-c186-40e8-9e18-affa237bdaa6",
+          "9fa586cf-bf65-40ab-8b71-db5307a94807",
+          "58dc00ec-e6f6-41e4-9245-5cfb16e4e0dc",
+          "f28fe642-9a6c-4e7a-85b9-058fc656dc5c",
+          "f21a6e1e-b2d6-47e9-b924-6f7bafa0cdc5",
+          "213cdcca-41a0-4080-8cc2-5ef01aa460d4",
+          "3f92aff2-0b9f-4749-84cf-b57b1070c1ca",
+          "e454f68f-ed0b-41c8-8609-a24c536ca776",
+          "f3cb5d95-a826-4ab0-be06-73d2e7f7057e",
+          "c3c03895-f5ca-4069-9a22-e6926b55e8d4",
+          "b8c3ae73-d68b-4201-be3f-70b632a1b5e0",
+          "4d645d14-7db8-4ad6-8d39-e3aebbfb362c",
+          "fd5dbced-1854-419c-9fbb-f4c2bf29f2f2",
+          "912e45de-73bb-4d03-9ece-eb00a08d5cb2",
+          "17012c0f-a436-4b18-89bd-c0df75020106",
+          "bff27d0b-099d-4136-8d5f-b990df6aadad",
+          "9a3a1b66-64e3-4288-9cc8-2d1f11940851",
+          "3daee227-f73b-4dd8-96f3-5ba2d0779f2e",
+          "ba285b26-48ba-4194-ba5f-72febf76e272",
+          "7d43a659-ecba-43ad-b564-e2627f2320e5",
+          "7b744d60-ccac-4d9d-a277-7e64708662e7",
+          "3f3a475f-b3ae-4aed-aac7-10433f21b07a",
+          "226e4646-663a-4f8a-bce5-48cfe7573cc1",
+          "6497222b-2d5c-4f3f-b187-226dba1e631f",
+          "17a9acda-721f-49ca-af71-33a7380cf523",
+          "6ec9af61-f6ed-4c96-8060-a2493ac4fc90",
+          "2ac4f190-26cc-48d0-a8ae-c150d9e99b87",
+          "8741b5fa-2419-4264-8737-08e7974c2056",
+          "9d8c06a4-5977-4b78-bbf8-7e47babe8975",
+          "d2c7b1cf-44a4-4a48-ba1b-b4280b0e2106",
+          "2b9446d1-6f6d-4a22-81e3-28786eb8baf8",
+          "1b9536b0-5f6e-4c77-ad57-7a154e79b9a0",
+          "0acc7959-392d-4cc0-95fe-f6840407d241",
+          "b9320867-b00a-44ff-a923-52238364b6c9",
+          "349f94fe-f167-4040-9cc9-07e5288ad115",
+          "1800863c-55fb-4d7a-8c6f-e708b17ba589",
+          "5aae6a9c-d692-435e-a37d-0b896d9dc854",
+          "154e9dca-c899-4c87-a796-51cc8da61b50",
+          "a0277923-ae17-470d-a1a5-d56df616788c",
+          "77303537-dba7-42e9-bfc2-8ed2994783b9"
+        ],
+        "distinct_provider_receipts": 100,
+        "real_addresses_created": 0,
+        "independent_protocol_verifiers": 2
+      }
+    },
+    {
+      "name": "USDC_SOL partial checkout completes only after both finalized deposits",
+      "status": "PASS",
+      "elapsed_seconds": 4.473,
+      "evidence": {
+        "asset": "USDC_SOL",
+        "order_id": "c34cf979-2f92-47af-a6ba-60a7a657c411",
+        "collection_id": "723c1bb5-732c-4ac3-bb8c-b3840dc30a07",
+        "finalized_raw": "2000000",
+        "allocations": 2,
+        "customer_ledger_credit_asserted": false
+      }
+    },
+    {
+      "name": "USDT_SOL partial checkout completes only after both finalized deposits",
+      "status": "PASS",
+      "elapsed_seconds": 5.683,
+      "evidence": {
+        "asset": "USDT_SOL",
+        "order_id": "1739679e-b2a4-476b-af94-b60b26492f1e",
+        "collection_id": "f9ee7eaa-8c9d-49b1-a9f0-c8098be47b4b",
+        "finalized_raw": "2000000",
+        "allocations": 2,
+        "customer_ledger_credit_asserted": false
+      }
+    },
+    {
+      "name": "USDC_BASE partial checkout completes only after both finalized deposits",
+      "status": "PASS",
+      "elapsed_seconds": 6.177,
+      "evidence": {
+        "asset": "USDC_BASE",
+        "order_id": "3d4009af-6709-4c27-a668-41af7a3720b5",
+        "collection_id": "85a986cd-b41a-45f3-8ce0-7fcdb702d6fb",
+        "finalized_raw": "2000000",
+        "allocations": 2,
+        "customer_ledger_credit_asserted": false
+      }
+    },
+    {
+      "name": "customer-authorized sponsored payout joins an independently verified protocol receipt",
+      "status": "PASS",
+      "elapsed_seconds": 14.44,
+      "evidence": {
+        "payout_id": "25e69b4b-6850-4a95-876e-9b920e443771",
+        "receipt_id": "21a4e317-56f4-4f6e-b6a1-d90e7aca4db1",
+        "amount_raw": "500001",
+        "dispatch_attempts": 1,
+        "native_chain_verified": false
+      }
+    },
+    {
+      "name": "manual treasury sweep preserves customer destination authority",
+      "status": "PASS",
+      "elapsed_seconds": 18.689,
+      "evidence": {
+        "proposal_id": "e31361aa-4a6e-4583-9b68-958622a24e5e",
+        "payout_id": "2d51df4c-922e-48c0-8e8c-887744fd5957",
+        "treasury_id": "9f337462-f298-4bb4-bcec-e6b46fa39abf",
+        "customer_destination_proof_verified": true
+      }
+    },
+    {
+      "name": "canonical usage produces a balanced exact infrastructure invoice",
+      "status": "PASS",
+      "elapsed_seconds": 0.549,
+      "evidence": {
+        "invoice_id": "30da1fde-4872-4f66-8116-ad2ae407dd10",
+        "document_sha256": "188a0ab64d42a8fd54e5ff088c61f66948522b291ad1629cac52b3880c58d036",
+        "total_minor": "0",
+        "customer_principal_used": false
+      }
+    },
+    {
+      "name": "payout_ack_loss",
+      "status": "PASS",
+      "observations": [
+        {
+          "name": "payout_ack_loss",
+          "status": "PASS",
+          "case_id": "5e83a8c2-cb95-4e68-853f-c660181418d2",
+          "case_state": "RESOLVED_FIXTURE",
+          "native_chain_verified": false,
+          "modeled_duplicate_economic_actions": 0,
+          "original_subject_id": "65681af9-baa1-4e72-8cfd-7ed36253c349",
+          "before_state": "unknown_outcome",
+          "after_state": "chain_finalized_fixture",
+          "before_dispatch_attempts": 1,
+          "after_dispatch_attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "rpc_outage",
+      "status": "PASS",
+      "observations": [
+        {
+          "name": "rpc_outage",
+          "status": "PASS",
+          "case_id": "49cc1809-5733-4d71-8c49-b4f9eff46a69",
+          "case_state": "RESOLVED_FIXTURE",
+          "native_chain_verified": false,
+          "modeled_duplicate_economic_actions": 0,
+          "original_subject_id": "1ea7ddf8-d2dc-4cf7-bb62-6e9ec01a5980",
+          "before_state": null,
+          "after_state": null,
+          "before_dispatch_attempts": null,
+          "after_dispatch_attempts": null
+        }
+      ]
+    },
+    {
+      "name": "signer_rejection",
+      "status": "PASS",
+      "observations": [
+        {
+          "name": "signer_rejection",
+          "status": "PASS",
+          "case_id": "533b4f4d-cb54-4bfd-b11e-31da1dea53e3",
+          "case_state": "ESCALATED",
+          "native_chain_verified": false,
+          "modeled_duplicate_economic_actions": 0,
+          "original_subject_id": "37cd76e1-c8b7-4315-abb2-ea61763756ac",
+          "before_state": "awaiting_customer_approval",
+          "after_state": "awaiting_customer_approval",
+          "before_dispatch_attempts": 0,
+          "after_dispatch_attempts": 0
+        }
+      ]
+    },
+    {
+      "name": "webhook_ack_loss",
+      "status": "PASS",
+      "observations": [
+        {
+          "name": "webhook_ack_loss",
+          "status": "PASS",
+          "case_id": "16257035-fd51-4028-82b4-13ed95e283ec",
+          "case_state": "RESOLVED_FIXTURE",
+          "native_chain_verified": false,
+          "modeled_duplicate_economic_actions": 0,
+          "original_subject_id": "832c1538-2c92-4f81-94bc-854326eea44c",
+          "before_state": "retry_scheduled",
+          "after_state": "delivered",
+          "before_dispatch_attempts": null,
+          "after_dispatch_attempts": null
+        }
+      ]
+    }
+  ]
+}

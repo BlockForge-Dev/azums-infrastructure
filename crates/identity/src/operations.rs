@@ -60,6 +60,11 @@ pub(super) struct Principal {
     key: Option<Uuid>,
     scopes: Vec<String>,
 }
+impl Principal {
+    pub(super) fn workflow_owner(&self) -> Option<Uuid> {
+        self.key.is_none().then_some(self.user)
+    }
+}
 pub(super) fn require(principal: &Principal, permission: &str, human: bool) -> Result<()> {
     if human && principal.key.is_some() {
         return Err(denied("this action requires a verified MFA user session"));
@@ -134,6 +139,9 @@ pub(super) async fn execute(
     }
     if integrations::path(path) {
         return integrations::customer(state, method, path, headers).await;
+    }
+    if workflows::path(path) {
+        return workflows::route(state, method, path, headers).await.map(ok);
     }
     if native_wallets::enabled(&state.config) && native_wallets::path(path) {
         let parts: Vec<_> = path.trim_matches('/').split('/').collect();

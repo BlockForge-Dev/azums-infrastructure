@@ -10,7 +10,6 @@ import {
   Download,
   ShieldCheck,
   ArrowRight,
-  CalendarDays,
   ChevronRight,
   ChartNoAxesCombined,
 } from "lucide-react";
@@ -19,6 +18,7 @@ import { nativeWalletApi, walletList } from "@/api/native-wallets";
 import { formatUnits } from "@/api/amounts";
 import { ErrorNotice, useSession } from "./session";
 import { WorkspaceConnections } from "./connections";
+import { WorkflowActivity } from "./workflow-activity";
 import {
   PageHeader,
   MetricCard,
@@ -26,7 +26,6 @@ import {
   TokenIcon,
   NetworkIcon,
   EmptyState,
-  EmptyTable,
 } from "./design-primitives";
 
 export function Overview() {
@@ -253,35 +252,9 @@ export function Overview() {
           </div>
         </section>
       </div>
-      <section>
-        <div className="section-heading">
-          <div>
-            <h2>Recent activity</h2>
-          </div>
-          <Button
-            variant="outline"
-            disabled
-            title="Date filtering becomes available with connected activity"
-          >
-            <CalendarDays size={12} />
-            Last 7 days
-          </Button>
-        </div>
-        <div className="panel">
-          <EmptyTable
-            columns={["Transaction", "Amount", "Network", "Status", "Time", ""]}
-            title="Your activity starts here"
-            description="Collections, payouts and transfers will appear once their verified activity is connected."
-          />
-          <div className="table-footer">
-            <span>Financial activity is not connected yet</span>
-            <Button variant="ghost" disabled>
-              Export activity
-              <ArrowRight size={12} />
-            </Button>
-          </div>
-        </div>
-      </section>
+      <WorkflowActivity
+        key={`${session.user.id}:${org.environment}:${org.id}`}
+      />
       <section className="wallets-section">
         <div className="section-heading">
           <div>

@@ -915,6 +915,41 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn workflow_reads_are_registered_without_mutation_methods() {
+        for suffix in [
+            "services",
+            "workflows",
+            "workflows/page/token",
+            "workflows/wallet_enrollment/11111111-1111-4111-8111-111111111111",
+            "reliability",
+        ] {
+            for method in ["GET", "POST"] {
+                let request = Request::builder()
+                    .method(method)
+                    .uri(format!(
+                        "/v1/organizations/11111111-1111-4111-8111-111111111111/{suffix}"
+                    ))
+                    .header("x-azums-environment", "production")
+                    .body(Body::empty())
+                    .unwrap_or_else(|_| panic!("workflow request"));
+                let response = app()
+                    .oneshot(request)
+                    .await
+                    .unwrap_or_else(|_| panic!("workflow HTTP boundary"));
+                assert_eq!(
+                    response.status(),
+                    if method == "GET" {
+                        StatusCode::FORBIDDEN
+                    } else {
+                        StatusCode::METHOD_NOT_ALLOWED
+                    },
+                    "{method} {suffix}"
+                );
+            }
+        }
+    }
+
+    #[tokio::test]
     async fn request_ids_are_server_generated_not_client_supplied() {
         let request = Request::builder()
             .uri("/health/live")

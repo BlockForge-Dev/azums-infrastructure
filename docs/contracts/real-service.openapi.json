@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled."
   },
   "servers": [
@@ -9541,6 +9541,1066 @@
           },
           "503": {
             "description": "Intake disabled, queue full or persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/services": {
+      "get": {
+        "operationId": "get_v1_organizations_org_services",
+        "summary": "Read Azums services",
+        "description": "Read-only projection over genuine provider records. Per-product scopes apply. Enrollment records remain creator-only and unavailable to API keys. No financial mutation, retry or activation is authorized.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "version": {
+                      "const": "platform-services-v1"
+                    },
+                    "organization_ledger_owned_by": {
+                      "const": "integrating_business"
+                    },
+                    "custody": {
+                      "const": "customer_or_business_controlled"
+                    },
+                    "modular_products": {
+                      "const": true
+                    },
+                    "availability_grants_execution_authority": {
+                      "const": false
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "services": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "wallets",
+                              "collections",
+                              "checkout",
+                              "payouts",
+                              "gas",
+                              "treasury",
+                              "cross-chain",
+                              "compliance",
+                              "outcomes",
+                              "recovery",
+                              "developers",
+                              "billing"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "href": {
+                            "type": "string"
+                          },
+                          "purpose": {
+                            "type": "string"
+                          },
+                          "reliability": {
+                            "type": "string"
+                          },
+                          "customer_responsibility": {
+                            "type": "string"
+                          },
+                          "read_permission": {
+                            "type": "string"
+                          },
+                          "read_access": {
+                            "type": "boolean"
+                          },
+                          "connection_status": {
+                            "enum": [
+                              "available",
+                              "limited",
+                              "unavailable"
+                            ]
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "production_certified": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "href",
+                          "purpose",
+                          "reliability",
+                          "customer_responsibility",
+                          "read_permission",
+                          "read_access",
+                          "connection_status",
+                          "detail",
+                          "production_certified"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "version",
+                    "organization_ledger_owned_by",
+                    "custody",
+                    "modular_products",
+                    "availability_grants_execution_authority",
+                    "real_money_enabled",
+                    "services"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid page or deployment context"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "MFA or scope required"
+          },
+          "404": {
+            "description": "Record unavailable within this authorization"
+          },
+          "429": {
+            "description": "Read quota exceeded"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/workflows": {
+      "get": {
+        "operationId": "get_v1_organizations_org_workflows",
+        "summary": "Read Azums workflows",
+        "description": "Read-only projection over genuine provider records. Per-product scopes apply. Enrollment records remain creator-only and unavailable to API keys. No financial mutation, retry or activation is authorized.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "operations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "enum": [
+                              "wallet_enrollment",
+                              "subscription_payment",
+                              "subscription_setup",
+                              "subscription_invoice"
+                            ]
+                          },
+                          "service": {
+                            "enum": [
+                              "wallets",
+                              "billing"
+                            ]
+                          },
+                          "phase": {
+                            "enum": [
+                              "recorded",
+                              "awaiting_authorization",
+                              "in_progress",
+                              "awaiting_payment",
+                              "awaiting_verification",
+                              "verified",
+                              "failed",
+                              "cancelled",
+                              "expired",
+                              "reversed",
+                              "needs_review"
+                            ]
+                          },
+                          "source_status": {
+                            "type": "string"
+                          },
+                          "recorded_at": {
+                            "type": "string"
+                          },
+                          "time_basis": {
+                            "enum": [
+                              "original_record",
+                              "subscription_registered_at"
+                            ]
+                          },
+                          "amount": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "raw": {
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "decimals": {
+                                    "const": 2
+                                  },
+                                  "kind": {
+                                    "const": "provider_minor"
+                                  }
+                                },
+                                "required": [
+                                  "raw",
+                                  "unit",
+                                  "decimals",
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "receipt_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "parent_payment_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "attention_required": {
+                            "type": "boolean"
+                          },
+                          "source_href": {
+                            "type": "string"
+                          },
+                          "stablecoin_settlement_asserted": {
+                            "const": false
+                          },
+                          "customer_ledger_credit_asserted": {
+                            "const": false
+                          },
+                          "read_only": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "service",
+                          "phase",
+                          "source_status",
+                          "recorded_at",
+                          "time_basis",
+                          "amount",
+                          "receipt_id",
+                          "parent_payment_id",
+                          "attention_required",
+                          "source_href",
+                          "stablecoin_settlement_asserted",
+                          "customer_ledger_credit_asserted",
+                          "read_only"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "next_cursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "const": "current_actor_and_scopes"
+                    },
+                    "source_time_boundary_epoch": {
+                      "type": "integer"
+                    },
+                    "states_are_current_not_a_historical_snapshot": {
+                      "const": true
+                    },
+                    "financial_mutations_performed": {
+                      "const": false
+                    },
+                    "read_only": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "operations",
+                    "next_cursor",
+                    "visibility",
+                    "source_time_boundary_epoch",
+                    "states_are_current_not_a_historical_snapshot",
+                    "financial_mutations_performed",
+                    "read_only"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid page or deployment context"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "MFA or scope required"
+          },
+          "404": {
+            "description": "Record unavailable within this authorization"
+          },
+          "429": {
+            "description": "Read quota exceeded"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/workflows/page/{cursor}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_workflows_page_cursor",
+        "summary": "Read Azums workflows/page/{cursor}",
+        "description": "Read-only projection over genuine provider records. Per-product scopes apply. Enrollment records remain creator-only and unavailable to API keys. No financial mutation, retry or activation is authorized.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "operations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "enum": [
+                              "wallet_enrollment",
+                              "subscription_payment",
+                              "subscription_setup",
+                              "subscription_invoice"
+                            ]
+                          },
+                          "service": {
+                            "enum": [
+                              "wallets",
+                              "billing"
+                            ]
+                          },
+                          "phase": {
+                            "enum": [
+                              "recorded",
+                              "awaiting_authorization",
+                              "in_progress",
+                              "awaiting_payment",
+                              "awaiting_verification",
+                              "verified",
+                              "failed",
+                              "cancelled",
+                              "expired",
+                              "reversed",
+                              "needs_review"
+                            ]
+                          },
+                          "source_status": {
+                            "type": "string"
+                          },
+                          "recorded_at": {
+                            "type": "string"
+                          },
+                          "time_basis": {
+                            "enum": [
+                              "original_record",
+                              "subscription_registered_at"
+                            ]
+                          },
+                          "amount": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "raw": {
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "decimals": {
+                                    "const": 2
+                                  },
+                                  "kind": {
+                                    "const": "provider_minor"
+                                  }
+                                },
+                                "required": [
+                                  "raw",
+                                  "unit",
+                                  "decimals",
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "receipt_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "parent_payment_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "attention_required": {
+                            "type": "boolean"
+                          },
+                          "source_href": {
+                            "type": "string"
+                          },
+                          "stablecoin_settlement_asserted": {
+                            "const": false
+                          },
+                          "customer_ledger_credit_asserted": {
+                            "const": false
+                          },
+                          "read_only": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "service",
+                          "phase",
+                          "source_status",
+                          "recorded_at",
+                          "time_basis",
+                          "amount",
+                          "receipt_id",
+                          "parent_payment_id",
+                          "attention_required",
+                          "source_href",
+                          "stablecoin_settlement_asserted",
+                          "customer_ledger_credit_asserted",
+                          "read_only"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "next_cursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "const": "current_actor_and_scopes"
+                    },
+                    "source_time_boundary_epoch": {
+                      "type": "integer"
+                    },
+                    "states_are_current_not_a_historical_snapshot": {
+                      "const": true
+                    },
+                    "financial_mutations_performed": {
+                      "const": false
+                    },
+                    "read_only": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "operations",
+                    "next_cursor",
+                    "visibility",
+                    "source_time_boundary_epoch",
+                    "states_are_current_not_a_historical_snapshot",
+                    "financial_mutations_performed",
+                    "read_only"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid page or deployment context"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "MFA or scope required"
+          },
+          "404": {
+            "description": "Record unavailable within this authorization"
+          },
+          "429": {
+            "description": "Read quota exceeded"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/workflows/{kind}/{id}": {
+      "get": {
+        "operationId": "get_v1_organizations_org_workflows_kind_id",
+        "summary": "Read Azums workflows/{kind}/{id}",
+        "description": "Read-only projection over genuine provider records. Per-product scopes apply. Enrollment records remain creator-only and unavailable to API keys. No financial mutation, retry or activation is authorized.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "wallet_enrollment",
+                "subscription_payment",
+                "subscription_setup",
+                "subscription_invoice"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "enum": [
+                        "wallet_enrollment",
+                        "subscription_payment",
+                        "subscription_setup",
+                        "subscription_invoice"
+                      ]
+                    },
+                    "service": {
+                      "enum": [
+                        "wallets",
+                        "billing"
+                      ]
+                    },
+                    "phase": {
+                      "enum": [
+                        "recorded",
+                        "awaiting_authorization",
+                        "in_progress",
+                        "awaiting_payment",
+                        "awaiting_verification",
+                        "verified",
+                        "failed",
+                        "cancelled",
+                        "expired",
+                        "reversed",
+                        "needs_review"
+                      ]
+                    },
+                    "source_status": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string"
+                    },
+                    "time_basis": {
+                      "enum": [
+                        "original_record",
+                        "subscription_registered_at"
+                      ]
+                    },
+                    "amount": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "raw": {
+                              "type": "string"
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "decimals": {
+                              "const": 2
+                            },
+                            "kind": {
+                              "const": "provider_minor"
+                            }
+                          },
+                          "required": [
+                            "raw",
+                            "unit",
+                            "decimals",
+                            "kind"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "receipt_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "parent_payment_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "attention_required": {
+                      "type": "boolean"
+                    },
+                    "source_href": {
+                      "type": "string"
+                    },
+                    "stablecoin_settlement_asserted": {
+                      "const": false
+                    },
+                    "customer_ledger_credit_asserted": {
+                      "const": false
+                    },
+                    "read_only": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "service",
+                    "phase",
+                    "source_status",
+                    "recorded_at",
+                    "time_basis",
+                    "amount",
+                    "receipt_id",
+                    "parent_payment_id",
+                    "attention_required",
+                    "source_href",
+                    "stablecoin_settlement_asserted",
+                    "customer_ledger_credit_asserted",
+                    "read_only"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid page or deployment context"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "MFA or scope required"
+          },
+          "404": {
+            "description": "Record unavailable within this authorization"
+          },
+          "429": {
+            "description": "Read quota exceeded"
+          },
+          "503": {
+            "description": "Persistence unavailable"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/reliability": {
+      "get": {
+        "operationId": "get_v1_organizations_org_reliability",
+        "summary": "Read Azums reliability",
+        "description": "Read-only projection over genuine provider records. Per-product scopes apply. Enrollment records remain creator-only and unavailable to API keys. No financial mutation, retry or activation is authorized.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "enum": [
+                        "local",
+                        "sandbox",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "observed_at_epoch": {
+                      "type": "integer"
+                    },
+                    "visibility": {
+                      "const": "current_actor_and_scopes"
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "visible_operations": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "unresolved_operations": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "verified_subscription_payments": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "visible_operations",
+                        "unresolved_operations",
+                        "verified_subscription_payments"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "wallet_records_visible": {
+                      "type": "boolean"
+                    },
+                    "billing_records_visible": {
+                      "type": "boolean"
+                    },
+                    "metrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "enum": [
+                              "api_availability",
+                              "deposit_attribution_accuracy",
+                              "deposit_detection_lag",
+                              "duplicate_economic_actions",
+                              "payout_outcome_accuracy",
+                              "webhook_delivery_rate",
+                              "recovery_resolution_time",
+                              "reconciliation_accuracy",
+                              "signing_policy_violations",
+                              "billing_correctness"
+                            ]
+                          },
+                          "value": {
+                            "type": "null"
+                          },
+                          "unit": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "const": "not_measured"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "value",
+                          "unit",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "production_sla_proven": {
+                      "const": false
+                    },
+                    "read_only": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "observed_at_epoch",
+                    "visibility",
+                    "counts",
+                    "wallet_records_visible",
+                    "billing_records_visible",
+                    "metrics",
+                    "production_sla_proven",
+                    "read_only"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid page or deployment context"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "MFA or scope required"
+          },
+          "404": {
+            "description": "Record unavailable within this authorization"
+          },
+          "429": {
+            "description": "Read quota exceeded"
+          },
+          "503": {
+            "description": "Persistence unavailable"
           }
         }
       }

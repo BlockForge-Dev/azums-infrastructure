@@ -64,8 +64,10 @@ mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
 mod provider_oneoff;
+mod services;
 mod staff_sections;
 mod website_leads;
+mod workflows;
 mod workspace_access;
 pub use provider_oneoff::run as run_provider_oneoff_operator;
 pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
@@ -119,7 +121,7 @@ pub struct IdentityState {
     pub pool: PgPool,
     pub config: Arc<Config>,
 }
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) struct Error(StatusCode, &'static str);
 type Result<T> = std::result::Result<T, Error>;
 impl From<db::Error> for Error {
@@ -655,6 +657,14 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/public/beta-requests", post(handle))
         .route("/v1/internal/integrations", get(handle))
         .route("/v1/organizations/{org}/integrations", get(handle))
+        .route("/v1/organizations/{org}/services", get(handle))
+        .route("/v1/organizations/{org}/workflows", get(handle))
+        .route(
+            "/v1/organizations/{org}/workflows/page/{cursor}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/workflows/{kind}/{id}", get(handle))
+        .route("/v1/organizations/{org}/reliability", get(handle))
         .route("/v1/organizations/{org}/access", get(handle))
         .route("/v1/auth/logout", post(handle))
         .route("/v1/auth/me", get(handle))
@@ -1265,6 +1275,7 @@ async fn handle(
             || staff::path(&path)
             || path == website_leads::PATH
             || integrations::path(&path)
+            || workflows::path(&path)
             || azums_platform::runtime::identity_path(&path)
             || paystack::path(&path)
             || native_wallets::enabled(&state.config) && native_wallets::path(&path);

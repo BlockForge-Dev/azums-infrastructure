@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useSession, ErrorNotice } from "./session";
 import { customerIntegrations } from "@/api/integrations";
+import { ServiceGuide } from "./service-guide";
 import {
   Dialog,
   DialogContent,
@@ -214,16 +215,8 @@ export function ProductScreen({ name }: { name: Product }) {
     queryFn: ({ signal }) => customerIntegrations(org.id, signal),
     retry: false,
   });
-  const moduleId =
-    name === "checkout"
-      ? "collections"
-      : ["treasury", "gas"].includes(name)
-        ? "payouts"
-        : ["outcomes", "recovery"].includes(name)
-          ? "compliance"
-          : name;
   const connection = connections.data?.modules.find(
-    (module) => module.id === moduleId,
+    (module) => module.id === name,
   );
   const Icon =
     name === "collections"
@@ -284,6 +277,7 @@ export function ProductScreen({ name }: { name: Product }) {
           </>
         }
       />
+      <ServiceGuide service={name} />
       <div className="metrics-grid">
         {d.metrics.map((label, i) => (
           <MetricCard

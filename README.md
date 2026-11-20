@@ -26,6 +26,8 @@ The user replaced the previous blueprint with the six V2 PDFs on 11 November 202
 
 Customer asset signing remains with the fintech, end user or verified external non-custodial signer. Azums does not hold customer keys or pooled payment principal. Initial target: a conditional May 2027 private beta; product descriptions are plans, not current live availability.
 
+Current service-by-service implementation and evidence boundaries: [platform services and financial reliability](docs/platform-service-implementation.md). It distinguishes the twelve-product target, genuine-record staging activity, isolated engineering demonstrations and remaining native acceptance gates.
+
 ## Run the engineering workspace
 
 ```text

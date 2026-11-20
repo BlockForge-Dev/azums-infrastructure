@@ -5,12 +5,32 @@ import { NativeWallets } from "./native-wallets";
 import { Overview } from "./overview";
 import { ProductScreen } from "./product-screen";
 import { BillingScreen } from "./billing-screen";
+import { ServiceGuide } from "./service-guide";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org } = useSession();
-  if (name === "wallets") return <NativeWallets key={org.id} />;
-  if (name === "billing") return <BillingScreen key={org.id} />;
-  if (name === "team" || name === "developers")
+  if (name === "wallets")
+    return (
+      <>
+        <NativeWallets key={org.id} />
+        <ServiceGuide service="wallets" />
+      </>
+    );
+  if (name === "billing")
+    return (
+      <>
+        <BillingScreen key={org.id} />
+        <ServiceGuide service="billing" />
+      </>
+    );
+  if (name === "developers")
+    return (
+      <>
+        <IdentityScreen key={`${org.id}:${name}`} name={name} />
+        <ServiceGuide service="developers" />
+      </>
+    );
+  if (name === "team")
     return <IdentityScreen key={`${org.id}:${name}`} name={name} />;
   if (name === "support")
     return (

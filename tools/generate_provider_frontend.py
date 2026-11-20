@@ -6,6 +6,7 @@ from provider_frontend_contract import paths
 from staff_frontend_contract import paths as staff_paths
 from integrations_frontend_contract import paths as integration_paths
 from website_frontend_contract import paths as website_paths
+from workflows_frontend_contract import paths as workflow_paths
 ROOT=Path(__file__).resolve().parents[1]
 
 def generate():
@@ -15,7 +16,7 @@ def generate():
            'export const providerContractSha256 = '+json.dumps(hashlib.sha256(raw.encode()).hexdigest())+';',
            'export const identityKeyScopes = '+json.dumps(spec['paths']['/v1/organizations/{org}/keys']['post']['requestBody']['content']['application/json']['schema']['properties']['scopes']['items']['enum'])+' as const;',
            'export interface ProviderOperations {']
-    for path in {**paths(), **staff_paths(), **integration_paths(), **website_paths()}:
+    for path in {**paths(), **staff_paths(), **integration_paths(), **website_paths(), **workflow_paths()}:
         for method,op in spec['paths'][path].items():
             response=next(value['content']['application/json']['schema'] for code,value in op['responses'].items() if code.startswith('2') and 'content' in value)
             request=op.get('requestBody',{}).get('content',{}).get('application/json',{}).get('schema')

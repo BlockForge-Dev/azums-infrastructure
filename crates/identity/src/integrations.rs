@@ -67,10 +67,15 @@ pub(super) fn snapshot(config: &Config) -> Value {
             module("wallets","Wallets and balances",if wallets {"limited"} else {"unavailable"},"Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.","/app/wallets"),
             module("billing","Plans and billing",if checkout {"available"} else {"limited"},if restricted_checkout && !acceptance_open {"Test purchases are closed pending renewal acceptance. Existing billing records, paid terms and monitoring remain available."} else if restricted_checkout {"Test checkout is restricted to a time-limited acceptance workspace. Existing billing records and monitoring remain available."} else if checkout {"Paystack test checkout, verified receipts, fixed renewal consent, subscription status, invoices and cancellation are connected. Quotes disclose the actual NGN test charge; production tariff approval is separate."} else {"Proposed tariffs and existing records are available. Test checkout configuration is incomplete."},"/app/billing"),
             module("developers","API keys and webhooks","limited","Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.","/app/developers"),
-            module("collections","Collections and merchant checkout","unavailable","Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.","/app/collections"),
-            module("payouts","Payouts and treasury","unavailable","Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.","/app/payouts"),
+            module("collections","Collections","unavailable","Native receiving destinations, deposit attribution and finalized collection notifications have not completed integration.","/app/collections"),
+            module("checkout","Merchant checkout","unavailable","Backend-issued destinations, exact payment matching, genuine QR codes and expiry handling have not completed native integration.","/app/checkout"),
+            module("payouts","Payouts and batch transfers","unavailable","Customer-authorized native transfer dispatch and independent per-recipient outcomes have not completed integration.","/app/payouts"),
+            module("gas","Gas sponsorship","unavailable","Certified fee-payer or paymaster execution and approved native-unit budgets are not connected.","/app/gas"),
+            module("treasury","Treasury","unavailable","Customer-controlled treasury bindings and genuine authorized sweep execution are not connected.","/app/treasury"),
             module("cross-chain","Cross-chain","unavailable","A genuine CCTP workflow is not connected.","/app/cross-chain"),
-            module("compliance","Compliance and recovery","unavailable","External screening, production Verified Outcomes and recovery execution are not connected.","/app/compliance")
+            module("compliance","Risk and compliance","unavailable","Supported-network intelligence, enforceable financial risk decisions and compliance review have not completed acceptance.","/app/compliance"),
+            module("outcomes","Verified Outcomes","unavailable","Native settlement, payment obligations and business assertions are not yet joined into accepted financial outcomes.","/app/outcomes"),
+            module("recovery","Recovery","unavailable","Financial recovery execution is not connected. Original wallet setup remains accessible through Wallets without resubmitting creation.","/app/recovery")
         ]
     })
 }
