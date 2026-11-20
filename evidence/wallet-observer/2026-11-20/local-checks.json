@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-11-20T02:16:31.078059+00:00",
+  "checks": [
+    {
+      "name": "commercial-database",
+      "exit_code": 0,
+      "elapsed_seconds": 18.88
+    },
+    {
+      "name": "staff-database",
+      "exit_code": 0,
+      "elapsed_seconds": 21.27
+    },
+    {
+      "name": "frontend",
+      "exit_code": 0,
+      "elapsed_seconds": 62.04,
+      "results": [
+        "Test Files  16 passed (16)",
+        "Tests  82 passed (82)"
+      ]
+    },
+    {
+      "name": "typecheck",
+      "exit_code": 0,
+      "elapsed_seconds": 31.59
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 18.66
+    },
+    {
+      "name": "clippy",
+      "exit_code": 0,
+      "elapsed_seconds": 67.12
+    },
+    {
+      "name": "format",
+      "exit_code": 0,
+      "elapsed_seconds": 6.15
+    },
+    {
+      "name": "secrets",
+      "exit_code": 0,
+      "elapsed_seconds": 65.96
+    }
+  ],
+  "scope": "LOCAL_WALLET_OBSERVER_REGRESSION",
+  "real_provider_operations": 0,
+  "status": "PASS",
+  "changed_source_sha256": {
+    "crates/identity/src/native_observer.rs": "82ca5f7f78889c0efa351b3d0a993370a0dc06947a40ec61bea464d58029c4a3",
+    "migrations/0041_native_observer_scheduling.sql": "44d7a35208092d5bad84ef1384a97058fb2d7d56ca893fd77fb29418b515a8c5",
+    "apps/web/src/api/native-wallets.ts": "ac7b681c368e41971aa86ab22a3f6d0c079ed267b98800f1932d7613b9e3a0b7",
+    "apps/web/src/components/connected/native-wallets.tsx": "4470b97d9a76dc7072f79a8d6c333f5a59154143f05d19264ccf928a0e230a1c",
+    "crates/identity/src/native_wallets.rs": "775b8dd0c71ca65a923245bc861ffaf3686b5a7dd90a29474e0e925de25234ba",
+    "crates/identity/src/worker_health.rs": "32102e950287e4b6db97f3474afde7b2c7c5c4158613b3b0cdceff96e9708c56",
+    "crates/platform/src/lib.rs": "6afd4edd526c802248615de4d4c7c836eebabc36e7be9650427f82fee0466fe0"
+  }
+}

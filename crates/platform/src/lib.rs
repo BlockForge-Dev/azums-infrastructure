@@ -353,6 +353,15 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                41,
+                Cow::Borrowed("native observer scheduling"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0041_native_observer_scheduling.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }

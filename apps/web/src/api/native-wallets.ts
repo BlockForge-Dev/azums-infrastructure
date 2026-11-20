@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ApiError } from "./client";
 import type { ProviderOperations } from "./provider-generated";
+import { formatUnits } from "./amounts";
 
 const uuid = z.string().uuid();
 const raw = z
@@ -299,6 +300,26 @@ export async function walletAssertion(
 }
 
 // Authorized public wallet metadata only. No signing keys or provider credentials.
+export type NativeWallet = z.infer<typeof walletList>["wallets"][number];
+export function walletObservationStatus(wallet: NativeWallet, now: number) {
+  if (wallet.state === "quarantined") return "Needs review";
+  if (!wallet.observation) return "Not observed";
+  const at = Date.parse(wallet.observed_at ?? "");
+  return Number.isFinite(at) && at <= now + 30_000 && now - at <= 180_000
+    ? "Recently observed"
+    : "Historical observation";
+}
+export function walletUsdcBalance(wallet: NativeWallet): string {
+  const amount = wallet.observation?.assets.find(
+    (a) => a.symbol === "USDC" && a.decimals === 6,
+  );
+  return amount
+    ? formatUnits(amount.raw, 6)
+        .replace(/(\.\d*?)0+$/, "$1")
+        .replace(/\.$/, "")
+    : "Not observed";
+}
+
 export function walletCsv(
   wallets: z.infer<typeof walletList>["wallets"],
 ): string {

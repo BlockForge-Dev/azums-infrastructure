@@ -37,14 +37,14 @@ fn unavailable() -> Error {
         "genuine wallet provider or approved provisioning window unavailable",
     )
 }
-fn provider(config: &Config) -> Result<Turnkey> {
+pub(super) fn provider(config: &Config) -> Result<Turnkey> {
     if config.environment != "staging" {
         return Err(unavailable());
     }
     let p = std::env::var("AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE").map_err(|_| unavailable())?;
     Turnkey::load(&config.environment, Path::new(&p)).map_err(|_| unavailable())
 }
-fn alchemy(config: &Config) -> Result<Alchemy> {
+pub(super) fn alchemy(config: &Config) -> Result<Alchemy> {
     let p = std::env::var("AZUMS_ALCHEMY_SETTINGS_FILE").map_err(|_| unavailable())?;
     Alchemy::load(&config.environment, Path::new(&p)).map_err(|_| unavailable())
 }
@@ -663,15 +663,7 @@ async fn refresh_balance(
         .inspect_passkey_customer(child, &credential, Some(wallet))
         .await
     {
-        if matches!(
-            reason,
-            "customer-exclusive root quorum not verified"
-                | "unexpected alternate customer authorization credential"
-                | "customer passkey differs from original enrollment"
-                | "customer recovery override detected"
-                | "original customer wallet changed"
-                | "customer account binding mismatch"
-        ) {
+        if super::native_observer::control_changed(reason) {
             db::query("UPDATE native_wallet_enrollments SET state='quarantined',last_code='customer_control_changed',updated_at=now() WHERE organization_id=$1 AND id=$2 AND state='connected'").bind(org).bind(r.try_get::<Uuid,_>("enrollment")?).execute(&state.pool).await?;
             return Err(denied(
                 "customer wallet control changed; wallet quarantined",
@@ -702,54 +694,6 @@ async fn refresh_balance(
     .await?;
     tx.commit().await?;
     wallets(state, org, Some(id)).await
-}
-
-/// Poll previously admitted customer accounts. No provisioning, signature,
-/// broadcasting, spendability calculation or ledger write is possible here.
-pub(super) async fn observe_tick(state: &IdentityState) -> Result<usize> {
-    let rows=db::query("SELECT w.id,w.organization_id,w.network,w.address,e.id AS enrollment_id,e.credential_id,e.provider_suborganization,e.provider_wallet FROM native_wallet_accounts w JOIN native_wallet_enrollments e ON e.organization_id=w.organization_id AND e.id=w.enrollment_id WHERE w.environment='staging' AND e.state='connected' AND NOT EXISTS(SELECT 1 FROM native_wallet_observations o WHERE o.wallet_id=w.id AND o.organization_id=w.organization_id AND o.observed_at>now()-interval '1 minute') ORDER BY COALESCE((SELECT max(observed_at) FROM native_wallet_observations o WHERE o.wallet_id=w.id),'-infinity'::timestamptz),w.id LIMIT 2").fetch_all(&state.pool).await?;
-    if rows.is_empty() {
-        return Ok(0);
-    }
-    let rpc = alchemy(&state.config)?;
-    let custody = provider(&state.config)?;
-    let mut completed = 0;
-    for row in rows {
-        let org: Uuid = row.try_get("organization_id")?;
-        let id: Uuid = row.try_get("id")?;
-        let child: Uuid = row.try_get("provider_suborganization")?;
-        let wallet: Uuid = row.try_get("provider_wallet")?;
-        let credential: String = row.try_get("credential_id")?;
-        if let Err(reason) = custody
-            .inspect_passkey_customer(child, &credential, Some(wallet))
-            .await
-        {
-            if matches!(
-                reason,
-                "customer-exclusive root quorum not verified"
-                    | "unexpected alternate customer authorization credential"
-                    | "customer passkey differs from original enrollment"
-                    | "customer recovery override detected"
-                    | "original customer wallet changed"
-                    | "customer account binding mismatch"
-            ) {
-                db::query("UPDATE native_wallet_enrollments SET state='quarantined',last_code='customer_control_changed',updated_at=now() WHERE organization_id=$1 AND id=$2 AND state='connected'").bind(org).bind(row.try_get::<Uuid,_>("enrollment_id")?).execute(&state.pool).await?;
-            }
-            return Err(unavailable());
-        }
-        let network: Network = serde_json::from_value(json!(row.try_get::<String, _>("network")?))
-            .map_err(|_| internal())?;
-        let address: String = row.try_get("address")?;
-        let observation = rpc
-            .wallet_balances(network, &address)
-            .await
-            .map_err(|_| unavailable())?;
-        let doc = serde_json::to_string(&observation).map_err(|_| internal())?;
-        let inserted=db::query("INSERT INTO native_wallet_observations(id,organization_id,wallet_id,document,document_sha256) SELECT $1,$2,$3,$4,$5 WHERE EXISTS(SELECT 1 FROM native_wallet_accounts w JOIN native_wallet_enrollments e ON e.organization_id=w.organization_id AND e.id=w.enrollment_id WHERE w.id=$3 AND w.organization_id=$2 AND w.address=$6 AND e.state='connected' AND e.provider_suborganization=$7 AND e.provider_wallet=$8 AND e.credential_id=$9)")
-            .bind(Uuid::new_v4()).bind(org).bind(id).bind(&doc).bind(crypto::hash(&doc)).bind(address).bind(child).bind(wallet).bind(credential).execute(&state.pool).await?.rows_affected();
-        completed += inserted as usize;
-    }
-    Ok(completed)
 }
 
 #[cfg(test)]

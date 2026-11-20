@@ -88,6 +88,7 @@ mod manual_reconciliation;
 mod worker_health;
 pub use worker_health::run_native_observer;
 mod manual_wallets;
+mod native_observer;
 mod native_wallets;
 mod wallets;
 use axum::{

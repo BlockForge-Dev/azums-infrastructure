@@ -28,10 +28,11 @@ pub async fn run_native_observer(
     };
     let instance = Uuid::new_v4();
     loop {
-        let observed = super::native_wallets::observe_tick(&state).await;
+        let observed = super::native_observer::tick(&state).await;
         let (success, code) = match observed {
-            Ok(0) => (true, "no_customer_wallets"),
-            Ok(_) => (true, "observations_complete"),
+            Ok(poll) if poll.attempted == 0 => (true, "no_wallets_due"),
+            Ok(poll) if poll.observed == poll.attempted => (true, "observations_complete"),
+            Ok(_) => (false, "provider_deferred"),
             Err(_) => (false, "provider_deferred"),
         };
         if record(pool, config, "native-observer", instance, success, code)

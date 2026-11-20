@@ -352,7 +352,7 @@ pub(super) async fn assert_storage_boundaries(
     let result:(String,i64)=need(db::query_as("SELECT state,(SELECT count(*) FROM turnkey_oneoff_events WHERE attempt_id=g.id AND event='expired') FROM turnkey_oneoff_creations g WHERE id=$1").bind(timeout).fetch_one(pool).await);
     assert_eq!(result, ("expired".into(), 1));
     assert_eq!(
-        need(super::native_wallets::observe_tick(state).await),
+        need(super::native_observer::tick(state).await).attempted,
         0,
         "without admitted wallet accounts no provider reads are made"
     );

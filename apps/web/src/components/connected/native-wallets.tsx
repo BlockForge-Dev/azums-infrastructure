@@ -35,6 +35,8 @@ import {
   walletCsv,
   walletCredentialSchema,
   pendingWalletEnrollments,
+  walletObservationStatus,
+  walletUsdcBalance,
   type WalletEnrollment,
 } from "@/api/native-wallets";
 import { formatUnits } from "@/api/amounts";
@@ -54,6 +56,11 @@ export function NativeWallets() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [view, setView] = useState<"list" | "grid">("list");
   const [search, setSearch] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const canWrite = org.permissions.includes("wallets:write");
   useEffect(() => {
     const id = sessionStorage.getItem(storage);
@@ -235,7 +242,10 @@ export function NativeWallets() {
   const needsReview = wallets.data?.wallets.filter(
     (w) => w.state === "quarantined",
   ).length;
-  const observed = (wallets.data?.wallets ?? []).flatMap(
+  const recent = (wallets.data?.wallets ?? []).filter(
+    (w) => walletObservationStatus(w, now) === "Recently observed",
+  );
+  const observed = recent.flatMap(
     (w) =>
       w.observation?.assets.filter(
         (a) => a.symbol === "USDC" && a.decimals === 6,
@@ -292,7 +302,7 @@ export function NativeWallets() {
               : "?"
           }
           icon={<Wallet />}
-          footnote="Testnet observations across listed accounts"
+          footnote={`Recent testnet observations · ${observed.length} of ${wallets.data?.wallets.length ?? 0} listed accounts`}
         />
         <MetricCard
           label="Wallet accounts"
@@ -419,9 +429,10 @@ export function NativeWallets() {
                       </div>
                     </td>
                     <td>
-                      {w.observation?.assets.find((a) => a.symbol === "USDC")
-                        ?.decimal ?? "Not observed"}
-                      <span className="table-subtitle">USDC</span>
+                      {walletUsdcBalance(w)}
+                      <span className="table-subtitle">
+                        USDC · {walletObservationStatus(w, now)}
+                      </span>
                     </td>
                     <td>
                       {w.network === "base_sepolia"
@@ -469,10 +480,12 @@ export function NativeWallets() {
                   {w.address.slice(0, 12)}...{w.address.slice(-8)}
                 </p>
                 <div className="metric-value">
-                  {w.observation?.assets.find((a) => a.symbol === "USDC")
-                    ?.decimal ?? "Not observed"}
+                  {walletUsdcBalance(w)}
                   <small> USDC</small>
                 </div>
+                <p className="table-subtitle">
+                  {walletObservationStatus(w, now)}
+                </p>
                 <Button
                   variant="ghost"
                   disabled={busy || !canWrite || w.state !== "connected"}

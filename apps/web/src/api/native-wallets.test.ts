@@ -5,6 +5,8 @@ import {
   walletList,
   walletCapabilities,
   walletCsv,
+  walletObservationStatus,
+  walletUsdcBalance,
 } from "./native-wallets";
 import { currencyQuote } from "./payment-currencies";
 afterEach(() => vi.unstubAllGlobals());
@@ -50,6 +52,24 @@ describe("genuine wallet and quote wire boundaries", () => {
     expect(value.wallets[0]?.observation?.assets[0]?.raw).toBe(
       "9007199254740993",
     );
+    const wallet = value.wallets[0]!;
+    const now = Date.parse("2026-11-20T00:00:00Z");
+    expect(walletObservationStatus(wallet, now)).toBe("Historical observation");
+    wallet.observed_at = new Date(now).toISOString();
+    expect(walletObservationStatus(wallet, now)).toBe("Recently observed");
+    expect(walletObservationStatus(wallet, now + 180001)).toBe(
+      "Historical observation",
+    );
+    expect(walletObservationStatus(wallet, now - 60000)).toBe(
+      "Historical observation",
+    );
+    wallet.state = "quarantined";
+    expect(walletObservationStatus(wallet, now)).toBe("Needs review");
+    expect(walletUsdcBalance(wallet)).toBe("9007199254.740993");
+    wallet.observation = null;
+    wallet.state = "connected";
+    expect(walletObservationStatus(wallet, now)).toBe("Not observed");
+    expect(walletUsdcBalance(wallet)).toBe("Not observed");
     expect(walletList.safeParse({ wallets: [], balance: 0 }).success).toBe(
       false,
     );

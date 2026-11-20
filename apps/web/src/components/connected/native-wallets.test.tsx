@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({
   connected: false,
   calls: [] as { path: string; body: unknown; key: string | undefined }[],
   passkeys: 0,
+  wallets: [] as unknown[],
 }));
 vi.mock("./session", () => ({
   useSession: () => ({
@@ -94,7 +95,7 @@ vi.mock("@/api/native-wallets", async (original) => {
             manual_enrollment_available: !state.admitted,
           };
         if (path === "wallets")
-          return { environment: "staging", limit: 200, wallets: [] };
+          return { environment: "staging", limit: 200, wallets: state.wallets };
         if (path === "wallet-enrollments") {
           if (body === undefined)
             return {
@@ -163,6 +164,7 @@ beforeEach(() => {
   state.connected = false;
   state.calls = [];
   state.passkeys = 0;
+  state.wallets = [];
   vi.stubGlobal("crypto", {
     randomUUID: () => "original-setup-idempotency-key",
   });
@@ -239,4 +241,61 @@ it("resumes the creator's durable setup after browser storage is cleared without
     ),
   ).toHaveLength(0);
   expect(state.passkeys).toBe(0);
+});
+
+it("excludes stale and quarantined balances from the recent total while retaining their history", async () => {
+  const now = Date.now();
+  state.wallets = [
+    {
+      reference: "recent",
+      state: "connected",
+      raw: "1000001",
+      decimal: "999999",
+      at: now,
+    },
+    {
+      reference: "older",
+      state: "connected",
+      raw: "2000000",
+      decimal: "2",
+      at: now - 600000,
+    },
+    {
+      reference: "review",
+      state: "quarantined",
+      raw: "3000000",
+      decimal: "3",
+      at: now,
+    },
+  ].map((w, i) => ({
+    id: `isolated-${i}`,
+    customer_reference: w.reference,
+    network: "base_sepolia",
+    address: `0x-isolated-address-${i}`,
+    state: w.state,
+    observation: {
+      assets: [{ symbol: "USDC", raw: w.raw, decimals: 6, decimal: w.decimal }],
+    },
+    observed_at: new Date(w.at).toISOString(),
+  }));
+  mount();
+  await screen.findByText(
+    "Recent testnet observations · 1 of 3 listed accounts",
+  );
+  expect(
+    screen.getByText("Observed USDC").closest("article"),
+  ).toHaveTextContent("1.000001");
+  expect(screen.getByText("older").closest("tr")).toHaveTextContent(
+    "Historical observation",
+  );
+  const review = screen.getByText("review").closest("tr");
+  expect(review).toHaveTextContent("Needs review");
+  expect(screen.getByRole("button", { name: "Refresh review" })).toBeDisabled();
+  expect(screen.getByText("recent").closest("tr")).not.toHaveTextContent(
+    "999999",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Grid view" }));
+  expect(screen.getByText("older").closest("article")).toHaveTextContent(
+    "Historical observation",
+  );
 });
