@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_NATIVE_IMPLEMENTATION_READS_AND_UI",
+  "release": "real_20261120T103930Z_090646a0",
+  "source_commit": "090646a05bc95bed132d4e9969d503182fd0badf",
+  "frontend_source_commit": "090646a05bc95bed132d4e9969d503182fd0badf",
+  "backend_source_commit": "090646a05bc95bed132d4e9969d503182fd0badf",
+  "backend_image": "sha256:2fb3defd8001f33e0dcf1b44c6ea661c5f19573a9e48d076577e653879b26081",
+  "renderer_image": "sha256:842748b2337c9315bdefb0c1b0cff20334b379a5bf1dcbbd1747b05cbd559862",
+  "previous_release": "real_20261120T102413Z_d96b0a99",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "migration_count": 43,
+  "old_migration_checksums_preserved": true,
+  "original_financial_values_and_states_unchanged": true,
+  "verification_scheduler_timestamps_excluded_from_fingerprint": true,
+  "billing_and_provider_flags_preserved": true,
+  "manual_enrollment_scope_armed": false,
+  "turnkey_oneoff_armed": false,
+  "worker_heartbeats": [
+    {
+      "fresh": true,
+      "detail": "poll_complete",
+      "service": "mail-worker",
+      "success": true
+    },
+    {
+      "fresh": true,
+      "detail": "no_wallets_due",
+      "service": "native-observer",
+      "success": true
+    },
+    {
+      "fresh": true,
+      "detail": "poll_complete",
+      "service": "payment-worker",
+      "success": true
+    }
+  ],
+  "independent_watchdog_active": true,
+  "backup_sha256": "2507b8f2d769476e412ed94fe745649e1114b4c312706fc0154e5cd407670e80",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "updated_at": "2026-11-20T10:46:27.319624+00:00"
+}

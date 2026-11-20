@@ -142,7 +142,7 @@
     "crates/identity/src/native_financial/treasury.rs": "c282d6d40f88ef4df7f793cf2c306d682ba0dcbe006ce6f29fcacbb9c632bc1a",
     "crates/providers/src/collections.rs": "6a50dc19d81f954355cc3b1ce80be61b216ab29e773ed9392216e902b8498c33",
     "crates/providers/src/collections/tests.rs": "4669d4923e99efaf42f703669c263e9b9f610b1318c9543f5a3e8dad6ae28a9d",
-    "docs/native-financial-integration.md": "ce2975ac9269721d0b432ee80851bdf0313f1a368804ef0376c9c6b973da89ea",
+    "docs/native-financial-integration.md": "9f42ad3a07a7d75798936a1247beba195980eebf5d425dd0ad6ba7dbc3050e6b",
     "migrations/0042_native_receiving_and_orders.sql": "de2557177b0a29d21daec14f8e02edee4e571bf56fd86112eadc928073adc21f",
     "migrations/0043_native_transfer_admission.sql": "265bbb2ec0106b1804a43ce6018728edbfc2a555363f304b9759b2de923d919f",
     "tools/native_financial_contract.py": "f17cccbaa015e532fbda2ecc3ccefb3ecd88ee550a90b7114f767d1ae3c95072"
@@ -158,5 +158,11 @@
     "test": "PASS",
     "version": "1.10.1",
     "note": "HTTP response request ID is explicitly modeled; no arbitrary fields are stripped."
+  },
+  "hosted_response_fix": {
+    "frontend_tests": 97,
+    "request_id_regression": "PASS",
+    "hosted_acceptance": "PASS",
+    "runtime_commit": "090646a05bc95bed132d4e9969d503182fd0badf"
   }
 }

@@ -109,8 +109,14 @@ These items are **not finished by this implementation**:
 - [ ] One dispatched original reconciles; lost acknowledgment cannot create another dispatch.
 - [ ] Batch children and treasury sweeps complete independently without changing original obligations.
 - [ ] Hosted customer/staff scopes, missing MFA, foreign tenant and environment isolation verified.
-- [ ] Rust, PostgreSQL concurrency, TypeScript, browser QR, builds, contract drift and secret-pattern gates pass.
-- [ ] Staging-only deployment preserves old financial records, migration checksums, production and provider activation flags.
+- [x] Rust, PostgreSQL concurrency, TypeScript, browser QR, builds, contract drift and secret-pattern gates pass.
+- [x] Staging-only deployment preserves old financial records, migration checksums, production and provider activation flags.
 - [ ] External webhook/CCTP/sponsorship/compliance/billing gaps above accepted separately before claiming full platform completion.
 
 Local isolated tests are protocol evidence, not genuine provider acceptance. Final deployment/test evidence is recorded separately alongside the source commit.
+
+## Hosted acceptance
+
+Release `real_20261120T103930Z_090646a0` runs backend and frontend commit `090646a05bc95bed132d4e9969d503182fd0badf`. [Evidence](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
+
+The hosted test uses the task-owned QA account and real empty native records. It performs no provider financial action. Native wallets and deposits remain zero; the one-off creation guard stays closed. This verifies the presentation and API wiring, not the outstanding provider acceptance described above. GitHub CI could not start and remains a separate gap.

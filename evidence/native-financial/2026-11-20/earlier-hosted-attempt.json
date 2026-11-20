@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "scope": "HOSTED_UI_BEFORE_CORRECTION",
+  "source_commit": "d96b0a99b3c27f715053d8b5f112d40001c0d7bf",
+  "cause": "Strict decoder omitted the HTTP request ID; a Windows encoding issue affected a placeholder.",
+  "financial_mutations_performed": false,
+  "screenshot_sha256": {
+    "collections-service-guide-before-wire-fix.png": "a9bc1c39175e83d6e475cf5987cd884fa285163a4fa5ac0707999ffe3fce0fb4",
+    "overview-staging-before-wire-fix.png": "9e9c23ae5c7e0bbd06c8ae473f77e2e3c35b2421480b3591e6500b8032805a60"
+  }
+}
