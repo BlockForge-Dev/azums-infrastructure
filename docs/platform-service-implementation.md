@@ -13,6 +13,14 @@ The founder supplied [“AZUMS — How the Entire Platform Works, Service by Ser
 
 No provider capability is enabled by this catalogue. There is no new provision/sign/broadcast/retry/refund/fulfillment endpoint, and no financial database migration.
 
+### Verified staging release
+
+Implementation commit `f0da82f4e400a3a95c61eced3df23cda8cdf95c8` is deployed at `https://staging.getazums.com/app`. The task-owned QA account passed authenticated catalogue/activity/reliability reads, wrong-tenant/cursor/method/anonymous rejection, exact served OpenAPI bytes and browser rendering with the Lovable layout and Geist font. Screenshots and redacted evidence are in [`evidence/platform-services/2026-11-20`](../evidence/platform-services/2026-11-20/README.md).
+
+Current-source validation passed 151 Rust tests, 89 frontend tests, TypeScript/build, Clippy, contract generation and 61 isolated database checks. The separate frozen-model demonstration passed 11 checks. GitHub CI executed zero steps because account billing/spending restrictions prevented its runners from starting; local checks and hosted read acceptance do not replace that missing CI evidence.
+
+Staging retains 41 migration checksums and unchanged original financial records across 19 tables, verified against a pre-update backup restored into a temporary container with no network. This narrow restore comparison is not a disaster-recovery drill. The original creation guard remains closed, with two historical enrollment records and zero native wallet accounts. Production was not updated. Native financial execution and the outstanding integrations below remain unfinished.
+
 ## Product boundaries and remaining native acceptance
 
 “Local model” means existing isolated fixture APIs and tests. It never means a genuine provider connection or spendable balance. Native route names below are existing contracts; endpoints in the last column are missing acceptance work, not newly invented privileged APIs.

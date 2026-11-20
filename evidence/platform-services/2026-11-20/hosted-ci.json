@@ -1,0 +1,44 @@
+{
+  "scope": "HOSTED_CI",
+  "source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+  "recorded_at": "2026-11-20T08:45:25.759809+00:00",
+  "status": "BLOCKED_ACCOUNT_BILLING",
+  "jobs": [
+    {
+      "name": "smtp-and-identity",
+      "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44704252236",
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "reason": "GitHub did not start the job because account payments failed or spending limits require attention."
+    },
+    {
+      "name": "commercial",
+      "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44704252251",
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "reason": "GitHub did not start the job because account payments failed or spending limits require attention."
+    },
+    {
+      "name": "frontend",
+      "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44704252380",
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "reason": "GitHub did not start the job because account payments failed or spending limits require attention."
+    },
+    {
+      "name": "stack",
+      "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44704252476",
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "reason": "GitHub did not start the job because account payments failed or spending limits require attention."
+    },
+    {
+      "name": "rust",
+      "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44704252476",
+      "conclusion": "failure",
+      "executed_steps": 0,
+      "reason": "GitHub did not start the job because account payments failed or spending limits require attention."
+    }
+  ],
+  "executed_steps": 0
+}
