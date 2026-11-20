@@ -1,8 +1,8 @@
 {
   "status": "PASS",
   "scope": "HOSTED_HTTP_AND_EXACT_DEPLOYED_ASSETS",
-  "source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
-  "recorded_at": "2026-11-20T11:28:35.315152+00:00",
+  "source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
+  "recorded_at": "2026-11-20T11:39:19.048885+00:00",
   "routes": [
     {
       "path": "/app",
@@ -59,16 +59,16 @@
   ],
   "assets": [
     {
-      "path": "/assets/amounts-D50eo9Ko.js",
-      "sha256": "f2a3a38d52496c33b178dfda513b8c0cd4725e0decf524e6090779f5606dc16b"
+      "path": "/assets/amounts-DUc1y4FL.js",
+      "sha256": "06eb08a0aecc3b9832048bcc3fec62d4fcfe8e7ff133e46fac8ba8d61853c941"
     },
     {
-      "path": "/assets/app-DVeLF1bM.js",
-      "sha256": "3dd69a0dc53210a3be72cac3aaf9c2708b1f747ab4028fc434211a3115f994ad"
+      "path": "/assets/app-Cxi2uqJf.js",
+      "sha256": "19db1289e17edc4c61ea38427bf1272dd895364d5fc86f65a104282eed68b604"
     },
     {
-      "path": "/assets/app._module-C2Mm5qCd.js",
-      "sha256": "ec5ac8963f52749ac95e850d6f801420fc571e32bfa8c995ec4ef3f265050b57"
+      "path": "/assets/app._module-BVFP6xfU.js",
+      "sha256": "be41bb7d380a84e82bc7cb48d82975bfc5942182ebb126cb22f68f8b7596ebf2"
     },
     {
       "path": "/assets/badge-check-Cvsqcvbi.js",
@@ -87,16 +87,16 @@
       "sha256": "1f42c3854d1401815fdb7e5bcdba3bab1248393f50db285cec7f6a106b82f2fb"
     },
     {
-      "path": "/assets/dialog-CPISr_fZ.js",
-      "sha256": "4623916a32b946d0f0059b49b9ac73e6fe94bf927c2cac593d88e47606a43e79"
+      "path": "/assets/dialog-BI6zBZGh.js",
+      "sha256": "b3b996acdf6bafbc29371109dbf22a39af0ef7a1f09580b34a69e7beed85fc69"
     },
     {
       "path": "/assets/fuel-C2Mfl3Aj.js",
       "sha256": "b61851e97945c5a5313adb17bd03a93bd777a6bfa39518083d7021f57045de06"
     },
     {
-      "path": "/assets/index-DfYLceim.js",
-      "sha256": "286773aa121e93d410cc93e031182770c37746e261f69cf5c92d7def4c73af95"
+      "path": "/assets/index-HfPnZOx-.js",
+      "sha256": "cdf701185b860113e7300d9cb2c038218774d3a0ab27cef7cdf8d303e8226edb"
     },
     {
       "path": "/assets/layout-dashboard-G-OTzpgj.js",
@@ -115,16 +115,16 @@
       "sha256": "63dfa9a669821ce3330b8d55d11520e5ce5f4837d6438fb9ceffb199817ca031"
     },
     {
-      "path": "/assets/module-screen-lbyIQZ8t.js",
-      "sha256": "c34e577c3761d9bc614336f7f0f2219061c9eba286ea4525b6314cbd126f7541"
+      "path": "/assets/module-screen-Bu3Q6gRQ.js",
+      "sha256": "c496bed7697a2a480bcb79f18b1776b468490570f4dbaaa234126983ebfadddf"
     },
     {
       "path": "/assets/modules-BR_87Lsa.js",
       "sha256": "5557910bbfd73c9a9baaee960635e956e9c7b79b5f6e340e2e7a8519c1f80a58"
     },
     {
-      "path": "/assets/native-wallets-D5G4vZkt.js",
-      "sha256": "e8bad1ac6aebc8cbdc05bb8a2debf7d74402d9e3f2581e1810686a549a2e3c47"
+      "path": "/assets/native-wallets-DBaPW-Mq.js",
+      "sha256": "4553658d7d9812dde0ba6db994bb162be858529a99b8c7134a9d681f873e9e3e"
     },
     {
       "path": "/assets/not-found-i5RsCZif.js",
@@ -163,8 +163,8 @@
       "sha256": "e8d1f6c25a33a698cd14c1b36767e02d028a26a522e2f8ecd387c0e5bae8f5eb"
     },
     {
-      "path": "/assets/useQuery-vruNUn1L.js",
-      "sha256": "10f8afbb82db13f95299cd4e4982068a51398a9724e43d741de3a3a9ad316ac7"
+      "path": "/assets/useQuery-C6PET-iS.js",
+      "sha256": "bfa2a875e2cce93402a9cfbde3f97af3267b56ce90c5f080779df29fd2d46edb"
     },
     {
       "path": "/assets/users-Bk-2_-b0.js",

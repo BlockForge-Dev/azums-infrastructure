@@ -117,7 +117,7 @@ Local isolated tests are protocol evidence, not genuine provider acceptance. Fin
 
 ## Hosted acceptance
 
-Release `real_20261120T112123Z_0b3cf3f1` runs backend and frontend commit `0b3cf3f158c65d879f945cac605dc59b345fe396`. [Earlier native acceptance](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
+Release `real_20261120T113531Z_09c8897a` runs backend commit `0b3cf3f158c65d879f945cac605dc59b345fe396` and frontend commit `09c8897a2a699423b96f06d295fda4746ae26e6f`, with identical backend build inputs. [Earlier native acceptance](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
 
 The webhook release and its isolated, migration and hosted checks are recorded separately in [webhook evidence](../evidence/native-webhooks/2026-11-20/README.md). External destinations remain unconfigured.
 

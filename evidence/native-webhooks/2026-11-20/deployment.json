@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "scope": "STAGING_NATIVE_WEBHOOK_INFRASTRUCTURE_AND_SIGNING_READS",
-  "release": "real_20261120T112123Z_0b3cf3f1",
-  "source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
-  "frontend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "release": "real_20261120T113531Z_09c8897a",
+  "source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
+  "frontend_source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
   "backend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
   "backend_image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
-  "renderer_image": "sha256:a14484fa052533639f7dfd0083a50eb4f3dc9315794505c8c15f71146c88a364",
+  "renderer_image": "sha256:dcb9cbd2c6427cd48840670051839d5d1666986a7dd43cdf94f6fd88fb6be1b0",
   "previous_release": "real_20261120T103930Z_090646a0",
   "production_unchanged": true,
   "staging_postgres_container_unchanged": true,
@@ -43,5 +43,8 @@
   "backup_sha256": "95699ce7b2f6771d8630ec8fe87aa60e6647aeb11c0626931a9d0f283e2fbf2e",
   "backup_archive_listing_verified": true,
   "full_backup_restore_drill_performed": false,
-  "updated_at": "2026-11-20T11:27:16.371420+00:00"
+  "updated_at": "2026-11-20T11:37:53.930479+00:00",
+  "backend_inputs_match_frontend_commit": true,
+  "frontend_only_activation": true,
+  "backend_and_database_containers_unchanged": true
 }

@@ -1,9 +1,13 @@
 {
   "status": "PASS",
-  "scope": "COMMITTED_RENDERER_AND_WEBSITE_BUILDS",
-  "source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "scope": "FINAL_FRONTEND_PRESENTATION_UPDATE",
+  "source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
+  "typescript_passed": true,
+  "frontend_tests_passed": 97,
+  "changed_component_lint_errors": 0,
   "renderer_build_passed": true,
   "website_build_passed": true,
-  "source_archive_sha256": "20858ec6e1104a651b97375ede236fd40b8b4b43a2f9562d25cbe4def469e179",
-  "production_deployment_changed": false
+  "backend_inputs_identical": true,
+  "backend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "source_archive_sha256": "486e4c1933d0a98f63d3eb38d568626ed8336a138075de6a5fdb3ccd4720e486"
 }
