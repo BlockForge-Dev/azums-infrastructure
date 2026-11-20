@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-11-20T05:48:18.476903+00:00",
+  "scope": "AUTHENTICATED_READ_ONLY_PROVIDER_INVENTORY_AFTER_NO_SUBMISSION",
+  "child_count": 1,
+  "matches_prior_unfunded_api_key_control_child_only": true,
+  "delegated_allow_policy_count": 0,
+  "provider_mutations": 0,
+  "new_customer_passkey_workspace_created": false
+}

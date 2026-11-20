@@ -283,12 +283,7 @@ async fn begin(
     super::subscriptions::require_new_chargeable(&mut tx, &state.config, org).await?;
     let manual = super::manual_wallets::target(&state.config, org, s.user_id);
     if let Some((scope, _)) = &manual {
-        let consumed: bool = db::query_scalar(
-            "SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1)",
-        )
-        .bind(scope.attempt_id)
-        .fetch_one(&mut *tx)
-        .await?;
+        let consumed = super::manual_wallets::consumed(&mut tx, scope.attempt_id, org).await?;
         if consumed {
             return Err(conflict(
                 "inspect the original manually approved customer enrollment",
@@ -342,7 +337,7 @@ async fn provision(
     request: Uuid,
 ) -> Result<Value> {
     let attestation: Attestation = parse(body)?;
-    let encoded = serde_json::to_string(&attestation).map_err(|_| internal())?;
+    let encoded = attestation.registration_json().map_err(|_| internal())?;
     let sha = crypto::hash(&encoded);
     let mut tx = state.pool.begin().await?;
     authorize(&mut tx, state, headers, org, true).await?;

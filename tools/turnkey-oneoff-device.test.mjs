@@ -64,3 +64,14 @@ test('one exact WebAuthn-approved body uses the fixed provider endpoint and reta
 test('a lost provider reply is unknown and cannot be retried',async()=>{
   const h=harness({unknown:true});assert.equal((await h.run(review())).state,'unknown_outcome');await assert.rejects(h.run(review()),/already opened/);assert.equal(h.seen.fetch.length,1);
 });
+
+test('a reviewed replacement has the same single-workspace boundary and cannot reuse any consumed case',async()=>{
+  const id='f1577464-b68b-43c1-abc2-da162d1b7f17';
+  const v=review();v.plan.id=id;v.reservation.id=id;v.plan.parameters.subOrganizationName=`Azums staging control proof ${id}`;v.reservation.intent_sha256=digest(canonical(v.plan.parameters));
+  const h=harness();assert.equal((await h.run(v)).state,'submitted_requires_rust_reconciliation');
+  await assert.rejects(h.run(review()),/already opened/);assert.equal(h.seen.fetch.length,1);
+  const outside=harness(),bad=review();bad.plan.id='22222222-2222-4222-8222-222222222222';
+  await assert.rejects(outside.run(bad),/reviewed/);assert.equal(outside.seen.get,0);assert.equal(outside.seen.fetch.length,0);
+  const legacy=harness();legacy.storage.set('azums-oneoff-device:ff2cd097-f846-4453-b395-a2c944c85771','consumed');
+  await assert.rejects(legacy.run(v),/already opened/);assert.equal(legacy.seen.get,0);
+});

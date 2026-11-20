@@ -39,6 +39,12 @@ fn client_data(value: &str, kind: &str, challenge: &str, origin: &str) -> Result
     Ok(())
 }
 impl Attestation {
+    /// Preserve the original typed field order used for retained registration
+    /// digests and sealed records. An exported JSON object may reorder fields;
+    /// deserialize it before comparing with an existing registration digest.
+    pub fn registration_json(&self) -> Result<String> {
+        serde_json::to_string(self).map_err(|_| "customer registration encoding failed")
+    }
     pub fn validate(&self, challenge: &str, origin: &str) -> Result<()> {
         decode(&self.credential_id, 16, 1024)?;
         decode(&self.attestation_object, 32, 16384)?;
@@ -138,6 +144,51 @@ pub async fn submit_customer_assertion(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn exported_public_registration_preserves_original_digest_after_object_reordering() {
+        let registration = Attestation {
+            credential_id: "public-credential".into(),
+            client_data_json: "public-context".into(),
+            attestation_object: "public-object".into(),
+            transports: vec![],
+        };
+        let retained = registration
+            .registration_json()
+            .unwrap_or_else(|_| panic!("registration"));
+        assert_eq!(
+            retained,
+            r#"{"credentialId":"public-credential","clientDataJson":"public-context","attestationObject":"public-object","transports":[]}"#
+        );
+        let exported = serde_json::to_value(&registration).unwrap_or_else(|_| panic!("export"));
+        assert_ne!(
+            digest(retained.as_bytes()),
+            digest(exported.to_string().as_bytes())
+        );
+        let restored: Attestation =
+            serde_json::from_value(exported.clone()).unwrap_or_else(|_| panic!("restore"));
+        assert_eq!(
+            retained,
+            restored
+                .registration_json()
+                .unwrap_or_else(|_| panic!("restore"))
+        );
+        let mut changed = exported.clone();
+        changed["credentialId"] = json!("changed-public-credential");
+        let changed: Attestation =
+            serde_json::from_value(changed).unwrap_or_else(|_| panic!("changed"));
+        assert_ne!(
+            digest(retained.as_bytes()),
+            digest(
+                changed
+                    .registration_json()
+                    .unwrap_or_else(|_| panic!("changed"))
+                    .as_bytes()
+            )
+        );
+        let mut injected = exported;
+        injected["extra"] = json!(true);
+        assert!(serde_json::from_value::<Attestation>(injected).is_err());
+    }
     fn assertion(body: &[u8], origin: &str, rp: &str) -> Assertion {
         let mut auth = Sha256::digest(rp.as_bytes()).to_vec();
         auth.extend([5, 0, 0, 0, 1]);

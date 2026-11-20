@@ -22,7 +22,11 @@ impl Scope {
     ) -> std::result::Result<(), &'static str> {
         if environment != "staging"
             || origin != "https://staging.getazums.com"
-            || self.attempt_id.to_string() != "ff2cd097-f846-4453-b395-a2c944c85771"
+            || ![
+                "ff2cd097-f846-4453-b395-a2c944c85771",
+                "f1577464-b68b-43c1-abc2-da162d1b7f17",
+            ]
+            .contains(&self.attempt_id.to_string().as_str())
             || self.organization_id.to_string() != "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8"
             || self.owner_id.to_string() != "163af4f1-ed18-4aad-ba8f-a791e2464c2e"
             || self.provider_parent.to_string() != "60d45888-5f74-48f4-bfcf-104c6ff09050"
@@ -72,9 +76,11 @@ pub(super) async fn available(
     let Some((scope, _)) = target(&state.config, org, s.user_id) else {
         return Ok(false);
     };
-    let consumed:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1) OR EXISTS(SELECT 1 FROM turnkey_oneoff_creations WHERE id=$1)")
-        .bind(scope.attempt_id).fetch_one(&mut *conn).await?;
-    Ok(!consumed)
+    Ok(!consumed(&mut conn, scope.attempt_id, org).await?)
+}
+pub(super) async fn consumed(conn: &mut PgConnection, attempt: Uuid, org: Uuid) -> Result<bool> {
+    Ok(db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1) OR EXISTS(SELECT 1 FROM turnkey_oneoff_creations WHERE organization_id=$2)")
+        .bind(attempt).bind(org).fetch_one(conn).await?)
 }
 pub(super) async fn watchdog(
     pool: &PgPool,
@@ -362,6 +368,7 @@ pub(super) async fn assert_storage_boundaries(stage: &IdentityState) {
     assert_eq!(ready["state"], "awaiting_manual_approval");
     assert_eq!(ready["dispatch_attempts"], 0);
     assert_eq!(ready["provider_suborganization"], Value::Null);
+    super::provider_oneoff::assert_exported_registration_binding(&state, id).await;
     let again = need(
         super::native_wallets::route(
             &state,
@@ -445,6 +452,12 @@ pub(super) async fn assert_storage_boundaries(stage: &IdentityState) {
         .is_err()
     );
     super::manual_reconciliation::assert_storage_boundaries(&state, id, &scope).await;
+    let replacement = need(Uuid::parse_str("f1577464-b68b-43c1-abc2-da162d1b7f17"));
+    let mut conn = need(pool.acquire().await);
+    assert!(
+        need(consumed(&mut conn, replacement, org).await),
+        "an existing guard consumes the workspace allowance even for a different candidate attempt"
+    );
 }
 
 #[cfg(test)]
@@ -457,6 +470,19 @@ mod tests {
             s.validate("staging", "https://staging.getazums.com", 100)
                 .is_ok()
         );
+        let original = s.attempt_id;
+        s.attempt_id = Uuid::parse_str("f1577464-b68b-43c1-abc2-da162d1b7f17")
+            .unwrap_or_else(|_| panic!("replacement"));
+        assert!(
+            s.validate("staging", "https://staging.getazums.com", 100)
+                .is_ok()
+        );
+        s.attempt_id = Uuid::new_v4();
+        assert!(
+            s.validate("staging", "https://staging.getazums.com", 100)
+                .is_err()
+        );
+        s.attempt_id = original;
         for (env, origin, epoch) in [
             ("production", "https://staging.getazums.com", 100),
             ("staging", "https://app.getazums.com", 100),

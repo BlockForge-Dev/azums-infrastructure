@@ -15,6 +15,30 @@ struct Plan {
     provider_parent: Uuid,
     parameters: Value,
 }
+async fn customer_bound(pool: &PgPool, plan: &Plan) -> std::result::Result<bool, &'static str> {
+    let attestation: azums_providers::passkey::Attestation = serde_json::from_value(
+        plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"].clone(),
+    )
+    .map_err(|_| "customer public registration invalid")?;
+    let original = attestation.registration_json()?;
+    db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>clock_timestamp() AND manual_attempt_id=$5 AND manual_parent=$6)")
+        .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&original)).bind(plan.id).bind(plan.provider_parent)
+        .fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")
+}
+async fn inspect_registration(
+    pool: &PgPool,
+    plan: &Plan,
+) -> std::result::Result<Value, &'static str> {
+    let attestation: azums_providers::passkey::Attestation = serde_json::from_value(
+        plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"].clone(),
+    )
+    .map_err(|_| "customer public registration invalid")?;
+    let sha = crypto::hash(&attestation.registration_json()?);
+    let raw: String = db::query_scalar("SELECT json_build_object('original_registration_matches',organization_id=$2 AND created_by=$3 AND attestation_sha256=$4 AND manual_attempt_id=$5 AND manual_parent=$6,'original_enrollment_unexpired',expires_at>clock_timestamp(),'state',state,'provider_dispatch_attempts',dispatch_attempts,'provider_request_submitted',false,'creation_authorized_by_this_check',false)::text FROM native_wallet_enrollments WHERE id=$1 AND environment='staging'")
+        .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(sha).bind(plan.id).bind(plan.provider_parent)
+        .fetch_one(pool).await.map_err(|_| "original registration inspection unavailable")?;
+    serde_json::from_str(&raw).map_err(|_| "registration inspection encoding failed")
+}
 fn valid_intent(p: &Plan) -> std::result::Result<String, &'static str> {
     let v = &p.parameters;
     if v["subOrganizationName"] != format!("Azums staging control proof {}", p.id)
@@ -121,6 +145,16 @@ pub async fn run(
         return Err("one-off operator is staging-only");
     }
     match args.first().map(String::as_str) {
+        Some("inspect-intent") if args.len() == 2 => {
+            let raw = std::fs::read(&args[1]).map_err(|_| "private original intent unavailable")?;
+            if raw.len() > 32768 {
+                return Err("original intent exceeds bound");
+            }
+            let plan: Plan = serde_json::from_slice(&raw).map_err(|_| "invalid original intent")?;
+            valid_intent(&plan)?;
+            println!("{}", inspect_registration(pool, &plan).await?);
+            Ok(())
+        }
         Some("reconcile") if args.len() == 3 => {
             super::manual_reconciliation::run(pool, config, &args[1], &args[2]).await
         }
@@ -146,13 +180,7 @@ pub async fn run(
             // The legacy automatic provisioning states cannot satisfy this
             // predicate. Until the manual customer handoff is connected, this
             // operator deliberately refuses live arming.
-            let attestation = serde_json::to_string(
-                &plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"],
-            )
-            .map_err(|_| "customer attestation encoding failed")?;
-            let customer_bound: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>clock_timestamp() AND manual_attempt_id=$5 AND manual_parent=$6)")
-                .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&attestation)).bind(plan.id).bind(plan.provider_parent).fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")?;
-            if !customer_bound {
+            if !customer_bound(pool, &plan).await? {
                 return Err(
                     "customer-bound manual passkey handoff is not ready; no arming or provider creation permitted",
                 );
@@ -304,6 +332,62 @@ async fn print_status(pool: &PgPool, id: Uuid) -> std::result::Result<(), &'stat
     let raw:String=db::query_scalar("SELECT jsonb_build_object('id',id,'organization_id',organization_id,'provider_parent',provider_parent,'activity_type',activity_type,'child_name',child_name,'intent_sha256',intent_sha256,'armed_at_utc',armed_at AT TIME ZONE 'UTC','expires_at_utc',expires_at AT TIME ZONE 'UTC','expires_at_lagos',(expires_at AT TIME ZONE 'Africa/Lagos'),'state',state,'dispatch_attempts',dispatch_attempts,'closed_at',closed_at,'dispatch_eligible',state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()<expires_at,'new_provider_permission_granted',false,'provider_creation_submitted_by_operator',false)::text FROM turnkey_oneoff_creations WHERE id=$1").bind(id).fetch_one(pool).await.map_err(|_|"original guard record unavailable")?;
     println!("{raw}");
     Ok(())
+}
+
+#[cfg(test)]
+pub(super) async fn assert_exported_registration_binding(state: &IdentityState, enrollment: Uuid) {
+    #[track_caller]
+    fn need<T, E>(value: std::result::Result<T, E>) -> T {
+        value.unwrap_or_else(|_| panic!("isolated exported registration binding"))
+    }
+    let file = std::env::temp_dir().join(format!(
+        "azums-public-wallet-export-{}.json",
+        Uuid::new_v4()
+    ));
+    need(export_intent(&state.pool, &state.config, &enrollment.to_string(), &file).await);
+    let mut plan: Plan = need(serde_json::from_slice(&need(std::fs::read(&file))));
+    need(valid_intent(&plan));
+    assert!(
+        need(customer_bound(&state.pool, &plan).await),
+        "the actual exported intent must bind the accepted customer registration"
+    );
+    let checked = need(inspect_registration(&state.pool, &plan).await);
+    assert_eq!(checked["original_registration_matches"], true);
+    assert_eq!(checked["creation_authorized_by_this_check"], false);
+    let original = plan.parameters.clone();
+    plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"]["credentialId"] =
+        json!(data_encoding::BASE64URL_NOPAD.encode(&[6u8; 32]));
+    assert!(
+        !need(customer_bound(&state.pool, &plan).await),
+        "another public credential cannot reuse the customer binding"
+    );
+    plan.parameters = original;
+    let parent = plan.provider_parent;
+    plan.provider_parent = Uuid::new_v4();
+    assert!(
+        !need(customer_bound(&state.pool, &plan).await),
+        "another provider parent is rejected"
+    );
+    plan.provider_parent = parent;
+    let owner = plan.owner_id;
+    plan.owner_id = Uuid::new_v4();
+    assert!(
+        !need(customer_bound(&state.pool, &plan).await),
+        "another customer owner is rejected"
+    );
+    plan.owner_id = owner;
+    assert!(need(customer_bound(&state.pool, &plan).await));
+    let count: i64 = need(
+        db::query_scalar("SELECT count(*) FROM turnkey_oneoff_creations WHERE id=$1")
+            .bind(plan.id)
+            .fetch_one(&state.pool)
+            .await,
+    );
+    assert_eq!(
+        count, 0,
+        "export and binding validation cannot arm or submit a provider creation"
+    );
+    need(std::fs::remove_file(file));
 }
 
 #[cfg(test)]

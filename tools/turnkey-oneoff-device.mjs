@@ -5,7 +5,10 @@ export async function approveOneoff(review) {
   if (window.location.origin !== 'https://app.turnkey.com' || window.top !== window) {
     throw new Error('Use the existing top-level Turnkey dashboard only');
   }
-  const attempt = 'ff2cd097-f846-4453-b395-a2c944c85771';
+  const attempt = review?.plan?.id;
+  if (!['ff2cd097-f846-4453-b395-a2c944c85771','f1577464-b68b-43c1-abc2-da162d1b7f17'].includes(attempt)) {
+    throw new Error('Explicitly reviewed original or replacement attempt required');
+  }
   const parent = '60d45888-5f74-48f4-bfcf-104c6ff09050';
   const org = 'ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8';
   const owner = '163af4f1-ed18-4aad-ba8f-a791e2464c2e';
@@ -47,7 +50,12 @@ export async function approveOneoff(review) {
   const parameters = canonical(params);
   if (await sha(encoder.encode(parameters)) !== reservation.intent_sha256) fail();
   const marker = 'azums-oneoff-device:' + attempt;
-  if (sessionStorage.getItem(marker)) throw new Error('Original attempt already opened; reconcile without retry');
+  const workspaceMarker = 'azums-oneoff-workspace:' + org;
+  if (sessionStorage.getItem(marker) || sessionStorage.getItem(workspaceMarker) ||
+      ['ff2cd097-f846-4453-b395-a2c944c85771','f1577464-b68b-43c1-abc2-da162d1b7f17']
+        .some(id => sessionStorage.getItem('azums-oneoff-device:' + id))) {
+    throw new Error('Original attempt already opened; reconcile without retry');
+  }
   const approved = window.confirm(
     'AZUMS PRIVATE OPERATOR UTILITY — this is not a Turnkey dashboard feature.\n\n' +
     'Create ONE UNFUNDED customer workspace with Solana and EVM accounts.\n' +
@@ -63,6 +71,7 @@ export async function approveOneoff(review) {
   // Persist before opening the device prompt. Even a cancelled or lost result is
   // never automatically retried. No assertion or secret is persisted.
   sessionStorage.setItem(marker, JSON.stringify({state:'consumed',at:new Date().toISOString()}));
+  sessionStorage.setItem(workspaceMarker, JSON.stringify({state:'consumed',attempt_id:attempt,at:new Date().toISOString()}));
   const body = JSON.stringify({type:'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',timestampMs:String(Date.now()),organizationId:parent,parameters:JSON.parse(parameters)});
   const hash = await sha(encoder.encode(body));
   const decode = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')), c => c.charCodeAt(0));

@@ -1,5 +1,51 @@
 # One-off unfunded Turnkey creation: revised scope
 
+## Current checkpoint and replacement candidate
+
+On 20 November the genuine founder customer passkey was saved and accepted by
+Rust as enrollment `340c19dd-5185-40a3-b455-74f10a744513`. Preparation stopped
+before a provider guard was created: enrollment hashed a typed registration,
+while the exported plan was hashed as a JSON object with sorted fields. The
+same public data therefore produced different digests. The customer scope was
+unmounted and removed at `2026-11-20T05:37:47Z`; the original enrollment expired
+at `2026-11-20T05:39:43Z` (06:39:43 Lagos). Its encrypted public registration and
+history remain intact. There were **zero provider dispatches, zero new customer
+workspaces and zero new delegated permissions**. The existing historical API-key
+control child is not the customer wallet. See [retained evidence](../evidence/wallet-creation/2026-11-20/initial-attempt.json).
+
+The correction uses the same typed registration serialization at admission and
+operator verification. A regression now exercises the actual accepted handoff,
+exported plan and database binding, including changed credential, parent and owner
+rejection. Existing registration digests are preserved; no expiry is extended.
+
+The following **replacement candidate requires explicit founder approval before
+opening a new scope**. It has not been armed or submitted:
+
+- Candidate attempt: `f1577464-b68b-43c1-abc2-da162d1b7f17`.
+- Same approved Azums organization: `ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8`.
+- Same owner: `163af4f1-ed18-4aad-ba8f-a791e2464c2e` (`founder@getazums.com`).
+- Same Turnkey parent: `60d45888-5f74-48f4-bfcf-104c6ff09050`.
+- Same exact allowed activity: one `ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8`.
+- Exact child name: `Azums staging control proof f1577464-b68b-43c1-abc2-da162d1b7f17`.
+- One newly consented customer passkey, quorum 1, with the same Solana and EVM
+  account derivations below. The prior expired enrollment is not reopened.
+- No active start/expiry exists yet. A fresh scope lasts at most 15 minutes;
+  its provider guard must also finish within the new enrollment's earlier
+  deadline. Display the absolute UTC/Lagos limit before device submission.
+- The database retains one provider guard per customer workspace across both
+  identifiers. Any existing guard, including expired or unknown, blocks a new
+  candidate. Browser consumption also fences both cases for the same workspace,
+  including historical per-attempt markers. This is not automatic provider retry.
+- The existing founder Turnkey device must approve the frozen request. No reusable
+  application permission, signing, export, recovery, funding or broadcasting
+  authority is added. Keep the workspace unfunded.
+
+The sections below retain the original case and the unchanged custody, intent,
+expiry, reconciliation and cleanup requirements. Their original identifier is
+historical; use only the separately approved candidate for a new scope.
+
+## Original case (closed before provider dispatch)
+
 Status: the dispatch fence, customer-bound manual passkey handoff, watchdog command, immutable result reconciliation and read-only wallet observer are deployed to staging. All three worker heartbeats and the independent expiry timer passed hosted checks. Hosted device approval and the new one-off creation have not occurred. NOT armed; no permission or provider creation has been submitted. The separate device helper below is prepared for review and has not been executed. See [full workflow implementation](full-workflow-integration.md) for exact scope and evidence boundaries. This supersedes the earlier one-hour reusable service-user proposal, which the founder did not approve.
 
 ## Bound customer and exact operation

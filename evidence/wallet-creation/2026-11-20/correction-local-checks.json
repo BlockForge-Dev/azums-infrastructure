@@ -1,0 +1,27 @@
+{
+  "status": "CORRECTION_VALIDATED_LOCALLY_GENUINE_WALLET_PROOF_OPEN",
+  "recorded_at": "2026-11-20T05:50:58.532695+00:00",
+  "rust_workspace_tests_passed": 134,
+  "ignored_database_suites": 3,
+  "commercial_database_with_registration_export_binding": "PASS",
+  "node_device_helper_tests_passed": 7,
+  "clippy": "PASS",
+  "contract_generation_checks": "PASS",
+  "customer_registration_genuine": true,
+  "customer_private_key_read": false,
+  "provider_creation_dispatched": false,
+  "original_case_expiry_extended": false,
+  "replacement_candidate": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+  "replacement_scope_opened": false,
+  "replacement_founder_approval": "PENDING",
+  "initial_local_docker_attempt": "engine was stopped; started background engine and final isolated test passed",
+  "initial_node_attempt": "Windows sandbox blocked child process; elevated isolated VM tests passed",
+  "source_sha256": {
+    "crates\\identity\\src\\native_wallets.rs": "3bad27616b34879aea757401a5cd869cf7d4c1f1ba8a95590f27ab1d702c585d",
+    "crates\\identity\\src\\manual_wallets.rs": "4561b19b461ce7e8e1cf7f1097e08e43936c11b2cfcb0742738adfb51917b64a",
+    "crates\\identity\\src\\provider_oneoff.rs": "e6a331aad89c42532d34c92f694441f2aefbec1c4538e380d767935aa92d2d6d",
+    "crates\\providers\\src\\passkey.rs": "d75d165dd1fcf79ea3187ec33361a29a49c36a256548b62afb6ce3feaa41fc10",
+    "tools\\turnkey-oneoff-device.mjs": "bef03b2794d62fde4f30e24a00d2d82f175810bc0752c7289db5f15065685c12"
+  },
+  "inspection_command": "read-only inspect-intent validates retained registration without reopening an expired enrollment or authorizing creation"
+}

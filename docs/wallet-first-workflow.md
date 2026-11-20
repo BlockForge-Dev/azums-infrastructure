@@ -11,6 +11,12 @@ expired workers cannot append balance evidence. Customer and admin views expose
 actual observation status. The first genuine customer/device creation remains
 pending; this update did not arm its one-off allowance.
 
+On 20 November the real customer passkey handoff succeeded, but a typed-versus-
+object JSON digest mismatch stopped preparation before any Turnkey dispatch. The
+expired original registration is retained and its scope is closed. The correction
+and [replacement candidate requiring separate approval](staging-wallet-activation.md)
+preserve the one-workspace limit; no replacement scope is currently active.
+
 1. **Account access.** The customer registers, verifies their email, sets up MFA
    and signs in. The active organization and `wallets:write` permission determine
    who can begin setup. An admin session does not replace the customer session.
