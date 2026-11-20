@@ -58,3 +58,30 @@ This change does not establish the first customer-owned wallet. The exact
 [unfunded one-off](staging-wallet-activation.md) remains unarmed and still requires
 review of its operator method and genuine device approval. No reusable provider
 permission, new custody authority or production payment setting is added.
+
+## Hosted checkpoint
+
+Application commit `021a7f5a289a52390fbd4f4bdf48c6910148de8d` is deployed on
+staging as `real_20261120T022330Z_021a7f5a`. Migration 0041 applied; the previous
+40 migration checksums and recorded financial fingerprints were preserved. The
+private pre-migration backup archive was checked; this release did not repeat a
+full restore drill. Production containers and the production contract were
+unchanged. The old optional compiler-cache image was missing, so the release was
+built successfully from the pinned Dockerfile with two Cargo jobs instead.
+
+The independently authenticated QA browser confirmed the deployed coverage label,
+empty genuine account records, original setup dialog, MFA, tenant isolation and
+staff rejection, with no API interception or uncaught browser errors. Its first
+probe had a PowerShell encoding error in the expected separator; the corrected
+test used a Unicode escape and passed against the same deployed application.
+All 30 referenced asset files matched their release bytes. Genuine Alchemy,
+Turnkey and Paystack TEST read checks passed, the three worker heartbeats were
+fresh, and the independent approval watchdog was fresh. AnChain was not queried
+for a new paid score. No wallet creation, enrollment window, signing, funding,
+payment or subscription operation was attempted by these checks.
+
+GitHub's nine check jobs did not execute because of the existing account
+billing/spending-limit restriction. Their failure annotations and zero executed
+steps are recorded in [hosted CI evidence](../evidence/wallet-observer/2026-11-20/hosted-ci.json);
+this is not a hosted CI pass. Native financial workflows and the first genuine
+customer/device wallet proof remain open.

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_HOSTED_CUSTOMER_WALLET_OBSERVATION_UI",
+  "source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "api_interception_used": false,
+  "virtual_authenticator_used": false,
+  "task_owned_qa_account_only": true,
+  "founder_credentials_accessed": false,
+  "customer_mfa_verified": true,
+  "pending_setup_status": 200,
+  "empty_pending_set_from_postgres": true,
+  "cross_tenant_status": 404,
+  "customer_cookie_staff_rejected": true,
+  "uncaught_browser_errors": 0,
+  "actual_wallet_dialog_checked": true,
+  "observation_coverage_label_checked": true,
+  "screenshot_captured": true,
+  "provider_creation_attempted": false,
+  "enrollment_window_opened": false,
+  "financial_execution_attempted": false,
+  "recorded_at": "2026-11-20T02:38:30.927Z"
+}

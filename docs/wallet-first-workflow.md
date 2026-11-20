@@ -4,6 +4,13 @@ The founder has prioritized this workflow before billing and the other financial
 products. Use the existing Lovable TypeScript interface and Rust identity,
 wallet, provider and PostgreSQL modules throughout.
 
+Latest reliability work: [durable wallet observation and balance freshness](wallet-observer-reliability.md)
+is deployed to staging from `021a7f5a289a52390fbd4f4bdf48c6910148de8d` with
+41 migrations. Failed provider reads no longer stop polling other due accounts;
+expired workers cannot append balance evidence. Customer and admin views expose
+actual observation status. The first genuine customer/device creation remains
+pending; this update did not arm its one-off allowance.
+
 1. **Account access.** The customer registers, verifies their email, sets up MFA
    and signs in. The active organization and `wallets:write` permission determine
    who can begin setup. An admin session does not replace the customer session.
