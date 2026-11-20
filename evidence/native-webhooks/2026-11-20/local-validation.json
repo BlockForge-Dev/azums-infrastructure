@@ -1,0 +1,101 @@
+{
+  "scope": "NATIVE_WEBHOOK_INFRASTRUCTURE_AND_SIGNING_OBSERVATIONS",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 57.42,
+      "passed": 157,
+      "ignored": 4
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 2.61
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_commercial_payments.py"
+      ],
+      "exit_code": 0,
+      "seconds": 20.84
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_staff_auth.py"
+      ],
+      "exit_code": 0,
+      "seconds": 34.08
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_native_observer.py"
+      ],
+      "exit_code": 0,
+      "seconds": 18.39
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_frontend_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_commercial_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.38
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_provider_frontend.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.28
+    },
+    {
+      "command": [
+        "python",
+        "tools/secret_scan.py"
+      ],
+      "exit_code": 0,
+      "seconds": 37.88
+    }
+  ],
+  "provider_financial_execution": false,
+  "external_delivery_configured": false,
+  "status": "PASS",
+  "observed_at": "2026-11-20T11:20:53.591616+00:00",
+  "frontend_tests_passed": 97,
+  "frontend_typecheck_passed": true,
+  "frontend_lint": {
+    "exit_code": 0,
+    "existing_warnings": 20
+  },
+  "clippy_warnings_denied_passed": true,
+  "sdk_build_passed": true,
+  "sdk_independent_hmac_test_passed": true,
+  "hosted_ci_passed": false
+}

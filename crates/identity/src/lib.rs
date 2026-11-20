@@ -1100,6 +1100,22 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/organizations/{org}/native/orders/{id}", get(handle))
         .route("/v1/organizations/{org}/native/records", get(handle))
         .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signing-reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks/{id}/replay",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks/{id}/disable",
+            post(handle),
+        )
+        .route(
             "/v1/organizations/{org}/native/batches",
             get(handle).post(handle),
         )

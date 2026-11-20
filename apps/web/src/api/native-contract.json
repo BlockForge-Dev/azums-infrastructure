@@ -1470,6 +1470,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -1491,7 +1512,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -1676,6 +1699,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -1697,7 +1741,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -1834,6 +1880,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -1855,7 +1922,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -1929,6 +1998,192 @@
         "rp_id",
         "requires_customer_passkey",
         "platform_can_sign"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_payouts_id_signing-reconcile": {
+    "path": "/v1/organizations/{org}/native/payouts/{id}/signing-reconcile",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "wallet_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "enum": [
+                  "payout",
+                  "treasury",
+                  "batch_item"
+                ]
+              },
+              "merchant_reference": {
+                "type": "string"
+              },
+              "network": {
+                "enum": [
+                  "solana_devnet",
+                  "base_sepolia"
+                ]
+              },
+              "recipient": {
+                "type": "string"
+              },
+              "asset": {
+                "const": "USDC"
+              },
+              "decimals": {
+                "const": 6
+              },
+              "amount_raw": {
+                "type": "string"
+              },
+              "max_fee_raw": {
+                "type": "string"
+              },
+              "fee_unit": {
+                "enum": [
+                  "wei",
+                  "lamports"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "awaiting_signature",
+                  "signing",
+                  "signing_unknown",
+                  "signed",
+                  "dispatching",
+                  "unknown_outcome",
+                  "finalized",
+                  "cancelled_unsigned",
+                  "expired_unsigned"
+                ]
+              },
+              "transaction_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dispatch_attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "testnet": {
+                "const": true
+              },
+              "ledger_credit_created": {
+                "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "wallet_id",
+              "kind",
+              "merchant_reference",
+              "network",
+              "recipient",
+              "asset",
+              "decimals",
+              "amount_raw",
+              "max_fee_raw",
+              "fee_unit",
+              "state",
+              "transaction_id",
+              "signing_attempts",
+              "dispatch_attempts",
+              "created_at",
+              "expires_at",
+              "testnet",
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dispatch_enabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "const": 100
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "transfers",
+        "dispatch_enabled",
+        "limit",
+        "real_money_enabled"
       ],
       "additionalProperties": false
     }
@@ -2063,6 +2318,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -2084,7 +2360,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -2240,6 +2518,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -2261,7 +2560,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -2403,6 +2704,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -2424,7 +2746,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -2566,6 +2890,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -2587,7 +2932,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -2729,6 +3076,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -2750,7 +3118,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -3746,6 +4116,27 @@
               },
               "ledger_credit_created": {
                 "const": false
+              },
+              "signing_activity_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "signing_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -3767,7 +4158,9 @@
               "created_at",
               "expires_at",
               "testnet",
-              "ledger_credit_created"
+              "ledger_credit_created",
+              "signing_activity_id",
+              "signing_status"
             ],
             "additionalProperties": false
           }
@@ -3980,6 +4373,608 @@
         "signed_receipts_available",
         "business_fulfillment_asserted",
         "ledger_credit_created",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_v1_organizations_org_native_webhooks": {
+    "path": "/v1/organizations/{org}/native/webhooks",
+    "method": "GET",
+    "request": null,
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "url": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "delivered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "needs_review": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "active",
+              "created_at",
+              "pending",
+              "delivered",
+              "needs_review"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "deliveries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "endpoint_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "event_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "result": {
+                "type": "string"
+              },
+              "next_at": {
+                "type": "string"
+              },
+              "delivered_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "string"
+                    },
+                    "http_status": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "recorded_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "phase",
+                    "result",
+                    "http_status",
+                    "recorded_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "endpoint_id",
+              "event_id",
+              "state",
+              "attempts",
+              "result",
+              "next_at",
+              "delivered_at",
+              "history"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "approved_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery_semantics": {
+          "const": "at_least_once"
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "endpoints",
+        "deliveries",
+        "approved_hosts",
+        "delivery_semantics",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_webhooks": {
+    "path": "/v1/organizations/{org}/native/webhooks",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "url": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "secret_returned_once": {
+          "const": true
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "secret",
+        "secret_returned_once"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_webhooks_id_disable": {
+    "path": "/v1/organizations/{org}/native/webhooks/{id}/disable",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": false,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "url": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "delivered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "needs_review": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "active",
+              "created_at",
+              "pending",
+              "delivered",
+              "needs_review"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "deliveries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "endpoint_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "event_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "result": {
+                "type": "string"
+              },
+              "next_at": {
+                "type": "string"
+              },
+              "delivered_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "string"
+                    },
+                    "http_status": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "recorded_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "phase",
+                    "result",
+                    "http_status",
+                    "recorded_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "endpoint_id",
+              "event_id",
+              "state",
+              "attempts",
+              "result",
+              "next_at",
+              "delivered_at",
+              "history"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "approved_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery_semantics": {
+          "const": "at_least_once"
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "endpoints",
+        "deliveries",
+        "approved_hosts",
+        "delivery_semantics",
+        "real_money_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "post_v1_organizations_org_native_webhooks_id_replay": {
+    "path": "/v1/organizations/{org}/native/webhooks/{id}/replay",
+    "method": "POST",
+    "request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "idempotent": true,
+    "response": {
+      "type": "object",
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "environment": {
+          "const": "staging"
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "url": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "delivered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "needs_review": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "active",
+              "created_at",
+              "pending",
+              "delivered",
+              "needs_review"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "deliveries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "endpoint_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "event_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "result": {
+                "type": "string"
+              },
+              "next_at": {
+                "type": "string"
+              },
+              "delivered_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "phase": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "string"
+                    },
+                    "http_status": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "recorded_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ordinal",
+                    "phase",
+                    "result",
+                    "http_status",
+                    "recorded_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "endpoint_id",
+              "event_id",
+              "state",
+              "attempts",
+              "result",
+              "next_at",
+              "delivered_at",
+              "history"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "approved_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery_semantics": {
+          "const": "at_least_once"
+        },
+        "real_money_enabled": {
+          "const": false
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "organization_id",
+        "environment",
+        "endpoints",
+        "deliveries",
+        "approved_hosts",
+        "delivery_semantics",
         "real_money_enabled"
       ],
       "additionalProperties": false

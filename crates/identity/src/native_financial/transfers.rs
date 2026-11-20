@@ -92,7 +92,7 @@ pub(super) fn dispatch_enabled() -> bool {
     std::env::var("AZUMS_NATIVE_TRANSFER_DISPATCH_ENABLED").as_deref() == Ok("true")
 }
 pub(super) async fn list(state: &IdentityState, org: Uuid, id: Option<Uuid>) -> Result<Value> {
-    let rows:Vec<String>=db::query_scalar("SELECT json_build_object('id',id,'wallet_id',wallet_id,'kind',kind,'merchant_reference',merchant_reference,'network',network,'recipient',recipient,'asset','USDC','decimals',6,'amount_raw',amount_raw::text,'max_fee_raw',max_fee_raw::text,'fee_unit',CASE network WHEN 'base_sepolia' THEN 'wei' ELSE 'lamports' END,'state',state,'transaction_id',transaction_id,'signing_attempts',signing_attempts,'dispatch_attempts',dispatch_attempts,'created_at',created_at,'expires_at',expires_at,'testnet',true,'ledger_credit_created',false)::text FROM native_transfers WHERE organization_id=$1 AND ($2::uuid IS NULL OR id=$2) ORDER BY created_at DESC,id DESC LIMIT 100")
+    let rows:Vec<String>=db::query_scalar("SELECT json_build_object('id',id,'wallet_id',wallet_id,'kind',kind,'merchant_reference',merchant_reference,'network',network,'recipient',recipient,'asset','USDC','decimals',6,'amount_raw',amount_raw::text,'max_fee_raw',max_fee_raw::text,'fee_unit',CASE network WHEN 'base_sepolia' THEN 'wei' ELSE 'lamports' END,'state',state,'transaction_id',transaction_id,'signing_attempts',signing_attempts,'dispatch_attempts',dispatch_attempts,'created_at',created_at,'expires_at',expires_at,'testnet',true,'ledger_credit_created',false,'signing_activity_id',(SELECT a.activity_id FROM native_signing_activities a WHERE a.organization_id=native_transfers.organization_id AND a.transfer_id=native_transfers.id),'signing_status',(SELECT o.provider_status FROM native_signing_observations o WHERE o.organization_id=native_transfers.organization_id AND o.transfer_id=native_transfers.id ORDER BY o.recorded_at DESC,o.id DESC LIMIT 1))::text FROM native_transfers WHERE organization_id=$1 AND ($2::uuid IS NULL OR id=$2) ORDER BY created_at DESC,id DESC LIMIT 100")
  .bind(org).bind(id).fetch_all(&state.pool).await?;
     if id.is_some() && rows.is_empty() {
         return Err(missing());
@@ -444,7 +444,14 @@ pub(super) async fn sign(state: &IdentityState, org: Uuid, id: Uuid, body: Value
         &assertion,
     )
     .await;
-    let signature = result.ok().and_then(|v| {
+    let result = result.ok();
+    if let Some(value) = result.as_ref()
+        && let Ok(retained) = signing::retain(state, org, id, value.clone()).await
+        && retained["transfers"][0]["state"] == "signed"
+    {
+        return Ok(retained);
+    }
+    let signature = result.and_then(|v| {
         if v["activity"]["status"] == "ACTIVITY_STATUS_COMPLETED" {
             v.pointer("/activity/result/signRawPayloadResult")
                 .and_then(|v| serde_json::from_value::<Signature>(v.clone()).ok())

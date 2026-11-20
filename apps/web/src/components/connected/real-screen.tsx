@@ -9,6 +9,7 @@ import { ServiceGuide } from "./service-guide";
 import { NativeCollections, NativePayouts } from "./native-payments";
 import { NativeTreasury } from "./native-treasury";
 import { NativeRecords } from "./native-records";
+import { NativeWebhooks } from "./native-webhooks";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org } = useSession();
@@ -48,6 +49,9 @@ export function RealScreen({ name }: { name: ModuleName }) {
     return (
       <>
         <IdentityScreen key={`${org.id}:${name}`} name={name} />
+        {org.environment === "staging" && (
+          <NativeWebhooks key={`${org.id}:webhooks`} />
+        )}
         <ServiceGuide service="developers" />
       </>
     );

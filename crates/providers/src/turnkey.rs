@@ -244,6 +244,17 @@ impl Turnkey {
         )
         .await
     }
+    /// Read only. This never adds a child policy or grants signing permission.
+    pub async fn read_customer_activity(&self, child: uuid::Uuid, id: uuid::Uuid) -> Result<Value> {
+        if self.role != "platform_staging" || child == self.organization {
+            return Err("customer read context required");
+        }
+        self.request(
+            "/public/v1/query/get_activity",
+            json!({"organizationId":child,"activityId":id}),
+        )
+        .await
+    }
     pub async fn policies(&self) -> Result<Value> {
         self.request(
             "/public/v1/query/list_policies",

@@ -584,7 +584,7 @@ export function NativePayouts() {
   }
   async function action(
     t: Transfer,
-    action: "sign" | "dispatch" | "reconcile" | "cancel",
+    action: "sign" | "dispatch" | "reconcile" | "cancel" | "signing",
   ) {
     setBusy(true);
     setError(undefined);
@@ -605,7 +605,13 @@ export function NativePayouts() {
           params,
           { body },
         );
-      } else if (action === "dispatch")
+      } else if (action === "signing")
+        await nativeCall(
+          "post_v1_organizations_org_native_payouts_id_signing-reconcile",
+          params,
+          { body: {} },
+        );
+      else if (action === "dispatch")
         await nativeCall(
           "post_v1_organizations_org_native_payouts_id_dispatch",
           params,
@@ -928,6 +934,26 @@ export function NativePayouts() {
                   </div>
                 )}
               </dl>
+              {review.signing_status && (
+                <p>
+                  Signing request:{" "}
+                  {review.signing_status
+                    .replace("ACTIVITY_STATUS_", "")
+                    .toLowerCase()
+                    .replaceAll("_", " ")}
+                  . This does not authorize another attempt.
+                </p>
+              )}
+              {review.signing_activity_id &&
+                review.state === "signing_unknown" && (
+                  <Button
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => void action(review, "signing")}
+                  >
+                    Check original signing request
+                  </Button>
+                )}
               {review.state === "awaiting_signature" && (
                 <>
                   <p>

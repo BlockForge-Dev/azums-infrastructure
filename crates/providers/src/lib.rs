@@ -10,6 +10,7 @@ pub mod operator;
 pub mod passkey;
 pub mod turnkey;
 mod turnkey_control;
+pub mod webhook;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

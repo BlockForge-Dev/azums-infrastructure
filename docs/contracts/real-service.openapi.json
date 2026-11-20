@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Azums real service: identity, customer-controlled testnet wallets and commercial payments",
-    "version": "1.10.1",
+    "version": "1.11.0",
     "description": "Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled."
   },
   "servers": [
@@ -12663,6 +12663,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -12684,7 +12705,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -12882,6 +12905,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -12903,7 +12947,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -13159,6 +13205,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -13180,7 +13247,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -13347,6 +13416,264 @@
         }
       }
     },
+    "/v1/organizations/{org}/native/payouts/{id}/signing-reconcile": {
+      "post": {
+        "operationId": "post_v1_organizations_org_native_payouts_id_signing-reconcile",
+        "summary": "Native testnet payouts/{id}/signing-reconcile",
+        "description": "Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "payouts:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original authorized state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "transfers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "wallet_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "enum": [
+                              "payout",
+                              "treasury",
+                              "batch_item"
+                            ]
+                          },
+                          "merchant_reference": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "enum": [
+                              "solana_devnet",
+                              "base_sepolia"
+                            ]
+                          },
+                          "recipient": {
+                            "type": "string"
+                          },
+                          "asset": {
+                            "const": "USDC"
+                          },
+                          "decimals": {
+                            "const": 6
+                          },
+                          "amount_raw": {
+                            "type": "string"
+                          },
+                          "max_fee_raw": {
+                            "type": "string"
+                          },
+                          "fee_unit": {
+                            "enum": [
+                              "wei",
+                              "lamports"
+                            ]
+                          },
+                          "state": {
+                            "enum": [
+                              "awaiting_signature",
+                              "signing",
+                              "signing_unknown",
+                              "signed",
+                              "dispatching",
+                              "unknown_outcome",
+                              "finalized",
+                              "cancelled_unsigned",
+                              "expired_unsigned"
+                            ]
+                          },
+                          "transaction_id": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_attempts": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "dispatch_attempts": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "expires_at": {
+                            "type": "string"
+                          },
+                          "testnet": {
+                            "const": true
+                          },
+                          "ledger_credit_created": {
+                            "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "wallet_id",
+                          "kind",
+                          "merchant_reference",
+                          "network",
+                          "recipient",
+                          "asset",
+                          "decimals",
+                          "amount_raw",
+                          "max_fee_raw",
+                          "fee_unit",
+                          "state",
+                          "transaction_id",
+                          "signing_attempts",
+                          "dispatch_attempts",
+                          "created_at",
+                          "expires_at",
+                          "testnet",
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dispatch_enabled": {
+                      "type": "boolean"
+                    },
+                    "limit": {
+                      "const": 100
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "transfers",
+                    "dispatch_enabled",
+                    "limit",
+                    "real_money_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid exact intent"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope, customer control, operator gate or financial policy denied"
+          },
+          "404": {
+            "description": "No authorized original"
+          },
+          "409": {
+            "description": "Original intent or unknown effect cannot be replaced"
+          },
+          "429": {
+            "description": "Rate bound exceeded"
+          },
+          "503": {
+            "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/organizations/{org}/native/payouts/{id}/sign": {
       "post": {
         "operationId": "post_v1_organizations_org_native_payouts_id_sign",
@@ -13492,6 +13819,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -13513,7 +13861,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -13745,6 +14095,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -13766,7 +14137,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -13994,6 +14367,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -14015,7 +14409,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -14229,6 +14625,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -14250,7 +14667,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -14464,6 +14883,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -14485,7 +14925,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -15905,6 +16347,27 @@
                           },
                           "ledger_credit_created": {
                             "const": false
+                          },
+                          "signing_activity_id": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "signing_status": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -15926,7 +16389,9 @@
                           "created_at",
                           "expires_at",
                           "testnet",
-                          "ledger_credit_created"
+                          "ledger_credit_created",
+                          "signing_activity_id",
+                          "signing_status"
                         ],
                         "additionalProperties": false
                       }
@@ -16272,6 +16737,875 @@
           },
           "503": {
             "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/native/webhooks": {
+      "get": {
+        "operationId": "get_v1_organizations_org_native_webhooks",
+        "summary": "Native testnet webhooks",
+        "description": "Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "webhooks:read"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original authorized state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "endpoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "pending": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "delivered": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "needs_review": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "url",
+                          "active",
+                          "created_at",
+                          "pending",
+                          "delivered",
+                          "needs_review"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "deliveries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "endpoint_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "event_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "attempts": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "result": {
+                            "type": "string"
+                          },
+                          "next_at": {
+                            "type": "string"
+                          },
+                          "delivered_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "history": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "ordinal": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "phase": {
+                                  "type": "string"
+                                },
+                                "result": {
+                                  "type": "string"
+                                },
+                                "http_status": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "recorded_at": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "ordinal",
+                                "phase",
+                                "result",
+                                "http_status",
+                                "recorded_at"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "endpoint_id",
+                          "event_id",
+                          "state",
+                          "attempts",
+                          "result",
+                          "next_at",
+                          "delivered_at",
+                          "history"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "approved_hosts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "delivery_semantics": {
+                      "const": "at_least_once"
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "endpoints",
+                    "deliveries",
+                    "approved_hosts",
+                    "delivery_semantics",
+                    "real_money_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid exact intent"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope, customer control, operator gate or financial policy denied"
+          },
+          "404": {
+            "description": "No authorized original"
+          },
+          "409": {
+            "description": "Original intent or unknown effect cannot be replaced"
+          },
+          "429": {
+            "description": "Rate bound exceeded"
+          },
+          "503": {
+            "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_v1_organizations_org_native_webhooks",
+        "summary": "Native testnet webhooks",
+        "description": "Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "webhooks:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original authorized state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "secret": {
+                      "type": "string"
+                    },
+                    "secret_returned_once": {
+                      "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "url",
+                    "secret",
+                    "secret_returned_once"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid exact intent"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope, customer control, operator gate or financial policy denied"
+          },
+          "404": {
+            "description": "No authorized original"
+          },
+          "409": {
+            "description": "Original intent or unknown effect cannot be replaced"
+          },
+          "429": {
+            "description": "Rate bound exceeded"
+          },
+          "503": {
+            "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/native/webhooks/{id}/disable": {
+      "post": {
+        "operationId": "post_v1_organizations_org_native_webhooks_id_disable",
+        "summary": "Native testnet webhooks/{id}/disable",
+        "description": "Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "webhooks:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original authorized state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "endpoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "pending": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "delivered": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "needs_review": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "url",
+                          "active",
+                          "created_at",
+                          "pending",
+                          "delivered",
+                          "needs_review"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "deliveries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "endpoint_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "event_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "attempts": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "result": {
+                            "type": "string"
+                          },
+                          "next_at": {
+                            "type": "string"
+                          },
+                          "delivered_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "history": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "ordinal": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "phase": {
+                                  "type": "string"
+                                },
+                                "result": {
+                                  "type": "string"
+                                },
+                                "http_status": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "recorded_at": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "ordinal",
+                                "phase",
+                                "result",
+                                "http_status",
+                                "recorded_at"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "endpoint_id",
+                          "event_id",
+                          "state",
+                          "attempts",
+                          "result",
+                          "next_at",
+                          "delivered_at",
+                          "history"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "approved_hosts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "delivery_semantics": {
+                      "const": "at_least_once"
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "endpoints",
+                    "deliveries",
+                    "approved_hosts",
+                    "delivery_semantics",
+                    "real_money_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid exact intent"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope, customer control, operator gate or financial policy denied"
+          },
+          "404": {
+            "description": "No authorized original"
+          },
+          "409": {
+            "description": "Original intent or unknown effect cannot be replaced"
+          },
+          "429": {
+            "description": "Rate bound exceeded"
+          },
+          "503": {
+            "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/{org}/native/webhooks/{id}/replay": {
+      "post": {
+        "operationId": "post_v1_organizations_org_native_webhooks_id_replay",
+        "summary": "Native testnet webhooks/{id}/replay",
+        "description": "Genuine provider records only. No customer ledger credit. Customer passkey signs the exact persisted request. Unknown signing/dispatch cannot be repeated. Broadcast requires a separate operator flag. Mainnet is disabled.",
+        "security": [
+          {
+            "BrowserSession": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "organization:read",
+          "webhooks:write",
+          "human_mfa"
+        ],
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original authorized state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "environment": {
+                      "const": "staging"
+                    },
+                    "endpoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "pending": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "delivered": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "needs_review": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "url",
+                          "active",
+                          "created_at",
+                          "pending",
+                          "delivered",
+                          "needs_review"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "deliveries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "endpoint_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "event_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "attempts": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "result": {
+                            "type": "string"
+                          },
+                          "next_at": {
+                            "type": "string"
+                          },
+                          "delivered_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "history": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "ordinal": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "phase": {
+                                  "type": "string"
+                                },
+                                "result": {
+                                  "type": "string"
+                                },
+                                "http_status": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "recorded_at": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "ordinal",
+                                "phase",
+                                "result",
+                                "http_status",
+                                "recorded_at"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "endpoint_id",
+                          "event_id",
+                          "state",
+                          "attempts",
+                          "result",
+                          "next_at",
+                          "delivered_at",
+                          "history"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "approved_hosts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "delivery_semantics": {
+                      "const": "at_least_once"
+                    },
+                    "real_money_enabled": {
+                      "const": false
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "organization_id",
+                    "environment",
+                    "endpoints",
+                    "deliveries",
+                    "approved_hosts",
+                    "delivery_semantics",
+                    "real_money_enabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid exact intent"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope, customer control, operator gate or financial policy denied"
+          },
+          "404": {
+            "description": "No authorized original"
+          },
+          "409": {
+            "description": "Original intent or unknown effect cannot be replaced"
+          },
+          "429": {
+            "description": "Rate bound exceeded"
+          },
+          "503": {
+            "description": "Provider evidence is incomplete; do not infer absence or retry an economic effect"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
           }
         }
       }

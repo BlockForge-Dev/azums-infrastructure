@@ -65,6 +65,34 @@ pub async fn run_native_observer(
             )
             .await;
         }
+        if super::native_financial::webhooks::tick(&state)
+            .await
+            .is_err()
+        {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "webhook_delivery_deferred",
+            )
+            .await;
+        }
+        if super::native_financial::signing::tick(&state)
+            .await
+            .is_err()
+        {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "signing_observation_deferred",
+            )
+            .await;
+        }
         tokio::select! {_=azums_platform::shutdown()=>return Ok(()),_=tokio::time::sleep(std::time::Duration::from_secs(30))=>{}}
     }
 }

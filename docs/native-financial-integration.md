@@ -25,16 +25,16 @@ The first node is still an external acceptance prerequisite. No sample accounts,
 
 | Module | Implemented behavior | Acceptance still outstanding |
 | --- | --- | --- |
-| Collections | Register a verified existing customer-bound receiving account; exact official USDC mint/contract and six decimals; durable scan cursors and original transaction lookup; immutable deduplicated transfer facts. | First genuine customer wallet/account and deposit; sustained backfill/load measurements; financial webhook delivery. |
+| Collections | Register a verified existing customer-bound receiving account; exact official USDC mint/contract and six decimals; durable scan cursors and original transaction lookup; immutable deduplicated transfer facts. | First genuine customer wallet/account and deposit; sustained backfill/load measurements; external webhook delivery acceptance. |
 | Merchant checkout | Dedicated address per original obligation; opaque encrypted link; backend expiry; partial, on-time, late, overpaid and conflict projections; actual QR; verified payer status and safe refresh. | Real payer demonstration; wallet-compatible Solana payment requests; wrong-token investigation notifications; independent finality certification. |
-| Payouts | Exact native message preparation; immutable policy versions and tenant-locked daily/asset/fee admission; customer WebAuthn stamp; verified original signature; persistent one-use signing/dispatch counters; read-only original reconciliation. | Customer signing and testnet funding demonstration; dispatch activation; finalized failed-transaction recovery and original signing-activity lookup. |
+| Payouts | Exact native message preparation; immutable policy versions and tenant-locked daily/asset/fee admission; customer WebAuthn stamp; verified original signature; persistent one-use signing/dispatch counters; read-only original reconciliation. | Customer signing and testnet funding demonstration; dispatch activation; finalized failed-transaction recovery and genuine customer-activity read acceptance. |
 | Batches | Durable immutable ordered membership; deterministic original child identities; explicit per-item preparation; independent signature, state and reservation. | Multi-recipient genuine provider run; measured throughput. There is no claim of all-or-nothing batch execution. |
 | Treasury | Register another business-controlled native wallet; verify source and destination control; same-network sweep preparation through the payout kernel; destination control rechecked before submission. | First genuine controlled destination and sweep. No automatic sweeps or gas sponsorship. |
 | Outcomes/recovery | Tenant-scoped immutable event references, settlement counts and unresolved original transfers; customer pages and bounded existing staff projections. | Signed outcome certification, attributed business assertions and approved active recovery procedures. Evidence digests are not receipt signatures. |
 
 ## Actual HTTP contracts
 
-The additive contract is `docs/contracts/real-service.openapi.json`, version **1.10.1**. Existing historical M30 contracts remain unchanged. `tools/native_financial_contract.py` describes actual Rust handlers and generates `provider-generated.ts` plus browser validation metadata `native-contract.json` through the existing generators. Browser code is `apps/web/src/api/native-financial.ts`.
+The additive contract is `docs/contracts/real-service.openapi.json`, version **1.11.0**. Existing historical M30 contracts remain unchanged. `tools/native_financial_contract.py` describes actual Rust handlers and generates `provider-generated.ts` plus browser validation metadata `native-contract.json` through the existing generators. Browser code is `apps/web/src/api/native-financial.ts`.
 
 All organization paths below start with `/v1/organizations/{org}/native/`. Every request requires the existing organization authorization. Reads accept appropriately scoped existing API keys. Mutations require an existing verified human MFA session; an API key cannot borrow a human cookie.
 
@@ -50,7 +50,7 @@ All organization paths below start with `/v1/organizations/{org}/native/`. Every
 | `payouts` | POST + original Idempotency-Key | `payouts:read`, `payouts:write` |
 | `payouts/{id}/signing-request` | GET | `payouts:read` |
 | `payouts/{id}/sign`, `/signature`, `/dispatch` | POST | `payouts:read`, `payouts:write`, `payouts:approve` |
-| `payouts/{id}/cancel`, `/reconcile` | POST | `payouts:read`, `payouts:write` |
+| `payouts/{id}/cancel`, `/reconcile`, `/signing-reconcile` | POST | `payouts:read`, `payouts:write` |
 | `batches`, `batches/{id}` | GET | `payouts:read` |
 | `batches` | POST + original Idempotency-Key | `payouts:read`, `payouts:write` |
 | `batches/{id}/items/{index}/prepare` | POST | `payouts:read`, `payouts:write` |
@@ -78,7 +78,7 @@ All organization paths below start with `/v1/organizations/{org}/native/`. Every
 
 ## Persistence, monitoring and deployment
 
-Migrations **0042 and 0043** are registered in the existing platform migration registry. They add native evidence, scanning, order, transfer, policy, batch and treasury records. Historical fixture identities and financial records are not promoted, deleted or reset. Updates to original native financial identities and evidence are rejected by database triggers. Mutable worker scheduling lives in separate rows.
+Migrations **0042 through 0045** are registered in the existing platform migration registry. They add native evidence, scanning, order, transfer, policy, batch and treasury records. Historical fixture identities and financial records are not promoted, deleted or reset. Updates to original native financial identities and evidence are rejected by database triggers. Mutable worker scheduling lives in separate rows.
 
 The existing native observer processes bounded receiving scans and original transfer reconciliation. Lease expiry fences scan checkpoints; original transaction lookups can safely repeat because they are read-only. Provider errors retain pending evidence and backoff. Polling currently processes one receiving account and at most two original lookups per cycle; this is not a measured production throughput or detection-lag guarantee.
 
@@ -92,11 +92,11 @@ These items are **not finished by this implementation**:
 
 1. Fresh, explicitly reviewed customer-controlled wallet creation/device approval, followed by genuine token-account and deposit acceptance. The consumed creation guard cannot be reopened.
 2. Genuine customer signature, funded testnet payout, reconciliation, treasury and multi-item batch demonstrations before execution activation.
-3. External financial webhook endpoint configuration, safe delivery, signatures, retry/replay acceptance and customer-side deduplication.
+3. External financial webhook endpoint configuration, real end-to-end acceptance and customer-side deduplication. Signed infrastructure, isolated TLS, retry/replay and dead-letter checks are implemented separately; see [webhook delivery](native-webhook-delivery.md).
 4. Certified native-USDC CCTP burn/attestation/mint orchestration. No USDT bridging or timeout reburn.
 5. Genuine Solana fee-payer/Base paymaster sponsorship and separately approved fee budgets/provider terms.
 6. Supported-network external screening and authorized compliance reviews. AnChain's configured mainnet intelligence is not Base/testnet clearance; testnet policy acknowledgment is explicitly unscreened testing.
-7. Signed Verified Outcomes, business assertion attribution, active recovery and durable signing-activity reconciliation.
+7. Signed Verified Outcomes, business assertion attribution, active recovery and customer signing-activity read acceptance. Durable original-activity reconciliation is implemented without repeating signing; a provider permission failure retains uncertainty.
 8. Standalone collection metering, complete invoice integration, Paystack renewal lifecycle acceptance and founder/provider-approved tariffs before production purchases.
 9. Production certification, measured reliability targets, independent review and full disaster-recovery acceptance.
 
@@ -120,3 +120,10 @@ Local isolated tests are protocol evidence, not genuine provider acceptance. Fin
 Release `real_20261120T103930Z_090646a0` runs backend and frontend commit `090646a05bc95bed132d4e9969d503182fd0badf`. [Evidence](../evidence/native-financial/2026-11-20/README.md) includes authenticated native reads, foreign-tenant/anonymous rejection, exact served OpenAPI, seven real Lovable page captures, all three disposable DB suites, backups and production preservation.
 
 The hosted test uses the task-owned QA account and real empty native records. It performs no provider financial action. Native wallets and deposits remain zero; the one-off creation guard stays closed. This verifies the presentation and API wiring, not the outstanding provider acceptance described above. GitHub CI could not start and remains a separate gap.
+
+
+## Webhooks and original signing recovery
+
+Migration 0044 adds the transactional native-event outbox, encrypted endpoint secrets, fenced delivery leases, append-only attempt history and retained dead letters. Only operator-approved HTTPS destinations are eligible. External destinations remain unconfigured at the founder's request until an actual staging receiver exists. Isolated test receivers validate infrastructure without becoming staging financial destinations. See [delivery, signature verification and acceptance](native-webhook-delivery.md).
+
+Migration 0045 retains an original Turnkey activity ID only when its provider organization, activity type and intent exactly match the persisted customer signing request. Observations cannot replace the original activity or request. Reconciliation reads that original activity only; completed signatures still undergo native cryptographic verification against the frozen transaction. Provider read permissions are not expanded; inability to read, missing activity IDs, rejection and uncertain results do not grant permission to re-sign, release reservations or transfer funds. List APIs expose status/ID, never signature material. Background reconciliation is bounded to one eligible original per cycle. The existing native observer heartbeat reports delivery/signing failures; it is not a separate throughput or uptime guarantee.

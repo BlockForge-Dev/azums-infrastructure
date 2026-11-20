@@ -571,6 +571,48 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
     );
     need(orders::list(stage, org, None).await);
     need(orders::public(stage, public_token).await);
+    need(
+        db::query("UPDATE native_transfers SET state='signing',signing_attempts=1 WHERE id=$1")
+            .bind(child)
+            .execute(pool)
+            .await,
+    );
+    let original = need(
+        db::query_scalar::<_, String>("SELECT customer_request FROM native_transfers WHERE id=$1")
+            .bind(child)
+            .fetch_one(pool)
+            .await,
+    );
+    let original = need(decode(&original));
+    let activity = Uuid::new_v4();
+    let response = json!({"activity":{"id":activity,"organizationId":original["organizationId"],"type":"ACTIVITY_TYPE_SIGN_RAW_PAYLOAD_V2","intent":{"signRawPayloadIntentV2":original["parameters"]},"status":"ACTIVITY_STATUS_REJECTED"}});
+    need(signing::retain(stage, org, child, response.clone()).await);
+    need(signing::retain(stage, org, child, response.clone()).await);
+    assert_eq!(
+        need(
+            db::query_scalar::<_, i64>(
+                "SELECT count(*) FROM native_signing_observations WHERE transfer_id=$1"
+            )
+            .bind(child)
+            .fetch_one(pool)
+            .await
+        ),
+        1
+    );
+    let mut changed = response.clone();
+    changed["activity"]["id"] = json!(Uuid::new_v4());
+    assert!(signing::retain(stage, org, child, changed).await.is_err());
+    let mut changed = response;
+    changed["activity"]["intent"]["signRawPayloadIntentV2"]["payload"] = json!("replacement");
+    assert!(signing::retain(stage, org, child, changed).await.is_err());
+    assert!(
+        db::query("DELETE FROM native_signing_activities WHERE transfer_id=$1")
+            .bind(child)
+            .execute(pool)
+            .await
+            .is_err()
+    );
+    webhooks::assert_storage(stage, org, user, &headers).await;
     let evidence = need(std::env::var("AZUMS_TEST_NATIVE_CONTRACT_EVIDENCE"));
     let responses = json!({
         "get_v1_organizations_org_native_collections":need(receiving::list(stage,org,None).await),
@@ -581,7 +623,8 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
         "get_v1_organizations_org_native_policy":need(policy::read(stage,org).await),
         "get_v1_organizations_org_native_batches":need(batches::list(stage,org,None).await),
         "get_v1_organizations_org_native_treasury":need(treasury::list(stage,org).await),
-        "get_v1_organizations_org_native_records":need(records::list(stage,org).await)
+        "get_v1_organizations_org_native_records":need(records::list(stage,org).await),
+        "get_v1_organizations_org_native_webhooks":need(webhooks::list(stage,org).await)
     });
     need(std::fs::write(
         evidence,

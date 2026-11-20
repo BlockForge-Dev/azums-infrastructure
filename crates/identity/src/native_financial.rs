@@ -12,10 +12,12 @@ mod policy;
 pub(super) mod polling;
 mod receiving;
 mod records;
+pub(super) mod signing;
 #[cfg(test)]
 pub(crate) mod tests;
 pub(super) mod transfers;
 mod treasury;
+pub(super) mod webhooks;
 
 pub(super) fn enabled(config: &Config) -> bool {
     native_wallets::enabled(config)
@@ -37,6 +39,7 @@ pub(super) fn path(path: &str) -> bool {
                     | "treasury"
                     | "batches"
                     | "records"
+                    | "webhooks"
             ))
 }
 pub(super) fn key(h: &HeaderMap) -> Result<String> {
@@ -177,7 +180,9 @@ pub(super) async fn route(
     );
     operations::require(
         &actor,
-        if p[4] == "records" {
+        if p[4] == "webhooks" {
+            "webhooks:read"
+        } else if p[4] == "records" {
             "outcomes:read"
         } else if transfer {
             "payouts:read"
@@ -191,7 +196,9 @@ pub(super) async fn route(
     if method != Method::GET {
         operations::require(
             &actor,
-            if transfer {
+            if p[4] == "webhooks" {
+                "webhooks:write"
+            } else if transfer {
                 "payouts:write"
             } else if collection {
                 "collections:write"
@@ -211,6 +218,41 @@ pub(super) async fn route(
     }
     drop(conn);
     match &p[4..] {
+        ["payouts", id, "signing-reconcile"] if method == Method::POST => {
+            signing::reconcile(state, org, uid(id)?).await
+        }
+        ["webhooks", id, "replay"] if method == Method::POST => {
+            webhooks::replay(
+                state,
+                org,
+                uid(id)?,
+                h,
+                actor.workflow_owner().ok_or_else(denied_human)?,
+                request,
+            )
+            .await
+        }
+        ["webhooks"] if method == Method::GET => webhooks::list(state, org).await,
+        ["webhooks"] if method == Method::POST => {
+            webhooks::create(
+                state,
+                org,
+                actor.workflow_owner().ok_or_else(denied_human)?,
+                body,
+                request,
+            )
+            .await
+        }
+        ["webhooks", id, "disable"] if method == Method::POST => {
+            webhooks::disable(
+                state,
+                org,
+                uid(id)?,
+                actor.workflow_owner().ok_or_else(denied_human)?,
+                request,
+            )
+            .await
+        }
         ["records"] if method == Method::GET => records::list(state, org).await,
         ["batches"] if method == Method::GET => batches::list(state, org, None).await,
         ["batches", id] if method == Method::GET => batches::list(state, org, Some(uid(id)?)).await,

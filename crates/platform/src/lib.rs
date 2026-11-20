@@ -380,6 +380,22 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                44,
+                Cow::Borrowed("native webhooks"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0044_native_webhooks.sql")),
+                false,
+            ),
+            Migration::new(
+                45,
+                Cow::Borrowed("native signing observations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0045_native_signing_observations.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
