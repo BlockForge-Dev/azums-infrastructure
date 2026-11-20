@@ -6,9 +6,18 @@ amounts, visible failure/reconciliation states, and matching customer/admin view
 Passing unit tests or a connected provider credential is not that completion.
 
 Current priority: complete the [wallet-first customer flow](wallet-first-workflow.md)
-before continuing billing or the other financial products. The founder's reply
-prioritizing wallets was not treated as approval to execute the alternative device
-helper. No new enrollment scope or provider creation has been armed.
+before activating billing or the other financial products. On 20 November the
+founder approved the bounded replacement case and saved its genuine passkey.
+Preparation and one reservation succeeded, but incomplete Chrome helper readback
+stopped device execution. The scope is closed; complete authenticated provider
+inventories found zero new children and no creation activity for either exact
+case. No new signing or money authority was granted. See the
+[closed wallet checkpoint](staging-wallet-activation.md).
+
+The next native financial slice adds exact USDC encoders, customer-signature
+verification and correlated finalized-receipt observations inside the existing
+Rust provider crate. It does not enable financial endpoints or post ledger credit.
+See [native USDC implementation and remaining acceptance](native-usdc-workflow.md).
 
 ## Implemented in this slice
 

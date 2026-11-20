@@ -14,8 +14,11 @@ pending; this update did not arm its one-off allowance.
 On 20 November the real customer passkey handoff succeeded, but a typed-versus-
 object JSON digest mismatch stopped preparation before any Turnkey dispatch. The
 expired original registration is retained and its scope is closed. The correction
-and [replacement candidate requiring separate approval](staging-wallet-activation.md)
-preserve the one-workspace limit; no replacement scope is currently active.
+preserves the one-workspace limit. The founder approved the separate replacement
+and saved its fresh customer passkey. Its public intent passed inspection, but
+Chrome's incomplete helper readback stopped execution before any provider request.
+The replacement scope is now closed, with one consumed reservation and zero new
+provider workspaces. See the [current closed-case checkpoint](staging-wallet-activation.md).
 
 1. **Account access.** The customer registers, verifies their email, sets up MFA
    and signs in. The active organization and `wallets:write` permission determine
@@ -38,8 +41,8 @@ preserve the one-workspace limit; no replacement scope is currently active.
    parent, customer attestation and two account derivations are frozen. The
    guarded, manually device-approved provider operation has at most fifteen
    minutes and one durable attempt. No application creation or signing grant is
-   added. The proposed operator helper still needs founder approval; it has not
-   run. This manual proof is not the permanent production enrollment design.
+   added. The approved replacement helper has not run. This manual proof is not
+   the permanent production enrollment design.
 5. **Independent confirmation.** Rust reads the original Turnkey activity, full
    intent, device vote, child workspace, customer-only root, wallet and before/after
    workspace sets. Only accepted evidence can connect the wallet. An unresolved
@@ -76,8 +79,9 @@ the temporary one-off cannot be silently promoted into a reusable application gr
 | Tenant and owner admission, immutable attempt, concurrency and expiry | Isolated PostgreSQL tests passed |
 | Lost setup response after reload | Frontend regression passed; original reference and key preserved |
 | Lost public-attestation acknowledgement | Frontend regression passed; one passkey prompt, exact replay |
-| Provider/device helper safeguards | Six isolated tests passed; helper not executed or approved |
-| Genuine one-off customer passkey and new provider wallet | Pending; zero enrollments, new attempts and connected accounts at the hosted checkpoint |
+| Provider/device helper safeguards | Seven isolated tests passed; the approved replacement helper was not executed because complete source readback failed |
+| Genuine customer passkey | Two actual customer public registrations accepted; no private key read or virtual authenticator used |
+| New provider wallet | Not completed; replacement guard closed, one reservation consumed, zero creation activities and zero connected native accounts |
 | Actual balance observation for the new wallet | Pending creation and ownership confirmation |
 | Worker and watchdog liveness | Hosted checks passed; no customer wallet or zero balance fabricated |
 

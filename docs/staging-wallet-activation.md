@@ -1,6 +1,47 @@
 # One-off unfunded Turnkey creation: revised scope
 
-## Current checkpoint and replacement candidate
+## Current checkpoint: replacement closed without provider submission
+
+The founder explicitly approved replacement
+`f1577464-b68b-43c1-abc2-da162d1b7f17` and saved its genuine customer passkey.
+Rust accepted enrollment `09b05170-b9c6-4c83-98da-3a3268157e7e` and the deployed
+registration-digest correction matched that public credential. The original
+registration and its expiry were not changed.
+
+The replacement guard was prepared at `2026-11-20T06:51:06.029349Z`, with an
+absolute expiry of `2026-11-20T06:58:42.213413Z` (07:58:42 Lagos). One durable
+reservation was consumed. Chrome exposed only a partial console entry, so the
+operator could not verify the complete helper before execution. **The helper was
+never executed, no Turnkey device prompt was opened and no provider creation was
+submitted.** The scope was unmounted and deleted at
+`2026-11-20T06:57:53.246465Z`. No provider permission was granted.
+
+The immutable guard remains historically `unknown` after conservative closure;
+this is not a claim that a provider request occurred. Its `dispatch_attempts=1`
+records the consumed reservation. An authenticated, complete activity inventory
+at `2026-11-20T07:20:54.869406Z` found no pending or completed creation activity
+for either exact child name. The complete child inventory also remained unchanged:
+only historical control child `94dbb0ce-1d15-48d1-a834-51f7699c8db0`, no new wallet
+and no delegated allow policy. That historical child must not be substituted for
+the customer-passkey wallet.
+
+There is **no active enrollment scope and no retry authorization**. The existing
+workspace-wide guard stays consumed; it must not be reset, extended or bypassed.
+Two real public customer registrations are retained, with zero connected native
+accounts. Completing creation still requires a reliable, reviewed operator
+handoff and a separately authorized way forward that preserves the closed history
+and one-workspace bound. No further passkey registration should be requested just
+to diagnose the operator tools.
+
+See [closed replacement evidence](../evidence/wallet-creation/2026-11-20/replacement-attempt.json),
+[provider child inventory](../evidence/wallet-creation/2026-11-20/replacement-provider-inventory.json)
+and [complete provider activity inventory](../evidence/wallet-creation/2026-11-20/closed-case-activity-inventory.json).
+The data-only browser handoff diagnostics did not evaluate the helper or prove
+device submission. Windows denied clipboard entry; the short-command experiment
+was stopped and the provider tab received a normal reload. Browser security,
+native passkeys and authenticator verification were not disabled or replaced.
+
+## Original digest failure (historical)
 
 On 20 November the genuine founder customer passkey was saved and accepted by
 Rust as enrollment `340c19dd-5185-40a3-b455-74f10a744513`. Preparation stopped

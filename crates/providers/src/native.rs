@@ -9,6 +9,8 @@ use secp256k1::{
 use serde::{Deserialize, Serialize};
 use tiny_keccak::{Hasher, Keccak};
 
+pub mod usdc;
+
 pub fn hex(bytes: &[u8]) -> String {
     HEXLOWER.encode(bytes)
 }
@@ -213,50 +215,64 @@ impl BaseTransfer {
         Ok(rlp_list(fields))
     }
     pub fn verify_signature(&self, r: &str, s: &str, v: u8) -> Result<VerifiedTransaction> {
-        let r: [u8; 32] = unhex(r)?
-            .try_into()
-            .map_err(|_| "native signature scalar must be 32 bytes")?;
-        let s: [u8; 32] = unhex(s)?
-            .try_into()
-            .map_err(|_| "native signature scalar must be 32 bytes")?;
-        let recovery = RecoveryId::try_from(i32::from(v))
-            .map_err(|_| "invalid native signature recovery id")?;
-        let compact: [u8; 64] = [r.as_slice(), s.as_slice()]
-            .concat()
-            .try_into()
-            .map_err(|_| "invalid signature size")?;
-        let signature = RecoverableSignature::from_compact(&compact, recovery)
-            .map_err(|_| "invalid native signature scalars")?;
-        let original = signature.to_standard();
-        let mut normalized = original;
-        normalized.normalize_s();
-        if original != normalized {
-            return Err("noncanonical high-S signature refused");
-        }
-        if v > 1 {
-            return Err("invalid native signature recovery id");
-        }
-        let key = Secp256k1::verification_only()
-            .recover_ecdsa(Message::from_digest(keccak(&self.unsigned()?)), &signature)
-            .map_err(|_| "native customer signature verification failed")?;
-        if !ethereum_public_address(&key).eq_ignore_ascii_case(&self.sender) {
-            return Err("native signature belongs to another customer wallet");
-        }
-        let mut fields = self.fields()?;
-        fields.extend([
-            rlp_integer(Self::CHAIN * 2 + 35 + u64::from(v)),
-            rlp_bytes(trim(&r)),
-            rlp_bytes(trim(&s)),
-        ]);
-        let bytes = rlp_list(fields);
-        let id = format!("0x{}", hex(&keccak(&bytes)));
-        Ok(VerifiedTransaction {
-            network: Network::BaseSepolia,
-            encoded: format!("0x{}", hex(&bytes)),
-            id,
-            bytes,
-        })
+        verify_base_signature(&self.sender, Self::CHAIN, self.fields()?, r, s, v)
     }
+}
+fn verify_base_signature(
+    sender: &str,
+    chain: u64,
+    mut fields: Vec<Vec<u8>>,
+    r: &str,
+    s: &str,
+    v: u8,
+) -> Result<VerifiedTransaction> {
+    let r: [u8; 32] = unhex(r)?
+        .try_into()
+        .map_err(|_| "native signature scalar must be 32 bytes")?;
+    let s: [u8; 32] = unhex(s)?
+        .try_into()
+        .map_err(|_| "native signature scalar must be 32 bytes")?;
+    let recovery =
+        RecoveryId::try_from(i32::from(v)).map_err(|_| "invalid native signature recovery id")?;
+    let compact: [u8; 64] = [r.as_slice(), s.as_slice()]
+        .concat()
+        .try_into()
+        .map_err(|_| "invalid signature size")?;
+    let signature = RecoverableSignature::from_compact(&compact, recovery)
+        .map_err(|_| "invalid native signature scalars")?;
+    let original = signature.to_standard();
+    let mut normalized = original;
+    normalized.normalize_s();
+    if original != normalized {
+        return Err("noncanonical high-S signature refused");
+    }
+    if v > 1 {
+        return Err("invalid native signature recovery id");
+    }
+    let mut unsigned = fields.clone();
+    unsigned.extend([rlp_integer(chain), rlp_bytes(&[]), rlp_bytes(&[])]);
+    let key = Secp256k1::verification_only()
+        .recover_ecdsa(
+            Message::from_digest(keccak(&rlp_list(unsigned))),
+            &signature,
+        )
+        .map_err(|_| "native customer signature verification failed")?;
+    if !ethereum_public_address(&key).eq_ignore_ascii_case(sender) {
+        return Err("native signature belongs to another customer wallet");
+    }
+    fields.extend([
+        rlp_integer(chain * 2 + 35 + u64::from(v)),
+        rlp_bytes(trim(&r)),
+        rlp_bytes(trim(&s)),
+    ]);
+    let bytes = rlp_list(fields);
+    let id = format!("0x{}", hex(&keccak(&bytes)));
+    Ok(VerifiedTransaction {
+        network: Network::BaseSepolia,
+        encoded: format!("0x{}", hex(&bytes)),
+        id,
+        bytes,
+    })
 }
 pub struct VerifiedTransaction {
     network: Network,

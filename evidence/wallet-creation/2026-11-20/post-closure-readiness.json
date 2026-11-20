@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_POST_CLOSURE_READ_ONLY_STATE",
+  "recorded_at": "2026-11-20T07:29:34.702468+00:00",
+  "application_source_commit": "436b5aa1283597d8eddb257211be90a654259b69",
+  "backend_image": "sha256:909bc1295abd88fb0e69a91ee12849f61988cf961a145a63b02fec9b2ec42ee3",
+  "migration_count": 41,
+  "readiness": {
+    "environment": "staging",
+    "generated_at_epoch": 1795159774,
+    "modules": [
+      {
+        "detail": "Azums login, email verification, MFA, invitations and member access are connected. New staging workspaces include the proposed two-seat Developer allowance.",
+        "href": "/app/team",
+        "id": "account",
+        "status": "available",
+        "title": "Account and team"
+      },
+      {
+        "detail": "Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.",
+        "href": "/app/wallets",
+        "id": "wallets",
+        "status": "limited",
+        "title": "Wallets and balances"
+      },
+      {
+        "detail": "Test purchases are closed pending renewal acceptance. Existing billing records, paid terms and monitoring remain available.",
+        "href": "/app/billing",
+        "id": "billing",
+        "status": "limited",
+        "title": "Plans and billing"
+      },
+      {
+        "detail": "Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.",
+        "href": "/app/developers",
+        "id": "developers",
+        "status": "limited",
+        "title": "API keys and webhooks"
+      },
+      {
+        "detail": "Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.",
+        "href": "/app/collections",
+        "id": "collections",
+        "status": "unavailable",
+        "title": "Collections and merchant checkout"
+      },
+      {
+        "detail": "Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.",
+        "href": "/app/payouts",
+        "id": "payouts",
+        "status": "unavailable",
+        "title": "Payouts and treasury"
+      },
+      {
+        "detail": "A genuine CCTP workflow is not connected.",
+        "href": "/app/cross-chain",
+        "id": "cross-chain",
+        "status": "unavailable",
+        "title": "Cross-chain"
+      },
+      {
+        "detail": "External screening, production Verified Outcomes and recovery execution are not connected.",
+        "href": "/app/compliance",
+        "id": "compliance",
+        "status": "unavailable",
+        "title": "Compliance and recovery"
+      }
+    ],
+    "providers": [
+      {
+        "checked_at_epoch": 1795159774,
+        "configured": true,
+        "connection": "connected",
+        "detail": "RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",
+        "id": "alchemy",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795159774,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",
+        "id": "turnkey",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795159774,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Test purchases are closed. Existing verified receipts, paid terms and reconciliation remain available.",
+        "id": "paystack",
+        "mode": "test",
+        "networks": [],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": null,
+        "configured": true,
+        "connection": "not_checked",
+        "detail": "Read-only Ethereum and Solana mainnet intelligence. No automatic credit-consuming probe, testnet clearance, Base coverage or sanctions decision is implied.",
+        "id": "anchain",
+        "mode": "read_only_intelligence",
+        "networks": [
+          "solana_mainnet",
+          "ethereum_mainnet"
+        ],
+        "production_approved": false
+      }
+    ],
+    "real_money_enabled": false
+  },
+  "worker_health": [
+    {
+      "code": "no_wallets_due",
+      "fresh": true,
+      "service": "native-observer",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "payment-worker",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "mail-worker",
+      "success": true
+    }
+  ],
+  "watchdog_fresh": true,
+  "financial_counts": {
+    "commercial_checkouts": 1,
+    "commercial_payment_receipts": 1,
+    "commercial_access_grants": 1,
+    "commercial_subscriptions": 0,
+    "commercial_subscription_dispatches": 1,
+    "commercial_subscription_invoices": 0,
+    "native_wallet_enrollments": 2,
+    "native_wallet_accounts": 0,
+    "turnkey_oneoff_creations": 1,
+    "turnkey_oneoff_resolutions": 0,
+    "iam_staff_access": 1
+  },
+  "counts_match_expected_closed_attempt": true,
+  "closed_guard": {
+    "state": "unknown",
+    "reservation_consumed": true,
+    "closed": true,
+    "expired": true
+  },
+  "manual_scope_unmounted": true,
+  "manual_scope_file_removed": true,
+  "reusable_provisioning_permission_mounted": false,
+  "financial_or_provider_mutations_by_this_check": false,
+  "new_screening_requested": false,
+  "native_usdc_code_deployed": false
+}

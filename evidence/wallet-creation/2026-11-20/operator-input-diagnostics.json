@@ -1,0 +1,18 @@
+{
+  "status": "NOT_ACCEPTED",
+  "scope": "NORMAL_BROWSER_OPERATOR_INPUT_DIAGNOSTICS",
+  "recorded_at": "2026-11-20T07:29:34.886897+00:00",
+  "reviewed_source_sha256": "00b43a5261eecdcead771e44c955dc7e6eda483fda6da287729a592885d07202",
+  "full_helper_execution_marker_exists": false,
+  "full_helper_evaluated": false,
+  "provider_creation_submissions": 0,
+  "device_prompt_opened": false,
+  "browser_protections_changed": false,
+  "clipboard_entry_failed": true,
+  "short_data_only_transport_proof_completed": false,
+  "data_only_slow_typing_process_stopped": true,
+  "data_only_fast_checks_stopped_before_unverified_execution": true,
+  "provider_page_normal_reload_requested": true,
+  "temporary_browser_data_cleanup_independently_verified": false,
+  "no_retry_authority_granted": true
+}

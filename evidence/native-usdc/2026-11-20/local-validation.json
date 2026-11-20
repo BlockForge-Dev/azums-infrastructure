@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_NATIVE_USDC_ENCODING_SIGNATURES_AND_RECEIPT_OBSERVATIONS",
+  "recorded_at": "2026-11-20T07:28:53.285189+00:00",
+  "checks": [
+    {
+      "check": "rust_workspace",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 147,
+      "database_suites_ignored": 3
+    },
+    {
+      "check": "clippy_workspace",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "check": "rustfmt",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "check": "frontend_contract",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "check": "commercial_contract",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "check": "secret_scan",
+      "status": "PASS",
+      "exit_code": 0,
+      "summary": "Credential-pattern gate PASS: 2075 non-ignored files considered; no matching credentials. Binary artifacts not inspected."
+    }
+  ],
+  "source_file_sha256": {
+    "crates/providers/src/native.rs": "6348097be7c1c4e76c4e8b391d28ff04cc7b65e7cfa8d0a60e94eb78f0a453a1",
+    "crates/providers/src/native/usdc.rs": "10715013f5a16fe81e5cdbb3fc803257e9f536f50d4dd87297435f24a13f60a3",
+    "crates/providers/src/native/usdc/receipts.rs": "310d9c29720fc9eaad1098183a27e21318249457483ffbe31684fbbb0f5a9304",
+    "crates/providers/src/native/usdc/tests.rs": "9cac40efa2f83f690783853f60fe5d93aedbb70bb9147e8f2e54de750a5ae1ca"
+  },
+  "provider_test_count": 25,
+  "new_native_usdc_tests": 13,
+  "database_schema_changed": false,
+  "frontend_changed": false,
+  "api_contracts_changed": false,
+  "provider_calls_in_test_suite": 0,
+  "financial_operations_executed": 0,
+  "wallet_created": false,
+  "hosted_native_transfer_accepted": false,
+  "production_money_enabled": false
+}

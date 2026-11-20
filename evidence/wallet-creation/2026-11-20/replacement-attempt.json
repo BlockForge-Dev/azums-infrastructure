@@ -1,0 +1,122 @@
+{
+  "correction-inspection-20261120.json": {
+    "creation_authorized_by_this_check": false,
+    "original_enrollment_unexpired": false,
+    "original_registration_matches": true,
+    "provider_dispatch_attempts": 0,
+    "provider_request_submitted": false,
+    "state": "expired",
+    "status": "PASS",
+    "scope": "GENUINE_RETAINED_CUSTOMER_PUBLIC_REGISTRATION_READ_ONLY",
+    "source_commit": "436b5aa1283597d8eddb257211be90a654259b69",
+    "recorded_at": "2026-11-20T06:08:55.048138+00:00",
+    "expiry_extended": false,
+    "new_provider_request": false
+  },
+  "replacement-scope-20261120.json": {
+    "scope": {
+      "attempt_id": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+      "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+      "owner_id": "163af4f1-ed18-4aad-ba8f-a791e2464c2e",
+      "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+      "issued_epoch": 1795157047,
+      "expires_epoch": 1795157947
+    },
+    "source_commit": "436b5aa1283597d8eddb257211be90a654259b69",
+    "provider_permission_granted": false,
+    "operator_method_approved_by": "Explicit founder approval of fresh candidate f1577464-b68b-43c1-abc2-da162d1b7f17",
+    "provider_creation_attempted": false
+  },
+  "replacement-inspection-20261120.json": {
+    "creation_authorized_by_this_check": false,
+    "original_enrollment_unexpired": true,
+    "original_registration_matches": true,
+    "provider_dispatch_attempts": 0,
+    "provider_request_submitted": false,
+    "state": "awaiting_manual_approval"
+  },
+  "replacement-prepared-status-20261120.json": {
+    "id": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+    "state": "prepared",
+    "closed_at": null,
+    "child_name": "Azums staging control proof f1577464-b68b-43c1-abc2-da162d1b7f17",
+    "armed_at_utc": "2026-11-20T06:51:06.029349",
+    "activity_type": "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8",
+    "intent_sha256": "72fc761e535710e6f9316a6314679702633328e0f556d708ba5390465ab98ff7",
+    "expires_at_utc": "2026-11-20T06:58:42.213413",
+    "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+    "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+    "expires_at_lagos": "2026-11-20T07:58:42.213413",
+    "dispatch_attempts": 0,
+    "dispatch_eligible": true,
+    "new_provider_permission_granted": false,
+    "provider_creation_submitted_by_operator": false
+  },
+  "replacement-reserved-status-20261120.json": {
+    "id": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+    "state": "reserved",
+    "closed_at": null,
+    "child_name": "Azums staging control proof f1577464-b68b-43c1-abc2-da162d1b7f17",
+    "armed_at_utc": "2026-11-20T06:51:06.029349",
+    "activity_type": "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8",
+    "intent_sha256": "72fc761e535710e6f9316a6314679702633328e0f556d708ba5390465ab98ff7",
+    "expires_at_utc": "2026-11-20T06:58:42.213413",
+    "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+    "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+    "expires_at_lagos": "2026-11-20T07:58:42.213413",
+    "dispatch_attempts": 1,
+    "dispatch_eligible": false,
+    "new_provider_permission_granted": false,
+    "provider_creation_submitted_by_operator": false
+  },
+  "replacement-closure-20261120.json": {
+    "status": "TEMPORARY_SCOPE_CLOSED",
+    "reason": "approved_case_completed_or_stopped",
+    "scope_unmounted": true,
+    "scope_file_removed": true,
+    "customer_registration_retained": true,
+    "provider_creation_attempts": 1,
+    "new_provider_permission_granted": false,
+    "native_accounts": 0,
+    "recorded_at": "2026-11-20T06:57:53.246465+00:00"
+  },
+  "retained_state": {
+    "enrollments": [
+      {
+        "id": "340c19dd-5185-40a3-b455-74f10a744513",
+        "state": "expired",
+        "expires_at": "2026-11-20T05:39:43.585325+00:00",
+        "public_passkey_retained": true,
+        "dispatch_attempts": 0
+      },
+      {
+        "id": "09b05170-b9c6-4c83-98da-3a3268157e7e",
+        "state": "awaiting_manual_approval",
+        "expires_at": "2026-11-20T06:58:42.213413+00:00",
+        "public_passkey_retained": true,
+        "dispatch_attempts": 0
+      }
+    ],
+    "guards": [
+      {
+        "id": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+        "state": "unknown",
+        "dispatch_attempts": 1,
+        "closed_at": "2026-11-20T06:57:51.439096+00:00",
+        "expires_at": "2026-11-20T06:58:42.213413+00:00"
+      }
+    ],
+    "native_accounts": 0,
+    "scope_configured": false,
+    "watchdog_fresh": true
+  },
+  "status": "NOT_COMPLETED_NO_PROVIDER_SUBMISSION",
+  "source_commit": "436b5aa1283597d8eddb257211be90a654259b69",
+  "recorded_at": "2026-11-20T06:59:53.614978+00:00",
+  "customer_fresh_passkey_accepted": true,
+  "provider_submission_execution_marker_exists": false,
+  "actual_provider_submissions_by_helper": 0,
+  "durable_reservations_consumed": 1,
+  "reason": "complete_console_source_could_not_be_verified_before_expiry; no Enter or device request executed",
+  "real_money_enabled": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "READ_ONLY_COMPLETE_PROVIDER_INVENTORY_AFTER_CLOSED_ATTEMPT",
+  "recorded_at": "2026-11-20T06:59:55.312985+00:00",
+  "child_ids": [
+    "94dbb0ce-1d15-48d1-a834-51f7699c8db0"
+  ],
+  "new_provider_workspaces_created": 0,
+  "delegated_allow_policies": 0,
+  "inventory_complete": true,
+  "provider_creation_submitted_by_check": false,
+  "historical_child_is_not_customer_passkey_wallet": true
+}
