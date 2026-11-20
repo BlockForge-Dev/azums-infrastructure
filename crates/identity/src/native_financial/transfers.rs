@@ -661,11 +661,18 @@ pub(crate) async fn tick(state: &IdentityState) -> Result<usize> {
     db::query("UPDATE native_transfers SET state=CASE state WHEN 'signing' THEN 'signing_unknown' ELSE 'unknown_outcome' END,updated_at=clock_timestamp() WHERE state IN ('signing','dispatching') AND updated_at<clock_timestamp()-interval '90 seconds'").execute(&state.pool).await?;
     let row:Option<(Uuid,Uuid)>=db::query_as("WITH due AS(SELECT id FROM native_transfers WHERE state IN ('signed','unknown_outcome') AND signature_cipher IS NOT NULL AND updated_at<clock_timestamp()-interval '1 minute' ORDER BY updated_at,id FOR UPDATE SKIP LOCKED LIMIT 1) UPDATE native_transfers t SET updated_at=clock_timestamp() FROM due WHERE t.id=due.id RETURNING t.organization_id,t.id").fetch_optional(&state.pool).await?;
     let Some((org, id)) = row else { return Ok(0) };
-    let _observed = tokio::time::timeout(
+    let observed = tokio::time::timeout(
         std::time::Duration::from_secs(25),
         reconcile(state, org, id),
     )
     .await;
     // Missing final evidence is a pending original, never failure or retry permission.
-    Ok(1)
+    if matches!(observed, Ok(Ok(_))) {
+        Ok(1)
+    } else {
+        Err(Error(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "original reconciliation deferred",
+        ))
+    }
 }

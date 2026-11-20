@@ -134,11 +134,11 @@
     "crates/identity/src/native_financial/batches.rs": "9edcdd566ad47a6add5e0710017fb9ea378c81282f80ea44e65c616c776ae553",
     "crates/identity/src/native_financial/orders.rs": "8e9ba2cd678c81027357929b34c863933e7a700603200b19640b761c87b67578",
     "crates/identity/src/native_financial/policy.rs": "6654b8fbe5b85fcc13d1beeb34f991dcdd346180a49c457edb2425fb7ee270c0",
-    "crates/identity/src/native_financial/polling.rs": "e668d742e62cd29e6bf6cc25ba7163063b586963c1983624a2a291acd0d72474",
+    "crates/identity/src/native_financial/polling.rs": "a38b9ba3359529d0d3b6ce6d9cb5c9467461412c811db0b9d3aab677a1e1d4ce",
     "crates/identity/src/native_financial/receiving.rs": "40b3d7829b06d85de3d89c0ad881da2f44db93368b13cf772cbaff547d799378",
     "crates/identity/src/native_financial/records.rs": "6a04ea67d33f9b58dd205fa7c552c6b45ff53ba996403b5a09b4e6cc0878569f",
     "crates/identity/src/native_financial/tests.rs": "53624149e2ffdf6de1c47b523c35709f3251a15af8612d6d0abe4b0bd73372ea",
-    "crates/identity/src/native_financial/transfers.rs": "b526e72f92b4fc12605170bdbe5712482119e556e7ec408c61edf2ddaf88a09c",
+    "crates/identity/src/native_financial/transfers.rs": "95df591d2c2798696132fba56abb66ac564b886882a0e527b703aceb592dd1bd",
     "crates/identity/src/native_financial/treasury.rs": "c282d6d40f88ef4df7f793cf2c306d682ba0dcbe006ce6f29fcacbb9c632bc1a",
     "crates/providers/src/collections.rs": "6a50dc19d81f954355cc3b1ce80be61b216ab29e773ed9392216e902b8498c33",
     "crates/providers/src/collections/tests.rs": "4669d4923e99efaf42f703669c263e9b9f610b1318c9543f5a3e8dad6ae28a9d",
@@ -148,5 +148,10 @@
     "tools/native_financial_contract.py": "31dbe8904286a326ad77fad904daacd986ef8287db2391e6890cf12ac460950e"
   },
   "scope_note": "Default Rust suite: 154 passed, 3 ignored. Commercial/native and staff PostgreSQL suites separately executed. Final commercial/native suite repeated after the test-only suspension update. These are isolated protocol checks; provider acceptance remains false.",
-  "final_clippy_recheck": "PASS after the test-only suspension update"
+  "final_clippy_recheck": "PASS after the test-only suspension update",
+  "final_observation_review": {
+    "workspace_tests": "PASS",
+    "clippy": "PASS",
+    "note": "A pending transfer or lookup now reports deferred observation; it never implies success or retry."
+  }
 }

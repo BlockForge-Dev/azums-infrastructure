@@ -172,7 +172,15 @@ async fn scan(state: &IdentityState, c: &Claim) -> Result<()> {
   .bind(c.id).bind(id).bind(success).execute(&state.pool).await?;
     }
     orders::assess_destination(state, c.org, c.id).await?;
-    Ok(())
+    let pending:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_deposit_lookups WHERE receiving_id=$1 AND state='pending')").bind(c.id).fetch_one(&state.pool).await?;
+    if pending {
+        Err(Error(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "original receiving lookup remains pending",
+        ))
+    } else {
+        Ok(())
+    }
 }
 pub(crate) async fn tick(state: &IdentityState) -> Result<usize> {
     if !enabled(&state.config) {
