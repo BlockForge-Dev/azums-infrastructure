@@ -163,8 +163,10 @@ The local workflow run began at `2026-11-19T23:25:43.664622+01:00` and finished
 at `2026-11-20T01:09:26.084023+01:00` (Africa/Lagos).
 The complete task also included the earlier unit/build and hosted checks.
 
-GitHub-hosted CI remains a separate gate. The prior application jobs did not
-start because of the account billing/spending limit; no hosted CI pass is claimed.
+GitHub-hosted CI remains a separate gate. All seven jobs for test bundle
+`2060037c0de794f99ccd77522dda9b872e7ca58a` did not start because of the
+account billing/spending limit; their executed step count is zero. The exact
+annotations are retained in `hosted-ci.json`. No hosted CI pass is claimed.
 
 ## Evidence
 
