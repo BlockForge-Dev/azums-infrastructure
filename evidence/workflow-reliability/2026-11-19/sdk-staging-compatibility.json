@@ -1,0 +1,9 @@
+{
+  "status": "GAP_CONFIRMED",
+  "scope": "LOCAL_SDK_STAGING_CREDENTIAL_FORMAT_COMPATIBILITY",
+  "constructor_rejects_staging_key_prefix": true,
+  "transport_calls": 0,
+  "real_credential_used": false,
+  "source": "sdk/typescript/src/index.ts:23",
+  "required_work": "Generate a real-service SDK from the actual Rust contracts and validate its staging credential/session model; changing only the key regex is insufficient."
+}

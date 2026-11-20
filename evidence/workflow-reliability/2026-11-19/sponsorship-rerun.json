@@ -1,0 +1,215 @@
+{
+  "scope": "ISOLATED_LOCAL_FIXTURE_PRODUCT_FAILURE_WORKFLOWS",
+  "source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+  "image_id": "sha256:82aadb55594cb6db7e92ff2d5e65fc5cc2719c6e533d096356c0a105d2feeed3",
+  "test_files_sha256": {
+    "tools/check_product_workflows.py": "d09a1422e4aa5ab559350c670a9955cee3d7bfa0434a4affbde0d9da87a69e64",
+    "tools/check_v2_m11.py": "8deeee1d780dfb61aeb92ad2d8b2ea7bfd94bf15e4dfc713a1f3c38af63901bd",
+    "tools/check_v2_m21.py": "a54e684f076e347cbc243bfc1d2a16280977b3ddb9e8cbf5a177ce33dc59808b",
+    "tools/check_v2_m22.py": "f4a88310e98750acfffe932da9c3be453fc5abdaca4b95a436adff2de639e2f8"
+  },
+  "provider_requests": 0,
+  "hosted_databases_touched": false,
+  "real_money": false,
+  "checks": [
+    {
+      "milestone": 21,
+      "module": "check_v2_m21",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Solana-only capabilities require customer and separate company signatures; 100 mapped fixture sources are provisioned with no funded SOL claim",
+          "status": "PASS"
+        },
+        {
+          "name": "three distinct keys and container mounts separate company protocol signing from API/worker/lab; Base and malformed fee policies fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+          "status": "PASS"
+        },
+        {
+          "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+          "status": "PASS"
+        },
+        {
+          "name": "100 actual malicious competing approvals across USDC/USDT reserve seven 5000-lamport liabilities under one 35000-lamport tenant/day cap and atomically deny 93",
+          "status": "PASS"
+        },
+        {
+          "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "USDT and USDC share native SOL fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with separate rent zero",
+          "status": "PASS"
+        },
+        {
+          "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+          "status": "PASS"
+        },
+        {
+          "name": "fee spikes, unverified token-account rent and unavailable quotes cannot create a signable sponsored template or invented rent spend",
+          "status": "PASS"
+        },
+        {
+          "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+          "status": "PASS"
+        },
+        {
+          "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+          "status": "PASS"
+        },
+        {
+          "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+          "status": "PASS"
+        },
+        {
+          "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors USDT with a different company protocol key and independent ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real SOL or billing claims",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_seconds": 701.46
+    },
+    {
+      "milestone": 22,
+      "module": "check_v2_m22",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "100 provisioned Base source mappings explicitly register fixture smart accounts with customer binding and no deployed/certified or funded ETH claim",
+          "status": "PASS"
+        },
+        {
+          "name": "distinct customer, provider, Solana-company and Base-company keys preserve isolated mounts and canonical bounded Base gas policy inputs",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinary EOA gasless, relay, unregistered wallets and forged certification fail explicitly; exact registration replay retains one account identity",
+          "status": "PASS"
+        },
+        {
+          "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+          "status": "PASS"
+        },
+        {
+          "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+          "status": "PASS"
+        },
+        {
+          "name": "100 competing approvals across 50 eligible Base sources admit seven bounded fee liabilities, deny 86 at the daily fee cap and fence seven conflicting source-wallet proposals",
+          "status": "PASS"
+        },
+        {
+          "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "Base USDC preserves separate ETH fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with no principal gas deduction",
+          "status": "PASS"
+        },
+        {
+          "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+          "status": "PASS"
+        },
+        {
+          "name": "fee spikes, rejected paymaster, validation reentry, unsupported calls and unavailable quotes cannot create a signable sponsored template or an invented UserOperation",
+          "status": "PASS"
+        },
+        {
+          "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+          "status": "PASS"
+        },
+        {
+          "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+          "status": "PASS"
+        },
+        {
+          "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+          "status": "PASS"
+        },
+        {
+          "name": "disabling and reenabling a registered account invalidates old signed authority without freeing a possibly signed fee liability",
+          "status": "PASS"
+        },
+        {
+          "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors Base USDC with a different company protocol key and independent ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real ETH or billing claims",
+          "status": "PASS"
+        }
+      ],
+      "elapsed_seconds": 838.73
+    }
+  ],
+  "started_at": "2026-11-19T23:19:24.609134+00:00",
+  "status": "PASS",
+  "finished_at": "2026-11-19T23:47:32.008952+00:00",
+  "cleanup": [
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-local",
+      "containers_stopped": true,
+      "volumes_retained": true
+    },
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-sandbox",
+      "containers_stopped": true,
+      "volumes_retained": true
+    }
+  ]
+}

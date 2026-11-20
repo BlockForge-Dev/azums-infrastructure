@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_HOSTED_READ_REPEATABILITY_AND_WEBHOOK_AUTHENTICITY",
+  "recorded_at": "2026-11-19T22:33:01.217Z",
+  "samples": [
+    {
+      "route": "wallets",
+      "iteration": 0,
+      "status": 200,
+      "elapsed_ms": 210,
+      "ok": true
+    },
+    {
+      "route": "wallets/capabilities",
+      "iteration": 0,
+      "status": 200,
+      "elapsed_ms": 210,
+      "ok": true
+    },
+    {
+      "route": "billing/status",
+      "iteration": 0,
+      "status": 200,
+      "elapsed_ms": 219,
+      "ok": true
+    },
+    {
+      "route": "billing/subscriptions",
+      "iteration": 0,
+      "status": 200,
+      "elapsed_ms": 200,
+      "ok": true
+    },
+    {
+      "route": "integrations",
+      "iteration": 0,
+      "status": 200,
+      "elapsed_ms": 211,
+      "ok": true
+    },
+    {
+      "route": "wallets",
+      "iteration": 1,
+      "status": 200,
+      "elapsed_ms": 201,
+      "ok": true
+    },
+    {
+      "route": "wallets/capabilities",
+      "iteration": 1,
+      "status": 200,
+      "elapsed_ms": 220,
+      "ok": true
+    },
+    {
+      "route": "billing/status",
+      "iteration": 1,
+      "status": 200,
+      "elapsed_ms": 210,
+      "ok": true
+    },
+    {
+      "route": "billing/subscriptions",
+      "iteration": 1,
+      "status": 200,
+      "elapsed_ms": 198,
+      "ok": true
+    },
+    {
+      "route": "integrations",
+      "iteration": 1,
+      "status": 200,
+      "elapsed_ms": 210,
+      "ok": true
+    },
+    {
+      "route": "wallets",
+      "iteration": 2,
+      "status": 200,
+      "elapsed_ms": 340,
+      "ok": true
+    },
+    {
+      "route": "wallets/capabilities",
+      "iteration": 2,
+      "status": 200,
+      "elapsed_ms": 350,
+      "ok": true
+    },
+    {
+      "route": "billing/status",
+      "iteration": 2,
+      "status": 200,
+      "elapsed_ms": 202,
+      "ok": true
+    },
+    {
+      "route": "billing/subscriptions",
+      "iteration": 2,
+      "status": 200,
+      "elapsed_ms": 197,
+      "ok": true
+    },
+    {
+      "route": "integrations",
+      "iteration": 2,
+      "status": 200,
+      "elapsed_ms": 203,
+      "ok": true
+    },
+    {
+      "route": "wallets",
+      "iteration": 3,
+      "status": 200,
+      "elapsed_ms": 208,
+      "ok": true
+    },
+    {
+      "route": "wallets/capabilities",
+      "iteration": 3,
+      "status": 200,
+      "elapsed_ms": 200,
+      "ok": true
+    },
+    {
+      "route": "billing/status",
+      "iteration": 3,
+      "status": 200,
+      "elapsed_ms": 191,
+      "ok": true
+    },
+    {
+      "route": "billing/subscriptions",
+      "iteration": 3,
+      "status": 200,
+      "elapsed_ms": 199,
+      "ok": true
+    },
+    {
+      "route": "integrations",
+      "iteration": 3,
+      "status": 200,
+      "elapsed_ms": 212,
+      "ok": true
+    },
+    {
+      "route": "wallets",
+      "iteration": 4,
+      "status": 200,
+      "elapsed_ms": 218,
+      "ok": true
+    },
+    {
+      "route": "wallets/capabilities",
+      "iteration": 4,
+      "status": 200,
+      "elapsed_ms": 190,
+      "ok": true
+    },
+    {
+      "route": "billing/status",
+      "iteration": 4,
+      "status": 200,
+      "elapsed_ms": 400,
+      "ok": true
+    },
+    {
+      "route": "billing/subscriptions",
+      "iteration": 4,
+      "status": 200,
+      "elapsed_ms": 530,
+      "ok": true
+    },
+    {
+      "route": "integrations",
+      "iteration": 4,
+      "status": 200,
+      "elapsed_ms": 381,
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "route": "wallets",
+      "samples": 5,
+      "passed": 5,
+      "p50_ms": 210,
+      "p95_ms": 340
+    },
+    {
+      "route": "wallets/capabilities",
+      "samples": 5,
+      "passed": 5,
+      "p50_ms": 210,
+      "p95_ms": 350
+    },
+    {
+      "route": "billing/status",
+      "samples": 5,
+      "passed": 5,
+      "p50_ms": 210,
+      "p95_ms": 400
+    },
+    {
+      "route": "billing/subscriptions",
+      "samples": 5,
+      "passed": 5,
+      "p50_ms": 199,
+      "p95_ms": 530
+    },
+    {
+      "route": "integrations",
+      "samples": 5,
+      "passed": 5,
+      "p50_ms": 211,
+      "p95_ms": 381
+    }
+  ],
+  "webhooks": [
+    {
+      "missing_signature": true,
+      "invalid_signature": false,
+      "status": 401,
+      "rejected": true
+    },
+    {
+      "missing_signature": false,
+      "invalid_signature": true,
+      "status": 401,
+      "rejected": true
+    }
+  ],
+  "receipt_records_unchanged": true,
+  "per_request_ids_excluded_from_record_comparison": true,
+  "provider_requests": 0,
+  "long_term_reliability_certified": false,
+  "load_test": false,
+  "founder_session_used": false
+}
