@@ -1,0 +1,53 @@
+# Optional staging service. Add this override and explicitly enable the profile.
+# The ordinary API receives neither the writer credential nor the approval file.
+services:
+  wallet-provisioner:
+    profiles: [wallet-provisioning]
+    image: ${AZUMS_BACKEND_IMAGE:?Exact validated backend required}
+    command: [azums-api, browser-wallet-provisioner, serve]
+    user: "10001:10001"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend, provider-egress]
+    environment:
+      AZUMS_ENV: ${AZUMS_DEPLOYMENT:?Staging project required}
+      AZUMS_BROWSER_ORIGIN: https://staging.getazums.com
+      AZUMS_HOSTED_ORIGIN: https://staging.getazums.com
+      AZUMS_TRUSTED_PROXY_IP: 172.29.45.10
+      AZUMS_MAIL_DELIVERY: smtp
+      AZUMS_MAIL_RECIPIENTS: ${AZUMS_MAIL_RECIPIENTS:?Staging pilot recipients required}
+      AZUMS_PAYSTACK_ENABLED: "false"
+      AZUMS_WALLET_PROVISIONER_ENABLED: "true"
+      AZUMS_DATABASE_URL_FILE: /run/secrets/wallet_provisioner_database
+      AZUMS_IDENTITY_KEY_FILE: /run/secrets/wallet_provisioner_config_key
+      AZUMS_SANDBOX_TOKEN_FILE: /run/secrets/wallet_provisioner_config_token
+      AZUMS_TURNKEY_WALLET_PROVISIONER_SETTINGS_FILE: /run/secrets/wallet_provisioner_turnkey_writer
+      AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE: /run/secrets/wallet_provisioner_turnkey_reader
+      AZUMS_TURNKEY_WALLET_PROVISIONER_APPROVAL_FILE: /run/secrets/wallet_provisioner_approval
+    secrets:
+      - wallet_provisioner_database
+      - wallet_provisioner_config_key
+      - wallet_provisioner_config_token
+      - wallet_provisioner_turnkey_writer
+      - wallet_provisioner_turnkey_reader
+      - wallet_provisioner_approval
+
+secrets:
+  wallet_provisioner_database:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR:?Private provisioner directory required}/database-url
+  wallet_provisioner_config_key:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR}/isolated-config-key
+  wallet_provisioner_config_token:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR}/isolated-config-token
+  wallet_provisioner_turnkey_writer:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR}/turnkey-writer.json
+  wallet_provisioner_turnkey_reader:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR}/turnkey-reader.json
+  wallet_provisioner_approval:
+    file: ${AZUMS_WALLET_PROVISIONER_SECRET_DIR}/approval.json

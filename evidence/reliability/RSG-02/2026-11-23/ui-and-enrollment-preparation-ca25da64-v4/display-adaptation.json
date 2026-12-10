@@ -1,0 +1,17 @@
+{
+  "scope": "DISPLAY_ONLY_NO_NEW_EXTERNAL_AUTHORITY",
+  "user_request": "Founder reports sign-in card outside screen; only email is visible",
+  "parent_approval_reference": "call_336240a4e94640cea17468bc62328dc8:user_approved_both_and_available_for_device_prompts",
+  "approved_controller_sha256": "8a1a92a3ab8151907fdba833198a5e1e68e4b23b8bebb8f4f7a5af96898974ce",
+  "fitted_sha256": "5e420c75726b72c59dcb689bf1842deafa6fb6d203a400880337c3f46b3802d8",
+  "changes": [
+    "Native viewport instead of fixed 1440x1000",
+    "Separate browser evidence folder, preserving the old one"
+  ],
+  "customer_profile_unchanged": true,
+  "enrollment_candidate_unchanged": "ca25da64-0a28-4d4c-91d6-fcd2b32d3670",
+  "provider_budget_unchanged": 8,
+  "scope_maximum_seconds_unchanged": 900,
+  "provider_calls": 0,
+  "enrollment_started": false
+}

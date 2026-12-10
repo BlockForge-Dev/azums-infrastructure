@@ -1,0 +1,19 @@
+{
+  "status": "APPROVED_EXACT_SCHEMA69_REPLACEMENT_PREPARATION_ONLY",
+  "approval_reference": "founder-direct-continue-recommended-wallet-without-repeated-approvals-2026-11-23",
+  "user_instruction": "letts finish this walet creation; approved; continue with the recommended bounded wallet flow without repeated approval requests",
+  "authorization_basis": "Latest founder instruction authorizes the prepared routine enrollment continuation within the already presented one-wallet, unfunded limits. Native customer/device confirmation remains required.",
+  "request_sha256": "20023dbd70ccc0c47713a00c4f1ca9dd469652a102c953ac4f21a22a77359a86",
+  "inputs_sha256": "874ec3a9523fe31241ef25f2f7379e8b2f37245be4bdc065e4885df07001aabd",
+  "candidate_id": "17ef648e-f797-4556-b96f-25e988862b78",
+  "recorded_utc": "2026-11-23T04:51:11.594282+00:00",
+  "max_ssh_sessions": 3,
+  "overall_seconds": 1800,
+  "maximum_provider_queries": 8,
+  "provider_deadline_seconds": 20,
+  "maximum_incremental_usd": "0.01",
+  "scope_seconds_at_most": 900,
+  "provider_creation_authorized": false,
+  "funds_movement_authorized": false,
+  "production_changes_authorized": false
+}

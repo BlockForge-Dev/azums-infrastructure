@@ -6,13 +6,15 @@ use std::{env, net::SocketAddr, time::Duration};
 use subtle::ConstantTimeEq;
 use uuid::Uuid;
 pub mod browser;
+pub mod database;
 pub mod runtime;
+pub use database::connect_wallet_provisioner;
 
 // Depend only on PostgreSQL/core, avoiding unused MySQL/SQLite packages in the lockfile.
 pub mod db {
     pub use sqlx_core::{
         error::Error, from_row::FromRow, query::query, query_as::query_as,
-        query_scalar::query_scalar, row::Row,
+        query_scalar::query_scalar, raw_sql::raw_sql, row::Row,
     };
     pub use sqlx_postgres::PgPool;
     pub mod postgres {
@@ -396,6 +398,312 @@ pub fn migrator() -> sqlx::migrate::Migrator {
                 )),
                 false,
             ),
+            Migration::new(
+                46,
+                Cow::Borrowed("native wallet ownership"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0046_native_wallet_ownership.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                47,
+                Cow::Borrowed("native finalized failures"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0047_native_finalized_failures.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                48,
+                Cow::Borrowed("native usage invoices"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0048_native_usage_invoices.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                49,
+                Cow::Borrowed("native signed outcome receipts"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0049_native_outcome_receipts.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                50,
+                Cow::Borrowed("native automatic sweep proposals"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0050_native_sweep_policies.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                51,
+                Cow::Borrowed("native fee evidence"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0051_native_fee_evidence.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                52,
+                Cow::Borrowed("native Base fee consent"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0052_native_base_fee_consent.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                53,
+                Cow::Borrowed("native compliance review"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0053_native_compliance_review.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                54,
+                Cow::Borrowed("native Solana sponsorship"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0054_native_solana_sponsorship.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                55,
+                Cow::Borrowed("native cross chain reservations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0055_native_cross_chain_reservations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                56,
+                Cow::Borrowed("native CCTP source archives"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0056_native_cctp_source_archives.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                57,
+                Cow::Borrowed("native Base smart accounts"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0057_native_base_smart_accounts.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                58,
+                Cow::Borrowed("native cross-chain parent outcomes"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0058_native_cross_chain_outcomes.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                59,
+                Cow::Borrowed("native CCTP original signing recovery"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0059_native_cctp_signing_recovery.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                60,
+                Cow::Borrowed("native CCTP source and destination preparations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0060_native_cctp_preparations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                61,
+                Cow::Borrowed("native CCTP durable original attestation polling"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0061_native_cctp_attestations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                62,
+                Cow::Borrowed("native CCTP original destination mint preparation"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0062_native_cctp_mint_preparations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                63,
+                Cow::Borrowed("native Base paymaster financial journal"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0063_native_base_paymaster_journal.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                64,
+                Cow::Borrowed("native isolated test asset accounting"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0064_native_test_asset_accounting.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                65,
+                Cow::Borrowed("staff organization restriction lifecycle"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0065_staff_organization_restrictions.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                66,
+                Cow::Borrowed("native webhook active destinations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0066_native_webhook_active_destinations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                67,
+                Cow::Borrowed("manual wallet evidence gated continuations"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0067_manual_wallet_continuations.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                68,
+                Cow::Borrowed("original bounded request nonacceptance review"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0068_original_request_nonacceptance.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                69,
+                Cow::Borrowed("case bound unused preparation replacement"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0069_unused_preparation_replacement.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                70,
+                Cow::Borrowed("case bound expired unsigned registration reopen"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0070_unsigned_registration_reopen.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                71,
+                Cow::Borrowed("separate accepted registration finalization window"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0071_accepted_registration_finalization.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                72,
+                Cow::Borrowed("isolated native device submission window"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0072_native_device_window.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                73,
+                Cow::Borrowed("one reviewed unused native preparation replacement"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0073_unused_native_preparation.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                74,
+                Cow::Borrowed(
+                    "bounded unused native setup preparations; one global creation claim",
+                ),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0074_bounded_native_setup_sessions.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                75,
+                Cow::Borrowed("customer-held browser wallet registration and ownership"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0075_browser_customer_wallet_keys.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                76,
+                Cow::Borrowed("separate device-approved customer browser creation"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0076_browser_wallet_oneoff_creation.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                77,
+                Cow::Borrowed("isolated browser wallet provisioning dispatch and acceptance"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0077_browser_wallet_provisioner.sql"
+                )),
+                false,
+            ),
+            Migration::new(
+                78,
+                Cow::Borrowed("bounded tenant and customer wallet provisioning scale"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!("../../../migrations/0078_wallet_scale.sql")),
+                false,
+            ),
+            Migration::new(
+                79,
+                Cow::Borrowed("scaled wallet quarantine"),
+                MigrationType::Simple,
+                Cow::Borrowed(include_str!(
+                    "../../../migrations/0079_scaled_wallet_quarantine.sql"
+                )),
+                false,
+            ),
         ]),
         ..Migrator::DEFAULT
     }
@@ -569,28 +877,7 @@ pub fn telemetry(service: &'static str) {
 }
 
 pub async fn connect(config: &Config) -> Result<PgPool, &'static str> {
-    let pool = PgPoolOptions::new()
-        .max_connections(8)
-        .acquire_timeout(Duration::from_secs(2))
-        .connect(&config.database_url)
-        .await
-        .map_err(|_| "database connection failed")?;
-    migrator()
-        .run(&pool)
-        .await
-        .map_err(|_| "database migration failed")?;
-    sqlx::query("INSERT INTO azums_environment (singleton, environment) VALUES (true, $1) ON CONFLICT DO NOTHING")
-        .bind(&config.environment).execute(&pool).await.map_err(|_| "environment binding failed")?;
-    let bound: String =
-        sqlx::query_scalar("SELECT environment FROM azums_environment WHERE singleton = true")
-            .fetch_one(&pool)
-            .await
-            .map_err(|_| "environment binding unavailable")?;
-    if bound != config.environment {
-        pool.close().await;
-        return Err("database belongs to a different environment");
-    }
-    Ok(pool)
+    database::connect(config, database::Access::Runtime).await
 }
 
 #[derive(Debug, Serialize)]

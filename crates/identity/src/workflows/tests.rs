@@ -17,6 +17,25 @@ fn source(kind: &str, state: &str) -> Source {
     }
 }
 #[test]
+fn cross_chain_parent_observations_do_not_certify_business_settlement_or_internal_legs() {
+    let mut parent = source("native_cross_chain", "completed");
+    assert_eq!(phase(&parent), "needs_review");
+    parent.proof_exists = true;
+    let doc = document(&parent).unwrap_or_else(|_| panic!("isolated parent projection"));
+    assert_eq!(doc["source_href"], "/app/cross-chain");
+    assert_eq!(doc["phase"], "recorded");
+    assert_eq!(doc["stablecoin_settlement_asserted"], false);
+    assert_eq!(doc["customer_ledger_credit_asserted"], false);
+    parent.state = "awaiting_destination".into();
+    assert_eq!(phase(&parent), "in_progress");
+    parent.state = "completed_fee_review".into();
+    assert_eq!(phase(&parent), "needs_review");
+    parent.state = "unknown_outcome".into();
+    assert_eq!(phase(&parent), "needs_review");
+    parent.state = "closed_before_burn".into();
+    assert_eq!(phase(&parent), "cancelled");
+}
+#[test]
 fn acceptance_submission_verification_and_business_fulfillment_stay_distinct() {
     let mut s = source("subscription_payment", "paid");
     assert_eq!(phase(&s), "needs_review");
@@ -52,6 +71,28 @@ fn acceptance_submission_verification_and_business_fulfillment_stay_distinct() {
     assert_eq!(d["customer_ledger_credit_asserted"], false);
     amount.amount_raw = Some("09007199254740993".into());
     assert!(document(&amount).is_err());
+}
+#[test]
+fn native_activity_preserves_token_precision_and_never_claims_business_settlement() {
+    let mut s = source("native_deposit", "finalized_observation");
+    s.amount_raw = Some(
+        "115792089237316195423570985008687907853269984665640564039457584007913129639935".into(),
+    );
+    s.currency = Some("USDC".into());
+    let value = document(&s).unwrap_or_else(|_| panic!("native exact amount"));
+    assert_eq!(value["amount"]["decimals"], 6);
+    assert_eq!(value["amount"]["kind"], "token_raw");
+    assert_eq!(value["service"], "collections");
+    assert_eq!(value["phase"], "recorded");
+    assert_eq!(value["stablecoin_settlement_asserted"], false);
+    s.currency = Some("USD".into());
+    assert!(document(&s).is_err());
+    let mut t = source("native_transfer", "finalized");
+    assert_eq!(phase(&t), "needs_review");
+    t.proof_exists = true;
+    assert_eq!(phase(&t), "recorded");
+    t.state = "finalized_failed".into();
+    assert_eq!(phase(&t), "failed");
 }
 #[test]
 fn read_routes_and_cursors_never_create_authority_or_cross_tenants() {

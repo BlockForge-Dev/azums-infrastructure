@@ -1,0 +1,9 @@
+{
+  "status": "PASS_LOCAL_LINUX_UID_FILE_ACCESS_REPRODUCTION",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "root_without_capabilities_cannot_read_owner_only_file": true,
+  "exact_uid10001_can_read": true,
+  "real_secrets_used": false,
+  "network": "none"
+}

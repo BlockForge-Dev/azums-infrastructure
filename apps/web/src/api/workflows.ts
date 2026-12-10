@@ -28,6 +28,15 @@ const rawUnits = z
       v.length <= 20 &&
       BigInt(v) <= 18_446_744_073_709_551_615n,
   );
+const workflowServices: Record<string, string> = {
+  wallet_enrollment: "wallets",
+  native_collection: "collections",
+  native_deposit: "collections",
+  native_checkout: "checkout",
+  native_transfer: "payouts",
+  native_sweep: "treasury",
+  native_cross_chain: "cross-chain",
+};
 export const workflowOperation = z
   .object({
     id,
@@ -36,8 +45,22 @@ export const workflowOperation = z
       "subscription_payment",
       "subscription_setup",
       "subscription_invoice",
+      "native_collection",
+      "native_deposit",
+      "native_checkout",
+      "native_transfer",
+      "native_sweep",
+      "native_cross_chain",
     ]),
-    service: z.enum(["wallets", "billing"]),
+    service: z.enum([
+      "wallets",
+      "billing",
+      "collections",
+      "checkout",
+      "payouts",
+      "treasury",
+      "cross-chain",
+    ]),
     phase: z.enum([
       "recorded",
       "awaiting_authorization",
@@ -55,25 +78,48 @@ export const workflowOperation = z
     recorded_at: z.string().datetime({ offset: true }),
     time_basis: z.enum(["original_record", "subscription_registered_at"]),
     amount: z
-      .object({
-        raw: rawUnits,
-        unit: z.string().regex(/^[A-Z]{3}$/),
-        decimals: z.literal(2),
-        kind: z.literal("provider_minor"),
-      })
+      .union([
+        z.object({
+          raw: rawUnits,
+          unit: z.string().regex(/^[A-Z]{3}$/),
+          decimals: z.literal(2),
+          kind: z.literal("provider_minor"),
+        }),
+        z.object({
+          raw: z
+            .string()
+            .regex(/^(0|[1-9][0-9]*)$/)
+            .max(78)
+            .refine(
+              (v) =>
+                /^(0|[1-9][0-9]*)$/.test(v) &&
+                v.length <= 78 &&
+                BigInt(v) <= 2n ** 256n - 1n,
+            ),
+          unit: z.literal("USDC"),
+          decimals: z.literal(6),
+          kind: z.literal("token_raw"),
+        }),
+      ])
       .nullable(),
     receipt_id: id.nullable(),
     parent_payment_id: id.nullable(),
     attention_required: z.boolean(),
-    source_href: z.string().regex(/^\/app\/(wallets|billing)$/),
+    source_href: z
+      .string()
+      .regex(
+        /^\/app\/(wallets|billing|collections|checkout|payouts|treasury|cross-chain)$/,
+      ),
     stablecoin_settlement_asserted: z.literal(false),
     customer_ledger_credit_asserted: z.literal(false),
     read_only: z.literal(true),
   })
   .refine(
     (v) =>
-      v.service === (v.kind === "wallet_enrollment" ? "wallets" : "billing") &&
-      v.source_href === `/app/${v.service}`,
+      v.service === (workflowServices[v.kind] ?? "billing") &&
+      v.source_href === `/app/${v.service}` &&
+      (!v.amount ||
+        (v.amount.kind === "token_raw") === v.kind.startsWith("native_")),
     "Operation does not match its product",
   )
   .refine(

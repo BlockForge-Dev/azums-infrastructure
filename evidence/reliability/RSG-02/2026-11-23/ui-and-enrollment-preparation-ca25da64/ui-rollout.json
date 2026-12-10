@@ -1,0 +1,32 @@
+{
+  "status": "PASS_APPROVED_STAGING_UI_HANDOFF_ROLLOUT",
+  "exit_code": 0,
+  "failure_type": null,
+  "stdout_sha256": "72fb3d99d90997e09a237fa313221ff65d58afed4b0de547e715885b0b2a7e8f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider_requests": 0,
+  "result": {
+    "status": "PASS_TWO_STAGING_UI_SERVICES_UPDATED",
+    "frontend_source_sha256": "c78eaf2d3100f9aaf2ee963459291268126a037e96712200f219e87afb186c03",
+    "image_manifest": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+    "host_image_id": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+    "archive_sha256": "610b56ed41324c79ee220f0b4c05996fb4872185664d77ace40a7d28c3d7b9e3",
+    "checks": {
+      "web": {
+        "status": 200,
+        "html_sha256": "83ffc61c2a8af45638c05ea303b27f77848d01a32a07ad296e423e3e9f550078"
+      },
+      "presentation": {
+        "status": 200,
+        "html_sha256": "7d78486c85df3557d3058a61e28afdedefb7c802fa3a0fd8cea4f14a8199f273"
+      }
+    },
+    "backend_and_database_containers_unchanged": true,
+    "provider_requests": 0,
+    "wallet_created": false,
+    "financial_workers_paused": true,
+    "gateway_ips_preserved": true,
+    "no_secrets_mounted": true,
+    "completed_utc": "2026-11-23T00:49:45.519902+00:00"
+  }
+}

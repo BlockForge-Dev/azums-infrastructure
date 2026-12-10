@@ -15,6 +15,7 @@ import {
 import { ErrorNotice, useSession } from "./session";
 
 type Item = {
+  fee_sponsorship_requested: boolean;
   wallet_id: string;
   merchant_reference: string;
   recipient: string;
@@ -24,6 +25,7 @@ type Item = {
   destination_token_account: string;
 };
 const emptyItem = (): Item => ({
+  fee_sponsorship_requested: false,
   wallet_id: "",
   merchant_reference: "",
   recipient: "",
@@ -75,6 +77,9 @@ export function NativeBatches() {
       const body = {
         items: items.map((i) => ({
           wallet_id: i.wallet_id,
+          ...(i.fee_sponsorship_requested
+            ? { fee_sponsorship_requested: true }
+            : {}),
           merchant_reference: i.merchant_reference.trim(),
           recipient: i.recipient.trim(),
           amount_raw: usdcRaw(i.amount),
@@ -173,7 +178,10 @@ export function NativeBatches() {
                       <td className="max-w-48 break-all font-mono text-xs">
                         {item.intent.recipient}
                       </td>
-                      <td>{formatUnits(item.intent.amount_raw, 6)} USDC</td>
+                      <td>
+                        {formatUnits(item.intent.amount_raw, 6)}{" "}
+                        {item.intent.asset ?? "USDC"}
+                      </td>
                       <td>{item.state.replaceAll("_", " ")}</td>
                       <td>
                         {item.transfer_id ? (
@@ -280,6 +288,25 @@ export function NativeBatches() {
                         />
                       </label>
                     ))}
+                  <label className="flex items-start gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={item.fee_sponsorship_requested}
+                      onChange={(e) =>
+                        setItems((all) =>
+                          all.map((v, n) =>
+                            n === index
+                              ? {
+                                  ...v,
+                                  fee_sponsorship_requested: e.target.checked,
+                                }
+                              : v,
+                          ),
+                        )
+                      }
+                    />
+                    Use approved company gas sponsorship (Solana Devnet only).
+                  </label>
                   {items.length > 1 && (
                     <Button
                       type="button"

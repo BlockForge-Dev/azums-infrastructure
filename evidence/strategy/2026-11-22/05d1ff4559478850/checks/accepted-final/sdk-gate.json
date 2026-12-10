@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "candidate_source_sha256": "05d1ff4559478850cce064f9c8e7a4698504cd28a2cac2cc823be06ac9c647e3",
+  "candidate_inputs_unchanged": true,
+  "stages": [
+    {
+      "stage": "sdk_build",
+      "exit_code": 0,
+      "seconds": 4.563,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "sdk_type_examples",
+      "exit_code": 0,
+      "seconds": 5.404,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "sdk_native_and_kits",
+      "exit_code": 0,
+      "seconds": 1.122,
+      "log_sha256": "24fb91be4a18eb1e0a3a5b23b710abc06be4dbe569669232722ae9f3a42e57b4"
+    },
+    {
+      "stage": "sdk_legacy_transport",
+      "exit_code": 0,
+      "seconds": 1.183,
+      "log_sha256": "c31aa291794b74f435c4219101145582469197f47177748d111ea40827b0ad77"
+    },
+    {
+      "stage": "sdk_webhook_verifier",
+      "exit_code": 0,
+      "seconds": 0.488,
+      "log_sha256": "3f36d3522aeb79b929b8e24c71b5960c14066e7a1d11b3ee9fd3b4a162d33abf"
+    }
+  ],
+  "root_rsg02_source_unchanged": true,
+  "provider_requests": 0,
+  "deployed": false
+}

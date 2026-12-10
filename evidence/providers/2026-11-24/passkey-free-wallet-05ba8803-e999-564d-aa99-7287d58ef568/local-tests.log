@@ -1,0 +1,12 @@
+test_account_readback_rejects_wrong_wallet_or_derivation (test_turnkey_unfunded_wallet_smoke.Tests.test_account_readback_rejects_wrong_wallet_or_derivation) ... ok
+test_activity_binding_requires_original_id_org_type_and_parameters (test_turnkey_unfunded_wallet_smoke.Tests.test_activity_binding_requires_original_id_org_type_and_parameters) ... ok
+test_bad_preflight_never_creates_or_claims_dispatch (test_turnkey_unfunded_wallet_smoke.Tests.test_bad_preflight_never_creates_or_claims_dispatch) ... ok
+test_client_rejects_wrong_org_endpoint_type_and_eighth_read_without_network (test_turnkey_unfunded_wallet_smoke.Tests.test_client_rejects_wrong_org_endpoint_type_and_eighth_read_without_network) ... ok
+test_provider_default_fields_are_allowed_but_exact_two_derivations_required (test_turnkey_unfunded_wallet_smoke.Tests.test_provider_default_fields_are_allowed_but_exact_two_derivations_required) ... ok
+test_success_uses_seven_reads_and_one_write_with_correct_paths (test_turnkey_unfunded_wallet_smoke.Tests.test_success_uses_seven_reads_and_one_write_with_correct_paths) ... ok
+test_uncertain_write_is_durably_held_before_effect_and_never_repeated (test_turnkey_unfunded_wallet_smoke.Tests.test_uncertain_write_is_durably_held_before_effect_and_never_repeated) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.047s
+
+OK

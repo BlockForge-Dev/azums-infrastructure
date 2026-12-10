@@ -2,9 +2,16 @@ import metadata from "./native-contract.json";
 import type { ProviderOperations } from "./provider-generated";
 import { ApiError } from "./client";
 import { validate, type Schema } from "./contract";
+import { compressedBrowserPublicKey } from "./native-wallets";
 
 type Operation = keyof typeof metadata;
-type Params = { org?: string; id?: string; token?: string; index?: string };
+type Params = {
+  org?: string;
+  id?: string;
+  token?: string;
+  index?: string;
+  kind?: ProviderOperations["get_v1_organizations_org_native_outcomes_kind_id"]["response"]["source"]["source_kind"];
+};
 export type NativeResponse<I extends Operation> =
   ProviderOperations[I]["response"];
 export async function nativeCall<I extends Operation>(
@@ -17,7 +24,9 @@ export async function nativeCall<I extends Operation>(
   } = {},
 ): Promise<NativeResponse<I>> {
   const op = metadata[operation];
-  const publicRead = operation === "get_v1_native_checkout_token";
+  const publicRead =
+    operation.startsWith("get_v1_native_checkout_") ||
+    operation.startsWith("post_v1_native_checkout_");
   const path = op.path.replace(/\{([^}]+)\}/g, (_, key: keyof Params) => {
     const value = params[key];
     if (
@@ -25,9 +34,11 @@ export async function nativeCall<I extends Operation>(
       !(
         key === "token"
           ? /^[a-f0-9]{64}$/
-          : key === "index"
-            ? /^(0|[1-9]|1[0-9])$/
-            : /^[a-f0-9-]{36}$/
+          : key === "kind"
+            ? /^(checkout|transfer|deposit|cross_chain)$/
+            : key === "index"
+              ? /^(0|[1-9]|1[0-9])$/
+              : /^[a-f0-9-]{36}$/
       ).test(value)
     )
       throw Error("Choose an authorized record.");
@@ -78,6 +89,58 @@ export async function nativeCall<I extends Operation>(
       value.organization_id !== params.org
     )
       throw Error("Workspace response mismatch.");
+    const record = (v: unknown): Record<string, unknown> =>
+      v && typeof v === "object" && !Array.isArray(v)
+        ? (v as Record<string, unknown>)
+        : {};
+    const payload = record(value);
+    if (operation.endsWith("signing-request")) {
+      const browser = payload["authorization_method"] === "browser_key";
+      if (
+        browser
+          ? payload["requires_customer_passkey"] !== false ||
+            typeof payload["browser_public_key"] !== "string" ||
+            compressedBrowserPublicKey(payload["browser_public_key"]) !==
+              payload["credential_id"]
+          : payload["requires_customer_passkey"] !== true ||
+            (payload["authorization_method"] !== undefined &&
+              payload["authorization_method"] !== "passkey") ||
+            payload["browser_public_key"] != null
+      )
+        throw Error("Wallet authorization response mismatch.");
+    }
+    if (
+      operation === "get_v1_native_checkout_token" &&
+      payload["qr_kind"] === "solana_pay_transaction" &&
+      (payload["network"] !== "solana_devnet" ||
+        payload["qr_payload"] !==
+          `solana:https://staging.getazums.com/v1/native-checkout/${params.token}/solana-pay`)
+    )
+      throw Error("Payer instruction context mismatch.");
+    if (params.kind) {
+      const source = record(
+        payload["source"] ?? record(payload["receipt"])["document"],
+      );
+      if (
+        source["source_kind"] !== params.kind ||
+        source["source_id"] !== params.id
+      )
+        throw Error("Original source response mismatch.");
+    }
+    if (payload["receipt"]) {
+      const receipt = record(record(payload["receipt"])["document"]);
+      if (
+        receipt["organization_id"] !== params.org ||
+        (operation === "get_v1_organizations_org_native_outcomes_receipts_id" &&
+          receipt["receipt_id"] !== params.id)
+      )
+        throw Error("Receipt context mismatch.");
+    }
+    if (
+      operation === "get_v1_organizations_org_native_billing_invoices_id" &&
+      record(payload["invoice"])["id"] !== params.id
+    )
+      throw Error("Invoice response mismatch.");
     return value as NativeResponse<I>;
   } catch {
     throw new ApiError(

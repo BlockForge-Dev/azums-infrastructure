@@ -1,0 +1,13 @@
+    Checking azums-domain v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\domain)
+    Checking azums-fixtures v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\fixtures)
+    Checking azums-platform v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\platform)
+    Checking azums-registry v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\registry)
+    Checking azums-solana v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\solana)
+    Checking azums-base v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\base)
+    Checking azums-signer v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\signer)
+    Checking azums-providers v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\providers)
+    Checking azums-identity v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\crates\identity)
+    Checking azums-api v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\apps\api)
+    Checking azums-worker v0.1.0 (C:\Users\hp\God\.local\rsg02\20261121T222247Z-5e023960\registration-reopen-local\source\apps\worker)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 55s
+PASS: normal API/worker builds exclude the local provider feature and identity test harness

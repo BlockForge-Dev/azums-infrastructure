@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowDownLeft,
@@ -38,6 +38,10 @@ import {
 import { useSession, ErrorNotice } from "./session";
 import { ServiceGuide } from "./service-guide";
 import { NativeBatches } from "./native-batches";
+import {
+  browserWalletScope,
+  signBrowserWalletRequest,
+} from "./browser-wallet-helpers";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -87,7 +91,7 @@ function usePayments() {
     return key;
   }
   const refresh = () => cache.invalidateQueries({ queryKey: root });
-  return { org, root, can, wallets, connected, original, refresh };
+  return { org, session, root, can, wallets, connected, original, refresh };
 }
 
 export function NativeCollections({
@@ -205,7 +209,7 @@ export function NativeCollections({
     }
   }
   const total = collections.data?.collections.reduce(
-    (n, c) => n + BigInt(c.received_raw),
+    (n, c) => n + (c.asset === "USDC" ? BigInt(c.received_raw) : 0n),
     0n,
   );
   return (
@@ -299,7 +303,9 @@ export function NativeCollections({
                     <td className="max-w-64 break-all font-mono text-xs">
                       {c.receiving_address}
                     </td>
-                    <td>{formatUnits(c.received_raw, 6)} USDC</td>
+                    <td>
+                      {formatUnits(c.received_raw, 6)} {c.asset}
+                    </td>
                     <td>{status(c.monitoring_status)}</td>
                     <td>
                       {can("collections:write") && (
@@ -465,8 +471,12 @@ function OrderTable({ orders }: { orders: Order[] }) {
                 {o.merchant_reference}
                 <p className="text-muted-foreground text-xs">{o.title}</p>
               </td>
-              <td>{formatUnits(o.amount_raw, 6)} USDC</td>
-              <td>{formatUnits(o.finalized_on_time_raw, 6)} USDC</td>
+              <td>
+                {formatUnits(o.amount_raw, 6)} {o.asset}
+              </td>
+              <td>
+                {formatUnits(o.finalized_on_time_raw, 6)} {o.asset}
+              </td>
               <td>{status(o.state)}</td>
               <td>
                 <a
@@ -491,6 +501,7 @@ function OrderTable({ orders }: { orders: Order[] }) {
 }
 
 export function NativePayouts() {
+  const actionLock = useRef(false);
   const p = usePayments(),
     { org, root, can } = p;
   const [open, setOpen] = useState(false),
@@ -532,6 +543,9 @@ export function NativePayouts() {
         recipient: formValue(data, "recipient"),
         amount_raw: usdcRaw(formValue(data, "amount")),
         max_fee_raw: formValue(data, "fee"),
+        ...(data.get("sponsored") === "on"
+          ? { fee_sponsorship_requested: true }
+          : {}),
         source_token_account: formValue(data, "source") || null,
         destination_token_account: formValue(data, "destination") || null,
       };
@@ -556,6 +570,9 @@ export function NativePayouts() {
     setError(undefined);
     setBusy(true);
     try {
+      if (data.get("acknowledge") !== "on") {
+        throw new Error("Please review and accept the test network terms.");
+      }
       await nativeCall(
         "post_v1_organizations_org_native_policy",
         { org: org.id },
@@ -570,6 +587,7 @@ export function NativePayouts() {
               .filter(Boolean),
             wallet_ids: data.getAll("wallet").map(String),
             testnet_unscreened_acknowledged: true,
+            base_fee_estimates_acknowledged: data.get("base-fees") === "on",
             valid_for_seconds: 3600,
           },
         },
@@ -584,8 +602,10 @@ export function NativePayouts() {
   }
   async function action(
     t: Transfer,
-    action: "sign" | "dispatch" | "reconcile" | "cancel" | "signing",
+    action: "sign" | "dispatch" | "reconcile" | "cancel" | "signing" | "fees",
   ) {
+    if (actionLock.current) return;
+    actionLock.current = true;
     setBusy(true);
     setError(undefined);
     try {
@@ -595,11 +615,52 @@ export function NativePayouts() {
           "get_v1_organizations_org_native_payouts_id_signing-request",
           params,
         );
-        const body = await walletAssertion(
-          request.original_body,
-          request.credential_id,
-          request.rp_id,
+        const intent = request.intent as Record<string, unknown>;
+        const recipient = intent["recipient"];
+        if (
+          request.id !== t.id ||
+          intent["network"] !== t.network ||
+          intent["asset"] !== t.asset ||
+          intent["decimals"] !== t.decimals ||
+          intent["amount_raw"] !== t.amount_raw ||
+          typeof recipient !== "string" ||
+          (t.network === "base_sepolia"
+            ? recipient.toLowerCase() !== t.recipient.toLowerCase()
+            : recipient !== t.recipient) ||
+          (t.execution_model === "user_operation" &&
+            intent["user_operation_hash"] !== t.user_operation_hash)
+        )
+          throw new Error("This payout changed. Refresh and review it again.");
+        const source = p.wallets.data?.wallets.find(
+          (w) => w.id === t.wallet_id,
         );
+        if (
+          (request.authorization_method ?? "passkey") === "browser_key" &&
+          (!source ||
+            source.authorization_method !== "browser_key" ||
+            source.browser_public_key !== request.browser_public_key ||
+            !source.ownership_verified)
+        )
+          throw Error(
+            "Refresh and verify your original browser wallet before signing.",
+          );
+        const body =
+          request.authorization_method === "browser_key"
+            ? await signBrowserWalletRequest(
+                browserWalletScope(
+                  p.session.user.id,
+                  org.id,
+                  source!.enrollment_id,
+                ),
+                request.original_body,
+                request.browser_public_key!,
+                request.credential_id,
+              )
+            : await walletAssertion(
+                request.original_body,
+                request.credential_id,
+                request.rp_id,
+              );
         await nativeCall(
           "post_v1_organizations_org_native_payouts_id_sign",
           params,
@@ -608,6 +669,12 @@ export function NativePayouts() {
       } else if (action === "signing")
         await nativeCall(
           "post_v1_organizations_org_native_payouts_id_signing-reconcile",
+          params,
+          { body: {} },
+        );
+      else if (action === "fees")
+        await nativeCall(
+          "post_v1_organizations_org_native_payouts_id_fees",
           params,
           { body: {} },
         );
@@ -633,8 +700,12 @@ export function NativePayouts() {
     } catch (e) {
       setError(e);
     } finally {
-      setBusy(false);
-      await p.refresh();
+      try {
+        await p.refresh();
+      } finally {
+        actionLock.current = false;
+        setBusy(false);
+      }
     }
   }
   return (
@@ -734,7 +805,9 @@ export function NativePayouts() {
                     <td className="max-w-64 break-all font-mono text-xs">
                       {t.recipient}
                     </td>
-                    <td>{formatUnits(t.amount_raw, 6)} USDC</td>
+                    <td>
+                      {formatUnits(t.amount_raw, 6)} {t.asset}
+                    </td>
                     <td>{status(t.state)}</td>
                     <td>
                       <Button
@@ -798,6 +871,11 @@ export function NativePayouts() {
                   pattern="[1-9][0-9]*"
                 />
               </Field>
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" name="sponsored" />
+                Use company gas sponsorship (Solana Devnet only; requires an
+                approved <a href="/app/gas">gas policy</a>).
+              </label>
               <Field label="Existing source USDC token account (Solana only)">
                 <input name="source" />
               </Field>
@@ -878,6 +956,12 @@ export function NativePayouts() {
               <input name="acknowledge" type="checkbox" required />I understand
               this is testnet testing without external compliance clearance.
             </label>
+            <label className="flex gap-2">
+              <input name="base-fees" type="checkbox" />I accept that Base L1
+              and operator fees are estimates. The reviewed fee budget is
+              checked before submission but cannot cap the network?s eventual
+              total fee.
+            </label>
             <Button type="submit" disabled={busy || !p.connected.length}>
               Save reviewed policy
             </Button>
@@ -914,9 +998,24 @@ export function NativePayouts() {
                   <dd>{status(review.network)}</dd>
                 </div>
                 <div>
-                  <dt>Maximum fee</dt>
+                  <dt>
+                    {review.execution_model === "user_operation"
+                      ? "Company prefund ceiling"
+                      : review.network === "base_sepolia"
+                        ? "Reviewed fee budget (estimate)"
+                        : "Maximum network fee"}
+                  </dt>
                   <dd>
-                    {review.max_fee_raw} {review.fee_unit}
+                    {review.execution_model === "user_operation"
+                      ? `${formatUnits(review.max_fee_raw, 18)} ETH`
+                      : `${review.max_fee_raw} ${review.fee_unit}`}
+                    {review.network === "base_sepolia" &&
+                      review.execution_model !== "user_operation" && (
+                        <p className="text-sm text-muted-foreground">
+                          Includes estimated execution, L1 data and operator
+                          fees. The network may charge a different total.
+                        </p>
+                      )}
                   </dd>
                 </div>
                 <div>
@@ -927,13 +1026,94 @@ export function NativePayouts() {
                   <dt>Signing expires</dt>
                   <dd>{new Date(review.expires_at).toLocaleString()}</dd>
                 </div>
+                {review.execution_model === "user_operation" &&
+                  review.user_operation_hash && (
+                    <div>
+                      <dt>Original operation hash</dt>
+                      <dd className="break-all font-mono">
+                        {review.user_operation_hash}
+                      </dd>
+                    </div>
+                  )}
                 {review.transaction_id && (
                   <div>
-                    <dt>Original transaction</dt>
+                    <dt>
+                      {review.execution_model === "user_operation"
+                        ? "Verified bundle transaction"
+                        : "Original transaction"}
+                    </dt>
                     <dd className="break-all">{review.transaction_id}</dd>
                   </div>
                 )}
               </dl>
+              {review.customer_signature_retained &&
+                review.state === "signing_unknown" && (
+                  <p>
+                    Your customer signature is safely retained. Company fee
+                    approval is pending. Reconcile this request without signing
+                    again.
+                  </p>
+                )}
+              {review.fee_sponsored && (
+                <p>
+                  {review.execution_model === "user_operation"
+                    ? "Company-sponsored Base execution. Your customer signature authorizes the USDC transfer; company EntryPoint charges and provider invoices remain separate."
+                    : "Company-sponsored Solana network fees. Your customer transfer signature remains required."}
+                </p>
+              )}
+              {review.state === "finalized_failed" && (
+                <p>
+                  The original transaction failed on the network. No USDC
+                  payment was completed. Network fees can still apply; this
+                  request cannot be submitted again.
+                </p>
+              )}
+              {review.execution_model === "user_operation" &&
+                review.network_fee && (
+                  <p>
+                    Company EntryPoint charge:{" "}
+                    {formatUnits(review.network_fee.execution_raw, 18)} ETH. The
+                    provider invoice remains unverified. No gas collection from
+                    your balance is authorized.
+                  </p>
+                )}
+              {review.execution_model !== "user_operation" &&
+                review.network_fee && (
+                  <p>
+                    {review.network_fee.complete
+                      ? "Network fee"
+                      : "Execution fee"}
+                    :{" "}
+                    {review.network_fee.complete
+                      ? review.network_fee.total_raw
+                      : review.network_fee.execution_raw}{" "}
+                    {review.network_fee.unit}.
+                    {!review.network_fee.complete &&
+                      " Total network fees are not yet verified."}
+                    {review.network_fee.complete &&
+                      review.network_fee.l1_raw && (
+                        <span className="block text-sm text-muted-foreground">
+                          Execution: {review.network_fee.execution_raw}; L1
+                          data: {review.network_fee.l1_raw}; operator:{" "}
+                          {review.network_fee.operator_raw}. All amounts are in{" "}
+                          {review.network_fee.unit}.
+                        </span>
+                      )}
+                  </p>
+                )}
+              {review.network === "base_sepolia" &&
+                review.execution_model !== "user_operation" &&
+                ["finalized", "finalized_failed"].includes(review.state) &&
+                !review.network_fee?.complete &&
+                can("payouts:write") && (
+                  <Button
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => void action(review, "fees")}
+                  >
+                    Check original network fees
+                  </Button>
+                )}
               {review.signing_status && (
                 <p>
                   Signing request:{" "}
@@ -944,7 +1124,8 @@ export function NativePayouts() {
                   . This does not authorize another attempt.
                 </p>
               )}
-              {review.signing_activity_id &&
+              {(review.signing_activity_id ||
+                review.customer_signature_retained) &&
                 review.state === "signing_unknown" && (
                   <Button
                     variant="outline"
@@ -987,9 +1168,12 @@ export function NativePayouts() {
                     Submit original signed transfer
                   </Button>
                 )}
-              {["signed", "unknown_outcome", "finalized"].includes(
-                review.state,
-              ) && (
+              {[
+                "signed",
+                "unknown_outcome",
+                "finalized",
+                "finalized_failed",
+              ].includes(review.state) && (
                 <Button
                   variant="outline"
                   disabled={busy}

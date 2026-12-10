@@ -1,0 +1,43 @@
+{
+  "status": "PASS_LOCAL_UNSIGNED_REGISTRATION_REOPEN_CORE",
+  "source_sha256": "73d76a5a0ffb1470521328148f0517baa9bb532e5a6c2e12f289c2deade597e8",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "exit_code": 0,
+      "seconds": 579.159,
+      "source_unchanged": true,
+      "log_sha256": "97a2b148c03a7a4bd4e067e2be458dcbb082b42fad7a2661dba0c60ddb279cd1"
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "seconds": 395.729,
+      "source_unchanged": true,
+      "log_sha256": "6de6fce3bafc9dec3e393744533eb4e5c341cd487172af31b3b6770db4603ece"
+    },
+    {
+      "stage": "normal_features",
+      "exit_code": 0,
+      "seconds": 119.339,
+      "source_unchanged": true,
+      "log_sha256": "ec09187e7291eb2ff04fc08f4788a8270d0849758ba0a085bf46a640f82bbce5"
+    },
+    {
+      "stage": "native_routes",
+      "exit_code": 0,
+      "seconds": 0.32,
+      "source_unchanged": true,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+    },
+    {
+      "stage": "device_helper",
+      "exit_code": 0,
+      "seconds": 0.966,
+      "source_unchanged": true,
+      "log_sha256": "eab5db546c804ab62a60e889258ab3ff4f0b97354b31c4f58238f63d2d9c60ba"
+    }
+  ],
+  "provider_queries": 0,
+  "staging_changed": false
+}

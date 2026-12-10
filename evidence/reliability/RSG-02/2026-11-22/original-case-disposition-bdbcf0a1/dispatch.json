@@ -1,0 +1,14 @@
+{
+  "status": "DISPATCHING_ONCE_NO_RETRY",
+  "approval_reference": "call_806ab9e8d64d4cb2b886f39679eb4864:user_approved_reads_and_conditional_disposition",
+  "request_sha256": "5f17ec68d9da7e57cee4c3ed9e9f395d17dc72a71efd65d71cff85d611b5ada8",
+  "review_id": "bdbcf0a1-c82d-41e8-a764-21cd4643a273",
+  "maximum_provider_queries": 8,
+  "maximum_additional_cost_usd": "0.01",
+  "ssh_sessions": 1,
+  "provider_deadline_seconds": 20,
+  "ssh_deadline_seconds": 180,
+  "new_creation_authorized": false,
+  "remote_sha256": "25f30890aad6f20d558882751edd0e67ca90056b69ae34419e6328bfbe4b5414",
+  "started_utc": "2026-11-22T20:44:30.287283+00:00"
+}

@@ -9,6 +9,10 @@ use secp256k1::{
 use serde::{Deserialize, Serialize};
 use tiny_keccak::{Hasher, Keccak};
 
+pub mod cctp;
+pub mod paymaster;
+pub mod solana_asset;
+pub mod sponsorship;
 pub mod usdc;
 
 pub fn hex(bytes: &[u8]) -> String {
@@ -135,6 +139,7 @@ impl SolanaTransfer {
         bytes.extend(raw);
         bytes.extend(message);
         Ok(VerifiedTransaction {
+            local_only: false,
             network: Network::SolanaDevnet,
             encoded: BASE64.encode(&bytes),
             id: base58(raw),
@@ -268,6 +273,7 @@ fn verify_base_signature(
     let bytes = rlp_list(fields);
     let id = format!("0x{}", hex(&keccak(&bytes)));
     Ok(VerifiedTransaction {
+        local_only: false,
         network: Network::BaseSepolia,
         encoded: format!("0x{}", hex(&bytes)),
         id,
@@ -275,12 +281,16 @@ fn verify_base_signature(
     })
 }
 pub struct VerifiedTransaction {
+    local_only: bool,
     network: Network,
     encoded: String,
     id: String,
     bytes: Vec<u8>,
 }
 impl VerifiedTransaction {
+    pub fn is_local_only(&self) -> bool {
+        self.local_only
+    }
     pub fn network(&self) -> Network {
         self.network
     }

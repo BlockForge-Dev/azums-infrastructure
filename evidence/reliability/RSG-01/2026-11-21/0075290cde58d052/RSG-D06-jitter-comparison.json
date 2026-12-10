@@ -1,0 +1,76 @@
+{
+  "id": "RSG-D06",
+  "scope": "DETERMINISTIC_RETRY_SCHEDULE_COMPARISON_NOT_THROUGHPUT",
+  "prior_implementation_sha256": "5a508b7e2a3feb6f66508fdc4c10db69c76f46aa6c419dd8ae4749410cb69b94",
+  "before_formula": "5 * 2^attempt",
+  "after_formula": "base + SHA256(delivery,attempt)[first_u32] modulo (base/4+1)",
+  "cases": [
+    {
+      "attempt": 1,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 3,
+      "minimum_seconds": 10,
+      "maximum_seconds": 12
+    },
+    {
+      "attempt": 2,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 6,
+      "minimum_seconds": 20,
+      "maximum_seconds": 25
+    },
+    {
+      "attempt": 3,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 11,
+      "minimum_seconds": 40,
+      "maximum_seconds": 50
+    },
+    {
+      "attempt": 4,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 21,
+      "minimum_seconds": 80,
+      "maximum_seconds": 100
+    },
+    {
+      "attempt": 5,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 39,
+      "minimum_seconds": 160,
+      "maximum_seconds": 200
+    },
+    {
+      "attempt": 6,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 63,
+      "minimum_seconds": 320,
+      "maximum_seconds": 399
+    },
+    {
+      "attempt": 7,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 84,
+      "minimum_seconds": 641,
+      "maximum_seconds": 800
+    },
+    {
+      "attempt": 8,
+      "delivery_ids": 128,
+      "before_distinct_retry_delays": 1,
+      "after_distinct_retry_delays": 110,
+      "minimum_seconds": 1281,
+      "maximum_seconds": 1598
+    }
+  ],
+  "required_final_rust_test": "webhook_retry_jitter_is_bounded_stable_and_spreads_deliveries",
+  "unchanged_terminal_attempt_limit": 8,
+  "economic_dispatch_retries_added": false
+}

@@ -31,6 +31,24 @@ fn problem(status: StatusCode, code: &'static str, message: &'static str, id: Uu
 
 async fn observe(mut request: Request<Body>, next: Next) -> Response {
     let id = Uuid::new_v4();
+    // Four admitted requests per normal database connection. The former 128
+    // slots allowed read/authentication queues to exceed the local client's
+    // deadline at 100-way load; reject excess work before taking a DB lease.
+    let _capacity = if request.uri().path() == "/health/live" {
+        None
+    } else {
+        match azums_platform::runtime::admit_request() {
+            Ok(permit) => Some(permit),
+            Err(_) => {
+                return problem(
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "capacity_exceeded",
+                    "service is busy; retry the original request later",
+                    id,
+                );
+            }
+        }
+    };
     let started = Instant::now();
     // Generate server-owned IDs; never log raw URI, headers, body or query strings.
     let method = request.method().clone();
@@ -438,6 +456,14 @@ async fn main() -> Result<(), &'static str> {
     azums_platform::telemetry("azums_api");
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
+    if std::env::args().nth(1).as_deref() == Some("database-migrate") {
+        if std::env::args().count() != 2 {
+            return Err("database-migrate takes no arguments");
+        }
+        azums_platform::database::migrate(&config).await?;
+        println!("Database migrations verified; no application or provider worker started.");
+        return Ok(());
+    }
     azums_identity::validate_commercial_configuration(&config)?;
     if std::env::args().nth(1).as_deref() == Some("integration-status") {
         if std::env::args().count() != 2 {
@@ -449,9 +475,43 @@ async fn main() -> Result<(), &'static str> {
         );
         return Ok(());
     }
-    let pool = azums_platform::connect(&config)
-        .await
+    if std::env::args().nth(1).as_deref() == Some("browser-wallet-provisioner") {
+        let pool = azums_platform::database::connect_wallet_provisioner(&config).await?;
+        return azums_identity::run_browser_wallet_provisioner(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
+    if std::env::var_os("AZUMS_TURNKEY_WALLET_PROVISIONER_SETTINGS_FILE").is_some()
+        || std::env::var_os("AZUMS_TURNKEY_WALLET_PROVISIONER_APPROVAL_FILE").is_some()
+    {
+        return Err("wallet provisioning authority requires an isolated process");
+    }
+    // The timeout worker retains ordinary runtime authority; it must never
+    // receive a credential that can append owner reviews or arm a creation.
+    let watchdog = std::env::args().nth(1).as_deref() == Some("provider-oneoff")
+        && std::env::args().nth(2).as_deref() == Some("watchdog")
+        && std::env::args().count() == 3;
+    let browser_oneoff = std::env::args().nth(1).as_deref() == Some("browser-wallet-oneoff");
+    let connection = if browser_oneoff
+        || std::env::args().nth(1).as_deref() == Some("provider-oneoff") && !watchdog
+    {
+        azums_platform::database::connect_wallet_operator(&config).await
+    } else {
+        azums_platform::connect(&config).await
+    };
+    let pool = connection
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    if browser_oneoff {
+        return azums_identity::run_browser_oneoff_operator(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
     if std::env::args().nth(1).as_deref() == Some("provider-oneoff") {
         return azums_identity::run_provider_oneoff_operator(
             &pool,
@@ -912,6 +972,34 @@ mod tests {
                 .status(),
             StatusCode::METHOD_NOT_ALLOWED
         );
+    }
+
+    #[tokio::test]
+    async fn wallet_control_proof_routes_reach_the_real_identity_boundary() {
+        for (method, suffix) in [
+            ("GET", "ownership"),
+            ("POST", "ownership"),
+            ("POST", "ownership-request"),
+        ] {
+            let path = format!(
+                "/v1/organizations/11111111-1111-4111-8111-111111111111/wallets/22222222-2222-4222-8222-222222222222/{suffix}"
+            );
+            let request = Request::builder()
+                .method(method)
+                .uri(path)
+                .header("x-azums-environment", "production")
+                .body(Body::empty())
+                .unwrap_or_else(|_| panic!("wallet proof route"));
+            let response = app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet proof router"));
+            assert_eq!(
+                response.status(),
+                StatusCode::FORBIDDEN,
+                "{method} {suffix}"
+            );
+        }
     }
 
     #[tokio::test]

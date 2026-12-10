@@ -1,6 +1,8 @@
 # Platform services and financial reliability
 
 Current native receiving, checkout, payout, batch, treasury, signing-activity evidence and signed webhook work is documented in [native-financial-integration.md](native-financial-integration.md). The signed delivery infrastructure now has isolated PostgreSQL/HTTPS acceptance; external receiver acceptance remains pending as described in [native-webhook-delivery.md](native-webhook-delivery.md). The catalogue-only implementation and hosted evidence below describe the earlier accepted release; they do not supersede that current implementation/acceptance distinction.
+
+The [wallet scalability milestone](rsg02/WALLET-SCALE.md) documents multi-wallet issuance for businesses, embedded customer wallets, bulk API admission, and automatic balance observations. It is one milestone within this service catalogue.
 The founder supplied [“AZUMS — How the Entire Platform Works, Service by Service”](source/platform-services-workflows-2026-11-20.md) on 20 November 2026 (original SHA-256 `a41b21c3711c8033b4c807bddbfe32c20e09b1a61af1db809224afac801348d0`). It is the target service model. Its descriptions of intended workflows are not certificates of current provider or production acceptance. This implementation keeps the existing Rust/Axum backend, PostgreSQL records, customer signing boundaries and Lovable React/TypeScript interface.
 
 ## Implemented in this change

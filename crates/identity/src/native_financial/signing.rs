@@ -72,9 +72,17 @@ pub(super) async fn retain(
                 .map_err(|_| conflict("original signature is not available"))?;
         return transfers::accept_signature(state, org, id, signature).await;
     }
-    transfers::list(state, org, Some(id)).await
+    transfers::result(state, org, id).await
 }
 pub(super) async fn reconcile(state: &IdentityState, org: Uuid, id: Uuid) -> Result<Value> {
+    if cross_chain::has_customer(state, org, id).await? {
+        let _held = cross_chain::complete_event(state, org, id).await;
+        return transfers::result(state, org, id).await;
+    }
+    if sponsorship::has_customer(state, org, id).await? {
+        let _held = sponsorship::complete(state, org, id).await;
+        return transfers::result(state, org, id).await;
+    }
     let (child,activity):(Uuid,Uuid)=db::query_as("SELECT provider_organization,activity_id FROM native_signing_activities WHERE organization_id=$1 AND transfer_id=$2").bind(org).bind(id).fetch_optional(&state.pool).await?.ok_or_else(missing)?;
     let response = native_wallets::provider(&state.config)?
         .read_customer_activity(child, activity)
@@ -88,7 +96,7 @@ pub(super) async fn reconcile(state: &IdentityState, org: Uuid, id: Uuid) -> Res
     retain(state, org, id, response).await
 }
 pub(crate) async fn tick(state: &IdentityState) -> Result<usize> {
-    let row:Option<(Uuid,Uuid)>=db::query_as("WITH due AS(SELECT t.id FROM native_transfers t JOIN native_signing_activities a ON a.organization_id=t.organization_id AND a.transfer_id=t.id WHERE t.state='signing_unknown' AND t.updated_at<clock_timestamp()-interval '1 minute' ORDER BY t.updated_at,t.id FOR UPDATE OF t SKIP LOCKED LIMIT 1) UPDATE native_transfers t SET updated_at=clock_timestamp() FROM due WHERE t.id=due.id RETURNING t.organization_id,t.id").fetch_optional(&state.pool).await?;
+    let row:Option<(Uuid,Uuid)>=db::query_as("WITH due AS(SELECT t.id FROM native_transfers t WHERE (EXISTS(SELECT 1 FROM native_signing_activities a WHERE a.organization_id=t.organization_id AND a.transfer_id=t.id) OR EXISTS(SELECT 1 FROM native_company_fee_customer_proofs c WHERE c.organization_id=t.organization_id AND c.transfer_id=t.id) OR EXISTS(SELECT 1 FROM native_cctp_customer_proofs c WHERE c.organization_id=t.organization_id AND c.transfer_id=t.id)) AND t.state='signing_unknown' AND t.updated_at<clock_timestamp()-interval '1 minute' ORDER BY t.updated_at,t.id FOR UPDATE OF t SKIP LOCKED LIMIT 1) UPDATE native_transfers t SET updated_at=clock_timestamp() FROM due WHERE t.id=due.id RETURNING t.organization_id,t.id").fetch_optional(&state.pool).await?;
     let Some((org, id)) = row else { return Ok(0) };
     match tokio::time::timeout(
         std::time::Duration::from_secs(10),

@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_INITIAL_EXPORT_IDENTITY_ASSUMPTION",
+  "cause": "Verifier assumed config digest; local Docker containerd store reports OCI manifest digest.",
+  "artifact_rebuilt_or_modified": false,
+  "fix": "Verify exact manifest/config, runtime configuration, layer diff IDs and executable digest; recheck the preserved archive.",
+  "source_changed": false,
+  "provider_requests": 0
+}

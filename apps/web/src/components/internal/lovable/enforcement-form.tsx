@@ -1,18 +1,22 @@
-import { useState, type FormEvent } from "react";
-import { AlertTriangle, Loader2, ShieldCheck, Users } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AlertTriangle, Loader2, ShieldCheck } from "lucide-react";
 import {
-  CAPABILITIES,
-  ENFORCEMENT_ACTIONS,
-  NOTIFICATION_POLICIES,
-  enforcementRequestSchema,
-  requiresDualApproval,
-  type Capability,
-  type EnforcementKind,
-  type EnforcementRequestInput,
-} from "./catalog";
-
-const today = () => new Date().toISOString().slice(0, 10);
-
+  changeRestriction,
+  loadRestriction,
+  restrictionStates,
+  type Restriction,
+  type RestrictionInput,
+} from "@/api/staff-restrictions";
+import { displayError } from "@/api/display-error";
+import { useCC } from "./state";
+import { useRecords } from "./data";
+const labels = {
+  active: "Active",
+  under_review: "Under Review",
+  restricted: "Restricted",
+  suspended: "Suspended",
+  reinstated: "Reinstated",
+} as const;
 export function EnforcementForm({
   orgId: fixedOrg,
   orgOptions,
@@ -20,347 +24,310 @@ export function EnforcementForm({
   orgId?: string;
   orgOptions: { id: string; name: string }[];
 }) {
-  const [v, setV] = useState<EnforcementRequestInput>({
-    orgId: fixedOrg ?? "",
-    action: "review",
-    reason: "",
-    evidence: "",
-    policyRef: "",
-    caseRef: "",
-    capabilities: [],
-    credentialIds: "",
-    effectiveAt: today(),
-    reviewAt: "",
-    notification: "notify_now",
-    appealPath: "",
-    confirmText: "",
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [step, setStep] = useState<"edit" | "confirm">("edit");
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(
-    null,
-  );
-  const set = <K extends keyof EnforcementRequestInput>(
-    k: K,
-    val: EnforcementRequestInput[K],
-  ) => setV((p) => ({ ...p, [k]: val }));
-  const backend = false;
-  const permitted = false;
-  const meta = ENFORCEMENT_ACTIONS[v.action];
-  const dual = requiresDualApproval(v.action);
-
-  function review(e: FormEvent) {
+  const { canRestrict = false, reauthenticate } = useCC();
+  const records = useRecords();
+  const [org, setOrg] = useState(fixedOrg ?? ""),
+    [state, setState] = useState<RestrictionInput["state"]>("under_review"),
+    [reason, setReason] = useState(""),
+    [caseRef, setCaseRef] = useState(""),
+    [confirm, setConfirm] = useState("");
+  const [current, setCurrent] = useState<Restriction>(),
+    [step, setStep] = useState<"edit" | "confirm">("edit"),
+    [busy, setBusy] = useState(false),
+    [message, setMessage] = useState(""),
+    [recorded, setRecorded] = useState(false);
+  const pending = useRef<{
+      org: string;
+      key: string;
+      body: RestrictionInput;
+    } | null>(null),
+    epoch = useRef(0),
+    inFlight = useRef(false);
+  useEffect(() => {
+    if (fixedOrg !== undefined) setOrg(fixedOrg);
+  }, [fixedOrg]);
+  useEffect(() => {
+    const version = ++epoch.current,
+      controller = new AbortController();
+    setCurrent(undefined);
+    setStep("edit");
+    setBusy(false);
+    setMessage("");
+    setRecorded(false);
+    pending.current = null;
+    if (org)
+      void loadRestriction(org, controller.signal)
+        .then((v) => {
+          if (version === epoch.current) setCurrent(v);
+        })
+        .catch((e) => {
+          if (!controller.signal.aborted && version === epoch.current)
+            setMessage(displayError(e));
+        });
+    return () => {
+      controller.abort();
+      epoch.current = version + 1;
+    };
+  }, [org]);
+  async function review(e: FormEvent) {
     e.preventDefault();
-    const parsed = enforcementRequestSchema.safeParse({
-      ...v,
-      confirmText: v.orgId,
-    });
-    const next: Record<string, string> = {};
-    if (!parsed.success)
-      for (const i of parsed.error.issues)
-        next[String(i.path[0])] ??= i.message;
-    delete next["confirmText"];
-    setErrors(next);
-    if (!Object.keys(next).length) {
+    setMessage("");
+    setRecorded(false);
+    if (
+      reason.trim().length < 20 ||
+      reason.trim().length > 2000 ||
+      caseRef.trim().length < 8 ||
+      caseRef.trim().length > 120
+    ) {
+      setMessage(
+        "Add a reason of 20 to 2,000 characters and a case reference of 8 to 120 characters.",
+      );
+      return;
+    }
+    setBusy(true);
+    const version = epoch.current;
+    try {
+      const latest = await loadRestriction(org);
+      if (version !== epoch.current) return;
+      setCurrent(latest);
+      if (!latest.can_write) {
+        setMessage(
+          "Refresh your staff access and MFA verification before this change.",
+        );
+        return;
+      }
+      pending.current = {
+        org,
+        key: `restriction_${crypto.randomUUID()}`,
+        body: {
+          expected_revision: latest.revision,
+          state,
+          reason: reason.trim(),
+          case_reference: caseRef.trim(),
+        },
+      };
+      setConfirm("");
       setStep("confirm");
-      setResult(null);
+    } catch (e) {
+      if (version === epoch.current) setMessage(displayError(e));
+    } finally {
+      if (version === epoch.current) setBusy(false);
     }
   }
   async function submit() {
-    setResult({
-      ok: false,
-      text: "This action is unavailable for your account.",
-    });
+    const original = pending.current;
+    if (!original || confirm !== original.org || busy || inFlight.current)
+      return;
+    inFlight.current = true;
+    setBusy(true);
+    setMessage("");
+    setRecorded(false);
+    const version = epoch.current;
+    try {
+      const result = await changeRestriction(
+        original.org,
+        original.key,
+        original.body,
+      );
+      if (version !== epoch.current) return;
+      setRecorded(true);
+      setMessage(`Organization status updated. Reference: ${result.id}`);
+      pending.current = null;
+      setStep("edit");
+      setReason("");
+      setCaseRef("");
+      setConfirm("");
+      setCurrent(undefined);
+      records.refresh();
+      try {
+        const latest = await loadRestriction(original.org);
+        if (version === epoch.current) setCurrent(latest);
+      } catch {
+        if (version === epoch.current)
+          setMessage(
+            `Change recorded. Reference: ${result.id}. Refresh the current status before another action.`,
+          );
+      }
+    } catch (e) {
+      if (version === epoch.current) setMessage(displayError(e));
+    } finally {
+      inFlight.current = false;
+      if (version === epoch.current) setBusy(false);
+    }
   }
-
-  const f =
-    "w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-hidden focus:border-primary";
-  const E = ({ k }: { k: string }) =>
-    errors[k] ? (
-      <span className="text-xs text-destructive">{errors[k]}</span>
-    ) : null;
-
-  if (step === "confirm") {
-    const org = orgOptions.find((o) => o.id === v.orgId);
+  const field =
+      "w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-hidden focus:border-primary",
+    canWrite = canRestrict && current?.can_write === true;
+  if (step === "confirm")
     return (
       <div className="space-y-4">
         <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm">
           <p className="flex items-center gap-2 font-semibold text-destructive">
             <AlertTriangle size={15} />
-            Confirm: {meta.label}
+            Confirm: {labels[pending.current?.body.state ?? state]}
           </p>
           <dl className="mt-3 grid gap-x-4 gap-y-1.5 text-xs sm:grid-cols-[140px_1fr]">
             <dt className="text-muted-foreground">Organization</dt>
             <dd>
-              {org?.name ?? v.orgId} · <code>{v.orgId}</code>
+              {orgOptions.find((o) => o.id === org)?.name ?? org}{" "}
+              <code>{org}</code>
             </dd>
-            {v.action === "restrict" && (
-              <>
-                <dt className="text-muted-foreground">Scope</dt>
-                <dd>{v.capabilities.map((c) => CAPABILITIES[c]).join(", ")}</dd>
-              </>
-            )}
-            {v.action === "revoke_credentials" && (
-              <>
-                <dt className="text-muted-foreground">Credentials</dt>
-                <dd>{v.credentialIds}</dd>
-              </>
-            )}
-            <dt className="text-muted-foreground">Effective / review</dt>
-            <dd>
-              {v.effectiveAt}
-              {v.reviewAt ? ` → review ${v.reviewAt}` : ""}
-            </dd>
-            <dt className="text-muted-foreground">Case · policy</dt>
-            <dd>
-              {v.caseRef} · {v.policyRef}
-            </dd>
-            <dt className="text-muted-foreground">Notification</dt>
-            <dd>{NOTIFICATION_POLICIES[v.notification]}</dd>
-            <dt className="text-muted-foreground">Approval</dt>
-            <dd>
-              {dual
-                ? "Dual approval — a second authorized admin must approve before anything takes effect"
-                : "Single authorized admin"}
-            </dd>
+            <dt className="text-muted-foreground">Current status</dt>
+            <dd>{current ? labels[current.state] : "Loading..."}</dd>
+            <dt className="text-muted-foreground">Case reference</dt>
+            <dd>{pending.current?.body.case_reference}</dd>
+            <dt className="text-muted-foreground">Reason</dt>
+            <dd>{pending.current?.body.reason}</dd>
           </dl>
           <p className="mt-3 text-xs text-muted-foreground">
-            Suspension blocks <em>newly initiated</em> restricted actions only.
-            Transactions already submitted on-chain are not cancelled;
-            monitoring, reconciliation, evidence retention, support access and
-            safe recovery stay available. Admins can never move or seize
-            customer funds, extract keys or sign for the customer.
+            Under Review, Restricted and Suspended block new financial activity
+            across the workspace. Monitoring, records and original recovery stay
+            available. Reinstatement still requires the ordinary wallet,
+            compliance and financial checks. This action grants no control over
+            customer funds.
           </p>
         </div>
         <label className="grid gap-1 text-sm">
-          Type <code className="text-xs">{v.orgId}</code> to confirm
+          Type the organization reference to confirm
           <input
-            className={f}
-            value={v.confirmText}
-            onChange={(e) => set("confirmText", e.target.value)}
+            className={field}
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            disabled={busy}
           />
-          <E k="confirmText" />
         </label>
         <div className="flex flex-wrap gap-2">
           <button
-            onClick={() => setStep("edit")}
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              setStep("edit");
+              setMessage("");
+            }}
             className="rounded-md border border-border px-3 py-2 text-sm"
           >
             Back
           </button>
           <button
-            onClick={submit}
-            disabled={busy || !backend || !permitted}
+            type="button"
+            onClick={() => void submit()}
+            disabled={busy || !canWrite || confirm !== org}
             className="inline-flex items-center gap-2 rounded-md bg-destructive px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
             {busy ? (
               <Loader2 size={14} className="animate-spin" />
-            ) : dual ? (
-              <Users size={14} />
             ) : (
               <ShieldCheck size={14} />
             )}
-            {dual ? "Submit for second approval" : "Submit request"}
+            Confirm change
           </button>
         </div>
-        {!backend && (
-          <p className="text-xs text-warning">
-            Enforcement requests are not available yet.
-          </p>
-        )}
-        {backend && !permitted && (
-          <p className="text-xs text-warning">Your account has read access.</p>
-        )}
-        {result && (
+        {message && (
           <p
             role="status"
-            className={`rounded-md border px-3 py-2 text-sm ${result.ok ? "border-success/40 text-success" : "border-destructive/40 text-destructive"}`}
+            className={`rounded-md border px-3 py-2 text-sm ${recorded ? "border-success/40 text-success" : "border-destructive/40 text-destructive"}`}
           >
-            {result.text}
+            {message}
           </p>
         )}
       </div>
     );
-  }
-
   return (
-    <form onSubmit={review} noValidate className="grid gap-3 sm:grid-cols-2">
+    <form
+      onSubmit={(e) => void review(e)}
+      noValidate
+      className="grid gap-3 sm:grid-cols-2"
+    >
       {!fixedOrg && (
         <label className="grid gap-1 text-sm">
           Organization
           <select
-            className={f}
-            value={v.orgId}
-            onChange={(e) => set("orgId", e.target.value)}
+            className={field}
+            value={org}
+            onChange={(e) => setOrg(e.target.value)}
+            disabled={busy}
           >
-            <option value="">Choose…</option>
+            <option value="">Choose...</option>
             {orgOptions.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.name} ({o.id})
               </option>
             ))}
           </select>
-          <E k="orgId" />
         </label>
       )}
       <label className="grid gap-1 text-sm">
         Action
         <select
-          className={f}
-          value={v.action}
-          onChange={(e) => set("action", e.target.value as EnforcementKind)}
-        >
-          {(Object.keys(ENFORCEMENT_ACTIONS) as EnforcementKind[]).map((k) => (
-            <option key={k} value={k}>
-              {ENFORCEMENT_ACTIONS[k].label}
-              {ENFORCEMENT_ACTIONS[k].highImpact ? " · dual approval" : ""}
-            </option>
-          ))}
-        </select>
-      </label>
-      {v.action === "restrict" && (
-        <fieldset className="grid gap-1.5 text-sm sm:col-span-2">
-          <legend className="mb-1">
-            Capabilities to block (new activity only)
-          </legend>
-          <div className="grid gap-1.5 sm:grid-cols-2">
-            {(Object.keys(CAPABILITIES) as Capability[]).map((c) => (
-              <label
-                key={c}
-                className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-xs"
-              >
-                <input
-                  type="checkbox"
-                  checked={v.capabilities.includes(c)}
-                  onChange={() =>
-                    set(
-                      "capabilities",
-                      v.capabilities.includes(c)
-                        ? v.capabilities.filter((x) => x !== c)
-                        : [...v.capabilities, c],
-                    )
-                  }
-                />
-                {CAPABILITIES[c]}
-              </label>
-            ))}
-          </div>
-          <E k="capabilities" />
-        </fieldset>
-      )}
-      {v.action === "revoke_credentials" && (
-        <label className="grid gap-1 text-sm sm:col-span-2">
-          Credential IDs (metadata only, comma separated)
-          <input
-            className={f}
-            value={v.credentialIds}
-            onChange={(e) => set("credentialIds", e.target.value)}
-            placeholder="key_live_8f2…, key_test_19a…"
-          />
-          <E k="credentialIds" />
-        </label>
-      )}
-      <label className="grid gap-1 text-sm sm:col-span-2">
-        Documented reason
-        <textarea
-          rows={3}
-          className={f}
-          value={v.reason}
-          onChange={(e) => set("reason", e.target.value)}
-        />
-        <E k="reason" />
-      </label>
-      <label className="grid gap-1 text-sm sm:col-span-2">
-        Evidence or linked violation
-        <input
-          className={f}
-          value={v.evidence}
-          onChange={(e) => set("evidence", e.target.value)}
-          placeholder="RISK-3105 timeline, screening record SCR-712"
-        />
-        <E k="evidence" />
-      </label>
-      <label className="grid gap-1 text-sm">
-        Policy reference
-        <input
-          className={f}
-          value={v.policyRef}
-          onChange={(e) => set("policyRef", e.target.value)}
-          placeholder="P-07 Acceptable use"
-        />
-        <E k="policyRef" />
-      </label>
-      <label className="grid gap-1 text-sm">
-        Case / incident reference
-        <input
-          className={f}
-          value={v.caseRef}
-          onChange={(e) => set("caseRef", e.target.value)}
-          placeholder="CASE-2041"
-        />
-        <E k="caseRef" />
-      </label>
-      <label className="grid gap-1 text-sm">
-        Effective date
-        <input
-          type="date"
-          className={f}
-          value={v.effectiveAt}
-          onChange={(e) => set("effectiveAt", e.target.value)}
-        />
-        <E k="effectiveAt" />
-      </label>
-      <label className="grid gap-1 text-sm">
-        Expiry / review date{meta.needsReviewDate ? "" : " (optional)"}
-        <input
-          type="date"
-          className={f}
-          value={v.reviewAt}
-          onChange={(e) => set("reviewAt", e.target.value)}
-        />
-        <E k="reviewAt" />
-      </label>
-      <label className="grid gap-1 text-sm sm:col-span-2">
-        Notification policy
-        <select
-          className={f}
-          value={v.notification}
+          className={field}
+          value={state}
           onChange={(e) =>
-            set(
-              "notification",
-              e.target.value as EnforcementRequestInput["notification"],
-            )
+            setState(e.target.value as RestrictionInput["state"])
           }
+          disabled={busy}
         >
-          {Object.entries(NOTIFICATION_POLICIES).map(([k, l]) => (
-            <option key={k} value={k}>
-              {l}
+          {restrictionStates.map((s) => (
+            <option key={s} value={s} disabled={s === current?.state}>
+              {labels[s]}
             </option>
           ))}
         </select>
       </label>
       <label className="grid gap-1 text-sm sm:col-span-2">
-        Reversal / appeal process
-        <input
-          className={f}
-          value={v.appealPath}
-          onChange={(e) => set("appealPath", e.target.value)}
-          placeholder="Owner may appeal via support within 14 days; reviewed by a second admin"
+        Reason
+        <textarea
+          className={field}
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          rows={3}
+          maxLength={2000}
+          disabled={busy}
         />
-        <E k="appealPath" />
+      </label>
+      <label className="grid gap-1 text-sm">
+        Case reference
+        <input
+          className={field}
+          value={caseRef}
+          onChange={(e) => setCaseRef(e.target.value)}
+          maxLength={120}
+          disabled={busy}
+        />
       </label>
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-        <button className="rounded-md border border-destructive/50 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/10">
-          Review action
+        <button
+          disabled={!org || !canWrite || busy}
+          className="rounded-md border border-destructive/50 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/10"
+        >
+          {busy ? "Loading..." : "Review action"}
         </button>
-        {dual && (
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Users size={13} />
-            Requires dual approval
+        {current && (
+          <span className="text-xs text-muted-foreground">
+            Current status: {labels[current.state]}
           </span>
         )}
       </div>
+      {!canRestrict && (
+        <p className="text-xs text-warning sm:col-span-2">
+          Your account has read access.
+        </p>
+      )}
+      {canRestrict && current && !current.can_write && (
+        <p className="text-xs text-warning sm:col-span-2">
+          Refresh your staff access and MFA verification before making a change.{" "}
+          <button type="button" className="underline" onClick={reauthenticate}>
+            Verify access again
+          </button>
+        </p>
+      )}
+      {message && (
+        <p
+          role="status"
+          className={`rounded-md border px-3 py-2 text-sm sm:col-span-2 ${recorded ? "border-success/40 text-success" : "border-destructive/40 text-destructive"}`}
+        >
+          {message}
+        </p>
+      )}
     </form>
   );
 }

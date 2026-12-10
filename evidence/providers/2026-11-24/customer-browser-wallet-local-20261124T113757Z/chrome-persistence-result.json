@@ -1,0 +1,21 @@
+{
+  "status": "PASS_REAL_CHROME_KEY_PERSISTENCE",
+  "checks": [
+    "concurrent transactions retain one key",
+    "only one concurrent insertion wins",
+    "actual page reload preserves same IndexedDB key",
+    "stored private key signs and verifies after reload",
+    "signature rejects altered request",
+    "IndexedDB holds one nonextractable CryptoKey",
+    "persisted private key export denied",
+    "other tenant cannot load key",
+    "backup cannot be transplanted to another tenant",
+    "simulated local key loss leaves no key",
+    "wrong passphrase cannot recover key",
+    "encrypted backup restores original identity",
+    "restored key signs successfully"
+  ],
+  "provider_requests": 0,
+  "persisted_private_key_exportable": false,
+  "module_sha256": "ac121b0722e4d667dcd76b566606e9d9c3f1afb662e556bbd74370c3794fe300"
+}

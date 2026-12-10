@@ -10,10 +10,17 @@ import { NativeCollections, NativePayouts } from "./native-payments";
 import { NativeTreasury } from "./native-treasury";
 import { NativeRecords } from "./native-records";
 import { NativeWebhooks } from "./native-webhooks";
+import { NativeCompliance } from "./native-compliance";
+
+import { NativeCrossChain } from "./native-cross-chain";
+import { NativeGas } from "./native-gas";
 
 export function RealScreen({ name }: { name: ModuleName }) {
   const { org } = useSession();
   if (org.environment === "staging") {
+    if (name === "cross-chain") return <NativeCrossChain key={org.id} />;
+    if (name === "gas") return <NativeGas key={org.id} />;
+    if (name === "compliance") return <NativeCompliance key={org.id} />;
     if (name === "collections" || name === "checkout")
       return (
         <NativeCollections

@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {installDetachedNativeCreate} from './detached_native_create.mjs';
+const fixtureKeys=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+const publicKey=await crypto.subtle.exportKey('jwk',fixtureKeys.publicKey);
+const credentialId='YQ'.repeat(16);
+function review(){return {activation_pending:true,attempt_id:'314db30e-3943-47f9-9409-8db7f479451b',window_id:'00000000-0000-4000-8000-000000000111',parent:'60d45888-5f74-48f4-bfcf-104c6ff09050',credentials:[credentialId],nonce:'a'.repeat(32),public_key:publicKey}}
+function setup(){
+ const elements=new Map(),storage=new Map();let prompts=0,network=0,change={};
+ globalThis.location={origin:'https://app.turnkey.com'};globalThis.window=globalThis;globalThis.top=globalThis;globalThis.isSecureContext=true;
+ globalThis.sessionStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+ globalThis.document={getElementById:k=>elements.get(k),createElement:()=>({style:{},setAttribute(){},addEventListener(name,fn){this.listeners??={};this.listeners[name]=fn},append(...children){for(const c of children){if(c.id)elements.set(c.id,c);this.children??=[];this.children.push(c)}}}),body:{prepend:e=>elements.set(e.id,e)}};
+ globalThis.fetch=()=>{network++;throw Error('No browser request is permitted')};
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{credentials:{get:async({publicKey})=>{
+  prompts++;if(change.cancel)throw Error('isolated cancelled');
+  const auth=new Uint8Array(37);auth.set(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('turnkey.com'))));auth[32]=change.noUv?1:5;
+  const data={type:'webauthn.get',origin:'https://app.turnkey.com',challenge:Buffer.from(publicKey.challenge).toString('base64url'),...change.client};
+  return {id:change.credential??credentialId,response:{authenticatorData:auth,clientDataJSON:new TextEncoder().encode(JSON.stringify(data)),signature:new TextEncoder().encode('isolated-simulated-signature')}};
+ }}}});
+ return {elements,prompts:()=>prompts,network:()=>network,change:v=>{change=v},button:()=>elements.get('azums-native-create').children[3],result:()=>elements.get('azums-native-create-result').textContent,capsule:()=>elements.get('azums-native-create-capsule')?.value};
+}
+
+const planPath=new URL('../../../../.local/rsg02/20261121T222247Z-5e023960/accepted-passkey-finalization-local/device-control/existing-frozen-plan.json',import.meta.url);
+const plan=JSON.parse(fs.readFileSync(planPath,'utf8'));
+const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+const sha=async s=>Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))).toString('hex');
+async function activation(r){const issued_epoch=Math.floor(Date.now()/1000)-1,expires_epoch=issued_epoch+900;const body=JSON.stringify(sorted({type:'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',organizationId:r.parent,timestampMs:String(issued_epoch*1000),parameters:plan.parameters}));return {nonce:r.nonce,window_id:r.window_id,issued_epoch,expires_epoch,body,request_sha256:await sha(body),founder_decision_sha256:'c'.repeat(64)}}
+async function arm(x,r,changes={}){const d=await activation(r);await x.elements.get('azums-native-create').listeners['azums-arm-native-create']({detail:{...d,...changes}});return d}
+test('private utility starts unarmed with zero provider or device requests',async()=>{const x=setup();await installDetachedNativeCreate(review());await x.button().onclick();assert(x.button().disabled);assert.equal(x.network(),0);assert.equal(x.prompts(),0)});
+test('exact frozen customer intent is encrypted before output; no browser dispatch',async()=>{const x=setup(),r=review();await installDetachedNativeCreate(r);const active=await arm(x,r);assert(!x.button().disabled);await x.button().onclick();assert.equal(x.prompts(),1);assert.equal(x.network(),0);const raw=x.capsule();assert(raw);assert(!raw.includes('clientDataJson'));assert(!raw.includes(credentialId));const c=JSON.parse(raw);const aes=await crypto.subtle.decrypt('RSA-OAEP',fixtureKeys.privateKey,Buffer.from(c.key,'base64url'));const key=await crypto.subtle.importKey('raw',aes,'AES-GCM',false,['decrypt']);const value=await crypto.subtle.decrypt({name:'AES-GCM',iv:Buffer.from(c.iv,'base64url'),additionalData:new TextEncoder().encode('AZUMS-ONE-UNFUNDED-CREATE:'+r.window_id+':'+r.nonce)},key,Buffer.from(c.data,'base64url'));const payload=JSON.parse(new TextDecoder().decode(value));assert.equal(payload.window_id,r.window_id);assert.equal(payload.body,active.body);assert.equal(payload.stamp.credentialId,credentialId);await assert.rejects(crypto.subtle.decrypt({name:'AES-GCM',iv:Buffer.from(c.iv,'base64url'),additionalData:new TextEncoder().encode('AZUMS-READ-ONLY-WHOAMI:'+r.nonce)},key,Buffer.from(c.data,'base64url')))});
+test('wrong origin parent attempt window or supplied private key cannot prepare',async()=>{for(const change of [{parent:'other'},{attempt_id:'other'},{window_id:'invalid'},{public_key:{...publicKey,d:'private'}},{credentials:[]}]){const x=setup();await assert.rejects(installDetachedNativeCreate({...review(),...change}));assert.equal(x.network(),0);assert.equal(x.prompts(),0)}const x=setup();location.origin='https://api.turnkey.com';await assert.rejects(installDetachedNativeCreate(review()));assert.equal(x.prompts(),0)});
+test('wrong nonce hash expired overlong or too-short window cannot arm',async()=>{for(const changes of [{nonce:'b'.repeat(32)},{request_sha256:'b'.repeat(64)},{expires_epoch:1},{expires_epoch:Math.floor(Date.now()/1000)+901},{expires_epoch:Math.floor(Date.now()/1000)+350}]){const x=setup(),r=review();await installDetachedNativeCreate(r);await arm(x,r,changes);assert(x.button().disabled);await x.button().onclick();assert.equal(x.prompts(),0);assert.equal(x.network(),0)}});
+test('double-click or rearming cannot issue a second native approval',async()=>{const x=setup(),r=review();await installDetachedNativeCreate(r);await arm(x,r);await Promise.all([x.button().onclick(),x.button().onclick()]);await arm(x,r);await x.button().onclick();assert.equal(x.prompts(),1);assert.equal(x.network(),0)});
+test('wrong device UV challenge origin or cancelled prompt never yields a capsule',async()=>{for(const change of [{cancel:true},{noUv:true},{credential:'other'},{client:{challenge:'wrong'}},{client:{origin:'https://api.turnkey.com'}},{client:{crossOrigin:true}}]){const x=setup(),r=review();x.change(change);await installDetachedNativeCreate(r);await arm(x,r);await x.button().onclick();assert.equal(x.capsule(),undefined);assert.equal(x.network(),0);await x.button().onclick();assert.equal(x.prompts(),1)}});
+test('unrecognized or changed creation parameters cannot arm even with matching body hash',async()=>{const x=setup(),r=review();await installDetachedNativeCreate(r);const d=await activation(r);const body=JSON.parse(d.body);body.parameters.wallet.walletName='Unapproved';d.body=JSON.stringify(body);d.request_sha256=await sha(d.body);await arm(x,r,d);assert(x.button().disabled);assert.equal(x.prompts(),0)});

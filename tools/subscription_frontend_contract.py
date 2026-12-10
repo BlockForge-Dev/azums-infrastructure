@@ -8,6 +8,7 @@ def paths():
     currency={'enum':['USD','NGN','GHS','ZAR','KES','XOF']}
     env={'enum':['staging','production']}
     plan=obj({'id':string,'name':string,'currency':currency,'amount_minor':minor,'interval':{'enum':['monthly','annually']},'renewal':{'const':'automatic'},'provider_plan_code':string,'features':arr(string)})
+    plan['properties']['provisioned_wallet_limit']={'type':'integer','minimum':1,'maximum':2147483647,'description':'Approved logical wallet capacity, separate from metered monthly active wallets'}
     reference=nullable(obj({'currency':currency,'rate_numerator':minor,'rate_denominator':minor,'source_epoch':{'type':'integer'}}))
     terms=obj({'terms_version':{'const':'fixed-renewal-v1'},'disclosure':string,'catalog_version':string,'plan':plan,'catalog_currency':{'const':'USD'},'catalog_amount_minor':minor,'settlement_reference':reference,'renewal':{'const':'automatic_fixed_fee'},'variable_collection_authorized':{'const':False},'grace_days':{'const':7},'preserve_paid_term_on_cancel':{'const':True},'environment':{'const':'staging'}})
     offer=obj({'id':uuid,'environment':{'const':'staging'},'plan':plan,'terms':terms,'terms_sha256':string,'created_epoch':{'type':'integer'},'expires_epoch':{'type':'integer'},'unexpired':boolean,'quote_kind':{'const':'fixed_subscription_offer'},'live_collections_enabled':{'const':False}})

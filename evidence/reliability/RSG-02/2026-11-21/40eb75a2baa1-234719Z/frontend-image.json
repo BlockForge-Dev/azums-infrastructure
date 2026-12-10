@@ -1,0 +1,29 @@
+{
+  "status": "BUILT_PENDING_RUNTIME_VERIFICATION",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "image_id": "sha256:199568a7173e684dc56565d5012743c78cfd663d2e3ed02a3552bf3303157422",
+  "registry_digests": [
+    "azums-rsg02-frontend@sha256:199568a7173e684dc56565d5012743c78cfd663d2e3ed02a3552bf3303157422"
+  ],
+  "size_bytes": 82841659,
+  "archive_status": "FAIL_FIRST_EXPORT_TIMEOUT_240S",
+  "exit_code": 0,
+  "config": {
+    "User": "node",
+    "Cmd": [
+      "node",
+      ".output/server/index.mjs"
+    ],
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Labels": {
+      "com.azums.accepted-source": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+      "org.opencontainers.image.revision": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+      "org.opencontainers.image.title": "Azums Lovable TypeScript presentation candidate"
+    }
+  },
+  "provider_requests": 0,
+  "vps_used": false,
+  "pushed": false
+}

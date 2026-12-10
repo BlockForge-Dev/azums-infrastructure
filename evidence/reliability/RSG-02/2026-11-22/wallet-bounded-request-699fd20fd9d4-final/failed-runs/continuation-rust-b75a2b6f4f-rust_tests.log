@@ -1,0 +1,344 @@
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling sqlx-core v0.8.6
+   Compiling reqwest v0.12.28
+   Compiling sqlx-postgres v0.8.6
+   Compiling azums-platform v0.1.0 (C:\Users\hp\God\crates\platform)
+   Compiling azums-fixtures v0.1.0 (C:\Users\hp\God\crates\fixtures)
+   Compiling azums-registry v0.1.0 (C:\Users\hp\God\crates\registry)
+   Compiling secp256k1-sys v0.11.0
+   Compiling tungstenite v0.30.0
+   Compiling azums-solana v0.1.0 (C:\Users\hp\God\crates\solana)
+   Compiling azums-base v0.1.0 (C:\Users\hp\God\crates\base)
+   Compiling secp256k1 v0.31.1
+   Compiling tokio-tungstenite v0.30.0
+   Compiling azums-signer v0.1.0 (C:\Users\hp\God\crates\signer)
+   Compiling azums-providers v0.1.0 (C:\Users\hp\God\crates\providers)
+   Compiling lettre v0.11.24
+   Compiling azums-identity v0.1.0 (C:\Users\hp\God\crates\identity)
+   Compiling azums-worker v0.1.0 (C:\Users\hp\God\apps\worker)
+   Compiling azums-api v0.1.0 (C:\Users\hp\God\apps\api)
+   Compiling azums-lab v0.1.0 (C:\Users\hp\God\apps\lab)
+   Compiling azums-indexer v0.1.0 (C:\Users\hp\God\apps\indexer)
+   Compiling azums-signer-fixture v0.1.0 (C:\Users\hp\God\apps\signer-fixture)
+   Compiling azums-simulator v0.1.0 (C:\Users\hp\God\apps\simulator)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19m 47s
+     Running unittests src\main.rs (target\debug\deps\azums_api-20cd1268addae60a.exe)
+
+running 11 tests
+test tests::request_ids_are_server_generated_not_client_supplied ... ok
+test tests::protected_routes_reject_missing_credentials_before_db_access ... ok
+test tests::hosted_missing_origin_rejects_before_account_creation ... ok
+test tests::valid_trusted_ingress_reaches_the_existing_router ... ok
+test tests::staff_authentication_keeps_origin_csrf_and_api_key_boundaries ... ok
+test tests::trusted_ingress_still_requires_exact_origin_and_single_client_header ... ok
+test tests::real_deployments_cannot_reach_financial_fixtures_or_change_realm ... ok
+test tests::hosted_identity_rejects_spoofed_ingress_before_database_access ... ok
+test tests::wallet_control_proof_routes_reach_the_real_identity_boundary ... ok
+test tests::wallet_setup_methods_reach_the_identity_boundary ... ok
+test tests::workflow_reads_are_registered_without_mutation_methods ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_base-1fc5f8991d94d0dd.exe)
+
+running 5 tests
+test tests::uint256_and_hex_boundaries ... ok
+test tests::private_depth_and_page_bounds ... ok
+test tests::independent_negative_matrix ... ok
+test tests::distinct_finality_and_zero_events ... ok
+test tests::independent_python_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_domain-8881a87c0a130ae4.exe)
+
+running 2 tests
+test tests::asset_matrix_rejects_base_usdt ... ok
+test tests::fault_scenarios_require_explicit_enablement ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_fixtures-ce136568166965eb.exe)
+
+running 3 tests
+test tests::real_addresses_private_fields_and_ambiguous_amounts_rejected ... ok
+test tests::local_source_cannot_redirect_configuration_to_external_hosts ... ok
+test tests::proof_binds_exact_intent_and_credential ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_identity-12e67369a308e658.exe)
+
+running 105 tests
+test batch_model::tests::five_outcomes_partition_logical_items_without_overlap ... ok
+test batch_model::tests::pending_and_partial_success_never_claim_whole_batch_success ... ok
+test billing_model::tests::exact_half_minor_unit_and_tax_discount_order ... ok
+test billing_model::tests::rejects_noncanonical_and_overflowing_money ... ok
+test batch_model::tests::unrecognized_states_fail_closed ... ok
+test batch_model::tests::signatures_dispatch_and_uncertainty_never_become_retry_permission ... ok
+test billing_model::tests::cumulative_proration_does_not_reset_on_early_close ... ok
+test capacity::tests::noisy_tenant_cannot_take_other_tenants_or_recovery_capacity ... ok
+test checkout_model::tests::expiry_does_not_erase_late_or_pending_funds ... ok
+test checkout_model::tests::partial_exact_over_and_pending_finality_are_distinct ... ok
+test billing_model::tests::immutable_price_versions_and_free_sandbox ... ok
+test capacity::tests::registry_and_total_work_stay_bounded_and_cancellation_releases_capacity ... ok
+test checkout_model::tests::exact_addition_and_difference_above_uint256 ... ok
+test checkout_model::tests::wrong_assets_conflicts_and_source_holds_never_mark_paid ... ok
+test crypto::tests::replay_and_expired_otp_rejected ... ok
+test crypto::tests::rfc6238_sha1_vectors ... ok
+test crypto::tests::encrypted_seed_is_bound_to_owner_and_detects_tampering ... ok
+test financial_model::tests::invalid_expired_and_overflowing_ttls_fail_closed ... ok
+test destinations::tests::addresses_private_keys_and_customer_reassignment_are_not_inputs ... ok
+test financial_model::tests::approvals_cannot_cross_the_budget_day_or_policy_deadline ... ok
+test financial_model::tests::only_canonical_terminal_evidence_changes_fixture_principal ... ok
+test financial_model::tests::uncertain_or_signed_expiry_never_releases_budget ... ok
+test local_financial_system::process::action_process ... ignored, launched only by the guarded local process controller
+test integrations::tests::routes_are_exact_and_do_not_offer_mutations ... ok
+test mail_delivery::tests::uncertain_submission_never_retries_and_transient_retries_are_bounded ... ok
+test manual_reconciliation::tests::no_extra_missing_or_reused_child_can_pass ... ok
+test manual_reconciliation::tests::completed_wrong_intent_and_api_key_vote_are_rejected ... ok
+test manual_wallets::tests::exact_scope_and_window_cannot_expand ... ok
+test mail_delivery::tests::verification_and_invitation_keep_original_message_identity_and_no_token_url ... ok
+test native_financial::automated_sweeps::tests::sweep_threshold_retention_and_cap_never_round_or_overflow ... ok
+test native_financial::sponsorship::tests::legacy_create_and_signature_bytes_keep_their_original_serialization ... ok
+test native_financial::signing::tests::activity_is_bound_to_the_exact_customer_request ... ok
+test native_financial::solana_pay::tests::payer_offer_rejects_closed_wrong_asset_and_ambiguous_obligations ... ok
+test native_financial::tests::native_intents_are_exact_bounded_and_cannot_inject_execution_fields ... ok
+test native_financial::webhooks::tests::delivery_codes_never_turn_a_lost_reply_into_success ... ok
+test native_financial::tests::cctp_signing::legacy_plan_and_signature_bytes_remain_unchanged_and_event_proof_is_not_a_fee_signature ... ok
+test native_observer::tests::durable_polling_isolates_failures_and_fences_expired_workers ... ignored, requires a new disposable azums_native_observer_qa PostgreSQL
+test destinations::tests::fixture_observations_require_exact_asset_identity_and_integer_amounts ... ok
+test native_financial::usage::tests::one_completed_cross_chain_parent_has_one_operation_and_its_explicit_surcharge ... ok
+test native_financial::solana_pay::tests::public_offer_binds_the_remaining_obligation_and_exact_receiving_token_account ... ok
+test native_financial::usage::tests::proposed_usage_arithmetic_is_exact_and_never_adds_subscription_or_pass_through_fees ... ok
+test native_observer::tests::observations_require_original_customer_and_network_account ... ok
+test onboarding::tests::management_roles_require_human_and_finance_only_selects_plan ... ok
+test outcome_model::tests::finality_and_assertions_are_separate ... ok
+test onboarding::tests::no_catalog_entry_or_fixture_can_make_production_eligible ... ok
+test outcome_model::tests::exact_wide_amounts_and_late_policy ... ok
+test paystack::integration_tests::verified_purchase_is_tenant_bound_exact_atomic_and_idempotent ... ignored, requires a fresh explicitly named azums_commercial_qa PostgreSQL database
+test outcome_model::tests::policies_never_override_conflicts_or_disputes ... ok
+test paystack_client::tests::acceptance_is_tenant_bound_and_expiry_does_not_become_global_access ... ok
+test payment_currencies::tests::global_support_never_asserts_merchant_enablement ... ok
+test paystack_model::tests::verification_retains_u64_identity_and_rejects_test_or_inexact_money ... ok
+test recovery_model::tests::unknown_cannot_be_closed_even_with_a_proposed_positive_flag ... ok
+test pricing::tests::workflow_is_one_operation_plus_surcharge_and_overflow_fails_closed ... ok
+test recovery_model::tests::pending_is_not_confirmed_failure ... ok
+test recovery_model::tests::terminal_names_alone_are_not_evidence ... ok
+test risk::tests::fixture_adapter_never_clears_errors_or_sanctions ... ok
+test services::tests::every_service_has_its_own_permission_route_and_responsibility ... ok
+test paystack_model::tests::modern_signature_uses_exact_bytes_timestamp_and_no_downgrade ... ok
+test paystack_client::tests::webhook_only_transport_cannot_initialize_or_verify_a_purchase ... ok
+test risk::tests::callers_cannot_inject_vendor_verdict_or_personal_data ... ok
+test sponsor_model::tests::failed_token_execution_still_costs_the_sponsor_fee ... ok
+test reliability_properties::rsg01_hmac_byte_mutations_and_replay_window_require_original_payload ... ok
+test sponsor_model::tests::only_unsigned_no_dispatch_expiry_releases_fee_budget ... ok
+test sponsor_model::tests::unknown_and_signed_expiry_never_recycle_liability ... ok
+test sponsor_model::tests::liability_uses_checked_native_units ... ok
+test staff::restrictions::tests::restriction_transitions_require_a_recorded_reinstatement ... ok
+test staff::tests::password_mfa_grants_and_session_audiences_are_enforced ... ignored, requires a new disposable azums_staff_qa PostgreSQL
+test subscription_model::tests::provider_price_account_and_invoice_identity_are_exact ... ok
+test staff::tests::hosted_staff_cookie_is_separate_and_hardened ... ok
+test subscription_closure::tests::cancelled_price_mismatch_can_close_without_becoming_an_accepted_subscription ... ok
+test support::tests::short_explanations_do_not_admit_key_material ... ok
+test support::tests::notes_reject_hidden_controls_and_unbounded_content ... ok
+test tests::hosted_sessions_do_not_accept_a_legacy_or_sibling_domain_cookie ... ok
+test tests::physical_environments_select_different_browser_cookies ... ok
+test support::tests::consent_requires_a_human_owner_or_admin ... ok
+test tests::hosted_session_issuance_and_logout_are_secure_and_host_only ... ok
+test tests::all_roles_have_explicit_restricted_permissions ... ok
+test tests::staging_and_production_cannot_share_host_cookies ... ok
+test wallet_continuation::request_window::tests::exact_review_needs_current_decision_but_never_claims_past_prompt_history ... ok
+test wallet_continuation::request_window::tests::bounded_window_needs_independent_clock_and_parent_inception ... ok
+test wallet_continuation::tests::absent_activity_never_resolves_a_consumed_unknown_reservation ... ok
+test subscription_model::tests::subscription_never_routes_by_email_or_accepts_changed_authority ... ok
+test wallet_continuation::tests::consumed_original_needs_exact_rejected_activity_without_any_result ... ok
+test wallet_continuation::request_window::tests::malformed_or_unsupported_creation_inventory_cannot_hide_an_original ... ok
+test wallet_continuation::request_window::tests::any_original_activity_keeps_the_case_held_regardless_of_status ... ok
+test wallet_continuation::tests::legacy_manual_scope_serialization_retains_its_original_digest_shape ... ok
+test wallet_continuation::tests::exact_old_intent_parent_activity_and_window_remain_bound ... ok
+test wallet_continuation::tests::partial_conflicting_and_changed_inventory_cannot_grant_continuation ... ok
+test wallet_continuation::tests::founder_approval_cannot_expand_tenant_parent_owner_or_expiry ... ok
+test wallet_continuation::request_window::tests::static_dispatcher_audit_is_pinned_without_executing_it ... ok
+test wallet_continuation::tests::unreserved_expired_original_can_have_a_separate_continuation_proof ... ok
+test webhooks::tests::endpoint_keys_are_distinct ... ok
+test webhooks::tests::raw_bytes_and_timestamp_bound ... ok
+test website_leads::tests::mail_targets_owned_inbox_with_safe_reply_to_and_original_reference ... ok
+test wallet_continuation::tests::pending_failed_completed_and_ambiguous_creation_results_are_not_no_effect ... ok
+test website_leads::tests::confirmation_targets_applicant_with_name_reference_and_support_reply ... ok
+test website_leads::tests::website_origins_are_exact_and_isolated_between_deployments ... ok
+test website_leads::tests::validates_consent_injection_bounds_and_honeypot_before_storage ... ok
+test workflows::tests::cross_chain_parent_observations_do_not_certify_business_settlement_or_internal_legs ... ok
+test workflows::tests::native_activity_preserves_token_precision_and_never_claims_business_settlement ... ok
+test workflows::tests::read_routes_and_cursors_never_create_authority_or_cross_tenants ... ok
+test workflows::tests::acceptance_submission_verification_and_business_fulfillment_stay_distinct ... ok
+test native_financial::webhooks::tests::webhook_retry_jitter_is_bounded_stable_and_spreads_deliveries ... ok
+test reliability_properties::rsg01_10000_checkout_schedules_preserve_principal_and_business_boundaries ... ok
+test crypto::tests::password_salts_and_argon_parameters ... ok
+
+test result: ok. 101 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 6.83s
+
+     Running unittests src\main.rs (target\debug\deps\azums_indexer-733cd2470ada4b23.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\azums_lab-e19da97be2e95bff.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_platform-e2566c1e8b1e68c9.exe)
+
+running 9 tests
+test runtime::tests::credentials_are_separate_for_each_customer_deployment ... ok
+test browser::tests::local_does_not_trust_visitor_forwarding ... ok
+test browser::tests::https_requires_explicit_deployment_origin_and_private_hop ... ok
+test runtime::tests::real_deployments_reject_every_fixture_activation ... ok
+test runtime::tests::fixture_financial_and_privileged_actions_never_enter_real_routing ... ok
+test browser::tests::only_fixed_proxy_can_supply_one_valid_client_address ... ok
+test runtime::admission_tests::ingress_rejects_the_33rd_request_and_releases_after_cancellation ... ok
+test tests::only_explicit_deployment_environments_are_valid ... ok
+test tests::every_sql_migration_is_registered_with_identical_bytes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running unittests src\lib.rs (target\debug\deps\azums_providers-a3f3013ab1a80f00.exe)
+
+running 131 tests
+test balances::tests::exact_token_native_and_uint256_boundaries ... ok
+test anchain::tests::invalid_address_has_no_risk_result_and_test_network_cannot_be_silently_substituted ... ok
+test anchain::tests::malformed_mismatched_and_future_evidence_fail_closed ... ok
+test collections::tests::base_accepts_exact_finalized_incoming_units_and_rejects_conflicts ... ok
+test fx::tests::integer_quotes_preserve_minor_units_and_whole_xof ... ok
+test anchain::tests::unknown_or_old_intelligence_never_becomes_a_clearance ... ok
+test local_lab::tests::local_provider_configuration_cannot_target_remote_networks_or_privileged_ports ... ok
+test alchemy::lab_tests::local_funds_are_rejected_before_a_real_rpc_can_be_contacted ... ok
+test collections::tests::solana_reconciles_parsed_transfers_to_exact_owner_token_deltas ... ok
+test local_lab::screening::tests::signed_test_coverage_requires_exact_scope_freshness_and_pinned_key ... ok
+test native::cctp::archive::tests::altered_keys_contexts_records_and_unaccepted_source_shapes_cannot_recover_proof ... ok
+test native::cctp::archive::tests::recovered_source_preserves_its_exact_original_document_without_refreshing_attesters ... ok
+test native::cctp::archive::tests::base_archive_requires_its_exact_original_binding_and_rejects_oversized_or_malformed_records ... ok
+test native::cctp::base::receipts::tests::burn_requires_exact_original_signature_inclusion_and_both_native_token_effects ... ok
+test native::cctp::base::receipts::tests::native_burn_attestation_and_original_mint_bind_one_parent_without_internal_leg_billing ... ok
+test native::cctp::base::receipts::tests::absent_partial_removed_duplicated_foreign_or_unfinalized_burns_cannot_supply_source_proof ... ok
+test native::cctp::base::retained::tests::retained_calls_preserve_original_nonce_and_signatures_without_becoming_fresh_provider_proofs ... ok
+test native::cctp::base::receipts::tests::finite_approval_and_revocation_are_not_payments_or_source_burns ... ok
+test native::cctp::base::retained::tests::original_mint_recheck_preserves_nonce_and_exact_bytes_and_rejects_stale_or_changed_quorum ... ok
+test native::cctp::base::receipts::tests::destination_mint_rejects_wrong_nonce_partial_credit_forged_events_and_unused_nonce ... ok
+test native::cctp::base::tests::finite_fixed_approval_burn_and_source_message_are_exact_customer_calls ... ok
+test native::cctp::base::tests::mint_abi_binds_verified_message_and_attestation_without_claiming_source_or_credit ... ok
+test native::cctp::base::receipts::tests::fee_enrichment_uses_original_inclusion_for_each_leg_without_completing_a_parent ... ok
+test native::cctp::prepare_base::tests::preparation_balances_use_exact_uint256_and_do_not_accept_ambiguous_assets ... ok
+test native::cctp::prepare_destination::tests::destination_observation_cannot_extend_authorization_or_change_amount_wallet_budget ... ok
+test native::cctp::prepare_destination::tests::exact_destination_abi_rejects_truncation_zero_addresses_and_nonzero_padding ... ok
+test native::cctp::base::tests::source_message_binding_rejects_a_substitute_burn_and_invalid_financial_inputs ... ok
+test native::cctp::iris::tests::untrusted_decoded_fields_cannot_replace_original_bytes_or_current_quorum ... ok
+test native::cctp::iris::tests::pending_or_missing_confirmation_never_becomes_mint_or_a_financial_success ... ok
+test native::cctp::base::receipts::tests::failed_original_approval_burn_and_mint_keep_nonce_and_fees_without_successful_usage ... ok
+test native::cctp::prepare_solana::tests::exact_source_accounts_budgets_rent_and_original_simulation_produce_read_only_preparation ... ok
+test native::cctp::prepare_solana::tests::simulation_request_contains_only_exact_unsigned_original_and_fixed_read_options ... ok
+test native::cctp::prepare_solana::tests::minimum_fee_uses_circle_integer_rounding_and_never_changes_approved_intent ... ok
+test native::cctp::prepare_solana::tests::original_recheck_retains_message_and_expiry_instead_of_refreshing_the_blockhash ... ok
+test native::cctp::prepare_solana::tests::event_archive_rejects_wrong_tenant_parent_leg_environment_hash_key_and_ciphertext ... ok
+test native::cctp::solana_burn::receipts::tests::original_solana_burn_retains_separate_principal_fee_and_event_rent_evidence ... ok
+test native::cctp::prepare_solana::tests::event_key_archive_recovers_only_one_original_and_requires_the_customer_signature_first ... ok
+test native::cctp::prepare_solana::tests::original_simulation_never_accepts_errors_missing_evidence_new_hash_or_excess_compute ... ok
+test native::cctp::prepare_solana::tests::source_balance_burn_limit_supply_and_fee_rate_bound_the_original_amount ... ok
+test native::cctp::solana_burn::tests::burn_rejects_collisions_bad_amounts_excess_fees_and_pda_signers ... ok
+test native::cctp::solana_burn::receipts::tests::failed_burn_retains_original_fee_without_burn_event_rent_or_successful_usage ... ok
+test native::cctp::solana_mint::accounts::tests::canonical_destination_snapshot_produces_one_customer_signed_receive_message ... ok
+test native::cctp::solana_burn::receipts::tests::wrong_event_owner_partial_burn_missing_or_unfinalized_original_never_creates_source_proof ... ok
+test native::cctp::prepare_solana::tests::source_costs_require_both_independent_budgets_exact_balance_and_unexpired_original ... ok
+test native::cctp::solana_burn::tests::native_burn_requires_customer_and_event_signatures_for_one_fixed_instruction ... ok
+test native::cctp::solana_mint::accounts::tests::destination_preparation_rejects_foreign_state_consumed_nonce_unsupported_mint_and_token_owner ... ok
+test native::cctp::solana_mint::receipts::tests::original_custody_transfer_and_consumed_nonce_bind_one_parent_after_exact_fees_and_rent ... ok
+test native::cctp::solana_state::tests::account_substitution_wrong_owner_stale_slot_and_program_changes_are_rejected ... ok
+test native::cctp::solana_state::tests::canonical_pd_as_program_data_and_borsh_attesters_bind_one_finalized_snapshot ... ok
+test native::cctp::prepare_solana::tests::source_rejects_account_substitution_existing_event_denylist_and_stale_snapshot ... ok
+test native::cctp::solana_mint::receipts::tests::failed_destination_keeps_source_recovery_open_without_claiming_custody_transfer ... ok
+test native::cctp::solana_state::tests::attester_state_rejects_truncation_wrong_domain_pause_duplicates_and_forged_quorums ... ok
+test native::cctp::tests::attested_immutable_fields_cannot_borrow_an_original_source_message ... ok
+test native::cctp::solana_mint::retained::tests::retained_original_binds_exact_signatures_without_requiring_new_liquidity_or_authorization ... ok
+test native::cctp::tests::native_message_preserves_exact_units_and_iris_placeholder_changes ... ok
+test native::cctp::tests::attestation_requires_enabled_sorted_distinct_exact_quorum_and_raw_keccak ... ok
+test native::cctp::tests::exact_route_mint_decimals_width_finality_and_hook_bounds_are_not_fixture_json ... ok
+test native::cctp::solana_mint::receipts::tests::partial_recipient_custody_or_fee_effects_bad_nonce_and_failed_or_older_receipts_stay_unproven ... ok
+test native::cctp::tests::invalid_recovery_and_malleable_high_s_do_not_become_attester_proof ... ok
+test native::paymaster::allocation::observe::tests::stale_reorg_empty_changed_and_unreviewed_paymaster_code_cannot_become_company_gas_approval ... ok
+test native::paymaster::account::tests::reviewed_finalized_owner_proof_keeps_exact_subaccount_balances_without_financial_authority ... ok
+test native::paymaster::account::tests::code_owner_implementation_factory_entrypoint_and_default_nonce_are_all_bound ... ok
+test native::paymaster::allocation::tests::company_profile_rejects_extended_customer_token_charge_payloads ... ok
+test native::paymaster::allocation::tests::exact_finite_operator_allocation_requires_explicit_tenant_and_has_no_unlimited_default ... ok
+test native::paymaster::account::tests::unreviewed_expired_production_and_malformed_code_pins_cannot_become_ownership_proofs ... ok
+test native::paymaster::quote::tests::provider_quote_preserves_original_account_nonce_and_usdc_intent_and_hides_private_policy ... ok
+test native::paymaster::quote::tests::original_submission_requires_unchanged_customer_quote_fresh_owner_and_current_approval ... ok
+test native::paymaster::quote::tests::replacing_same_named_approval_content_cannot_reuse_an_original_request_or_quote ... ok
+test native::paymaster::quote::tests::vendor_cannot_replace_target_nonce_owner_or_raise_an_admitted_budget ... ok
+test native::paymaster::receipts::tests::exact_middle_operation_and_its_paymaster_charge_are_separate_from_the_bundle ... ok
+test native::paymaster::receipts::tests::exhausted_prefund_is_a_failed_original_with_the_exact_retained_paymaster_charge ... ok
+test native::paymaster::recovery::admission::tests::admission_recovery_rejects_wrong_signature_context_key_tamper_and_signed_archive_substitution ... ok
+test native::cctp::prepare_solana::tests::exact_source_rejects_changed_programs_routes_pauses_bumps_decimals_and_token_authority ... ok
+test native::paymaster::receipts::tests::two_operations_share_a_bundle_without_sharing_financial_effect_identity ... ok
+test native::paymaster::recovery::tests::original_signature_review_and_nonce_are_retained_without_renewing_authority ... ok
+test native::paymaster::recovery::tests::copied_tampered_wrong_tenant_environment_and_wrong_key_archives_fail_closed ... ok
+test native::paymaster::recovery::tests::recovered_body_must_still_match_original_signature_and_historical_review ... ok
+test native::paymaster::tests::one_usdc_execute_has_no_factory_value_owner_change_or_token_approval ... ok
+test native::paymaster::tests::packed_v07_hash_and_light_signing_preimage_match_independent_openssl_reference ... ok
+test native::paymaster::recovery::admission::tests::late_known_customer_signature_is_recovered_without_refreshing_expired_quote_or_owner_authority ... ok
+test native::sponsorship::tests::company_fee_keys_require_bounded_explicit_devnet_approval_and_matching_identity ... ok
+test native::sponsorship::tests::public_approval_hash_is_semantic_and_allocations_cannot_exceed_company_cap ... ok
+test native::paymaster::tests::amounts_nonce_fees_and_payloads_are_exact_bounded_and_not_execution_permissions ... ok
+test native::paymaster::receipts::tests::failed_operation_retains_actual_gas_without_counting_successful_same_account_neighbors ... ok
+test native::paymaster::tests::exact_light_v2_eip191_owner_signature_binds_every_economic_field ... ok
+test native::tests::base_signature_binds_chain_nonce_value_and_customer ... ok
+test native::tests::solana_native_authorization_binds_original_amount_and_recipient ... ok
+test native::usdc::base_fees::tests::cctp_estimates_cannot_borrow_a_transfer_quote_or_change_the_original_burn_terms ... ok
+test native::sponsorship::tests::fee_signer_requires_customer_proof_exact_payer_and_organization_allocation ... ok
+test native::usdc::base_fees::tests::quotes_bind_the_exact_unsigned_transaction_and_never_claim_a_chain_fee_cap ... ok
+test native::usdc::base_fees::tests::uint256_fee_components_remain_exact_and_canonical ... ok
+test native::usdc::tests::base_failed_finalized_original_has_no_transfer_and_keeps_execution_fee ... ok
+test native::usdc::tests::base_finalized_observation_requires_original_signature_and_exact_event ... ok
+test native::paymaster::receipts::tests::canonical_bundle_parser_rejects_overlap_overflow_truncation_and_signature_changes ... ok
+test native::usdc::tests::evm_rejects_equivalent_high_s_signature_and_zero_scalars ... ok
+test native::usdc::tests::base_receipt_cannot_substitute_nonce_chain_transaction_or_unfinalized_block ... ok
+test native::usdc::tests::evm_recipient_and_unsigned_limits_fail_before_signing ... ok
+test native::usdc::tests::exact_six_decimal_amount_and_erc20_wire_vector ... ok
+test native::paymaster::receipts::tests::missing_repeated_and_out_of_order_operation_boundaries_fail_closed ... ok
+test native::usdc::tests::solana_account_proof_rejects_foreign_assets_frozen_delegated_missing_and_stale_accounts ... ok
+test native::usdc::tests::evm_signature_cannot_authorize_a_different_asset_call_amount_nonce_recipient_or_fee ... ok
+test native::usdc::tests::base_receipt_rejects_partial_payment_false_success_forged_events_and_duplicate_credit_evidence ... ok
+test native::usdc::tests::local_usdt_uses_the_same_exact_signature_receipt_and_failed_outcome_rules ... ok
+test native::usdc::tests::solana_funds_overflow_and_account_aliasing_fail_before_signing ... ok
+test native::usdc::tests::solana_checked_transfer_wire_and_signature_bind_exact_customer_intent ... ok
+test native::usdc::tests::solana_pay_wire_requires_the_payer_and_cannot_be_submitted_as_a_verified_transaction ... ok
+test native::usdc::tests::solana_receipt_observes_exact_signed_bytes_finality_and_both_token_deltas ... ok
+test native::usdc::tests::solana_failed_finalized_original_requires_consistent_error_and_zero_token_effects ... ok
+test native::usdc::tests::solana_receipt_rejects_unfinalized_or_substituted_transaction_and_signature_status ... ok
+test native::usdc::tests::sponsored_solana_requires_both_exact_signatures_without_moving_customer_authority ... ok
+test native_receipts::tests::native_receipt_is_domain_tenant_source_and_externally_trusted_key_bound ... ok
+test native_receipts::tests::cross_chain_receipt_describes_one_conserved_net_destination_payment ... ok
+test native_receipts::tests::cross_chain_burn_only_mismatched_route_fee_and_untrusted_recovery_are_not_completion ... ok
+test native::usdc::tests::sponsored_solana_receipts_require_fee_payer_only_native_debit_and_exact_token_effects ... ok
+test native_receipts::tests::signing_never_promotes_unsettled_or_business_claims ... ok
+test native::usdc::tests::solana_receipt_rejects_failed_missing_partial_foreign_and_duplicate_balance_evidence ... ok
+test passkey::registration::tests::ownership_requires_a_valid_signature_for_the_exact_purpose_and_registered_key ... ok
+test passkey::tests::exported_public_registration_preserves_original_digest_after_object_reordering ... ok
+test passkey::tests::preflight_binds_original_body_origin_rp_and_verified_presence ... ok
+test turnkey::tests::continuation_inventory_refuses_full_missing_conflicting_and_duplicate_pages ... ok
+test passkey::registration::tests::registration_rejects_duplicate_cbor_deep_nesting_and_trailing_data ... ok
+test passkey::registration::tests::replay_counter_and_backup_flags_are_checked_without_rejecting_zero_counter_passkeys ... ok
+test passkey::registration::tests::registration_rejects_wrong_rp_unverified_or_substituted_public_credential ... ok
+test turnkey_control::tests::control_signatures_bind_the_challenge_and_expected_account ... ok
+test webhook::tests::denies_ssrf_and_unapproved_targets ... ok
+test turnkey::tests::documented_p256_stamp_binds_exact_body_and_registered_public_key ... ok
+test turnkey::tests::invalid_authentication_or_parameters_never_certify_custody_denial ... ok
+test webhook::tests::isolated_https ... ignored, requires the isolated HTTPS receiver
+test reliability_tests::rsg01_seeded_amount_arithmetic_matches_independent_u128_oracle ... ok
+test native::paymaster::receipts::tests::changed_summary_chain_code_block_logs_and_original_call_are_rejected ... ok

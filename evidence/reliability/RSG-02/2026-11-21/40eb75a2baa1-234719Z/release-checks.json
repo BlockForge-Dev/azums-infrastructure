@@ -1,0 +1,101 @@
+{
+  "status": "FAIL_RELEASE_REGRESSIONS",
+  "checkpoint_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "accepted_source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "stages": [
+    {
+      "stage": "typescript",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 90.979,
+      "source_unchanged": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "frontend_tests",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--maxWorkers=1",
+        "--testTimeout=15000"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 262.569,
+      "source_unchanged": true,
+      "log_sha256": "7254a7da6aef5a382adbde53ec563ad1140b7bb13e3107d49a875bbc65286f4e"
+    },
+    {
+      "stage": "frontend_lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 46.491,
+      "source_unchanged": true,
+      "log_sha256": "49847c3de1bd7b42e0370115aa42a1629f0499b5938aab959a5b5cdd8f16c0c6"
+    },
+    {
+      "stage": "frontend_build",
+      "command": [
+        "node",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 48.96,
+      "source_unchanged": true,
+      "log_sha256": "c66d7987cd909ae810cac8421b12ab60a7abdb5b31a286b467bfb3bda1c7cb56"
+    },
+    {
+      "stage": "rust_tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 101,
+      "elapsed_seconds": 133.444,
+      "source_unchanged": true,
+      "log_sha256": "abffd7f21dc4d5bdbda8a2a843609a81bf70ad262109ff3add66ff1b8caa6a30"
+    },
+    {
+      "stage": "native_route_contract",
+      "command": [
+        "python",
+        "tools/check_native_route_contract.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.421,
+      "source_unchanged": true,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+    },
+    {
+      "stage": "normal_feature_boundary",
+      "command": [
+        "python",
+        "tools/check_local_lab_boundary.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 142.184,
+      "source_unchanged": true,
+      "log_sha256": "3f173d0cec55e33e5d86f21d776e518ef4394fdca09fd57383302ce85f51eef0"
+    }
+  ],
+  "frontend_artifact": false,
+  "rust_regressions": false,
+  "provider_requests": 0,
+  "vps_used": false,
+  "pushed": false,
+  "deployment_authorized": false
+}

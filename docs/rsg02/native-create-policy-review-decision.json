@@ -1,0 +1,12 @@
+{
+  "status": "FOUNDER_APPROVED_POLICY_AND_METHOD_ONLY",
+  "decision_reference": "request_user_input_async/call_8d0a8d9d18a842cdbbf4f07e892d4d86/0",
+  "answer": "Approve policy and method only",
+  "policy_path": "docs/rsg02/NATIVE-CREATE-WINDOW-REVIEW.md",
+  "policy_sha256": "3db946481a5edfe4f79917b0c1a9ec6996827e073f5ada857f7c72154ea02a90",
+  "deployment_authorized": false,
+  "provider_calls_authorized": false,
+  "creation_authorized_for_execution": false,
+  "funds_authorized": false,
+  "decision_sha256": "3b6557a77e44c8d2e22965d68494bf954b26f97981e5c0fc4afb7d0e354d22a3"
+}

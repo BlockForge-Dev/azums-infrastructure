@@ -1,0 +1,24 @@
+{
+  "status": "APPROVED_EXACT_ORIGINAL_CASE_READ_AND_CONDITIONAL_APPEND",
+  "approval_reference": "call_806ab9e8d64d4cb2b886f39679eb4864:user_approved_reads_and_conditional_disposition",
+  "request_sha256": "5f17ec68d9da7e57cee4c3ed9e9f395d17dc72a71efd65d71cff85d611b5ada8",
+  "inputs_manifest_sha256": "f1bb18222f9a5d1cd79817327d8286693dbe5e213ec41a2fdea8d16d43ad4e72",
+  "observed_utc": "2026-11-22T20:44:18.266425+00:00",
+  "limits": {
+    "ssh_sessions": 1,
+    "ssh_seconds": 180,
+    "provider_queries": 8,
+    "provider_seconds": 20,
+    "expected_cost_usd": "0",
+    "maximum_cost_usd": "0.01"
+  },
+  "authority": {
+    "read_turnkey": true,
+    "conditional_append_one_original_case_disposition": true,
+    "wallet_creation": false,
+    "continuation_authorization": false,
+    "signing": false,
+    "fund_movement": false,
+    "production_changes": false
+  }
+}

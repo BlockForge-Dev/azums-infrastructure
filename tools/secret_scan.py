@@ -24,7 +24,13 @@ for path in sorted(paths):
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         for name, pattern in patterns.items():
             for match in pattern.finditer(line):
-                if name == "database_password" and ("{" in match.group(1) or "<" in match.group(1)):
+                if name == "database_password" and (
+                    "{" in match.group(1)
+                    or "<" in match.group(1)
+                    # A disposable-test URL assembled from a runtime environment
+                    # lookup is not a stored credential. Keep literal URLs covered.
+                    or "+env[" in match.group(1)
+                ):
                     continue
                 violations.append(f"{path.relative_to(root).as_posix()}:{number}: {name}")
 if violations:

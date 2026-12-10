@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "source_root_cache_reused": true,
+  "application_and_embedded_input_files_verified": 840,
+  "operator_tool_sha256": "2a01ffd9a63ce652fa52c15dde795727062028d2ad70c3201557a08077230310",
+  "compiler_environment": "installed vcvars64; only compiler paths/include/lib plus whitelisted base environment; no provider credentials",
+  "stages": [
+    {
+      "stage": "rust_tests_msvc",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 107.093,
+      "source_unchanged": true,
+      "log_sha256": "8ffd5fb8b03aad8b6b51039fc4eb874b1ba030ca264539a58a1e6b61beddba5b"
+    },
+    {
+      "stage": "normal_feature_boundary_msvc",
+      "command": [
+        "python",
+        "tools/check_local_lab_boundary.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 151.345,
+      "source_unchanged": true,
+      "log_sha256": "52b4baa7ec494b4a7029c596113f75be18f28dcbe4e8639b3fb0d71857b178b3"
+    }
+  ],
+  "provider_requests": 0
+}

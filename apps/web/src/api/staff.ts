@@ -6,9 +6,13 @@ export const staffSession: z.ZodType<
   staff_id: z.string().uuid(),
   email: z.string().email(),
   name: z.string(),
-  role: z.literal("read_only_admin"),
+  role: z.enum(["read_only_admin", "organization_reviewer"]),
   permissions: z.array(
-    z.enum(["internal.overview.read", "internal.platform.read"]),
+    z.enum([
+      "internal.overview.read",
+      "internal.platform.read",
+      "internal.organizations.restrict",
+    ]),
   ),
   mfa_verified: z.literal(true),
   environment: z.enum(["local", "sandbox", "staging"]),
@@ -105,10 +109,12 @@ export async function staffRequest<T>(
     | `sections/${StaffSectionId}`
     | "auth/login"
     | "auth/mfa"
-    | "auth/logout",
+    | "auth/logout"
+    | `organizations/${string}/restrictions`,
   schema: z.ZodType<T>,
   body?: unknown,
   signal?: AbortSignal,
+  idempotencyKey?: string,
 ): Promise<T> {
   const response = await fetch(`/v1/internal/${path}`, {
     method: body === undefined ? "GET" : "POST",
@@ -117,6 +123,7 @@ export async function staffRequest<T>(
     redirect: "error",
     headers: {
       Accept: "application/json",
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       ...(body === undefined
         ? {}
         : { "Content-Type": "application/json", "X-Azums-CSRF": "1" }),

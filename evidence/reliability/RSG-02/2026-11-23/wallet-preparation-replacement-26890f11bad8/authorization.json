@@ -1,0 +1,15 @@
+{
+  "status": "APPROVED_LOCAL_PREPARATION_REPLACEMENT_REPAIR_ONLY",
+  "approval_reference": "2026-11-23:user_reply_Approve_the_local-only_repair",
+  "approval_question_reference": "request_user_input_async:local-only replacement repair",
+  "user_answer": "Approve the local-only repair",
+  "request": "docs/rsg02/PREPARATION-REPLACEMENT-LOCAL-REVIEW.md",
+  "request_sha256": "52871254126fed0994bd24234c78f2afc318ba628f70e6769d49ccaaec350e29",
+  "recorded_utc": "2026-11-23T01:26:20.310445+00:00",
+  "accepted_base_source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "source": ".local/rsg02/20261121T222247Z-5e023960/preparation-replacement-local/source",
+  "provider_calls": 0,
+  "ssh_sessions": 0,
+  "deployments": 0,
+  "wallet_creation_authorized": false
+}

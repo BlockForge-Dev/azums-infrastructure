@@ -1,0 +1,67 @@
+{
+  "synthetic_restore_initial": {
+    "status": "FAIL",
+    "operation": "local-backup-proof-211cbd77a3",
+    "observed_utc": "2026-11-22T05:46:00.425345+00:00",
+    "source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+    "operator_sha256": "663504b722bf0e7ed9b1dd5c8970b1dd67956c473cfd9a34fac9bc826040b683",
+    "scope": {
+      "operation": "one guarded read-only staging pg_dump to encrypted local archive; isolated local PostgreSQL restore",
+      "remote_script_sha256": "721c4a6188cb5aa2e035baa3f41ab1c7aa55b27e3fa6e004a81b8686ceb3d8f3",
+      "max_plaintext_bytes": 268435456,
+      "ssh_deadline_seconds": 180,
+      "restore_deadline_seconds": 900,
+      "provider_requests": 0,
+      "host_mutations": false,
+      "real_staging_data_export_requires_explicit_approval": true,
+      "expected_additional_cost": "0 beyond existing hosting",
+      "historical_record_decryption_tested": false
+    },
+    "approval_reference": null,
+    "vps_used": false,
+    "provider_requests": 0,
+    "host_changes": false,
+    "actual_staging_records_copied": false,
+    "crypto_checks": {
+      "current_user_dpapi_roundtrip": true,
+      "authenticated_roundtrip": true,
+      "corruption_truncation_wrong_key_denied_before_restore": 3,
+      "size_limit_enforced": true
+    },
+    "key_protection": "Windows DPAPI CurrentUser, UI forbidden; separate private vault directory",
+    "encrypted_archive_sha256": "44859d21aecac876789c7ac82b03931d579ebc5398885213bc356018d1278d22",
+    "export": {
+      "plaintext_bytes": 1193619,
+      "plaintext_sha256": "a1cf8a3227fdf86ea2925034812e154b2cc3086aa6cc34a355110f2e51f9a5bc"
+    },
+    "restore": null,
+    "elapsed_seconds": 42.215,
+    "limitations": [
+      "No application/worker, identity-key export, login/decryption or older-binary rollback test.",
+      "No production RPO/RTO or independent/offline key-custody claim.",
+      "A pg_dump-consistent archive is restored; no simultaneous source row-digest snapshot was captured for live staging.",
+      "Current-user DPAPI cannot protect against compromise of that logged-in Windows profile."
+    ]
+  },
+  "actual_clone_initial": {
+    "status": "FAIL",
+    "source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+    "backend_image_id": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+    "operator_sha256": "665b9a06cd5a1bb11786538eabf1a520b2f90fafc587409e7ba410d953401022",
+    "encrypted_backup_sha256": "d388b39c2bb795860688c2c976e895de8b685790e3c68edc3a59bc2cb45173f0",
+    "elapsed_seconds": 175.437,
+    "facts": {},
+    "vps_used_by_this_test": false,
+    "provider_requests": 0,
+    "live_records_modified": false,
+    "limitations": [
+      "Source archive contains actual staging records copied under the specific backup approval; all processing here is local.",
+      "This does not test historical identity decryption, customer login, older hosted binary compatibility or genuine providers.",
+      "New migration scheduling rows may be initialized locally; no observers, payment workers, mailers or provider settings are started."
+    ]
+  },
+  "resource_checker_initial_failures": [
+    "Strict assertion compared Compose byte-limit strings to integers.",
+    "Adding CPU numeric tolerance did not repair the byte-limit type mismatch. Final integer normalization passed without policy changes."
+  ]
+}

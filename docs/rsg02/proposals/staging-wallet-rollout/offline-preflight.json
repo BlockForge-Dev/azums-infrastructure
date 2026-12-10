@@ -1,0 +1,12 @@
+{
+  "status": "PASS_OFFLINE_SCOPE_REDACTION_AND_TARGET_DENIAL",
+  "remote_program_sha256": "89828c766bf5249ed32d3f067b57cd81d6b6ee7356c5e8336f75fec98ed1813b",
+  "transport_helper_sha256": "3ddd06ae7399274e81f68243da776f0ec9a43b2c4cccaedb07f855fa56807ec1",
+  "actual_ssh_sessions": 0,
+  "actual_provider_requests": 0,
+  "initial_harness_corrections": [
+    "Normalize the prepared remote source to LF before byte pinning.",
+    "Use Path.as_posix for the Windows offline proc-file mock."
+  ],
+  "remote_operations_changed_by_harness_corrections": false
+}

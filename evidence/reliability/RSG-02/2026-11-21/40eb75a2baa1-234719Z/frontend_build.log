@@ -1,0 +1,256 @@
+[33mThe plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the [1mresolve.tsconfigPaths[22m option. You can remove the plugin and set [1mresolve.tsconfigPaths: true[22m in your Vite config instead.[39m
+[36mvite v8.1.7 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 2207 modules transformed.
+rendering chunks...
+computing gzip size...
+../../.local/website-builds/rsg02/output/public/assets/instrument-serif-normal-DnYpCC2O.woff2   21.03 kB
+../../.local/website-builds/rsg02/output/public/assets/instrument-serif-italic-DKMiL14s.woff2   22.12 kB
+../../.local/website-builds/rsg02/output/public/assets/geist-latin-BgDaEnEv.woff2               29.40 kB
+../../.local/website-builds/rsg02/output/public/assets/styles-CzRePbD9.css                     113.39 kB │ gzip:  21.46 kB
+../../.local/website-builds/rsg02/output/public/assets/root-DLTE-HSj.js                          0.03 kB │ gzip:   0.05 kB
+../../.local/website-builds/rsg02/output/public/assets/site.index-C3jH-xMa.js                    0.07 kB │ gzip:   0.08 kB
+../../.local/website-builds/rsg02/output/public/assets/internal-CFKUPt_-.js                      0.07 kB │ gzip:   0.08 kB
+../../.local/website-builds/rsg02/output/public/assets/internal._section-CFKUPt_-.js             0.07 kB │ gzip:   0.08 kB
+../../.local/website-builds/rsg02/output/public/assets/site.pricing-DBMuSPgq.js                  0.07 kB │ gzip:   0.08 kB
+../../.local/website-builds/rsg02/output/public/assets/not-found-i5RsCZif.js                     0.11 kB │ gzip:   0.11 kB
+../../.local/website-builds/rsg02/output/public/assets/chevron-right-D3XUHaZ7.js                 0.13 kB │ gzip:   0.14 kB
+../../.local/website-builds/rsg02/output/public/assets/matchContext-BXEE_eYU.js                  0.13 kB │ gzip:   0.12 kB
+../../.local/website-builds/rsg02/output/public/assets/app.index-CrjhQtdL.js                     0.15 kB │ gzip:   0.15 kB
+../../.local/website-builds/rsg02/output/public/assets/x-BYtanFxK.js                             0.15 kB │ gzip:   0.15 kB
+../../.local/website-builds/rsg02/output/public/assets/search-BEbVDSyT.js                        0.17 kB │ gzip:   0.17 kB
+../../.local/website-builds/rsg02/output/public/assets/useNavigate-C4JRKnuN.js                   0.18 kB │ gzip:   0.16 kB
+../../.local/website-builds/rsg02/output/public/assets/routes-C60vN8QK.js                        0.19 kB │ gzip:   0.16 kB
+../../.local/website-builds/rsg02/output/public/assets/pricing-D-CqWxM5.js                       0.19 kB │ gzip:   0.16 kB
+../../.local/website-builds/rsg02/output/public/assets/site-CO957w6n.js                          0.21 kB │ gzip:   0.17 kB
+../../.local/website-builds/rsg02/output/public/assets/app._module-3LVZ2x4C.js                   0.22 kB │ gzip:   0.18 kB
+../../.local/website-builds/rsg02/output/public/assets/check-CN8CZYEm.js                         0.23 kB │ gzip:   0.19 kB
+../../.local/website-builds/rsg02/output/public/assets/eye-D-4D9Q4C.js                           0.25 kB │ gzip:   0.20 kB
+../../.local/website-builds/rsg02/output/public/assets/book-open-CRWiLrkG.js                     0.27 kB │ gzip:   0.20 kB
+../../.local/website-builds/rsg02/output/public/assets/wallet-BIxu80wm.js                        0.28 kB │ gzip:   0.20 kB
+../../.local/website-builds/rsg02/output/public/assets/send-DZB5f5ks.js                          0.29 kB │ gzip:   0.23 kB
+../../.local/website-builds/rsg02/output/public/assets/file-check-corner-BK1iZf4x.js             0.31 kB │ gzip:   0.23 kB
+../../.local/website-builds/rsg02/output/public/assets/badge-check-Cvsqcvbi.js                   0.31 kB │ gzip:   0.21 kB
+../../.local/website-builds/rsg02/output/public/assets/shield-check-DjBB42nb.js                  0.32 kB │ gzip:   0.25 kB
+../../.local/website-builds/rsg02/output/public/assets/scale-DC77gbvD.js                         0.33 kB │ gzip:   0.22 kB
+../../.local/website-builds/rsg02/output/public/assets/webhook-ofB2y8H9.js                       0.35 kB │ gzip:   0.26 kB
+../../.local/website-builds/rsg02/output/public/assets/key-round-B7p1qWbT.js                     0.35 kB │ gzip:   0.26 kB
+../../.local/website-builds/rsg02/output/public/assets/meta-C1aW9RFX.js                          0.37 kB │ gzip:   0.24 kB
+../../.local/website-builds/rsg02/output/public/assets/building-2-R-8S-drZ.js                    0.38 kB │ gzip:   0.24 kB
+../../.local/website-builds/rsg02/output/public/assets/site.products._slug-C28kWxEk.js           0.39 kB │ gzip:   0.27 kB
+../../.local/website-builds/rsg02/output/public/assets/site.solutions._slug-KOX0tPaG.js          0.39 kB │ gzip:   0.27 kB
+../../.local/website-builds/rsg02/output/public/assets/brand-2NZmPKJT.js                         0.41 kB │ gzip:   0.32 kB
+../../.local/website-builds/rsg02/output/public/assets/layers-CARxkl3x.js                        0.42 kB │ gzip:   0.24 kB
+../../.local/website-builds/rsg02/output/public/assets/layout-dashboard-G-OTzpgj.js              0.50 kB │ gzip:   0.30 kB
+../../.local/website-builds/rsg02/output/public/assets/useMatch-GpuG7FY3.js                      0.54 kB │ gzip:   0.35 kB
+../../.local/website-builds/rsg02/output/public/assets/life-buoy-OI0mca3i.js                     0.61 kB │ gzip:   0.34 kB
+../../.local/website-builds/rsg02/output/public/assets/frame-DkkWBNUc.js                         0.65 kB │ gzip:   0.40 kB
+../../.local/website-builds/rsg02/output/public/assets/fuel-C2Mfl3Aj.js                          0.66 kB │ gzip:   0.35 kB
+../../.local/website-builds/rsg02/output/public/assets/server-cY_YVXnb.js                        0.66 kB │ gzip:   0.37 kB
+../../.local/website-builds/rsg02/output/public/assets/shopping-bag-BIWSipJX.js                  0.68 kB │ gzip:   0.37 kB
+../../.local/website-builds/rsg02/output/public/assets/sun-DTjNeNIZ.js                           0.76 kB │ gzip:   0.38 kB
+../../.local/website-builds/rsg02/output/public/assets/dev-tabs-dQYBhcaH.js                      0.77 kB │ gzip:   0.26 kB
+../../.local/website-builds/rsg02/output/public/assets/router-Btj6cGxR.js                        0.92 kB │ gzip:   0.50 kB
+../../.local/website-builds/rsg02/output/public/assets/pricing-BFTxPj3g.js                       1.16 kB │ gzip:   0.69 kB
+../../.local/website-builds/rsg02/output/public/assets/createLucideIcon-Bsi8MwWX.js              1.18 kB │ gzip:   0.68 kB
+../../.local/website-builds/rsg02/output/public/assets/site.products.index-BxrP1VwR.js           1.69 kB │ gzip:   0.81 kB
+../../.local/website-builds/rsg02/output/public/assets/site.solutions.index-BLkHvUz4.js          1.75 kB │ gzip:   0.85 kB
+../../.local/website-builds/rsg02/output/public/assets/site.security-rDHo89Us.js                 2.37 kB │ gzip:   1.21 kB
+../../.local/website-builds/rsg02/output/public/assets/payment-currencies-wgPekjda.js            2.43 kB │ gzip:   1.17 kB
+../../.local/website-builds/rsg02/output/public/assets/site.legal-C_K8LIcx.js                    2.51 kB │ gzip:   1.12 kB
+../../.local/website-builds/rsg02/output/public/assets/site.faq-ClhIHDYl.js                      2.65 kB │ gzip:   1.17 kB
+../../.local/website-builds/rsg02/output/public/assets/site.products._slug-CW_69riw.js           2.89 kB │ gzip:   1.11 kB
+../../.local/website-builds/rsg02/output/public/assets/site.solutions._slug-DowDzuG4.js          3.05 kB │ gzip:   1.25 kB
+../../.local/website-builds/rsg02/output/public/assets/site.developers-BrV40w15.js               3.78 kB │ gzip:   1.69 kB
+../../.local/website-builds/rsg02/output/public/assets/commercial-DHYhoD37.js                    4.41 kB │ gzip:   2.14 kB
+../../.local/website-builds/rsg02/output/public/assets/checkout._token-DjI4wVil.js               4.99 kB │ gzip:   1.99 kB
+../../.local/website-builds/rsg02/output/public/assets/preload-helper-BPuYPiQL.js                5.22 kB │ gzip:   2.03 kB
+../../.local/website-builds/rsg02/output/public/assets/modules-BR_87Lsa.js                       6.35 kB │ gzip:   2.36 kB
+../../.local/website-builds/rsg02/output/public/assets/display-error-bs5pVkdu.js                 6.58 kB │ gzip:   2.91 kB
+../../.local/website-builds/rsg02/output/public/assets/pricing-mk9QazRc.js                       7.18 kB │ gzip:   2.62 kB
+../../.local/website-builds/rsg02/output/public/assets/useQuery-DFE26kd8.js                      8.78 kB │ gzip:   3.20 kB
+../../.local/website-builds/rsg02/output/public/assets/native-wallets-DC3Zi4Zn.js                9.23 kB │ gzip:   3.62 kB
+../../.local/website-builds/rsg02/output/public/assets/site.contact-CP8HICI1.js                  9.44 kB │ gzip:   3.59 kB
+../../.local/website-builds/rsg02/output/public/assets/home-CpGRiXuj.js                         10.31 kB │ gzip:   3.06 kB
+../../.local/website-builds/rsg02/output/public/assets/ui-BaQFDWIz.js                           10.87 kB │ gzip:   3.24 kB
+../../.local/website-builds/rsg02/output/public/assets/app-Dr-2C7EY.js                          11.73 kB │ gzip:   3.94 kB
+../../.local/website-builds/rsg02/output/public/assets/visuals-dRiEEGZb.js                      14.21 kB │ gzip:   4.59 kB
+../../.local/website-builds/rsg02/output/public/assets/content-D-mcYUol.js                      16.40 kB │ gzip:   5.61 kB
+../../.local/website-builds/rsg02/output/public/assets/link-S7LRuTfm.js                         19.67 kB │ gzip:   7.90 kB
+../../.local/website-builds/rsg02/output/public/assets/utils-BiD1fzzB.js                        30.18 kB │ gzip:   9.87 kB
+../../.local/website-builds/rsg02/output/public/assets/dialog-bFFjoznQ.js                       36.31 kB │ gzip:  12.40 kB
+../../.local/website-builds/rsg02/output/public/assets/amounts-BBjVO9oq.js                      39.50 kB │ gzip:  14.78 kB
+../../.local/website-builds/rsg02/output/public/assets/console-nJEGZNi8.js                      67.20 kB │ gzip:  19.30 kB
+../../.local/website-builds/rsg02/output/public/assets/schemas-BId6XIGh.js                      92.42 kB │ gzip:  26.09 kB
+../../.local/website-builds/rsg02/output/public/assets/native-financial-XK5rnH7m.js            195.48 kB │ gzip:  12.03 kB
+../../.local/website-builds/rsg02/output/public/assets/module-screen-FOS34FHi.js               224.25 kB │ gzip:  53.04 kB
+../../.local/website-builds/rsg02/output/public/assets/index-Bd3ijrYd.js                       324.77 kB │ gzip: 104.12 kB
+../../.local/website-builds/rsg02/output/public/assets/contract-BfmWtn2Q.js                    403.96 kB │ gzip:  37.90 kB
+../../.local/website-builds/rsg02/output/public/assets/docs-D8608p6N.js                        451.17 kB │ gzip:  28.40 kB
+
+[32m✓ built in 12.96s[39m
+[36mvite v8.1.7 [32mbuilding ssr environment for production...[36m[39m
+[2Ktransforming...✓ 184 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/instrument-serif-normal-DnYpCC2O.woff2   21.03 kB
+node_modules/.nitro/vite/services/ssr/assets/instrument-serif-italic-DKMiL14s.woff2   22.12 kB
+node_modules/.nitro/vite/services/ssr/assets/geist-latin-BgDaEnEv.woff2               29.40 kB
+node_modules/.nitro/vite/services/ssr/assets/styles-CzRePbD9.css                     113.39 kB │ gzip: 21.46 kB
+node_modules/.nitro/vite/services/ssr/assets/site.index-VJdUzTeQ.js                    0.18 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/utils-C_uf36nf.js                         0.18 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/site.pricing-Cx4K9o1a.js                  0.19 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/internal--0qSUKa0.js                      0.20 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/internal._section-g6tL9yOa.js             0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DXNRgLxM.js         0.25 kB │ gzip:  0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/app.index-Dg2tZIWo.js                     0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/brand-D6rfPY9e.js                         0.29 kB │ gzip:  0.23 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-CilMCypo.js                        0.35 kB │ gzip:  0.23 kB
+node_modules/.nitro/vite/services/ssr/assets/checkout._token-CQwV-7vt.js               0.35 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/site-DUYhHiq0.js                          0.35 kB │ gzip:  0.24 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-xnwjIiYk.js                       0.36 kB │ gzip:  0.23 kB
+node_modules/.nitro/vite/services/ssr/assets/app._module-BEbDyDtF.js                   0.39 kB │ gzip:  0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/app._module-BDvy6CT-.js                   0.50 kB │ gzip:  0.31 kB
+node_modules/.nitro/vite/services/ssr/assets/site.products._slug-BCwpXpVB.js           0.61 kB │ gzip:  0.36 kB
+node_modules/.nitro/vite/services/ssr/assets/site.solutions._slug-_4wMAGTz.js          0.61 kB │ gzip:  0.36 kB
+node_modules/.nitro/vite/services/ssr/assets/meta-C415_X6B.js                          0.68 kB │ gzip:  0.34 kB
+node_modules/.nitro/vite/services/ssr/assets/dev-tabs-B9yvC8GK.js                      0.90 kB │ gzip:  0.31 kB
+node_modules/.nitro/vite/services/ssr/assets/frame-Dh_wZqVU.js                         0.95 kB │ gzip:  0.50 kB
+node_modules/.nitro/vite/services/ssr/assets/site.solutions._slug-CeVTVHrQ.js          1.07 kB │ gzip:  0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/site.products._slug-BzENuosr.js           1.08 kB │ gzip:  0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/start-B6Jy7gMC.js                         1.13 kB │ gzip:  0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/router-CAZs98Nx.js                        1.40 kB │ gzip:  0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-BzBGt95F.js                       1.61 kB │ gzip:  0.82 kB
+node_modules/.nitro/vite/services/ssr/assets/site.products.index-DbMn9NUH.js           2.46 kB │ gzip:  1.02 kB
+node_modules/.nitro/vite/services/ssr/assets/site.solutions.index-DXq9uJmc.js          2.52 kB │ gzip:  1.04 kB
+node_modules/.nitro/vite/services/ssr/assets/site.security-CJHSUuu6.js                 2.83 kB │ gzip:  1.33 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-currencies-D8GoiFxe.js            2.98 kB │ gzip:  1.22 kB
+node_modules/.nitro/vite/services/ssr/assets/site.legal-BhtYDUvx.js                    3.04 kB │ gzip:  1.24 kB
+node_modules/.nitro/vite/services/ssr/assets/dialog-BkA5N6Ja.js                        3.09 kB │ gzip:  0.99 kB
+node_modules/.nitro/vite/services/ssr/assets/createCsrfMiddleware-DgT4Rvqm.js          3.25 kB │ gzip:  1.02 kB
+node_modules/.nitro/vite/services/ssr/assets/site.developers-CrbHp8F6.js               3.51 kB │ gzip:  1.41 kB
+node_modules/.nitro/vite/services/ssr/assets/site.faq-D_EE9N_H.js                      3.67 kB │ gzip:  1.39 kB
+node_modules/.nitro/vite/services/ssr/assets/site.products._slug-B9vrV-hu.js           4.20 kB │ gzip:  1.39 kB
+node_modules/.nitro/vite/services/ssr/assets/site.solutions._slug-BDJPgGsg.js          4.42 kB │ gzip:  1.56 kB
+node_modules/.nitro/vite/services/ssr/assets/commercial-BtBhJ-jm.js                    5.61 kB │ gzip:  2.12 kB
+node_modules/.nitro/vite/services/ssr/assets/modules-DmqU5C46.js                       7.55 kB │ gzip:  2.57 kB
+node_modules/.nitro/vite/services/ssr/assets/checkout._token-dj-9UsOs.js               7.62 kB │ gzip:  2.42 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DcfPwRtO.js    8.03 kB │ gzip:  1.68 kB
+node_modules/.nitro/vite/services/ssr/assets/display-error-DVPPcAgj.js                 9.47 kB │ gzip:  3.32 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-twQe_M_U.js                       9.80 kB │ gzip:  3.04 kB
+node_modules/.nitro/vite/services/ssr/assets/native-wallets-BdPAVdNx.js               12.23 kB │ gzip:  3.93 kB
+node_modules/.nitro/vite/services/ssr/assets/router-B9W_ZgOz.js                       13.23 kB │ gzip:  3.30 kB
+node_modules/.nitro/vite/services/ssr/assets/site.contact-C3knnVoT.js                 14.15 kB │ gzip:  4.29 kB
+node_modules/.nitro/vite/services/ssr/assets/home-CvJ6egfX.js                         14.39 kB │ gzip:  3.67 kB
+node_modules/.nitro/vite/services/ssr/assets/ui-Dsxdfhat.js                           15.30 kB │ gzip:  4.00 kB
+node_modules/.nitro/vite/services/ssr/assets/content-DkoS9px-.js                      16.48 kB │ gzip:  5.19 kB
+node_modules/.nitro/vite/services/ssr/assets/app-BbAF42_e.js                          17.48 kB │ gzip:  4.21 kB
+node_modules/.nitro/vite/services/ssr/assets/visuals-CiLSWnkM.js                      17.77 kB │ gzip:  4.77 kB
+node_modules/.nitro/vite/services/ssr/assets/amounts-BbrnVaVT.js                      22.90 kB │ gzip:  7.15 kB
+node_modules/.nitro/vite/services/ssr/index.js                                        67.25 kB │ gzip: 17.10 kB
+node_modules/.nitro/vite/services/ssr/assets/console-8YBERTrg.js                      98.94 kB │ gzip: 23.61 kB
+node_modules/.nitro/vite/services/ssr/assets/native-financial-C4myhnhx.js            316.59 kB │ gzip: 16.86 kB
+node_modules/.nitro/vite/services/ssr/assets/module-screen-pH7_2LKo.js               342.20 kB │ gzip: 65.95 kB
+node_modules/.nitro/vite/services/ssr/assets/contract-DjXLK4wr.js                    456.21 kB │ gzip: 39.13 kB
+node_modules/.nitro/vite/services/ssr/assets/docs-DF7okXgq.js                        514.31 kB │ gzip: 30.29 kB
+
+[33m[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (42%)
+  - vite-tsconfig-paths (35%)
+  - tanstack-start-core:import-protection-transform-cache (7%)
+  - vite:css-post (5%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+[39m
+[32m✓ built in 16.35s[39m
+[start] [nitro] Building [[35mNitro[39m] [2m(preset: `node-server`, compatibility: `2026-11-21`)[22m
+[success] [nitro] Generated public [36m../../.local/website-builds/rsg02/output/public[39m
+[36mvite v8.1.7 [32mbuilding nitro environment for production...[36m[39m
+[2Ktransforming...✓ 2211 modules transformed.
+[info] Tracing dependencies:
+- `tslib` (2.8.1)
+[success] Traced 1 dependencies (4 files) in 959ms.
+[info] Ensure your production environment matches the builder OS and architecture (`win32-x64`) to avoid native module issues.
+rendering chunks...
+computing gzip size...
+../../.local/website-builds/rsg02/output/server/_ssr/site.index-VJdUzTeQ.mjs                    0.23 kB │ gzip:   0.18 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.pricing-Cx4K9o1a.mjs                  0.24 kB │ gzip:   0.18 kB
+../../.local/website-builds/rsg02/output/server/_ssr/internal--0qSUKa0.mjs                      0.25 kB │ gzip:   0.19 kB
+../../.local/website-builds/rsg02/output/server/_ssr/empty-plugin-adapters-DXNRgLxM.mjs         0.25 kB │ gzip:   0.17 kB
+../../.local/website-builds/rsg02/output/server/_ssr/internal._section-g6tL9yOa.mjs             0.26 kB │ gzip:   0.19 kB
+../../.local/website-builds/rsg02/output/server/_ssr/utils-C_uf36nf.mjs                         0.32 kB │ gzip:   0.23 kB
+../../.local/website-builds/rsg02/output/server/_ssr/checkout._token-CQwV-7vt.mjs               0.45 kB │ gzip:   0.28 kB
+../../.local/website-builds/rsg02/output/server/_ssr/app.index-Dg2tZIWo.mjs                     0.46 kB │ gzip:   0.29 kB
+../../.local/website-builds/rsg02/output/server/_ssr/brand-D6rfPY9e.mjs                         0.48 kB │ gzip:   0.33 kB
+../../.local/website-builds/rsg02/output/server/_ssr/routes-CilMCypo.mjs                        0.54 kB │ gzip:   0.31 kB
+../../.local/website-builds/rsg02/output/server/_ssr/pricing-xnwjIiYk.mjs                       0.55 kB │ gzip:   0.31 kB
+../../.local/website-builds/rsg02/output/server/_ssr/app._module-BEbDyDtF.mjs                   0.56 kB │ gzip:   0.33 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site-DUYhHiq0.mjs                          0.57 kB │ gzip:   0.33 kB
+../../.local/website-builds/rsg02/output/server/_ssr/app._module-BDvy6CT-.mjs                   0.61 kB │ gzip:   0.37 kB
+../../.local/website-builds/rsg02/output/server/_chunks/ssr-renderer.mjs                        0.65 kB │ gzip:   0.37 kB
+../../.local/website-builds/rsg02/output/server/_ssr/meta-C415_X6B.mjs                          0.74 kB │ gzip:   0.38 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.products._slug-BCwpXpVB.mjs           0.81 kB │ gzip:   0.45 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.solutions._slug-_4wMAGTz.mjs          0.82 kB │ gzip:   0.45 kB
+../../.local/website-builds/rsg02/output/server/_ssr/dev-tabs-B9yvC8GK.mjs                      0.96 kB │ gzip:   0.35 kB
+../../.local/website-builds/rsg02/output/server/_ssr/start-B6Jy7gMC.mjs                         1.09 kB │ gzip:   0.51 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.solutions._slug-CeVTVHrQ.mjs          1.17 kB │ gzip:   0.57 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.products._slug-BzENuosr.mjs           1.19 kB │ gzip:   0.58 kB
+../../.local/website-builds/rsg02/output/server/_runtime.mjs                                    1.31 kB │ gzip:   0.65 kB
+../../.local/website-builds/rsg02/output/server/_ssr/frame-Dh_wZqVU.mjs                         1.40 kB │ gzip:   0.64 kB
+../../.local/website-builds/rsg02/output/server/_ssr/pricing-BzBGt95F.mjs                       1.73 kB │ gzip:   0.90 kB
+../../.local/website-builds/rsg02/output/server/_ssr/router-CAZs98Nx.mjs                        1.85 kB │ gzip:   0.80 kB
+../../.local/website-builds/rsg02/output/server/_libs/radix-ui__primitive.mjs                   1.86 kB │ gzip:   0.73 kB
+../../.local/website-builds/rsg02/output/server/_libs/ufo.mjs                                   2.21 kB │ gzip:   0.72 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.products.index-DbMn9NUH.mjs           3.08 kB │ gzip:   1.11 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.solutions.index-DXq9uJmc.mjs          3.09 kB │ gzip:   1.13 kB
+../../.local/website-builds/rsg02/output/server/_ssr/payment-currencies-D8GoiFxe.mjs            3.09 kB │ gzip:   1.32 kB
+../../.local/website-builds/rsg02/output/server/_ssr/createCsrfMiddleware-DgT4Rvqm.mjs          3.13 kB │ gzip:   1.02 kB
+../../.local/website-builds/rsg02/output/server/_libs/class-variance-authority+clsx.mjs         3.22 kB │ gzip:   1.26 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.security-CJHSUuu6.mjs                 3.31 kB │ gzip:   1.43 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.legal-BhtYDUvx.mjs                    3.53 kB │ gzip:   1.33 kB
+../../.local/website-builds/rsg02/output/server/_libs/dijkstrajs.mjs                            3.73 kB │ gzip:   1.55 kB
+../../.local/website-builds/rsg02/output/server/_ssr/dialog-BkA5N6Ja.mjs                        3.76 kB │ gzip:   1.15 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.developers-CrbHp8F6.mjs               4.24 kB │ gzip:   1.52 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.faq-D_EE9N_H.mjs                      4.59 kB │ gzip:   1.54 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.products._slug-B9vrV-hu.mjs           5.17 kB │ gzip:   1.49 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.solutions._slug-BDJPgGsg.mjs          5.45 kB │ gzip:   1.71 kB
+../../.local/website-builds/rsg02/output/server/_ssr/commercial-BtBhJ-jm.mjs                    5.61 kB │ gzip:   2.19 kB
+../../.local/website-builds/rsg02/output/server/_libs/radix-ui__react-context+react.mjs         5.82 kB │ gzip:   1.69 kB
+../../.local/website-builds/rsg02/output/server/_libs/tanstack__react-query.mjs                 6.60 kB │ gzip:   1.82 kB
+../../.local/website-builds/rsg02/output/server/_ssr/modules-DmqU5C46.mjs                       7.61 kB │ gzip:   2.61 kB
+../../.local/website-builds/rsg02/output/server/_tanstack-start-manifest_v-DcfPwRtO.mjs         8.12 kB │ gzip:   1.72 kB
+../../.local/website-builds/rsg02/output/server/_ssr/checkout._token-dj-9UsOs.mjs               9.16 kB │ gzip:   2.56 kB
+../../.local/website-builds/rsg02/output/server/_ssr/display-error-DVPPcAgj.mjs                 9.45 kB │ gzip:   3.39 kB
+../../.local/website-builds/rsg02/output/server/_ssr/pricing-twQe_M_U.mjs                      11.35 kB │ gzip:   3.21 kB
+../../.local/website-builds/rsg02/output/server/_ssr/native-wallets-BdPAVdNx.mjs               12.23 kB │ gzip:   4.02 kB
+../../.local/website-builds/rsg02/output/server/_libs/tanstack__history.mjs                    12.53 kB │ gzip:   3.72 kB
+../../.local/website-builds/rsg02/output/server/_ssr/router-B9W_ZgOz.mjs                       12.80 kB │ gzip:   3.31 kB
+../../.local/website-builds/rsg02/output/server/_ssr/site.contact-C3knnVoT.mjs                 15.90 kB │ gzip:   4.46 kB
+../../.local/website-builds/rsg02/output/server/_libs/seroval.mjs                              16.45 kB │ gzip:   3.99 kB
+../../.local/website-builds/rsg02/output/server/_ssr/content-DkoS9px-.mjs                      16.65 kB │ gzip:   5.28 kB
+../../.local/website-builds/rsg02/output/server/_libs/@radix-ui/react-compose-refs+[...].mjs   16.87 kB │ gzip:   4.67 kB
+../../.local/website-builds/rsg02/output/server/_ssr/home-CvJ6egfX.mjs                         17.43 kB │ gzip:   3.82 kB
+../../.local/website-builds/rsg02/output/server/_ssr/ui-Dsxdfhat.mjs                           17.76 kB │ gzip:   4.18 kB
+../../.local/website-builds/rsg02/output/server/_ssr/visuals-CiLSWnkM.mjs                      20.34 kB │ gzip:   5.00 kB
+../../.local/website-builds/rsg02/output/server/_ssr/app-BbAF42_e.mjs                          20.56 kB │ gzip:   4.41 kB
+../../.local/website-builds/rsg02/output/server/_ssr/amounts-BbrnVaVT.mjs                      25.67 kB │ gzip:   7.33 kB
+../../.local/website-builds/rsg02/output/server/_libs/h3+rou3+srvx.mjs                         26.65 kB │ gzip:   6.99 kB
+../../.local/website-builds/rsg02/output/server/index.mjs                                      30.68 kB │ gzip:   8.32 kB
+../../.local/website-builds/rsg02/output/server/_libs/h3-v2+rou3+srvx.mjs                      41.87 kB │ gzip:  11.27 kB
+../../.local/website-builds/rsg02/output/server/_libs/lucide-react.mjs                         47.47 kB │ gzip:   9.26 kB
+../../.local/website-builds/rsg02/output/server/_libs/pngjs.mjs                                56.84 kB │ gzip:  11.70 kB
+../../.local/website-builds/rsg02/output/server/_libs/tanstack__query-core.mjs                 63.26 kB │ gzip:  13.52 kB
+../../.local/website-builds/rsg02/output/server/_ssr/ssr.mjs                                   65.08 kB │ gzip:  16.92 kB
+../../.local/website-builds/rsg02/output/server/_libs/qrcode.mjs                               77.80 kB │ gzip:  18.68 kB
+../../.local/website-builds/rsg02/output/server/_libs/@radix-ui/react-dialog+[...].mjs         86.98 kB │ gzip:  20.31 kB
+../../.local/website-builds/rsg02/output/server/_libs/tailwind-merge.mjs                       88.16 kB │ gzip:  15.67 kB
+../../.local/website-builds/rsg02/output/server/_libs/@tanstack/router-core+[...].mjs         105.13 kB │ gzip:  24.78 kB
+../../.local/website-builds/rsg02/output/server/_ssr/console-8YBERTrg.mjs                     110.07 kB │ gzip:  24.04 kB
+../../.local/website-builds/rsg02/output/server/_libs/zod.mjs                                 184.53 kB │ gzip:  40.79 kB
+../../.local/website-builds/rsg02/output/server/_ssr/native-financial-C4myhnhx.mjs            316.66 kB │ gzip:  16.91 kB
+../../.local/website-builds/rsg02/output/server/_ssr/module-screen-pH7_2LKo.mjs               393.39 kB │ gzip:  67.94 kB
+../../.local/website-builds/rsg02/output/server/_ssr/contract-DjXLK4wr.mjs                    456.27 kB │ gzip:  39.17 kB
+../../.local/website-builds/rsg02/output/server/_ssr/docs-DF7okXgq.mjs                        515.15 kB │ gzip:  30.44 kB
+../../.local/website-builds/rsg02/output/server/_libs/@tanstack/react-router+[...].mjs        681.08 kB │ gzip: 145.39 kB
+
+[32m✓ built in 8.31s[39m
+[info] Generated [36m../../.local/website-builds/rsg02/output/nitro.json[39m
+[success] [nitro] You can preview this build using `npx vite preview`

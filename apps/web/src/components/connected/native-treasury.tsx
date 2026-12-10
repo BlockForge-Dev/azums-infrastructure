@@ -14,11 +14,18 @@ import {
 import { EmptyState, PageHeader } from "./design-primitives";
 import { useSession, ErrorNotice } from "./session";
 import { ServiceGuide } from "./service-guide";
+import { NativeSweepPolicies } from "./native-sweep-policies";
 
 export function NativeTreasury() {
   const { org, session, pending } = useSession(),
     cache = useQueryClient();
-  const root = [session.user.id, org.environment, org.id, "native-treasury"];
+  const root = [
+    session.user.id,
+    org.environment,
+    org.id,
+    [...org.permissions].sort().join(","),
+    "native-treasury",
+  ];
   const [bind, setBind] = useState(false),
     [destination, setDestination] = useState<string>();
   const [busy, setBusy] = useState(false),
@@ -78,6 +85,9 @@ export function NativeTreasury() {
           merchant_reference: value("reference"),
           amount_raw: usdcRaw(value("amount")),
           max_fee_raw: value("fee"),
+          ...(data.get("sponsored") === "on"
+            ? { fee_sponsorship_requested: true }
+            : {}),
           source_token_account: value("source_token") || null,
           destination_token_account: value("destination_token") || null,
         };
@@ -264,6 +274,11 @@ export function NativeTreasury() {
                     Reference
                     <input name="reference" required maxLength={80} />
                   </label>
+                  <label className="flex items-start gap-2">
+                    <input type="checkbox" name="sponsored" />
+                    Use company gas sponsorship (Solana Devnet only; approved
+                    gas policy required).
+                  </label>
                   <label>
                     Amount (USDC)
                     <input name="amount" inputMode="decimal" required />
@@ -303,6 +318,11 @@ export function NativeTreasury() {
         </DialogContent>
       </Dialog>
       <ServiceGuide service="treasury" />
+      <NativeSweepPolicies
+        key={`${session.user.id}:${org.id}:${org.environment}:${org.permissions.join(",")}`}
+        wallets={connected}
+        destinations={destinations.data?.destinations ?? []}
+      />
     </>
   );
 }

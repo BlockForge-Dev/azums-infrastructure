@@ -72,6 +72,8 @@ export function LovableAdminShell({
     orgId,
     openOrg,
     section: current.id,
+    canRestrict: staff.permissions.includes("internal.organizations.restrict"),
+    reauthenticate: onExpired,
   };
 
   const groups = [...new Set(SECTIONS.map((s) => s.group))];
@@ -115,7 +117,13 @@ export function LovableAdminShell({
             <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-border bg-sidebar lg:flex">
               <Brand />
               <div className="flex-1 overflow-y-auto">{nav}</div>
-              <RoleFooter staffName={staff.name} onLogout={onLogout} />
+              <RoleFooter
+                staffName={staff.name}
+                canRestrict={staff.permissions.includes(
+                  "internal.organizations.restrict",
+                )}
+                onLogout={onLogout}
+              />
             </aside>
             {mobileNav && (
               <div className="fixed inset-0 z-50 lg:hidden">
@@ -127,7 +135,13 @@ export function LovableAdminShell({
                 <aside className="cc-fade relative flex h-full w-64 flex-col border-r border-border bg-sidebar">
                   <Brand />
                   <div className="flex-1 overflow-y-auto">{nav}</div>
-                  <RoleFooter staffName={staff.name} onLogout={onLogout} />
+                  <RoleFooter
+                    staffName={staff.name}
+                    canRestrict={staff.permissions.includes(
+                      "internal.organizations.restrict",
+                    )}
+                    onLogout={onLogout}
+                  />
                 </aside>
               </div>
             )}
@@ -273,9 +287,11 @@ function Brand() {
 }
 function RoleFooter({
   staffName,
+  canRestrict,
   onLogout,
 }: {
   staffName: string;
+  canRestrict: boolean;
   onLogout: () => void;
 }) {
   return (
@@ -283,7 +299,9 @@ function RoleFooter({
       <p>
         <span className="font-medium text-foreground">{staffName}</span>
         <br />
-        <span className="text-muted-foreground">Read-only administrator</span>
+        <span className="text-muted-foreground">
+          {canRestrict ? "Organization reviewer" : "Read-only administrator"}
+        </span>
       </p>
       <Link
         to="/app"

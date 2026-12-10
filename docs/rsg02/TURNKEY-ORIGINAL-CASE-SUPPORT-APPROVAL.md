@@ -1,0 +1,21 @@
+# Proposed single support inquiry
+
+**Current decision: email path stopped.** The founder asked to fix the workflow directly instead of approving the alternative From address. That response did not authorize another SMTP attempt. The alternative remains unsent; no further message is scheduled. Support confirmation is one possible evidence source, not a Turnkey requirement. The following is the retained inquiry proposal/execution history, not a pending send instruction. See the [direct local reconciliation design](proposals/bounded-original-request-v2/README.md).
+
+Execution update: the founder approved the support-sender draft through `call_897393b5eaa6413fbd846806b03345ab`. The first authentication used the wrong login and received 535 before submission. Retained configuration identified `founder@getazums.com` as the SMTP login; one recorded correction preserved the exact approved From/To/body/Message-ID. Authentication then succeeded, but SMTP submission received `SMTPDataError` 550. No positive message acceptance was received and no inbox delivery is claimed. Both receipts remain private and unchanged. The 550 text/cause was not retained, so no specific sender-policy cause is asserted.
+
+An [alternative draft](TURNKEY-ORIGINAL-CASE-INQUIRY-FOUNDER.eml) changes only the From header to the authenticated `founder@getazums.com` mailbox. Its SHA-256 is `58604d8387892f2f3df01b6253229c852eb482a49ea88f682304fdceae846629`. It has not been sent and requires a new explicit sender decision. This is not an automatic resend. Recipient, subject and body are identical to the approved support draft. If authorized, it is one separately recorded attempt using the same Message-ID, with no retry after a failed or uncertain result.
+
+The [readback results](WALLET-ORIGINAL-READBACK-RESULTS.md) leave no matching original activity ID to reconcile or reject. The earlier two-case policy does not infer no effect from absence alone. Provider clarification was one proposed evidence route; the current decision is to stop email and implement the separately reviewed local route without resetting the guard.
+
+## Retained original proposal (not an instruction to send)
+
+The original action was to send exactly the reviewed [draft](TURNKEY-ORIGINAL-CASE-INQUIRY.eml) once, from **support@getazums.com** to **support@turnkey.com**, using the existing Zoho SMTP credential locally. The draft's From/To/subject/body are reviewable in that file. Turnkey publishes the destination on its [official pricing/support page](https://www.turnkey.com/pricing).
+
+The message discloses the founder/account identity, original Turnkey parent UUID, intended child name, original time window, parameter hash and summarized findings. It contains no API keys, private/public customer credential identifiers, authentication stamps, raw provider records or attachments. It asks for evidence and expressly prohibits provider creation/signing/account/permission changes on our behalf.
+
+Retained configuration identifies `smtppro.zoho.com`, the support sender and founder SMTP login; the private credential remains outside source. The attempted connections and sanitized failure outcomes are recorded above. No further connection is authorized. No credential is printed or passed in command arguments.
+
+Budget/scope: one SMTP TLS session, one recipient, one message, no retries, expected additional cost US$0 using the existing mail account. No mailing-list enrollment, paid support purchase, provider query, VPS access, database operation, deployment, push, wallet/device prompt or financial authority. A local exclusive send receipt is consumed before connecting. Use a stable recorded Message-ID; if acknowledgement is uncertain, record unknown and do not resend automatically. Server acceptance is not proof of inbox delivery or a provider response. On failure close the connection and preserve sanitized status; no financial rollback or mutation exists.
+
+Sending is an external communication on the founder's behalf and requires explicit instruction. The approved seven-query Turnkey scope did not authorize sending this inquiry. No support ticket has been opened yet. Provider response time is external and cannot be promised.

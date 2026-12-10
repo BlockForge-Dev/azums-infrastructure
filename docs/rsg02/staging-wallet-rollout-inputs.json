@@ -1,0 +1,21 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "checkpoint_commit": "ee0e5765815ec10f356acbd167d21c8e586fe11b",
+  "candidate_image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "oci_archive_sha256": "3ae706df040e60ef3b2c152f0833241df9d8ef7cd9163d7a10cf01117d7a9c02",
+  "oci_archive_bytes": 40828928,
+  "linux_binary_sha256": "9aab32cc94d775586e561b47283a6671de3683d2dc26a71f4b33be8e1601c137",
+  "reviewed_input_sha256": {
+    "infra/rsg02/staging-database-roles.bootstrap.sql": "acbebbb0f62ecacbd6ec84160ccdc6c50396e5aba666f8031d33f0ff99c7e284",
+    "infra/rsg02/staging-database-roles.grants.sql": "13d0093bb9d60c33ce0fd2f6fe8bfc59401588b5a5d8d51f3aecdcad6402843e",
+    "infra/rsg02/staging-runtime-tables.sql": "2130b11a970deac591ced1a88a44dcc595239e4bcf885ec5786102cebf9420c7",
+    "docs/rsg02/proposals/staging-wallet-rollout/service_spec.py": "fca9e0ffdc51c3bb962c45a075f53109708ff075dbc022a3561adcf2c967cecf",
+    "docs/rsg02/proposals/staging-wallet-rollout/backup_adapter.py": "3776926aaff420ae69dfe238907fa1c9162f32ed6513c7e963d17567f694ce31",
+    "tools/rsg02_encrypted_backup.py": "8c28c9f0d0839975fce018453a891fe9236318ed98e85a06d59c97b67e2abe36"
+  },
+  "runtime_verification": "PASS_ACTUAL_LINUX_IMAGE_DATABASE_AUTHORITY_AND_STARTUP",
+  "evidence_index_sha256": null,
+  "execution_authorized": false,
+  "evidence_index_binding": "See wallet-database-authority-local-manifest.json after sealing; not self-referential."
+}

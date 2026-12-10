@@ -1,0 +1,12 @@
+{
+  "status": "APPROVED_BUT_HELD_LOCAL_IMPORT_BINDING_MISMATCH",
+  "user_answer": "approved",
+  "approval_reference": "founder-direct-approved-clientfix-2026-11-23",
+  "request_sha256": "03ca30107e5c7ce59b765d7d20f7aea6ecd593c881b89327c3de1d4a72aa2212",
+  "inputs_sha256": "8d3cdfc146dfbf7b1ca56374bf67f201823f4d14dc4ed31d0e3dcc5448df0c03",
+  "reason": "Local verification found the child runner imported the parent spec. The reviewed document/manifest describe candidate 9402a069 while the child source/browser use 17ef648e. No execution under this approval occurred. Preserve this request and do not mark it executable.",
+  "ssh_sessions_under_this_approval": 0,
+  "provider_queries_under_this_approval": 0,
+  "wallets_created": 0,
+  "registration_started": false
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS_LOCAL_PURE_SERVICE_SPEC",
+  "tests": 4,
+  "log_sha256": "0c149be2078339f77537827469b296358d47d258341386cee44ae360ed839533",
+  "helper_hashes": {
+    "native_window_service_spec.py": "ec1714397cced87a703058ef8b343dab72dd726f4216ceed8c85b8a6fad4a9c2",
+    "test_native_window_service_spec.py": "258e07247f7fcb6db759fea67c03ec0a1aec13d76820d880e5c6eb5a390fd651",
+    "native_window_clone.py": "4c2f3f7670cf69df6476b06d0648a99ed53651034f5faf7416a07d510de728a8",
+    "native_window_grants_delta.sql": "58e1183d1834c26b6b3428dcfa2cf97e4a3407a8359301e1697fbbc96cf73fde",
+    "build_native_window_linux.py": "f6d5cd055c1df6178c5e77157d9388e9ac5ce3df937ccff74ba40cbe4b4069f1",
+    "check_native_window_linux.py": "088f29441d1e21b8ab8db9302db1ccda3be9afa9df7686137ff5961d53770161",
+    "verify_native_oci_load.py": "ca2293e46264c23893da5585f2a23ee72fb60c31e24689f2693062082b9850c6",
+    "seal_native_window_artifact.py": "64f50dd4dc47b45ffdf9a6b92e63172b9a0d41dfb198edba2bee2366a2d27ce4"
+  },
+  "provider_requests": 0,
+  "ssh_sessions": 0
+}

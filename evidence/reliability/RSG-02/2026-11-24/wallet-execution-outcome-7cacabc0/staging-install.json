@@ -1,0 +1,17 @@
+{
+  "status": "PASS_APPROVED_SCHEMA74_API_UPGRADE",
+  "provider_requests": 0,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": {
+    "status": "PASS_APPROVED_SCHEMA74_API_UPGRADE",
+    "image_id": "sha256:a3813a836b6348eb01deea0616d45ee7317a216180f283507b9d6aaf235c8477",
+    "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+    "schema": 74,
+    "original_rows_and_sequences_unchanged": true,
+    "ui_preserved": true,
+    "workers_paused": true,
+    "provider_requests": 0,
+    "wallets_created": 0
+  }
+}

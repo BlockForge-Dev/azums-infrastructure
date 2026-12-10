@@ -1,0 +1,36 @@
+{
+  "status": "PASS_LOCAL_PREPARATION_REPLACEMENT_REPAIR_ONLY",
+  "sealed_utc": "2026-11-23T02:16:09.521436+00:00",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "source_files": 887,
+  "changed_existing_source_files": [
+    "crates/identity/src/local_financial_system/database_authority.rs",
+    "crates/identity/src/provider_oneoff.rs",
+    "crates/identity/src/wallet_continuation.rs",
+    "crates/platform/src/database.rs",
+    "crates/platform/src/lib.rs",
+    "infra/rsg02/staging-database-roles.grants.sql",
+    "tools/check_database_authority.py"
+  ],
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/preparation-replacement-local/source-26890f11bad8a1f7.zip",
+  "source_archive_sha256": "110a27f138da6c6edfb946cdb4d11cf45963c83a45ab8a63549cd7abb257ce3d",
+  "rust_tests_passed": 295,
+  "storage_checks_passed": 24,
+  "offline_orchestration_tests_passed": 53,
+  "normal_api_runtime": "PASS_LOCAL_SCHEMA69_AND_ROLE_DENIAL",
+  "restricted_financial_regression": "PASS_SIMULATED_LOCAL_ONLY",
+  "frontend_and_api_contract_source_unchanged": true,
+  "accepted_root_source_unchanged": true,
+  "provider_calls_during_repair": 0,
+  "ssh_sessions_during_repair": 0,
+  "wallets_created": 0,
+  "deployed": false,
+  "pushed": false,
+  "rsg02": "IN_PROGRESS_NOT_COMPLETE",
+  "limitations": [
+    "Local Windows Rust and disposable PostgreSQL; no new Linux release image or hosted migration acceptance.",
+    "No genuine customer passkey, wallet creation, signing or funded-provider acceptance.",
+    "No capacity/soak/reliability certification attributed to this new source.",
+    "The network-selector correction is offline-only; a future staging executor requires review."
+  ]
+}

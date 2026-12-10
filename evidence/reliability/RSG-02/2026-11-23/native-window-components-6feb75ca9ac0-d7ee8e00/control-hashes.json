@@ -1,0 +1,19 @@
+{
+  "apply_native_window_final_fixes.py": "19b34deb818029186cec4d0471820b1aecce7e32329e6a3bd2427f0cb3b42366",
+  "check_native_window_storage.py": "348347d530e448abba3a79fa6ea29606dbdba362a1c48b3e9bb6aa60ec3caa4a",
+  "detached_native_create.mjs": "e688410bca7a5d3ece3627451683f8556d65fd7cbbf40b1bc337d1ee8dbff99f",
+  "detached_native_create.test.mjs": "fa23d841a513e85fcff1810ad9efe2955519588cc93afb2a756064e92de68365",
+  "detached_transport.py": "e2fc96301e6bded21289387a7d5131712c8c18466ec18d5b33154d2c6020dcc9",
+  "detached_whoami.mjs": "dd2793bc6bb0d00214888e735a353aa6fbe225fc7070e113388cc79887ed7b16",
+  "detached_whoami.test.mjs": "06e6d86c6d7ca2419c9a4a15e630833f3133710a5f6cc2390158b6f4d77d9b2c",
+  "native_create_capsule.py": "e6cee54eb614df38a6191c459bb7baceceece6f9f21fed3c5ea9711bf33afcc7",
+  "native_stamp_window.sql": "8fcb783884a6b8abbc67fae599032b84c82bc22eaf8f40a155ff550662b258ff",
+  "native_window_operator_command.py": "eeada68bf901c4675fe8035a7b0d7e06de4d106120ef5a31912d121343934a17",
+  "run_native_operator_gate.py": "b88a38a30a6ff35d63f366bc007b8d7fe74ff6c8dc4347c6d9d0074dcd70054c",
+  "run_native_window_handoff_gate.py": "6b7a93807cf807362ab63f533b8140a8d554b905476ed6d718a0423feb44c1c5",
+  "seal_native_window_components.py": "544a82562001993346c6945d486cebb197daf2f0d36fa7e10098f37c3586c54d",
+  "test_native_create_capsule.py": "47f8e8facc272f1e62b25f824b7aa692e4e1106bbf298f70289ac67fc095410d",
+  "test_native_window_operator_command.py": "eb62c0eee40008f9b8e8d87ce6dd40456badef235528799e5ba81cd4eb375e56",
+  "validate_native_window.py": "f1205f373ec35a16dd9bdcc6e981282f4105cf57afb4e394b838e42553af5325",
+  "wire_native_window_source.py": "852a967e4aab58abf29e0d6882614f123dcc9b07af834c418c5c64db2309a1bf"
+}

@@ -742,8 +742,11 @@ pub(super) async fn require_new_chargeable(
 #[cfg(test)]
 pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uuid) {
     #[track_caller]
-    fn need<T, E>(value: std::result::Result<T, E>) -> T {
-        value.unwrap_or_else(|_| panic!("isolated recurring lifecycle regression"))
+    fn need<T, E: std::fmt::Debug>(value: std::result::Result<T, E>) -> T {
+        match value {
+            Ok(value) => value,
+            Err(e) => panic!("isolated recurring lifecycle regression: {e:?}"),
+        }
     }
     let pool = &state.pool;
     let org = Uuid::new_v4();
@@ -768,6 +771,7 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
         interval: "monthly".into(),
         renewal: "automatic".into(),
         provider_plan_code: Some("PLN_isolated".into()),
+        provisioned_wallet_limit: Some(7),
         features: vec!["api_keys".into()],
     };
     let doc = need(serde_json::to_string(&plan));
@@ -801,6 +805,17 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
         first_until, replay_until,
         "replay cannot start a fresh paid month"
     );
+    let mut conn = need(pool.acquire().await);
+    assert!(
+        super::paystack::wallet_plan_limit(&mut conn, &state.config, org)
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        need(super::paystack::wallet_plan_limit(&mut conn, &state.config, other).await),
+        None
+    );
+    drop(conn);
     need(db::query("INSERT INTO commercial_subscription_dispatches(checkout_id,organization_id,customer_code,authorization_sha256,provider_plan_code,provider_integration,start_at,state,provider_subscription_code) VALUES($1,$2,'CUS_isolated',$3,'PLN_isolated',123,now(),'connected','SUB_isolated')").bind(original).bind(org).bind(crypto::hash("AUTH_isolated")).execute(pool).await);
     need(db::query("INSERT INTO commercial_subscriptions(id,organization_id,checkout_id,provider_subscription_code,customer_code,authorization_sha256,provider_plan_code,provider_integration,cancellation_token_cipher) VALUES($1,$2,$3,'SUB_isolated','CUS_isolated',$4,'PLN_isolated',123,$5)").bind(sub).bind(org).bind(original).bind(crypto::hash("AUTH_isolated")).bind(vec![0u8]).execute(pool).await);
     let row = need(
@@ -809,7 +824,7 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
             .fetch_one(pool)
             .await,
     );
-    let (start,end):(String,String)=need(db::query_as("SELECT to_char(now()-interval '2 seconds','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'),to_char(now()+interval '1 month'-interval '2 seconds','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')").fetch_one(pool).await);
+    let (start,end):(String,String)=need(db::query_as("SELECT to_char(g.valid_until,'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'),to_char(g.valid_until+interval '1 month','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') FROM commercial_access_grants g JOIN commercial_payment_receipts r ON r.id=g.receipt_id WHERE r.checkout_id=$1").bind(original).fetch_one(pool).await);
     let invoice = model::Invoice {
         code: "INV_isolated".into(),
         id: "90001".into(),
@@ -867,6 +882,10 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
     );
     let mut conn = need(pool.acquire().await);
     need(super::paystack::feature(&mut conn, &state.config, org, "api_keys").await);
+    assert_eq!(
+        need(super::paystack::wallet_plan_limit(&mut conn, &state.config, org).await),
+        Some(7)
+    );
     drop(conn);
     need(
         persist_invoice(
@@ -932,6 +951,12 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
         .await,
     );
     assert_eq!(receipts, 2, "one original plus exactly one renewal receipt");
+    let mut conn = need(pool.acquire().await);
+    assert_eq!(
+        need(super::paystack::wallet_plan_limit(&mut conn, &state.config, org).await),
+        Some(7)
+    );
+    drop(conn);
     let mut reversal = payment.clone();
     reversal.status = "reversed".into();
     need(
@@ -987,6 +1012,13 @@ pub(super) async fn assert_lifecycle_boundaries(state: &IdentityState, buyer: Uu
     );
     let outcome:String=need(db::query_scalar("SELECT outcome FROM commercial_subscription_invoices WHERE provider_invoice_code='INV_isolated'").fetch_one(pool).await);
     assert_eq!(outcome, "reversed");
+    let mut conn = need(pool.acquire().await);
+    assert!(
+        super::paystack::wallet_plan_limit(&mut conn, &state.config, org)
+            .await
+            .is_err()
+    );
+    drop(conn);
     for query in [
         "UPDATE commercial_subscriptions SET customer_code='CUS_other'",
         "UPDATE commercial_renewal_consents SET terms_document='changed'",

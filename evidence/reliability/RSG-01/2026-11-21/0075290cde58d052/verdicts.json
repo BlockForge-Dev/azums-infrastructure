@@ -1,0 +1,52 @@
+[
+  {
+    "area": "Functional correctness",
+    "verdict": "PASS",
+    "scope": "Recorded positive/negative workflows and final Rust/frontend/contract checks."
+  },
+  {
+    "area": "Financial correctness",
+    "verdict": "PASS",
+    "scope": "Exact amounts, source conservation, original effects and canonical usage in executed local scenarios."
+  },
+  {
+    "area": "Concurrency and idempotency",
+    "verdict": "PASS",
+    "scope": "Recorded duplicate/conflict/lease races and durable receiver deduplication."
+  },
+  {
+    "area": "Failure resilience",
+    "verdict": "CONDITIONAL PASS",
+    "scope": "OS crash, provider faults and resource failures passed at named boundaries; not exhaustive state-space certification."
+  },
+  {
+    "area": "Data durability and recovery",
+    "verdict": "PASS",
+    "scope": "All current public tables/sequences and independently verified receipts restored; resource-fault fingerprints preserved."
+  },
+  {
+    "area": "Security and tenant isolation",
+    "verdict": "PASS",
+    "scope": "Recorded tenant/audience/grant/MFA/revocation, malicious-input and credential/default-build checks."
+  },
+  {
+    "area": "Scalability under measured local workloads",
+    "verdict": "CONDITIONAL PASS",
+    "scope": "Read bursts, concurrent funded handler workflows and queue profiles measured; no production TPS claim."
+  },
+  {
+    "area": "Operational observability",
+    "verdict": "CONDITIONAL PASS",
+    "scope": "Local records, process samples and incident runbooks; hosted alerts/on-call not tested."
+  },
+  {
+    "area": "Local acceptance readiness",
+    "verdict": "CONDITIONAL PASS",
+    "scope": "All executed final stages pass; bounded workload and unexecuted-case limitations remain explicit."
+  },
+  {
+    "area": "External integration and production readiness",
+    "verdict": "NOT TESTED",
+    "scope": "Local simulation cannot accept real wallets, vendors, official USDT or production operation."
+  }
+]

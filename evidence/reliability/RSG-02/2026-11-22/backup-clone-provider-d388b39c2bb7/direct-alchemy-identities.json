@@ -1,0 +1,51 @@
+{
+  "operation": "RSG02-ALCHEMY-TWO-IDENTITIES",
+  "requests_attempted": 2,
+  "max_requests": 2,
+  "max_compute_units_public_schedule": 10,
+  "mainnet_requests": 0,
+  "signing_or_broadcast": false,
+  "host_changes": false,
+  "checks": [
+    {
+      "network": "solana_devnet",
+      "method": "getGenesisHash",
+      "status": "PASS",
+      "verified_identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+      "response_bytes": 81,
+      "elapsed_seconds": 0.225,
+      "public_schedule_compute_units": 10
+    },
+    {
+      "network": "base_sepolia",
+      "method": "eth_chainId",
+      "status": "PASS",
+      "verified_identity": "0x14a34",
+      "response_bytes": 43,
+      "elapsed_seconds": 0.104,
+      "public_schedule_compute_units": 0
+    }
+  ],
+  "status": "PASS_TWO_NETWORK_IDENTITIES_ONLY",
+  "secrets_emitted": false,
+  "retries": 0,
+  "scope": {
+    "operation": "one pinned SSH session, at most two Alchemy testnet JSON-RPC identity calls",
+    "remote_sha256": "ed02b23bf4d27b19a50f6ea77384f0fbd5d0abb9a02ef701b1178f85f8783e8f",
+    "requests_max": 2,
+    "public_schedule_compute_units_max": 10,
+    "proposed_cash_ceiling_usd": "0.01",
+    "expected_public_payg_cost_usd": "0.00000525",
+    "purchases_topups_or_plan_changes": false,
+    "subscriptions": false,
+    "signing_or_wallet_creation": false,
+    "production_or_mainnet": false,
+    "approval_status": "REQUIRED_BEFORE_EXECUTION",
+    "limitation": "Public schedule estimate is not a verified account balance, private tariff or invoice."
+  },
+  "approval_reference": "User 2026-11-22 explicitly approved the two Alchemy identity reads, maximum 2 requests / 10 CU / USD 0.01 in call_6c0faa070aaf4adf8f79f44881fba620",
+  "observed_utc": "2026-11-22T06:04:45.997971+00:00",
+  "operator_sha256": "f6eaa5ba39bfffc09009b667fdfc7d6524dd64f11772ec603dd8d23113d045bb",
+  "rust_adapter_exercised": false,
+  "functional_financial_acceptance": false
+}

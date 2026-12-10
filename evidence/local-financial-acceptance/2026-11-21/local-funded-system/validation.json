@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_LOCAL_TEST_ACCEPTANCE_ONLY",
+  "source_fingerprint": "c4042c4f3f5adbe963303bee7068bf7f99a22faeea64eb9b310d5c16b8230682",
+  "source_files": 721,
+  "base_commit": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_archive_sha256": "e8a8cb6bef2d66fd921f960daca4b999d3823e783f592185472bd2288fb97469",
+  "source_archive": ".local\\local-funded-system-checkpoints\\c4042c4f3f5adbe963303bee7068bf7f99a22faeea64eb9b310d5c16b8230682\\source.zip",
+  "backend_gate_run": "aea591f2529f",
+  "qa_run": "5c92ffd490f4",
+  "rust_tests_passed": 266,
+  "frontend_tests_passed": 147,
+  "actual_rust_response_documents_validated": 53,
+  "backend_gates": [
+    {
+      "stage": "format",
+      "exit_code": 0,
+      "elapsed_seconds": 8.067,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "rust",
+      "exit_code": 0,
+      "elapsed_seconds": 33.742,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "elapsed_seconds": 3.976,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "commercial",
+      "exit_code": 0,
+      "elapsed_seconds": 170.378,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "staff",
+      "exit_code": 0,
+      "elapsed_seconds": 41.255,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "observer",
+      "exit_code": 0,
+      "elapsed_seconds": 24.495,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "webhook_tls",
+      "exit_code": 0,
+      "elapsed_seconds": 76.47,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 331.57,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "mfa_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 96.769,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "website_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 95.002,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "audit",
+      "exit_code": 0,
+      "elapsed_seconds": 2.123,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "commercial_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.549,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "frontend_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.579,
+      "reused_from": "8a329a06fa23",
+      "basis": "backend_inputs_unchanged"
+    },
+    {
+      "stage": "secret_patterns",
+      "exit_code": 0,
+      "elapsed_seconds": 90.507
+    },
+    {
+      "stage": "default_feature_boundary",
+      "exit_code": 0,
+      "elapsed_seconds": 141.477
+    }
+  ],
+  "frontend_gates": [
+    {
+      "stage": "typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 74.787
+    },
+    {
+      "stage": "tests",
+      "exit_code": 0,
+      "elapsed_seconds": 373.164
+    },
+    {
+      "stage": "lint",
+      "exit_code": 0,
+      "elapsed_seconds": 40.633
+    },
+    {
+      "stage": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 41.392
+    }
+  ],
+  "provider_simulation": {
+    "customer_signatures": 9,
+    "customer_workspaces_created": 2,
+    "duplicate_submissions": 1,
+    "ledger_effects": 12,
+    "platform_signature_denials": 4,
+    "simulated_provider": true,
+    "submission_calls": 13,
+    "token_totals": {
+      "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": "30000000",
+      "C9cmcgqgaD1P1wGjyHpc1SLsHCiD8VHJCKyGciPrGyDe": "70000000"
+    }
+  },
+  "screening_rejection_cases": [
+    "review",
+    "block",
+    "expired",
+    "unavailable",
+    "foreign_tenant",
+    "wrong_network"
+  ],
+  "restore": {
+    "status": "PASS",
+    "scope": "ISOLATED_CURRENT_SOURCE_FINANCIAL_BACKUP_RESTORE",
+    "all_public_tables_and_sequences_identical": true,
+    "table_count": 212,
+    "restored_network_mode": "none",
+    "published_restore_ports": false,
+    "restored_ownership_proofs": 3,
+    "financial_and_creation_guards_retained": true,
+    "backup_sha256": "81e879cd21a3e505f735023add11751c97d1ea866f1b3aa05e21759439ad4677",
+    "restored_company_receipts_independently_verified": 4,
+    "restored_unsigned_sweep_and_proposed_billing_guards": true,
+    "provider_requests": 0,
+    "vps_used": false,
+    "production_recovery_certified": false,
+    "rto_or_rpo_certified": false,
+    "local_drill_elapsed_seconds": 273.086,
+    "restored_cross_chain_parent_guards": true,
+    "restored_smart_account_metadata_guards": true,
+    "restored_authenticated_source_archives": 6,
+    "restored_original_cctp_signing_guards": true,
+    "restored_cctp_source_destination_preparation_guards": true,
+    "restored_cctp_attestation_original_and_attempt_history_guards": true,
+    "restored_cctp_mint_preparation_guards": true,
+    "genuine_circle_attestation_or_funded_mint_certified": false,
+    "restored_cctp_signing_verification": {
+      "status": "PASS",
+      "recovered_original_event_archives": 6,
+      "recovered_customer_proofs_verified": 3,
+      "recovered_complete_burn_signatures_verified": 3,
+      "wrong_key_and_tenant_parent_leg_rejected": true,
+      "authorization_renewed": false,
+      "provider_requests": 0,
+      "signing_requests": 0,
+      "production_recovery_certified": false
+    },
+    "restored_base_sponsorship_journal_guards": true,
+    "restored_base_archive_authentication": {
+      "status": "PASS",
+      "authenticated_original_archives": 2,
+      "preserved_customer_proofs": 2,
+      "independent_ecdsa_verification": false,
+      "financial_provider_requests": 0,
+      "genuine_provider_acceptance": false
+    },
+    "measurement_scope": "one_isolated_local_restore_not_a_production_reliability_claim"
+  },
+  "real_provider_requests": 0,
+  "genuine_provider_acceptance": false,
+  "official_tether_issuance_verified": false,
+  "production_approved": false,
+  "external_webhook_receiver_tested": false,
+  "pushed": false,
+  "vps_used": false,
+  "real_money_enabled": false,
+  "component_validation": {
+    "basis": "unchanged_backend_inputs_with_fresh_frontend_validation",
+    "parent_gate_run": "8a329a06fa23",
+    "parent_source_manifest": ".local\\local-funded-system-gates\\8a329a06fa23\\source-hashes.json",
+    "frontend_only_changes": [
+      "apps/web/src/components/connected/checkout.test.tsx",
+      "apps/web/src/components/connected/checkout.tsx",
+      "apps/web/src/components/connected/native-batches.tsx",
+      "apps/web/src/components/connected/native-payments.tsx",
+      "apps/web/src/components/connected/native-records.tsx"
+    ],
+    "changes": {
+      "apps/web/src/components/connected/checkout.test.tsx": {
+        "before": "9d4e11b4cb6fe711dec74630e49daeae247374481213707aa06918d591f574eb",
+        "after": "5bfa7722ff08a225416ac95904e192e5c4d679b09412912624794622f61a0336"
+      },
+      "apps/web/src/components/connected/checkout.tsx": {
+        "before": "8cf92279d9521cb2822eb0f377de5b77ecfa3bc2c6d254511cabddc83d2b5c37",
+        "after": "efa776139d174b3c5a913a42c2ccc6ff3db7260d72d163974e482aec36b55799"
+      },
+      "apps/web/src/components/connected/native-batches.tsx": {
+        "before": "99023759060eebaa3d402d2073c62a37f1bfb06985a7feea2be167efed8c6b1f",
+        "after": "041502de99372e0cda1fdffd03594d5e89bf7e785f76f8bb803eb35f1d77c29f"
+      },
+      "apps/web/src/components/connected/native-payments.tsx": {
+        "before": "711333dbe59ab2f83ead701ec0bfe070717fb196976d2b6bf65747fd802968b7",
+        "after": "d78e9e6eba9bd0e0b4cd111ad4ff625937131d3148cf0ea7fb8f60e1cd769df5"
+      },
+      "apps/web/src/components/connected/native-records.tsx": {
+        "before": "faeae3111dcb8d4d23887c691479a7a5c479a66d8b39bc1e2b1b73116d307b3c",
+        "after": "01b6eb45c5057f87b5005fe8b1ac3bea828766aedb1f92a6c110b163b758075a"
+      }
+    },
+    "reused_stages": [
+      "format",
+      "rust",
+      "clippy",
+      "commercial",
+      "staff",
+      "observer",
+      "webhook_tls",
+      "smtp",
+      "mfa_smtp",
+      "website_smtp",
+      "audit",
+      "commercial_contract",
+      "frontend_contract"
+    ]
+  },
+  "frontend_manifest_matches_final_source": true
+}

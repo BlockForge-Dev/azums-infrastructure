@@ -10,8 +10,15 @@ const LIMIT: usize = 50;
 const ATTENTION: &str = r#"CASE
  WHEN kind='wallet_enrollment' AND state IN ('awaiting_credential','awaiting_manual_approval') THEN guard_closed
  WHEN kind='wallet_enrollment' AND state='connected' THEN NOT proof_exists
+ WHEN kind IN ('native_collection','native_checkout') AND state='recorded' THEN false
+ WHEN kind='native_deposit' AND state='finalized_observation' THEN false
+ WHEN kind IN ('native_transfer','native_sweep') AND state='finalized' THEN NOT proof_exists
+ WHEN kind='native_cross_chain' AND state='completed' THEN NOT proof_exists
+ WHEN kind='native_cross_chain' AND state IN ('awaiting_source','awaiting_destination','closed_before_burn') THEN false
+ WHEN state='awaiting_signature' THEN false
+ WHEN state IN ('cancelled_unsigned','expired_unsigned') THEN false
  WHEN state IN ('expired','cancelled_authorization','cancelled_before_dispatch','cancelled_unaccepted') THEN false
- WHEN state IN ('failed','rejected','reversed') THEN true
+ WHEN state IN ('failed','finalized_failed','rejected','reversed') THEN true
  WHEN kind IN ('subscription_payment','subscription_invoice') AND state='paid' THEN NOT proof_exists
  WHEN kind='subscription_payment' AND state='ready' THEN false
  WHEN kind IN ('subscription_payment','subscription_invoice') AND state='pending' THEN false
@@ -25,9 +32,10 @@ WITH items AS (
    n.expires_at>clock_timestamp() AS unexpired,
    (n.provider_activity IS NOT NULL AND n.provider_suborganization IS NOT NULL AND n.provider_customer_root IS NOT NULL
     AND EXISTS(SELECT 1 FROM native_wallet_accounts a WHERE a.organization_id=n.organization_id AND a.enrollment_id=n.id AND a.network='solana_devnet')
-    AND EXISTS(SELECT 1 FROM native_wallet_accounts a WHERE a.organization_id=n.organization_id AND a.enrollment_id=n.id AND a.network='base_sepolia')) AS proof_exists
+    AND EXISTS(SELECT 1 FROM native_wallet_accounts a WHERE a.organization_id=n.organization_id AND a.enrollment_id=n.id AND a.network='base_sepolia')
+    AND EXISTS(SELECT 1 FROM native_wallet_ownership_proofs p JOIN native_wallet_ownership_requests r ON r.id=p.request_id AND r.organization_id=p.organization_id WHERE p.organization_id=n.organization_id AND p.enrollment_id=n.id AND r.registration_sha256=n.attestation_sha256)) AS proof_exists
  FROM native_wallet_enrollments n LEFT JOIN turnkey_oneoff_creations g ON g.id=n.manual_attempt_id AND g.organization_id=n.organization_id
- WHERE n.organization_id=$1 AND n.environment=$2 AND $3 AND n.created_by=$5
+ WHERE n.organization_id=$1 AND n.environment=$2 AND ($3::text::jsonb->>'wallets')::boolean AND n.created_by=$5
  UNION ALL
  SELECT c.id,'subscription_payment',c.state,c.created_at,c.amount_minor::text,c.currency,r.id,NULL::uuid,false,true,r.id IS NOT NULL
  FROM commercial_checkouts c LEFT JOIN commercial_payment_receipts r ON r.organization_id=c.organization_id AND r.checkout_id=c.id AND r.amount_minor=c.amount_minor AND r.currency=c.currency
@@ -42,6 +50,22 @@ WITH items AS (
  JOIN commercial_checkouts c ON c.id=s.checkout_id AND c.organization_id=i.organization_id
  LEFT JOIN commercial_payment_receipts r ON r.id=i.receipt_id AND r.organization_id=i.organization_id AND r.amount_minor=i.amount_minor AND r.currency=i.currency
  WHERE i.organization_id=$1 AND c.environment=$2 AND $4
+ UNION ALL
+ SELECT r.id,'native_collection','recorded',r.created_at,NULL::text,NULL::text,NULL::uuid,NULL::uuid,false,true,false
+ FROM native_receiving_accounts r WHERE r.organization_id=$1 AND r.environment=$2 AND ($3::text::jsonb->>'collections')::boolean
+ UNION ALL
+ SELECT d.id,'native_deposit','finalized_observation',d.observed_at,d.amount_raw::text,'USDC',NULL::uuid,NULL::uuid,false,true,true
+ FROM native_deposits d JOIN native_receiving_accounts r ON r.id=d.receiving_id AND r.organization_id=d.organization_id
+ WHERE d.organization_id=$1 AND r.environment=$2 AND ($3::text::jsonb->>'collections')::boolean
+ UNION ALL
+ SELECT o.id,'native_checkout','recorded',o.created_at,o.amount_raw::text,'USDC',NULL::uuid,NULL::uuid,false,true,false
+ FROM native_payment_orders o WHERE o.organization_id=$1 AND o.environment=$2 AND ($3::text::jsonb->>'orders')::boolean
+ UNION ALL
+ SELECT t.id,CASE WHEN t.kind='treasury' THEN 'native_sweep' ELSE 'native_transfer' END,t.state,t.created_at,t.amount_raw::text,'USDC',NULL::uuid,NULL::uuid,false,t.expires_at>clock_timestamp(),t.finalized_evidence IS NOT NULL
+ FROM native_transfers t WHERE t.organization_id=$1 AND t.environment=$2 AND t.cctp_workflow_id IS NULL AND ($3::text::jsonb->>'payouts')::boolean
+ UNION ALL
+ SELECT w.id,'native_cross_chain',CASE WHEN w.completed THEN CASE WHEN w.fee_budget_exceeded THEN 'completed_fee_review' ELSE 'completed' END WHEN w.closed_before_burn THEN 'closed_before_burn' WHEN w.source_failed THEN 'finalized_failed' WHEN EXISTS(SELECT 1 FROM native_transfers t WHERE t.organization_id=w.organization_id AND t.cctp_workflow_id=w.id AND t.state IN ('signing_unknown','unknown_outcome')) THEN 'unknown_outcome' WHEN w.fee_budget_exceeded OR EXISTS(SELECT 1 FROM native_cctp_attestation_polling ap WHERE ap.organization_id=w.organization_id AND ap.workflow_id=w.id AND ap.state='review') THEN 'needs_review' WHEN w.source_burned THEN 'awaiting_destination' ELSE 'awaiting_source' END,w.created_at,w.amount_raw::text,'USDC',NULL::uuid,NULL::uuid,false,w.source_authorization_expires_at>clock_timestamp(),w.completed AND EXISTS(SELECT 1 FROM native_cctp_source_archives a WHERE a.organization_id=w.organization_id AND a.workflow_id=w.id)
+ FROM native_cctp_reservations w WHERE w.organization_id=$1 AND w.environment=$2 AND ($3::text::jsonb->>'payouts')::boolean
 ), projected AS (
  SELECT *,floor(extract(epoch FROM created_at)*1000000)::bigint AS created_us FROM items
 )
@@ -91,6 +115,12 @@ const KINDS: &[&str] = &[
     "subscription_payment",
     "subscription_setup",
     "subscription_invoice",
+    "native_collection",
+    "native_deposit",
+    "native_checkout",
+    "native_transfer",
+    "native_sweep",
+    "native_cross_chain",
 ];
 #[cfg(test)]
 mod tests;
@@ -113,6 +143,16 @@ struct Source {
 }
 fn phase(source: &Source) -> &'static str {
     match (source.kind.as_str(), source.state.as_str()) {
+        ("native_collection" | "native_checkout", "recorded")
+        | ("native_deposit", "finalized_observation") => "recorded",
+        ("native_transfer" | "native_sweep", "finalized") if source.proof_exists => "recorded",
+        ("native_transfer" | "native_sweep", "awaiting_signature") => "awaiting_authorization",
+        ("native_cross_chain", "completed") if source.proof_exists => "recorded",
+        ("native_cross_chain", "awaiting_source" | "awaiting_destination") => "in_progress",
+        ("native_cross_chain", "closed_before_burn") => "cancelled",
+        (_, "cancelled_unsigned") => "cancelled",
+        (_, "expired_unsigned") => "expired",
+        (_, "finalized_failed") => "failed",
         ("wallet_enrollment", "awaiting_credential" | "awaiting_manual_approval")
             if source.guard_closed =>
         {
@@ -148,19 +188,28 @@ fn phase(source: &Source) -> &'static str {
     }
 }
 fn document(source: &Source) -> Result<Value> {
-    let service = if source.kind == "wallet_enrollment" {
-        "wallets"
-    } else {
-        "billing"
+    let service = match source.kind.as_str() {
+        "wallet_enrollment" => "wallets",
+        "native_collection" | "native_deposit" => "collections",
+        "native_checkout" => "checkout",
+        "native_transfer" => "payouts",
+        "native_sweep" => "treasury",
+        "native_cross_chain" => "cross-chain",
+        _ => "billing",
     };
     let phase = phase(source);
     let amount = match (&source.amount_raw, &source.currency) {
         (Some(raw), Some(currency)) => {
-            let parsed = raw.parse::<u64>().map_err(|_| internal())?;
-            if parsed.to_string() != *raw {
+            let native = source.kind.starts_with("native_");
+            let decimals = if native { 6 } else { 2 };
+            if !native {
+                raw.parse::<u64>().map_err(|_| internal())?;
+            }
+            azums_providers::balances::decimal(raw, decimals).map_err(|_| internal())?;
+            if native && currency != "USDC" {
                 return Err(internal());
             }
-            json!({"raw":raw,"unit":currency,"decimals":2,"kind":"provider_minor"})
+            json!({"raw":raw,"unit":currency,"decimals":decimals,"kind":if native {"token_raw"}else{"provider_minor"}})
         }
         (None, None) => Value::Null,
         _ => return Err(internal()),
@@ -209,6 +258,7 @@ pub(super) async fn route(
     let wallets = operations::require(&principal, "wallets:read", false).is_ok()
         && principal.workflow_owner().is_some();
     let billing = operations::require(&principal, "billing:read", false).is_ok();
+    let visibility=json!({"wallets":wallets,"collections":operations::require(&principal,"collections:read",false).is_ok(),"orders":operations::require(&principal,"orders:read",false).is_ok(),"payouts":operations::require(&principal,"payouts:read",false).is_ok()}).to_string();
     let clock: i64 =
         db::query_scalar("SELECT floor(extract(epoch FROM clock_timestamp())*1000000)::bigint")
             .fetch_one(&mut *conn)
@@ -226,7 +276,7 @@ pub(super) async fn route(
         let raw: String = db::query_scalar(&query)
             .bind(org)
             .bind(&state.config.environment)
-            .bind(wallets)
+            .bind(&visibility)
             .bind(billing)
             .bind(principal.workflow_owner())
             .bind(through)
@@ -264,7 +314,7 @@ pub(super) async fn route(
     let rows: Vec<String> = db::query_scalar(&query)
         .bind(org)
         .bind(&state.config.environment)
-        .bind(wallets)
+        .bind(&visibility)
         .bind(billing)
         .bind(principal.workflow_owner())
         .bind(through)

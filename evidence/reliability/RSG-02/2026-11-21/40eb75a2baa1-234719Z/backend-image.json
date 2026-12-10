@@ -1,0 +1,14 @@
+{
+  "status": "BUILT_FROM_VERIFIED_OCI_PENDING_RUNTIME",
+  "exit_code": 0,
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "image_id": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+  "tag": "azums-rsg02-backend:40eb75a2baa1",
+  "archive_sha256": "26288ef45d570d62d07063e967f40198362f328c5d43f22bea2d5ffba04f85d0",
+  "oci_manifest_digest": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+  "size_bytes": 40654280,
+  "registry_published": false,
+  "provider_requests": 0,
+  "vps_used": false,
+  "pushed": false
+}

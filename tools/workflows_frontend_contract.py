@@ -7,11 +7,11 @@ def paths():
     uuid={'type':'string','format':'uuid'}
     env={'enum':['local','sandbox','staging','production']}
     service_ids=['wallets','collections','checkout','payouts','gas','treasury','cross-chain','compliance','outcomes','recovery','developers','billing']
-    kinds=['wallet_enrollment','subscription_payment','subscription_setup','subscription_invoice']
-    operation=obj({'id':uuid,'kind':{'enum':kinds},'service':{'enum':['wallets','billing']},
+    kinds=['wallet_enrollment','subscription_payment','subscription_setup','subscription_invoice','native_collection','native_deposit','native_checkout','native_transfer','native_sweep','native_cross_chain']
+    operation=obj({'id':uuid,'kind':{'enum':kinds},'service':{'enum':['wallets','billing','collections','checkout','payouts','treasury','cross-chain']},
         'phase':{'enum':['recorded','awaiting_authorization','in_progress','awaiting_payment','awaiting_verification','verified','failed','cancelled','expired','reversed','needs_review']},
         'source_status':text,'recorded_at':text,'time_basis':{'enum':['original_record','subscription_registered_at']},
-        'amount':nullable(obj({'raw':text,'unit':text,'decimals':{'const':2},'kind':{'const':'provider_minor'}})),
+        'amount':nullable({'oneOf':[obj({'raw':text,'unit':text,'decimals':{'const':2},'kind':{'const':'provider_minor'}}),obj({'raw':text,'unit':{'const':'USDC'},'decimals':{'const':6},'kind':{'const':'token_raw'}})]}),
         'receipt_id':nullable(uuid),'parent_payment_id':nullable(uuid),'attention_required':flag,'source_href':text,
         'stablecoin_settlement_asserted':false,'customer_ledger_credit_asserted':false,'read_only':true})
     catalog=obj({'organization_id':uuid,'environment':env,'version':{'const':'platform-services-v1'},'organization_ledger_owned_by':{'const':'integrating_business'},

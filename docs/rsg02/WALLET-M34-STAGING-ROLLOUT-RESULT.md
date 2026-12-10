@@ -1,0 +1,109 @@
+# M34 Wallets staging rollout result
+
+**Held before install.** Windows passed the private backup preflight. The on-host rollout reached its API quiesce checkpoint, and the local receiver did not accept a backup export header. No encrypted backup was saved and the replacement step did not run. [Approved rollout](WALLET-M34-STAGING-ROLLOUT-APPROVAL.md)
+
+The on-host terminal receipt is `ONE_USE_RECOVERY_REQUIRES_READBACK`, SHA-256 `f4fd028a8c249121f6290c665f686f376d1a38653a7822f01a3be6e86b4ae456`. It records zero provider requests. The final readback verified the same terminal receipt, closing the original three-connection allowance. Readiness was verified separately during recovery. [Final rollout receipt](../../.local/wallet-launch-candidate/staging-rollout/rollout-run-ae55faa06abd07fcb1c22a7e8d4871a5c98debd465bbc4677076504c0507c0ba/result.json)
+
+## Original staging API recovery
+
+The separately approved recovery found the original API stopped and started that exact container. It verified readiness of the API, dashboard web and presentation service. The recovery also verified schema 79, the original read-only grants and closed wallet authority. The on-host before snapshot, completed export receipt and install, grant and dashboard transition markers were absent. It recorded zero database writes and provider requests. [Approved recovery](WALLET-M34-ORIGINAL-API-RECOVERY-APPROVAL.md) · [Recovery receipt](../../.local/wallet-launch-candidate/staging-rollout/recovery/recovery-run-8fc50978d9a1563285eea13c13171371cb80a8a21e1bc752245ec39bb691c564/result.json)
+
+The prior controller reported `BOUNDED_CONTROLLER_ACTION_FAILED` before saving a snapshot. The receipt does not identify the specific command or exception. A new rollout needs a separate reviewed packet. M34 remains undeployed and the two-wallet pilot remains open. [Wallet acceptance checklist](../launch/SERVICE-BY-SERVICE-ACCEPTANCE.md#first-staging-acceptance)
+
+## Local correction
+
+Eight tests passed for the successor host controller. It verifies the full backup projection while staging stays up and reports the failing stage if it cannot prepare the backup. Its capture-only recovery checks the unchanged ACL and exact original API identity, then can restart that container without repeating the failed projection. Recovery after an install or grant intent still requires the existing full rollback checks. The sealed original packet was preserved. The successor has yet to run on Hostinger. [Corrected host control](../../.local/wallet-launch-candidate/staging-rollout/continuation/host_rollout.py)
+
+The corrected packet binds the prior roll-out and successful staging recovery. The host and Windows receiver use separate, aligned header deadlines. Fifteen local tests passed for the corrected host and transport together. [Approved corrected rollout](WALLET-M34-CORRECTED-STAGING-ROLLOUT-APPROVAL.md)
+
+## Corrected Hostinger attempt
+
+The live backup check passed schema identity and column inventory, then held at `LIVE_BACKUP_PREFLIGHT_ROW_SEQUENCE_PROJECTION_HELD`. It closed before maintenance, without sending a backup header or beginning installation. Its one SSH session did not stop the original API, and the receipt recorded zero provider requests. The next diagnostic targets the PostgreSQL error code while staging remains running. [Corrected terminal receipt](../../.local/wallet-launch-candidate/staging-rollout/continuation/rollout-run-77e0301008187c6073a487f44923ecb5c67b7a244a8593af8ba6f7b7c0a7a420/result.json) · [Read-only diagnostic scope](WALLET-M34-BACKUP-PROJECTION-DIAGNOSTIC-APPROVAL.md)
+
+## Statement timeout confirmed
+
+One approved read-only diagnostic reproduced the row and sequence failure against the verified original running staging baseline. PostgreSQL returned SQLSTATE `57014` and confirmed that its 30-second statement limit canceled the projection. The diagnostic took 34.521 seconds in total. It reported no maintenance, database writes or provider requests. [Diagnostic receipt](../../.local/wallet-launch-candidate/staging-rollout/continuation/projection-diagnostic/run-2ea05c13a23214787eb4eaee23c6cfa1b782f15f7c9c85c3fe7cdabbc11965d5/result.json)
+
+The correction batches the projection inside a single read-only transaction while retaining exact row and sequence coverage. Disposable PostgreSQL proved identical snapshots and passed encrypted backup and restore for the revised adapter. The live timing remains to be measured. [Batched rollout scope](WALLET-M34-BATCHED-BACKUP-ROLLOUT-APPROVAL.md)
+
+## Batched Hostinger attempt
+
+The live batched check passed. The local DPAPI-protected staging backup passed an isolated native restore and matched all 79 migration entries, 247 captured relations and eight sequences. The temporary restore was removed. The encrypted archive remains in private Windows storage.
+
+The rollout reached installation and held on `DURABLE_DATA_DRIFT_AFTER_SERVICE_RECOVERY`. Recovery verified the original API and renderer services, original provisioner ACL and closed wallet admission. The difference was measured during rollback, before the original-services readiness check. The final pinned readback matched the first terminal receipt and closed the approved attempt. The held receipt does not identify which relations differed. The release remains unaccepted. Zero provider requests were recorded. [Final rollout receipt](../../.local/wallet-launch-candidate/staging-rollout/continuation/projection-candidate/rollout-run-e0e8fa61202be86d3ec2c1df5cf92578690a9eae995ab327be1dfcc8b3dce4ad/result.json) · [Read-only diagnostic scope](WALLET-M34-STAGING-DRIFT-DIAGNOSTIC-APPROVAL.md)
+
+## Read-only database comparison after rollback
+
+The diagnostic verified the original staging baseline and the install, grant and UI intent checkpoints. The original failure reason was `ROLLOUT_CHANGED_DURABLE_DATA_OR_PROVISIONER_ACL`, raised after candidate readiness. The current staging snapshot differed from the backup in one ordinary table with a changed row count. The column inventory, views and sequences matched. The diagnostic returned no row data or non-allowlisted table names. It reported no maintenance, database writes or provider requests. [Read-only comparison receipt](../../.local/wallet-launch-candidate/staging-rollout/continuation/projection-candidate/drift-diagnostic/run-3df640b0ac0c7a8b476f071d339ceef88f6c5ea05b3921fa2101bbc06b4bc3f2/result.json)
+
+The earlier failure-time projection was unavailable. The current difference does not establish when or why the table changed. The verifier must control staging ingress until the final preservation comparison completes so ordinary staging requests cannot race the comparison. [Staging rollout plan](WALLET-M34-STAGING-ROLLOUT-PLAN.md)
+
+## Fenced rollout rehearsal
+
+The approved fenced rollout held at `REHEARSAL_LINUX_COMMAND_HELD` during its isolated Hostinger rehearsal. The attempt closed after one pinned SSH session, before a backup, maintenance or any staging firewall or service change. Its terminal receipt recorded `recovery_required: false` and zero provider requests. The generic error does not identify the failing Linux command. [Fenced rollout scope](WALLET-M34-FENCED-STAGING-ROLLOUT-APPROVAL.md) · [Terminal receipt](../../.local/wallet-launch-candidate/staging-rollout/fenced-cutover/rollout-run-d89a8778ea1d1aa61ce0b4e69806222ac20a4e71da0b29c54f062675880b2441/result.json)
+
+A local WSL run verified the private namespaces, synthetic routing and cleanup. This local test excluded nftables, which was unavailable on the local Ubuntu instance. The prepared diagnostic preserves the first command failure if cleanup also fails and returns only safe categories. The M34 rollout and genuine two-wallet pilot remain outstanding. [Isolated diagnostic scope](WALLET-M34-ISOLATED-FENCE-DIAGNOSTIC-APPROVAL.md)
+
+## Verified Hostinger rehearsal
+
+The approved diagnostic passed inside private network and mount namespaces on Hostinger. It verified both API traffic paths, the direct readiness probe, the synthetic production route, restored traffic after removal and cleanup. The earlier generic command failure did not reproduce. The receipt records zero staging changes and provider calls. The successor rollout binds this receipt and repeats the exact rehearsal immediately before the live baseline and maintenance gates. The release images and live traffic rules match the previous packet. [Diagnostic receipt](../../.local/wallet-launch-candidate/staging-rollout/fenced-cutover/rehearsal-diagnostic/run-8a6fbcf454b7a9a0788dc3005d2c970bf43226bdeb682611878c663a66d0e4bf/result.json) · [Verified rollout scope](WALLET-M34-VERIFIED-FENCE-ROLLOUT-APPROVAL.md)
+
+## Verified traffic gate rollout held on data drift
+
+The fresh isolated Linux rehearsal and live preflight passed. The actual staging backup was encrypted to private Windows storage. The isolated native restore matched all original row projections, migration journal and sequence state. The temporary restore cluster was removed. [Private backup verification](../../.local/wallet-quarantine-rollout/encrypted-staging79-5b184942e53441589e8c81b43abf15c5/backup-receipt.json)
+
+The controller reached installation and then held at `DURABLE_DATA_DRIFT_AFTER_SERVICE_RECOVERY`. The recovery comparison was taken while the traffic gate was active, before restoration of the original services. The final pinned readback matched the first terminal receipt. It verified restoration of the original services, closed wallet admission, removal of the temporary traffic gate and zero provider calls. M34 remains undeployed. [Final terminal receipt](../../.local/wallet-launch-candidate/staging-rollout/fenced-cutover-verified/rollout-run-48bb28d727c9e9bb1063884adfe5a51aab33c64cc04a8959613e84ac8f89863d/result.json)
+
+The two quiesced backup projections agree on all sequences, the catalog and every relation except `turnkey_oneoff_watchdog_ticks`. The timer in the release source invokes the wallet expiry runner using `docker exec`. Each invocation appends a database heartbeat, independent of the HTTP gate. This is the strongest supported explanation for the recurring comparison hold. The latest run did not retain its failing projection. The prepared readback checks for a heartbeat within the exact install interval and returns safe metadata only. [Exact readback scope](WALLET-M34-WATCHDOG-READBACK-APPROVAL.md)
+
+## Local watchdog-safe rollout correction
+
+The successor keeps the expiry timer running and keeps exact equality for backup and restore. The final comparison preserves the original heartbeat rows and all other database projections. New heartbeats require matching verified watchdog journal evidence, and the candidate or restored original must pass its protected final check before release can succeed. The successor stops before maintenance if a recent real heartbeat cannot be verified. All 13 native PostgreSQL fixture checks and 29 successor unit tests passed. Hostinger has yet to run these successor controls. [Correction, evidence and execution scope](WALLET-M34-WATCHDOG-SAFE-ROLLOUT-APPROVAL.md)
+
+## Watchdog-safe rollout held during isolated cleanup
+
+The approved watchdog-safe rollout reached the isolated rehearsal and held on `IP_LINK_CLEANUP` with `ENODEV`. It closed after one pinned SSH session, before maintenance, live watchdog verification, backup or installation. No recovery was required. The terminal receipt records zero provider requests. [Final terminal receipt](../../.local/wallet-launch-candidate/staging-rollout/watchdog-safe-cutover/rollout-run-37868c0528b9d7ed9d64058191c031f934fc8e80cfa13dc1dbb8eee2a786f1d8/result.json)
+
+The retry corrects the race in the private cleanup and keeps the final empty-namespace check. Eight unit tests and a native WSL veth regression passed. The staged watchdog controls are unchanged and remain unexercised on Hostinger. [Corrected scope and evidence](WALLET-M34-REHEARSAL-CLEANUP-ROLLOUT-APPROVAL.md)
+
+## M34 staging rollout passed
+
+On 28 November 2026 the approved retry passed the corrected isolated Linux rehearsal and the live wallet watchdog check. It produced a DPAPI-protected staging backup and an isolated native restore verified the journal, sequences and original rows. The temporary restore cluster was removed. [Private backup verification](../../.local/wallet-quarantine-rollout/encrypted-staging79-84c9a7658eba4aa2bfe95d314130f7b8/backup-receipt.json)
+
+The staging Rust API and both Lovable services completed readiness checks on schema 79. The controller verified preservation of the original data under the traffic gate and accepted the watchdog heartbeat evidence. It removed the temporary rules, rechecked the running staging services and verified the terminal receipt. Production and the paused workers were preserved. Wallet admission stayed closed, and the rollout made zero provider calls. The receipt digest is `0612f797380fd277716e51a41666e26001a0ffbc04ba8361f5bb6017263f3cbc`. [Verified deployment receipt](../../.local/wallet-launch-candidate/staging-rollout/watchdog-rehearsal-retry/rollout-run-8c8fde4a9c86bf0061aa114e5528feab4833785ca204b63a33f5cc8454770a4d/result.json)
+
+## Approved ordinary dashboard pilot preflight passed
+
+The approved M34 two-wallet dashboard pilot is bound to packet `535a24953c5cd8654cd0550a4c957921bc77fd462e07ba795b87d6549eb6aa0e` and scope `09a44a70-a8a9-4a5b-b52a-a0ea3ee60b1d`. Its first pinned Hostinger session passed preflight, archived the previous terminal lease pointer and verified the closed Turnkey baseline. The baseline used four read-only Turnkey queries and recorded zero provider writes, active ALLOW policies or Alchemy requests. The existing QA browser session was renewed for this same scope. [Approved scope](WALLET-M34-TWO-DASHBOARD-WALLETS-APPROVAL.md) · [Scoped preflight receipt](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-09a44a70-a8a9-4a5b-b52a-a0ea3ee60b1d/preflight-result.json) · [QA session receipt](../../.local/wallet-launch-candidate/dashboard-pilot/transport/qa-ready-09a44a70-a8a9-4a5b-b52a-a0ea3ee60b1d/result.json)
+
+The approved pilot permits at most two unfunded, customer-owned staging wallets through the normal dashboard, one exact request replay and verified control and balance checks on Solana Devnet and Base Sepolia. Its limits are four pinned SSH sessions within 30 minutes, a 12-minute create-only grant, up to 90 read-only Turnkey queries, up to 18 Alchemy reads and 400 compute units, and US$0.01 in incremental provider spend. The scope excludes signing, deposits, transfers, mainnet, production changes, Git publication and new API key issuance. [Approved limits and cleanup](WALLET-M34-TWO-DASHBOARD-WALLETS-APPROVAL.md#authorized-actions-and-limits)
+
+The 30-minute approval window closed at 16:52:52 Lagos time while Turnkey still required account verification. Only preflight ran. Staging wallet admission stayed closed, no policy was drafted or submitted, and the pilot made zero wallet creation attempts and balance observations. The exact preflight, QA and approval records are preserved under the original scope. The controller rejected the expired authorization in a local check. [Expiry evidence](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-09a44a70-a8a9-4a5b-b52a-a0ea3ee60b1d/expiry-result.json)
+
+The reviewed archive code can validate the retained closed lease without removing a pointer again. A new approved scope must recheck the live M34 baseline and obtain fresh Turnkey evidence before opening provisioning. Both genuine wallet creations, both holder proofs and all four persisted balance observations remain pending. The local readback passed five checks against disposable PostgreSQL 17 with all 79 frozen migrations, including correlation of balance observations with application requests and audit records. [Native readback proof](../../.local/wallet-launch-candidate/dashboard-pilot/local-dashboard-readback-postgres-result.json)
+
+## Renewed pilot closed before activation
+
+The separately approved retry under scope `d0d48e6e-9b1a-45ff-8f80-b881b38e454e` reused the exact retained archive, passed M34 preflight and renewed the QA session. Four read-only Turnkey queries verified the closed baseline. Turnkey showed three wallets or private keys and six wallet accounts this period. Alchemy showed approximately 2,500 compute units used and no configured usage cap. [Retry preflight](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-d0d48e6e-9b1a-45ff-8f80-b881b38e454e/preflight-result.json)
+
+Two consecutive workspace clock reads were 21:32:52 and 22:38:46 Lagos time, spanning the approved deadline of 21:54:52. The controller rejected expired authority. Only preflight ran and provisioning stayed closed. Both scopes together recorded zero provider writes, wallet dispatch attempts or balance observations. The next run can start with browser sign-in, usage review, the organization check and an empty policy editor already prepared. Fresh readback, the 12-minute grant and native confirmations belong inside the separately approved execution. [Retry expiry evidence](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-d0d48e6e-9b1a-45ff-8f80-b881b38e454e/expiry-result.json)
+
+## Third pilot reached native policy verification
+
+The third approved scope `036c2bc7-6551-45d3-b2f5-4e5db4abdd7c` renewed the QA session, passed staging preflight and created its scoped deny-only Turnkey rule after native confirmation. The timed grant window expired before the create-only rule, staging activation or any wallet dispatch. The founder confirmed removal of the temporary deny rule. Two views of the existing official Turnkey page each showed only the original policy after removal. [Third preflight](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-036c2bc7-6551-45d3-b2f5-4e5db4abdd7c/preflight-result.json) [Native cleanup evidence](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-036c2bc7-6551-45d3-b2f5-4e5db4abdd7c/native-cleanup-confirmed.json)
+
+Automatic approval review blocked the original pinned closure readback because it considered the pilot authorization expired. The separately approved read-only check then passed. Hostinger verified schema 79, closed wallet admission, a closed provisioner role, paused workers, and no active pilot lease. The four Turnkey reads matched the original policy IDs and digest exactly. The check recorded zero provider writes, database writes or service changes. The receipt SHA-256 is `9c83b6ebd30abf3bf50b5a0c4c7debed3d99524a59da18fa7bb2ce7b501d5345`. [Read-only scope](WALLET-M34-DENY-CLOSURE-READBACK-APPROVAL.md) [Verified closure receipt](../../.local/wallet-launch-candidate/dashboard-pilot/transport/closure-readonly-036c2bc7-6551-45d3-b2f5-4e5db4abdd7c/result.json)
+
+Hosted repeated wallet creation remains open. The third attempt used part of the 12-minute grant window to confirm the deny-only rule, before enabling any creation access. A later run can obtain that deny-only confirmation before fixing the start and expiry of the create-only grant. Both wallet creations, both holder proofs and the four persisted balance observations remain required.
+
+## Staged deny pilot closed before starting the grant
+
+The fourth approved scope `316eb48e-a5a2-408f-a997-63ebe36d7984` used the revised sequence. Staging preflight and the QA session renewal passed. The native form recorded one Submit invocation and the founder confirmed a device action. The exact deny row did not appear in the refreshed policy list, so the creation window stayed off and the submission was held without a retry. No wallet dispatch ran. [Staged pilot scope](WALLET-M34-STAGED-DENY-PILOT-APPROVAL.md) [Terminal evidence](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-316eb48e-a5a2-408f-a997-63ebe36d7984/staged-terminal-result.json)
+
+The approved pinned closure readback passed and matched the original policy inventory exactly. The receipt SHA-256 is `4bd94cdd09baa4f812557413e6aa7d3d5944bee0541bafd9827e8ed17d77d48b`. The next reviewed workflow hands off the fully verified form for the founder to click Turnkey’s own Submit button once and confirm its native prompt. The system still requires the exact official policy row before starting the create window. [Closure receipt](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-316eb48e-a5a2-408f-a997-63ebe36d7984/closure-result.json)
+
+## Verified-form pilot closed at native handoff cutoff
+
+Scope `b5115834-6490-4822-bfd3-62c25da82322` passed staging preflight and renewed the QA browser session. Closing the docked developer tools made the exact Turnkey policy table visible. The native helper verified and displayed the exact scoped deny-only form for the founder’s Submit action. The form remained open without a verified submission at the 00:40:29 Lagos cutoff on 29 November and was dismissed. The create timer, activation and dispatch never started. [Verified-form scope](WALLET-M34-VERIFIED-NATIVE-FORM-PILOT-APPROVAL.md) [Terminal evidence](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-b5115834-6490-4822-bfd3-62c25da82322/operator-terminal-result.json)
+
+The approved closure check verified closed Hostinger provisioning and the exact original Turnkey inventory with four read-only queries. The closure receipt SHA-256 is `ff9e26c93dd6bf80406c371845f2a3c04668184ca54f72a3f709fd005b525a11`. The local activation regression tests also passed with distinct review identifiers, preserving the original phase binding. Hosted creation is still zero of two and neither holder proof nor the four persisted observations ran. [Closure receipt](../../.local/wallet-launch-candidate/dashboard-pilot/transport/pilot-b5115834-6490-4822-bfd3-62c25da82322/closure-result.json)

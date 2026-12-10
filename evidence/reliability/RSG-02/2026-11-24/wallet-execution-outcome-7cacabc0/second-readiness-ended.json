@@ -1,0 +1,10 @@
+{
+  "status": "HELD_BEFORE_SECOND_WINDOW_OR_PROVIDER_USE",
+  "reason": "No actual Ready/device interaction; original setup session has less than required dispatch margin",
+  "observed_utc": "2026-11-24T09:01:36.834510+00:00",
+  "original_decision_unchanged": true,
+  "no_second_operator_session": true,
+  "no_second_preparation_provider_reads": true,
+  "wallet_created": false,
+  "ownership_verified": false
+}

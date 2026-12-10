@@ -1,0 +1,33 @@
+# Build context: the verified RSG-02 checkpoint, never the live workspace.
+ARG BUILD_BASE=rust:1.94.1-bookworm@sha256:6ae102bdbf528294bc79ad6e1fae682f6f7c2a6e6621506ba959f9685b308a55
+FROM ${BUILD_BASE} AS build
+WORKDIR /rsg02
+COPY --from=cargo_vendor / /rsg02-vendor/
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY apps ./apps
+COPY migrations ./migrations
+COPY docs/contracts ./docs/contracts
+COPY sdk/typescript ./sdk/typescript
+COPY infra/rsg02 ./infra/rsg02
+COPY tests/fixtures/legacy-web ./tests/fixtures/legacy-web
+RUN mkdir -p .cargo && printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "/rsg02-vendor"\n' > .cargo/config.toml
+ENV CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=1 RUST_MIN_STACK=33554432
+RUN --mount=type=cache,id=azums-rsg02-cargo-target,target=/rsg02/target rustc --version && cargo --version && cargo test --workspace --release --locked --offline -j 1 --config profile.release.package.azums-identity.opt-level=1 --config profile.release.package.azums-api.opt-level=1
+RUN cargo tree -p azums-api --edges normal,build,features --locked --offline > /rsg02-feature-tree.txt && ! grep -q local-lab /rsg02-feature-tree.txt
+RUN --mount=type=cache,id=azums-rsg02-cargo-target,target=/rsg02/target cargo build -p azums-api --release --locked --offline -j 1 --config profile.release.package.azums-identity.opt-level=1 --config profile.release.package.azums-api.opt-level=1 && mkdir /rsg02-artifact && cp target/release/azums-api /rsg02-artifact/azums-api
+
+FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 AS runtime
+ARG ACCEPTED_SOURCE
+ARG CHECKPOINT_COMMIT
+ARG BUILD_INPUTS
+LABEL org.opencontainers.image.title="Azums restricted staging candidate" \
+      org.opencontainers.image.revision="${CHECKPOINT_COMMIT}" \
+      com.azums.accepted-source="${ACCEPTED_SOURCE}" \
+      com.azums.build-inputs="${BUILD_INPUTS}"
+RUN useradd --uid 10001 --create-home azums
+COPY --from=build /rsg02-artifact/azums-api /usr/local/bin/azums-api
+# Rustls uses bundled roots; no package manager or network-dependent install.
+USER 10001:10001
+EXPOSE 8080
+CMD ["azums-api"]

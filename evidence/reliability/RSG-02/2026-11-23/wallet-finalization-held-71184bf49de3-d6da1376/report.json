@@ -1,0 +1,62 @@
+{
+  "status": "STAGING_REPAIR_PASS_WALLET_CREATION_NOT_ACCEPTED",
+  "observed_utc": "2026-11-23T13:34:56.607080+00:00",
+  "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+  "image_id": "sha256:5e698770d0255398c35b5fc51d6ddd861f345e736c60f34b59d7a6a9ebed0c8d",
+  "schema": 71,
+  "lovable_ui_preserved": true,
+  "original_records_and_sequences_preserved": true,
+  "accepted_customer_registration_retained": true,
+  "browser_result": "unknown_outcome",
+  "provider_activity_id": null,
+  "readback_matching_activities": 0,
+  "readback_credential_bindings": 0,
+  "readback_child_inventory_unchanged": true,
+  "readback_queries": 6,
+  "original_guard_closed_consumed_no_retry": true,
+  "new_provider_permission_added": false,
+  "transaction_signing_or_funding_performed": false,
+  "ordinary_api_wallet_create_authority": false,
+  "ownership_assertion_completed": false,
+  "new_csp_gate_tests": 9,
+  "local_repair_packet": {
+    "status": "PASS_LOCAL_ACCEPTED_PASSKEY_FINALIZATION_REPAIR_ONLY",
+    "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+    "source_files": 891,
+    "rust_tests_passed": 301,
+    "storage_checks_passed": 54,
+    "runtime_schema": 71,
+    "provider_requests": 0,
+    "ssh_sessions": 0,
+    "deployed": false,
+    "wallet_created_by_repair_tests": false,
+    "genuine_provider_acceptance": false,
+    "financial_regression": "PASS_ISOLATED_SIMULATED_ONLY",
+    "frontend_and_public_contract_source_unchanged": true,
+    "source_archive": ".local/rsg02/20261121T222247Z-5e023960/accepted-passkey-finalization-local/source-71184bf49de35d98.zip",
+    "source_archive_sha256": "5efbdb1eb11613a5951651e3cb1f795fe04db2dc8dac3a56ee7eb63331a5b79e",
+    "limitations": [
+      "Linux artifact/startup, actual staging upgrade and real device/provider execution are separate gates.",
+      "Synthetic storage and financial results are not real wallet ownership or funded acceptance."
+    ],
+    "packet": "evidence/reliability/RSG-02/2026-11-23/accepted-passkey-finalization-71184bf49de3-1eea278b",
+    "index_sha256": "d42804fdc85853faab64e99eaa16c3bab77b392835829116bef23f1ac3203b0a"
+  },
+  "verdicts": {
+    "local_backend_repair": "PASS",
+    "staging_api_repair": "PASS",
+    "customer_registration": "RETAINED",
+    "wallet_creation": "NOT_ACCEPTED",
+    "wallet_ownership": "NOT_TESTED",
+    "funded_workflows": "NOT_TESTED",
+    "RSG02": "INCOMPLETE",
+    "production": "NOT_ACCEPTED"
+  },
+  "limitations": [
+    "Current public CSP proves transport incompatibility, not a retained original-request network trace.",
+    "Bounded readback absence is not permission to retry or rewrite an uncertain record.",
+    "Supported native transport and conclusive original-case reconciliation remain required.",
+    "Expected provider cost was zero; actual account charges were not independently metered.",
+    "No production deploy or Git push."
+  ]
+}

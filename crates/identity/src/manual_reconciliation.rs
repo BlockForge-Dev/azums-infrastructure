@@ -3,7 +3,7 @@ use super::*;
 use azums_providers::turnkey::Turnkey;
 use std::path::Path;
 
-fn child_delta(
+pub(super) fn child_delta(
     before: &[Uuid],
     after: &[Uuid],
     child: Uuid,
@@ -20,7 +20,7 @@ fn child_delta(
     }
     Ok(())
 }
-fn activity(
+pub(super) fn activity(
     value: &Value,
     activity: Uuid,
     parent: Uuid,
@@ -103,6 +103,31 @@ pub(super) async fn run(
     id: &str,
     activity_id: &str,
 ) -> std::result::Result<(), &'static str> {
+    run_inner(pool, config, id, activity_id, None).await
+}
+pub(super) async fn run_with_window(
+    pool: &PgPool,
+    config: &Config,
+    window: Uuid,
+    activity_id: &str,
+) -> std::result::Result<(), &'static str> {
+    let original:Uuid=db::query_scalar("SELECT attempt_id FROM turnkey_native_device_windows WHERE id=$1 AND dispatch_attempts=1 AND dispatch_started_at IS NOT NULL AND state IN ('submitting','unknown','completed')").bind(window).fetch_one(pool).await.map_err(|_|"original consumed native window required")?;
+    run_inner(
+        pool,
+        config,
+        &original.to_string(),
+        activity_id,
+        Some(window),
+    )
+    .await
+}
+async fn run_inner(
+    pool: &PgPool,
+    config: &Config,
+    id: &str,
+    activity_id: &str,
+    window: Option<Uuid>,
+) -> std::result::Result<(), &'static str> {
     if config.environment != "staging" {
         return Err("manual reconciliation is staging-only");
     }
@@ -112,7 +137,7 @@ pub(super) async fn run(
         if original!=aid{return Err("original activity cannot be substituted");}
         println!("{}",json!({"attempt_id":attempt,"activity_id":aid,"provider_child":child,"provider_wallet":wallet,"response_sha256":sha,"retained_resolution":true,"as_of_only":true,"provider_request_submitted":false}));return Ok(());
     }
-    let row=db::query("SELECT g.*,e.id AS enrollment_id,e.credential_id,g.before_child_ids::text AS before_document,floor(extract(epoch FROM g.armed_at)*1000)::bigint AS armed_epoch,floor(extract(epoch FROM g.expires_at)*1000)::bigint AS expires_epoch FROM turnkey_oneoff_creations g JOIN native_wallet_enrollments e ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id WHERE g.id=$1 AND g.dispatch_attempts=1 AND g.state IN ('reserved','unknown') AND e.state='awaiting_manual_approval'")
+    let row=db::query("SELECT g.*,e.id AS enrollment_id,e.credential_id,g.before_child_ids::text AS before_document,floor(extract(epoch FROM g.armed_at)*1000)::bigint AS armed_epoch,floor(extract(epoch FROM g.expires_at)*1000)::bigint AS expires_epoch FROM turnkey_oneoff_creations g JOIN native_wallet_enrollments e ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id WHERE g.id=$1 AND g.dispatch_attempts=1 AND g.state IN ('reserved','unknown') AND (e.state='awaiting_manual_approval' OR (e.state='expired' AND EXISTS(SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=g.id AND i.intent_sha256=g.intent_sha256 AND turnkey_finalization_intent_matches(e,i) AND g.armed_at>=to_timestamp(i.issued_epoch) AND g.expires_at<=to_timestamp(i.expires_epoch) AND g.reserved_at>=g.armed_at AND g.reserved_at<g.expires_at)))")
         .bind(attempt).fetch_optional(pool).await.map_err(|_|"original consumed handoff unavailable")?.ok_or("original consumed handoff required")?;
     let parent: Uuid = row
         .try_get("provider_parent")
@@ -152,13 +177,21 @@ pub(super) async fn run(
             .map_err(|_| "original intent missing")?,
     )
     .map_err(|_| "original intent invalid")?;
+    let (effective_armed, effective_expires) = if let Some(w) = window {
+        db::query_as::<_,(i64,i64)>("SELECT issued_epoch*1000,expires_epoch*1000 FROM turnkey_native_device_windows WHERE id=$1 AND attempt_id=$2 AND dispatch_attempts=1 AND dispatch_started_at IS NOT NULL AND state IN ('submitting','unknown')").bind(w).bind(attempt).fetch_one(pool).await.map_err(|_|"original native window required")?
+    } else {
+        (
+            row.try_get("armed_epoch").map_err(|_| "window missing")?,
+            row.try_get("expires_epoch").map_err(|_| "window missing")?,
+        )
+    };
     let (child, wallet, device_sha) = activity(
         &raw,
         aid,
         parent,
         &intent,
-        row.try_get("armed_epoch").map_err(|_| "window missing")?,
-        row.try_get("expires_epoch").map_err(|_| "window missing")?,
+        effective_armed,
+        effective_expires,
         &roots,
     )?;
     let before: Vec<Uuid> = serde_json::from_str(
@@ -181,8 +214,11 @@ pub(super) async fn run(
         .begin()
         .await
         .map_err(|_| "resolution storage unavailable")?;
-    db::query("INSERT INTO turnkey_oneoff_resolutions(attempt_id,organization_id,enrollment_id,provider_activity,provider_child,provider_wallet,response_sha256,control_sha256,after_child_ids,after_sha256,device_evidence_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::text::jsonb,$10,$11)")
-        .bind(attempt).bind(row.try_get::<Uuid,_>("organization_id").map_err(|_|"organization missing")?).bind(row.try_get::<Uuid,_>("enrollment_id").map_err(|_|"enrollment missing")?).bind(aid).bind(child).bind(wallet).bind(&response_sha).bind(&control_sha).bind(&after_doc).bind(crypto::hash(&after_doc)).bind(device_sha).execute(&mut *tx).await.map_err(|_|"original resolution rejected; inspect retained record without retry")?;
+    db::query("INSERT INTO turnkey_oneoff_resolutions(attempt_id,organization_id,enrollment_id,provider_activity,provider_child,provider_wallet,response_sha256,control_sha256,after_child_ids,after_sha256,device_evidence_sha256,device_window_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::text::jsonb,$10,$11,$12)")
+        .bind(attempt).bind(row.try_get::<Uuid,_>("organization_id").map_err(|_|"organization missing")?).bind(row.try_get::<Uuid,_>("enrollment_id").map_err(|_|"enrollment missing")?).bind(aid).bind(child).bind(wallet).bind(&response_sha).bind(&control_sha).bind(&after_doc).bind(crypto::hash(&after_doc)).bind(device_sha).bind(window).execute(&mut *tx).await.map_err(|_|"original resolution rejected; inspect retained record without retry")?;
+    if let Some(w) = window {
+        db::query("UPDATE turnkey_native_device_windows SET state='completed',provider_activity=$2,closed_at=clock_timestamp(),closure_sha256=$3 WHERE id=$1 AND state='submitting' AND closed_at IS NULL").bind(w).bind(aid).bind(&response_sha).execute(&mut *tx).await.map_err(|_|"native result closure unavailable")?;
+    }
     // Unknown remains historically unknown; append-only resolution records its
     // later verified result. An open reservation closes immediately on success.
     db::query("UPDATE turnkey_oneoff_creations SET state='completed',provider_activity=$2,provider_child=$3,result_sha256=$4,closure_sha256=$5,closed_at=clock_timestamp() WHERE id=$1 AND state='reserved'")

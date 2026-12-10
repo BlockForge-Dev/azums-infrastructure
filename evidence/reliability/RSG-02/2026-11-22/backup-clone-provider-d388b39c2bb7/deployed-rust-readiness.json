@@ -1,0 +1,78 @@
+{
+  "operation": "RSG02-DEPLOYED-RUST-CONNECTIVITY-ONCE",
+  "financial_operations": 0,
+  "host_changes": false,
+  "retries": 0,
+  "deployed_image_id": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+  "providers": [
+    {
+      "id": "alchemy",
+      "configured": true,
+      "mode": "test",
+      "connection": "connected",
+      "checked_at_epoch": 1795327650,
+      "networks": [
+        "solana_devnet",
+        "base_sepolia"
+      ],
+      "production_approved": false
+    },
+    {
+      "id": "turnkey",
+      "configured": true,
+      "mode": "test",
+      "connection": "connected",
+      "checked_at_epoch": 1795327650,
+      "networks": [
+        "solana_devnet",
+        "base_sepolia"
+      ],
+      "production_approved": false
+    },
+    {
+      "id": "paystack",
+      "configured": true,
+      "mode": "test",
+      "connection": "connected",
+      "checked_at_epoch": 1795327650,
+      "networks": [],
+      "production_approved": false
+    },
+    {
+      "id": "anchain",
+      "configured": true,
+      "mode": "read_only_intelligence",
+      "connection": "not_checked",
+      "checked_at_epoch": null,
+      "networks": [
+        "solana_mainnet",
+        "ethereum_mainnet"
+      ],
+      "production_approved": false
+    }
+  ],
+  "status": "RUST_DIAGNOSTICS_EXECUTED_READ_RESULTS",
+  "secrets_emitted": false,
+  "scope": {
+    "operation": "one pinned SSH session; one deployed Rust integration-status process",
+    "provider_query_budget": {
+      "alchemy_rpc_identity_requests_max": 2,
+      "alchemy_public_compute_units_max": 10,
+      "turnkey_whoami_and_configs_queries_max": 2,
+      "paystack_test_plan_get_max": 1,
+      "anchain_queries": 0
+    },
+    "total_provider_queries_max": 5,
+    "cash_ceiling_usd": "0.01",
+    "no_wallet_creation_or_signing": true,
+    "host_changes": false,
+    "remote_sha256": "9a179abdb6c4ae89a1ca09cda16adaff6d0b9ef530919960f8ad13a763b6b524",
+    "approval_required": true,
+    "source_limit": "Executed deployed image is distinct from the newer local candidate; no claim of candidate financial acceptance."
+  },
+  "approval_reference": "User 2026-11-22 approved one Rust readiness diagnostic, at most 5 provider queries / 10 Alchemy CU / USD 0.01 in call_1dcb841a579e4432af5bf60b512aa3aa",
+  "observed_utc": "2026-11-22T06:07:25.596878+00:00",
+  "operator_sha256": "1a20022c792cf2ccce91baded5e39d073fa04d150bfe6129068a397064360acb",
+  "financial_acceptance": false,
+  "provider_account_usage_independently_metered": false
+}

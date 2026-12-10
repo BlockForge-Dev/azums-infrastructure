@@ -11,11 +11,13 @@ import { Button } from "@/components/ui/button";
 import { PageHeader, MetricCard, EmptyState } from "./design-primitives";
 import { ErrorNotice, useSession } from "./session";
 import { ServiceGuide } from "./service-guide";
+import { NativeOutcomeAction, NativeSignedReceipts } from "./native-outcomes";
 
 const labels: Record<string, string> = {
   "deposit.finalized_testnet": "Deposit finalized",
   "deposit.conflict": "Deposit needs review",
   "transfer.finalized_testnet": "Transfer finalized",
+  "transfer.failed_finalized_testnet": "Transfer failed on the network",
   "transfer.awaiting_customer_signature": "Transfer prepared for approval",
   "batch.registered": "Batch registered",
 };
@@ -38,7 +40,7 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
     retry: false,
     refetchInterval: 15000,
   });
-  const value = records.data;
+  const value = records.isError ? undefined : records.data;
   return (
     <>
       <PageHeader
@@ -66,8 +68,19 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
         />
         <MetricCard
           label="Finalized transfers"
-          value={value ? String(value.counts.finalized_transfers) : "—"}
-          footnote="Original transaction verified"
+          value={
+            value
+              ? String(
+                  value.counts.finalized_transfers +
+                    value.counts.completed_cross_chain_operations,
+                )
+              : "—"
+          }
+          footnote={
+            value?.counts.completed_cross_chain_operations
+              ? `${value.counts.completed_cross_chain_operations} completed cross-chain workflows included`
+              : "Original transaction verified"
+          }
           icon={<CheckCircle size={18} />}
         />
         <MetricCard
@@ -80,7 +93,7 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
       <section className="panel">
         {records.isPending ? (
           <p role="status">Loading records...</p>
-        ) : recovery ? (
+        ) : records.isError ? null : recovery ? (
           !value?.recovery.length ? (
             <EmptyState
               title="No unresolved transfers recorded"
@@ -102,14 +115,24 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
                   {value.recovery.map((r) => (
                     <tr key={r.id}>
                       <td>{new Date(r.recorded_at).toLocaleString()}</td>
-                      <td>{formatUnits(r.amount_raw, 6)} USDC</td>
+                      <td>
+                        {formatUnits(r.amount_raw, 6)} {r.asset}
+                      </td>
                       <td>{r.state.replaceAll("_", " ")}</td>
                       <td className="max-w-64 break-all font-mono text-xs">
                         {r.transaction_id ??
                           "Awaiting original signature evidence"}
                       </td>
                       <td>
-                        <a href="/app/payouts">Review original request</a>
+                        <a
+                          href={
+                            r.kind === "cross_chain"
+                              ? "/app/cross-chain"
+                              : "/app/payouts"
+                          }
+                        >
+                          Review original request
+                        </a>
                       </td>
                     </tr>
                   ))}
@@ -131,6 +154,7 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
                   <th>Event</th>
                   <th>Service</th>
                   <th>Evidence integrity</th>
+                  <th />
                 </tr>
               </thead>
               <tbody>
@@ -155,6 +179,25 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
                         {e.evidence_sha256.slice(0, 12)}…
                       </span>
                     </td>
+                    <td>
+                      {[
+                        "checkout",
+                        "transfer",
+                        "deposit",
+                        "cross_chain",
+                      ].includes(e.source_kind) && (
+                        <NativeOutcomeAction
+                          kind={
+                            e.source_kind as
+                              | "checkout"
+                              | "transfer"
+                              | "deposit"
+                              | "cross_chain"
+                          }
+                          id={e.source_id}
+                        />
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -165,8 +208,13 @@ export function NativeRecords({ recovery = false }: { recovery?: boolean }) {
       <p className="detail-note">
         {recovery
           ? "Uncertain transfers retain their original identity and reservations. Checking a transaction never submits it again."
-          : "These are testnet network facts. Evidence digests are integrity references; signed receipts and business fulfillment certification are not available."}
+          : "These are testnet network observations. Signed snapshots preserve the evidence; business assertions remain separate from independently verified ledger credit or fulfillment."}
       </p>
+      {!recovery && (
+        <NativeSignedReceipts
+          key={`${session.user.id}:${org.id}:${org.environment}:${org.permissions.join(",")}`}
+        />
+      )}
       <ServiceGuide service={recovery ? "recovery" : "outcomes"} />
     </>
   );

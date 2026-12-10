@@ -1,0 +1,24 @@
+{
+  "status": "PASS_LOCAL_UNSIGNED_REGISTRATION_REOPEN_REPAIR_ONLY",
+  "sealed_utc": "2026-11-23T08:57:18.848084+00:00",
+  "source_sha256": "73d76a5a0ffb1470521328148f0517baa9bb532e5a6c2e12f289c2deade597e8",
+  "source_files": 889,
+  "rust_tests_passed": 298,
+  "storage_checks_passed": 29,
+  "runtime_schema": 70,
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/registration-reopen-local/source-73d76a5a0ffb1470.zip",
+  "source_archive_sha256": "6d86a6d8a03034d9eb2303b3baabdd92005d8ce3565eb208fdd9ac39908c737b",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "wallet_created": false,
+  "genuine_passkey_accepted": false,
+  "financial_regression": "PASS_ISOLATED_SIMULATED_ONLY",
+  "frontend_and_public_contract_source_unchanged": true,
+  "limitations": [
+    "Linux build and hosted migration acceptance are separate gates.",
+    "No genuine registration, wallet ownership, creation or financial acceptance."
+  ],
+  "packet": "evidence/reliability/RSG-02/2026-11-23/wallet-registration-reopen-73d76a5a0ffb",
+  "index_sha256": "599affdffc6a47cc596532233f84027421ed10669eaedc240bec58948dfa77d9"
+}

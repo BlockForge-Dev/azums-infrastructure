@@ -1,0 +1,20 @@
+ARG BUILD_BASE=rust:1.94.1-bookworm@sha256:6ae102bdbf528294bc79ad6e1fae682f6f7c2a6e6621506ba959f9685b308a55
+FROM ${BUILD_BASE} AS build
+WORKDIR /release
+COPY --from=cargo_vendor / /vendor/
+# The context contains only manifest-verified credential-free frozen inputs.
+COPY . .
+RUN mkdir .cargo && printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "/vendor"\n' > .cargo/config.toml
+ENV CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=1 RUST_MIN_STACK=33554432
+RUN --mount=type=cache,id=azums-browser-wallet76-target,target=/release/target cargo test -p azums-providers -p azums-identity --lib --release --locked --offline -j 1 --config profile.release.package.azums-identity.opt-level=1
+RUN cargo tree -p azums-api --edges normal,build,features --locked --offline > /feature-tree.txt && ! grep -q local-lab /feature-tree.txt
+RUN --mount=type=cache,id=azums-browser-wallet76-target,target=/release/target cargo build -p azums-api --release --locked --offline -j 1 --config profile.release.package.azums-identity.opt-level=1 --config profile.release.package.azums-api.opt-level=1 && mkdir /artifact && cp target/release/azums-api /artifact/azums-api
+FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+ARG SOURCE_SHA256
+LABEL com.azums.source-sha256="${SOURCE_SHA256}" com.azums.schema="76" com.azums.role="staging-browser-wallet"
+RUN useradd --uid 10001 --create-home azums
+COPY --from=build /artifact/azums-api /usr/local/bin/azums-api
+USER 10001:10001
+ENV AZUMS_NATIVE_WALLETS_ENABLED=false AZUMS_BROWSER_WALLET_KEYS_ENABLED=false AZUMS_NATIVE_TRANSFER_DISPATCH_ENABLED=false AZUMS_PAYSTACK_ENABLED=false AZUMS_LAB_ENABLED=false AZUMS_SIGNER_FIXTURE_ENABLED=false
+EXPOSE 8080
+CMD ["azums-api"]

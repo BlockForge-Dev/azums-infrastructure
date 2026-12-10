@@ -3,6 +3,8 @@
 use super::*;
 
 pub struct UsdcObservation {
+    asset: String,
+    token_identifier: String,
     network: Network,
     transaction_id: String,
     sender: String,
@@ -11,13 +13,17 @@ pub struct UsdcObservation {
     position: u64,
     block_hash: Option<String>,
     evidence_sha256: String,
+    succeeded: bool,
+    fee: Value,
 }
 impl UsdcObservation {
     pub fn document(&self) -> Value {
         json!({"network":self.network,"transaction_id":self.transaction_id,
-            "asset":"USDC","token_identifier":match self.network {Network::SolanaDevnet=>SOL_USDC,Network::BaseSepolia=>BASE_USDC},
+            "asset":self.asset,"token_identifier":self.token_identifier,
             "decimals":DECIMALS,"sender":self.sender,"recipient":self.recipient,
             "amount_raw":self.amount_raw,"position":self.position,"block_hash":self.block_hash,
+            "execution_outcome":if self.succeeded {"succeeded"} else {"failed"},
+            "network_fee":self.fee,
             "evidence_sha256":self.evidence_sha256,"testnet":true,
             "finality":"single_provider_reported_finalized","independent_finality_certified":false,
             "ledger_credit_created":false,"billing_operation_created":false})
@@ -58,8 +64,12 @@ impl BaseUsdcTransfer {
         same_hex(tx, "to", BASE_USDC, 20)?;
         same_hex(receipt, "from", &self.sender, 20)?;
         same_hex(receipt, "to", BASE_USDC, 20)?;
-        if quantity(&receipt["status"])? != 1
-            || quantity(&tx["type"])? != 0
+        let succeeded = match quantity(&receipt["status"])? {
+            0 => false,
+            1 => true,
+            _ => return Err("invalid finalized execution status"),
+        };
+        if quantity(&tx["type"])? != 0
             || quantity(&tx["chainId"])? != CHAIN
             || quantity(&tx["nonce"])? != self.nonce
             || quantity(&tx["gas"])? != self.gas_limit
@@ -67,8 +77,10 @@ impl BaseUsdcTransfer {
             || quantity(&tx["value"])? != 0
             || unhex(text(tx, "input")?)? != self.calldata()?
             || quantity(&receipt["gasUsed"])? > self.gas_limit
+            || quantity(&receipt["gasUsed"])? == 0
+            || quantity(&receipt["effectiveGasPrice"])? != quantity(&tx["gasPrice"])?
         {
-            return Err("successful receipt does not match exact USDC call");
+            return Err("finalized receipt does not match exact USDC call");
         }
         let v = quantity(&tx["v"])?;
         let parity = v
@@ -132,6 +144,9 @@ impl BaseUsdcTransfer {
             .ok_or("bounded receipt logs required")?;
         let mut positions = std::collections::BTreeSet::new();
         let mut matches = 0;
+        if !succeeded && !logs.is_empty() {
+            return Err("failed reverted execution cannot retain transfer logs");
+        }
         for log in logs {
             same_hex(log, "transactionHash", signed.id(), 32)?;
             same_hex(log, "blockHash", block_hash, 32)?;
@@ -165,15 +180,25 @@ impl BaseUsdcTransfer {
             }
             matches += 1;
         }
-        if matches != 1 {
+        if succeeded && matches != 1 {
             return Err("exactly one matching native USDC event required");
         }
         Ok(UsdcObservation {
+            asset: "USDC".into(),
+            token_identifier: BASE_USDC.into(),
             network: Network::BaseSepolia,
             transaction_id: signed.id().into(),
             sender: self.sender.clone(),
             recipient: self.recipient.clone(),
-            amount_raw: self.amount_raw.clone(),
+            amount_raw: if succeeded {
+                self.amount_raw.clone()
+            } else {
+                "0".into()
+            },
+            succeeded,
+            // Execution gas alone is not the total OP Stack network fee.
+            // Keep unverified L1/operator components explicitly incomplete.
+            fee: json!({"unit":"wei","execution_raw":(u128::from(quantity(&receipt["gasUsed"])?) * u128::from(quantity(&receipt["effectiveGasPrice"])?)).to_string(),"total_raw":null,"complete":false}),
             position: number,
             block_hash: Some(block_hash.into()),
             evidence_sha256: crate::digest(
@@ -184,7 +209,7 @@ impl BaseUsdcTransfer {
     }
 }
 
-fn token_balance(values: &Value, index: u64, owner: &str) -> Result<u64> {
+fn token_balance(values: &Value, index: u64, owner: &str, mint: &str) -> Result<u64> {
     let values = values
         .as_array()
         .filter(|v| v.len() == 2)
@@ -194,7 +219,7 @@ fn token_balance(values: &Value, index: u64, owner: &str) -> Result<u64> {
         .filter(|v| v["accountIndex"].as_u64() == Some(index));
     let entry = entries.next().ok_or("token account balance missing")?;
     if entries.next().is_some()
-        || entry["mint"] != SOL_USDC
+        || entry["mint"] != mint
         || entry["owner"] != owner
         || entry["programId"] != azums_solana::TOKEN_PROGRAM
         || entry["uiTokenAmount"]["decimals"].as_u64() != Some(6)
@@ -218,12 +243,23 @@ impl SolanaUsdcTransfer {
         transaction: &Value,
         finalized_slot: u64,
     ) -> Result<UsdcObservation> {
-        if signed.network() != Network::SolanaDevnet
-            || signed.bytes().len() < 65
-            || signed.bytes()[0] != 1
-            || self.verify_signature(&signed.bytes()[1..65])?.bytes() != signed.bytes()
-        {
+        if signed.network() != Network::SolanaDevnet {
             return Err("receipt requires original verified customer transaction");
+        }
+        let bytes = signed.bytes();
+        let original = if self.fee_payer.is_some() {
+            if bytes.len() < 129 || bytes[0] != 2 {
+                return Err("two original Solana signatures required");
+            }
+            self.verify_sponsored_signatures(&bytes[65..129], &bytes[1..65])?
+        } else {
+            if bytes.len() < 65 || bytes[0] != 1 {
+                return Err("one original Solana signature required");
+            }
+            self.verify_signature(&bytes[1..65])?
+        };
+        if original.bytes() != bytes {
+            return Err("receipt differs from exact original signatures and message");
         }
         let observed = transaction["transaction"]
             .as_array()
@@ -255,7 +291,6 @@ impl SolanaUsdcTransfer {
         if value["slot"].as_u64() != Some(slot)
             || value["confirmationStatus"] != "finalized"
             || value.get("confirmations") != Some(&Value::Null)
-            || value.get("err") != Some(&Value::Null)
             || status["context"]["slot"].as_u64().is_none_or(|v| v < slot)
             || finalized_slot < slot
             || self.source.slot > slot
@@ -264,9 +299,13 @@ impl SolanaUsdcTransfer {
             return Err("original signature not reported finalized consistently");
         }
         let meta = &transaction["meta"];
-        if meta.get("err") != Some(&Value::Null) {
-            return Err("successful native execution evidence missing");
+        let error = meta.get("err").ok_or("native execution evidence missing")?;
+        if value.get("err") != Some(error)
+            || !(error.is_null() || error.is_object() || error.is_string())
+        {
+            return Err("native execution evidence contradicts original signature status");
         }
+        let succeeded = error.is_null();
         for name in ["readonly", "writable"] {
             if meta
                 .get("loadedAddresses")
@@ -275,13 +314,36 @@ impl SolanaUsdcTransfer {
                 return Err("unexpected loaded accounts for legacy transaction");
             }
         }
-        let amount = units(&self.amount_raw)?;
-        let before = token_balance(&meta["preTokenBalances"], 1, &self.source.owner)?;
-        let after = token_balance(&meta["postTokenBalances"], 1, &self.source.owner)?;
-        let destination_before =
-            token_balance(&meta["preTokenBalances"], 2, &self.destination.owner)?;
-        let destination_after =
-            token_balance(&meta["postTokenBalances"], 2, &self.destination.owner)?;
+        let amount = if succeeded {
+            units(&self.amount_raw)?
+        } else {
+            0
+        };
+        let offset = u64::from(self.fee_payer.is_some());
+        let before = token_balance(
+            &meta["preTokenBalances"],
+            1 + offset,
+            &self.source.owner,
+            &self.asset.mint(),
+        )?;
+        let after = token_balance(
+            &meta["postTokenBalances"],
+            1 + offset,
+            &self.source.owner,
+            &self.asset.mint(),
+        )?;
+        let destination_before = token_balance(
+            &meta["preTokenBalances"],
+            2 + offset,
+            &self.destination.owner,
+            &self.asset.mint(),
+        )?;
+        let destination_after = token_balance(
+            &meta["postTokenBalances"],
+            2 + offset,
+            &self.destination.owner,
+            &self.asset.mint(),
+        )?;
         if before.checked_sub(amount) != Some(after)
             || destination_before.checked_add(amount) != Some(destination_after)
         {
@@ -291,27 +353,41 @@ impl SolanaUsdcTransfer {
             .as_u64()
             .filter(|n| *n > 0)
             .ok_or("exact native network fee required")?;
+        let account_count = 5 + usize::from(self.fee_payer.is_some());
         let pre = meta["preBalances"]
             .as_array()
-            .filter(|v| v.len() == 5)
+            .filter(|v| v.len() == account_count)
             .ok_or("native pre balances missing")?;
         let post = meta["postBalances"]
             .as_array()
-            .filter(|v| v.len() == 5)
+            .filter(|v| v.len() == account_count)
             .ok_or("native post balances missing")?;
-        for index in 0..5 {
+        for index in 0..account_count {
             let a = pre[index].as_u64().ok_or("native raw balance missing")?;
             let b = post[index].as_u64().ok_or("native raw balance missing")?;
             if a.checked_sub(if index == 0 { fee } else { 0 }) != Some(b) {
                 return Err("unexpected native value movement");
             }
         }
+        let mut fee_document = json!({"unit":"lamports","execution_raw":fee.to_string(),"total_raw":fee.to_string(),"complete":true});
+        if let Some(payer) = &self.fee_payer {
+            fee_document["fee_payer"] = json!(payer);
+            fee_document["sponsored"] = json!(true);
+        }
         Ok(UsdcObservation {
+            asset: self.asset.symbol().into(),
+            token_identifier: self.asset.mint(),
             network: Network::SolanaDevnet,
             transaction_id: signed.id().into(),
             sender: self.source.owner.clone(),
             recipient: self.destination.owner.clone(),
-            amount_raw: self.amount_raw.clone(),
+            amount_raw: if succeeded {
+                self.amount_raw.clone()
+            } else {
+                "0".into()
+            },
+            succeeded,
+            fee: fee_document,
             position: slot,
             block_hash: None,
             evidence_sha256: crate::digest(
@@ -367,6 +443,9 @@ impl Alchemy {
         plan: &SolanaUsdcTransfer,
         signed: &VerifiedTransaction,
     ) -> Result<UsdcObservation> {
+        if signed.is_local_only() && !self.is_local_lab() {
+            return Err("local proof cannot be observed through a real provider");
+        }
         let network = Network::SolanaDevnet;
         if signed.network() != network {
             return Err("wrong signed transaction network");

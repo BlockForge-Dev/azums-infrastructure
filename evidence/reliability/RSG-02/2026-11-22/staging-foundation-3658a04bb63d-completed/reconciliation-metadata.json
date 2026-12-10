@@ -1,0 +1,554 @@
+{
+  "operation": "STAGING-WALLET-ROLLOUT-READONLY",
+  "provider_requests": 0,
+  "mutations": false,
+  "database_metadata": [
+    {
+      "database": "azums_staging",
+      "binding": "staging",
+      "migrations": [
+        {
+          "version": 1,
+          "success": true,
+          "checksum": "353719034a1d43807f861fa20bcb2fb4d50c55b39d50fcd4dd1a15247df50f70fa09def1b75a8aee97b155148c6f4819"
+        },
+        {
+          "version": 2,
+          "success": true,
+          "checksum": "88637e60692595bb64b6abea867b5b63c47a23371051f0beb5af22b283800c1358f266b3ccace5526e310e8f3660b4ee"
+        },
+        {
+          "version": 3,
+          "success": true,
+          "checksum": "cb0b1cb6b0af59d973b5865428af0162e715461c0751c9bc498f5db2168b000aff2427cd377057c4fea578e1745ab941"
+        },
+        {
+          "version": 4,
+          "success": true,
+          "checksum": "25b03667022b464c6c82c667d86f58ef1d44b5aac7bbd48762a3eda20f0e11787227966c6b443e95f11aff27a7f5e9ba"
+        },
+        {
+          "version": 5,
+          "success": true,
+          "checksum": "5dc8d5053eba188e3a210cd22a0e877eedf566938ac1e7f429802e802d3e5cc9a2afdad8abf7986f13f15dad15279455"
+        },
+        {
+          "version": 6,
+          "success": true,
+          "checksum": "7d08e77d94c379d379396fa239e124fa99a6e2cbe6dda0a18b7d98b8f22ab086a95923af2f836cf5222d49fe74d3936b"
+        },
+        {
+          "version": 7,
+          "success": true,
+          "checksum": "222efb78f4799455d2330bcd8645d9c549d0dfa6d2cbd1c34327398ed61d62dca69a9181dc471200b3a22a1eac1a7832"
+        },
+        {
+          "version": 8,
+          "success": true,
+          "checksum": "39c5d409159e14e9cbc5b0a83063035be507c6e5db893fea098db6572efb93a99fca27797409f96fc5c6b339c4b2a46d"
+        },
+        {
+          "version": 9,
+          "success": true,
+          "checksum": "7c4c2a0a070f09c37a7e6873c2aed3a21ff9c9052730066c482de46c2e9af1b0a1fdf50d9177efdc392cdfa8576e57f0"
+        },
+        {
+          "version": 10,
+          "success": true,
+          "checksum": "36c32221d7228c1183df7b946476effd852533abd52e437906002d8e0cfabbe3b32b258d0a6822f0f9c27a1d474c00ea"
+        },
+        {
+          "version": 11,
+          "success": true,
+          "checksum": "d1bd94eed4e5fdeea6f6338127021a0307fb2675e3f038061c91aa7306764acf67496a47c9c4a3554c54e644fbb203da"
+        },
+        {
+          "version": 12,
+          "success": true,
+          "checksum": "717b9b4905c16e0b9f75dbf455ab7f4d333db03b814632843ae1d93353042e9983f2a9fb8c1f211894aaf8fbeec3be20"
+        },
+        {
+          "version": 13,
+          "success": true,
+          "checksum": "884d86018598ea1b64a5e6f5000887629db3bc75865dbd8e8c81afd26378c10206f2b930d0f78fd2afd1b76afe150e4d"
+        },
+        {
+          "version": 14,
+          "success": true,
+          "checksum": "192e13a94cb00e844253aa2033df3dadf29a6ac0ca044d2cbdaf9aff617ee3aeae8c4e7d895dfc42916224b7ab1322d3"
+        },
+        {
+          "version": 15,
+          "success": true,
+          "checksum": "c2b09442c9a3e88b58a552358e9099597edc745e1b3570e8b327417f425befe248cc389be810b6ab45d3e9830d3f28ec"
+        },
+        {
+          "version": 16,
+          "success": true,
+          "checksum": "a5aec8eb0a70d6871318f9024d81591b240499c790fe51ea39e10c4c6adbf80cddbc7a707ac964e2dd04994f55de0f0e"
+        },
+        {
+          "version": 17,
+          "success": true,
+          "checksum": "be19e5471f46459ac3528027de8546921212b54c5c83c27c261ce364028d89e998d15b3f8f786f819b45977af22968ac"
+        },
+        {
+          "version": 18,
+          "success": true,
+          "checksum": "97dffd270c6867c869d842cb2df01f0cfe196604e7d96bc1baae261ec03833beb6c6c48477a9503197a2fa57e3024afd"
+        },
+        {
+          "version": 19,
+          "success": true,
+          "checksum": "663791f488a847def7cb401ef427fe683f4e043bc829d8a55d4a3b8882117a60e41b40092558ca690e5fb0a193595d8e"
+        },
+        {
+          "version": 20,
+          "success": true,
+          "checksum": "d0fbbfc82a68b57932585c21c28939d51a14c8035a3bf9b7f8d04b45f5bbb3705071d07033b4e81aad1a31c84b517f41"
+        },
+        {
+          "version": 21,
+          "success": true,
+          "checksum": "b35b5612faada7187bf5a3cce2079f6e0c7a7c0937702f3cb04e4e33a5c9ae4f500a0a335f5d6f89cbb37965b70c4cbe"
+        },
+        {
+          "version": 22,
+          "success": true,
+          "checksum": "85fffde6bf7cb6636c98e664d71062848b96cdb6d1b1be11c2bbd955c3ffa9869d590e7d9e38223502c7003d1ac065ed"
+        },
+        {
+          "version": 23,
+          "success": true,
+          "checksum": "f16c7b68b871af625a4fea54b331ee91c6255c0b86c5f2935c1b930ea612074a8b9dd68017654b45d372f17f844bd45c"
+        },
+        {
+          "version": 24,
+          "success": true,
+          "checksum": "2cd844dcc25ff96072d580efb3a18811c3e553b021067e6f0620ba81fdda1a6a34917cb55cf18958a1a7cbe7a4f005ba"
+        },
+        {
+          "version": 25,
+          "success": true,
+          "checksum": "227751afde7ce9ac785fb02ae1cfbf29cb63145eea13ab1e935542c0e0285b6089d678928a75c916a6128894aa63a0d0"
+        },
+        {
+          "version": 26,
+          "success": true,
+          "checksum": "61d24f601d230e7aacf1a34918c6b9cdfe54f38312b68fdf02ff6b415093a2e58b689d600fa987d92eda31733ad79fc9"
+        },
+        {
+          "version": 27,
+          "success": true,
+          "checksum": "219deb4da3971bfb5e5a55383e039659af60eda2fc030e19aca3b1d3f5168264c03ca0848da10c934287156390a178b7"
+        },
+        {
+          "version": 28,
+          "success": true,
+          "checksum": "98964c71c3b38d0ddbd686100cce6e1e4a7e2c71c79ba76e6300c491301198573b05d48321177971b3fb45d82723898b"
+        },
+        {
+          "version": 29,
+          "success": true,
+          "checksum": "30f79237c16541651c1b9adab56ec0a0bb27e3b622c9b31efdee10ff7c4e1a90b97e4f7b8fb827a961b1f0e8017f3e36"
+        },
+        {
+          "version": 30,
+          "success": true,
+          "checksum": "da58c6edb1fb41918104fbb91d25d45664f16b50df55a41cabf0fe8b23bc48744aa2f37849afd868893e3b3ea75a57c8"
+        },
+        {
+          "version": 31,
+          "success": true,
+          "checksum": "8495a984e05468d7fddbfa3bedfaa261096890df23125e40835dd26628d6533c47b72fc1942c6b44f1fa7a902314d84e"
+        },
+        {
+          "version": 32,
+          "success": true,
+          "checksum": "d75973efae7f82936287efc642f5b83a2f588aa650e95577c1750c74e19a823b503afede748f0b5d1c7bba30a021cee9"
+        },
+        {
+          "version": 33,
+          "success": true,
+          "checksum": "3bcb5ed5bc4738063a8f2809640a121d06a779c5388fb1d40278a9e5fb091f0ba7b38d091df3f1808eccdf1cc501d1f4"
+        },
+        {
+          "version": 34,
+          "success": true,
+          "checksum": "e4b6f6cc157cf81c669960361e9caad9a230519ebf46f82a2568313c5c4427b4db1088c23491e81021ef28e87d67107f"
+        },
+        {
+          "version": 35,
+          "success": true,
+          "checksum": "0b2db502af384833734ffeddb8f08ad54d9c868784fd13b06f328d203e1cf05e16f184fdf63a4ac708b25c67390491c2"
+        },
+        {
+          "version": 36,
+          "success": true,
+          "checksum": "2443f936da21a3742cdcec85c29a43a9d644921f2cdc2b32bca8e3f474a6d148e460b4d69b5c7515a113ec83b04adc4e"
+        },
+        {
+          "version": 37,
+          "success": true,
+          "checksum": "0c76ee226b46f5419baa712858c434efeba201b83245d62eea076b7b5b1181d446e2faf82a592358a446adc6f2410d59"
+        },
+        {
+          "version": 38,
+          "success": true,
+          "checksum": "e923bdf3a2aa909cf481686a1e06223cfd57aac81e51145f9f20aeb36ec3f59a533906f150361c6746b49c553ca75411"
+        },
+        {
+          "version": 39,
+          "success": true,
+          "checksum": "02880ef64b2a465a6cc2781fd9c8a996a90fc3826a41e84970cdcec736c7149d34d8faf6bf7a103e5ad034eed412197f"
+        },
+        {
+          "version": 40,
+          "success": true,
+          "checksum": "be96d85ce54971d657084458ba5009b5db3eb0675f78825a469ca85b43dc7bf0d4a0596926fd4841cb88bc0cd3dfd7cd"
+        },
+        {
+          "version": 41,
+          "success": true,
+          "checksum": "329c252e46721322a0d978819ad09896354dfb356bd01e7b7b97d116d4ee848073369af8073f825afb3491c2969fc5e7"
+        },
+        {
+          "version": 42,
+          "success": true,
+          "checksum": "38e2ee2fea15735999abc83c4dea814793c57cd2ac152b74f8198520cb4f32c856bcf1e329001a4eb58579db215b99f3"
+        },
+        {
+          "version": 43,
+          "success": true,
+          "checksum": "9dc9a9689766d5ac111bdd6f6e173812ce69d6d4924c0453088c5ecf17b4bdd40931d7359a2541e31f5247facae2c5ad"
+        },
+        {
+          "version": 44,
+          "success": true,
+          "checksum": "1de87de4d321cb771632702df9b87d69bf59cad7090b4a5e83ee841b3b4fd61c73bef2e2ddc7b6522ca15b6961c6df01"
+        },
+        {
+          "version": 45,
+          "success": true,
+          "checksum": "72529855723c48732eab9babecfa25a3bbece70dd79484fb8b8302d35ee03878fb22ba32630ad1bced6293585cc09457"
+        }
+      ]
+    },
+    [
+      {
+        "role": "azums_staging",
+        "superuser": true,
+        "create_role": true,
+        "create_database": true,
+        "bypass_rls": true,
+        "replication": true,
+        "inherit": true,
+        "login": true
+      }
+    ],
+    [
+      {
+        "usename": "azums_staging",
+        "backend_type": "client backend",
+        "count": 1
+      }
+    ],
+    {
+      "state": "unknown",
+      "reservations": 1,
+      "closed": true,
+      "intent_sha256": "72fc761e535710e6f9316a6314679702633328e0f556d708ba5390465ab98ff7",
+      "activity_present": false,
+      "child_present": false,
+      "expires_at": "2026-11-20T06:58:42.213413+00:00"
+    },
+    {
+      "public_tables": 177,
+      "owner_count": 1
+    }
+  ],
+  "staging_containers": [
+    {
+      "name": "azums-staging-presentation-1",
+      "service": "presentation",
+      "state": "running",
+      "image": "sha256:dcb9cbd2c6427cd48840670051839d5d1666986a7dd43cdf94f6fd88fb6be1b0",
+      "image_reference": "azums-app:real_20261120T113531Z_09c8897a",
+      "compose_directory": "/opt/azums/releases/real_20261120T113531Z_09c8897a",
+      "compose_files": "/opt/azums/releases/real_20261120T113531Z_09c8897a/compose.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/providers.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/observability.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/paystack-modern-staging.override.yaml",
+      "recognized_commands": [],
+      "environment": null,
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [],
+      "review_flags": {}
+    },
+    {
+      "name": "azums-staging-web-1",
+      "service": "web",
+      "state": "running",
+      "image": "sha256:dcb9cbd2c6427cd48840670051839d5d1666986a7dd43cdf94f6fd88fb6be1b0",
+      "image_reference": "azums-app:real_20261120T113531Z_09c8897a",
+      "compose_directory": "/opt/azums/releases/real_20261120T113531Z_09c8897a",
+      "compose_files": "/opt/azums/releases/real_20261120T113531Z_09c8897a/compose.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/providers.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/observability.staging.override.yaml,/opt/azums/releases/real_20261120T113531Z_09c8897a/paystack-modern-staging.override.yaml",
+      "recognized_commands": [],
+      "environment": null,
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [],
+      "review_flags": {}
+    },
+    {
+      "name": "azums-staging-api-1",
+      "service": "api",
+      "state": "exited",
+      "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "compose_directory": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1",
+      "compose_files": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/compose.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/providers.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/observability.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/paystack-modern-staging.override.yaml",
+      "recognized_commands": [],
+      "environment": "staging",
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [
+        {
+          "destination": "/run/secrets/alchemy_staging",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/anchain_staging",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/billing_fixed_catalog",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/billing_test_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/paystack_test",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/turnkey_platform_staging",
+          "type": "bind",
+          "writable": false
+        }
+      ],
+      "review_flags": {
+        "AZUMS_NATIVE_WALLETS_ENABLED": "true",
+        "AZUMS_PAYSTACK_ENABLED": "true"
+      }
+    },
+    {
+      "name": "azums-staging-payment-worker-1",
+      "service": "payment-worker",
+      "state": "exited",
+      "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "compose_directory": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1",
+      "compose_files": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/compose.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/providers.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/observability.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/paystack-modern-staging.override.yaml",
+      "recognized_commands": [
+        "payment-worker"
+      ],
+      "environment": "staging",
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [
+        {
+          "destination": "/run/secrets/billing_fixed_catalog",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/billing_test_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/paystack_test",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "type": "bind",
+          "writable": false
+        }
+      ],
+      "review_flags": {
+        "AZUMS_PAYSTACK_ENABLED": "true"
+      }
+    },
+    {
+      "name": "azums-staging-native-observer-1",
+      "service": "native-observer",
+      "state": "exited",
+      "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "compose_directory": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1",
+      "compose_files": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/compose.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/providers.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/observability.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/paystack-modern-staging.override.yaml",
+      "recognized_commands": [
+        "native-observer"
+      ],
+      "environment": "staging",
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [
+        {
+          "destination": "/run/secrets/alchemy_staging",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/turnkey_platform_staging",
+          "type": "bind",
+          "writable": false
+        }
+      ],
+      "review_flags": {
+        "AZUMS_NATIVE_WALLETS_ENABLED": "true",
+        "AZUMS_PAYSTACK_ENABLED": "false"
+      }
+    },
+    {
+      "name": "azums-staging-mailer-1",
+      "service": "mailer",
+      "state": "exited",
+      "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "compose_directory": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1",
+      "compose_files": "/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/compose.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/providers.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/native-wallets.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/workflows.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/anchain.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/observability.staging.override.yaml,/opt/azums/releases/real_20261120T112123Z_0b3cf3f1/paystack-modern-staging.override.yaml",
+      "recognized_commands": [
+        "mail-worker"
+      ],
+      "environment": "staging",
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [
+        {
+          "destination": "/run/secrets/database_url",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/run/secrets/zoho_smtp_password",
+          "type": "bind",
+          "writable": false
+        }
+      ],
+      "review_flags": {
+        "AZUMS_PAYSTACK_ENABLED": "false"
+      }
+    },
+    {
+      "name": "azums-staging-postgres-1",
+      "service": "postgres",
+      "state": "running",
+      "image": "sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+      "image_reference": "postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+      "compose_directory": "/opt/azums/releases/real_20261117T195828Z_1994037a",
+      "compose_files": "/opt/azums/releases/real_20261117T195828Z_1994037a/compose.yaml",
+      "recognized_commands": [],
+      "environment": null,
+      "cpu_limit": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "mounts": [
+        {
+          "destination": "/run/secrets/postgres_password",
+          "type": "bind",
+          "writable": false
+        },
+        {
+          "destination": "/var/lib/postgresql/data",
+          "type": "volume",
+          "writable": true
+        }
+      ],
+      "review_flags": {}
+    }
+  ],
+  "host_resources": {
+    "logical_cpus": 2,
+    "disk_free_bytes": 70925160448,
+    "memory": {
+      "MemTotal": 8321179648,
+      "MemAvailable": 6892728320
+    }
+  },
+  "foundation_operation_folder_exists": true,
+  "foundation_markers": [
+    "maintenance-start.json",
+    "quiesced.json"
+  ],
+  "foundation_failure": {},
+  "foundation_maintenance": {
+    "started_utc": "2026-11-22T20:31:51.929306+00:00",
+    "deadline_utc": "2026-11-22T21:01:51.929306+00:00",
+    "provider_requests": 0
+  }
+}

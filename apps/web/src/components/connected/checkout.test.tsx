@@ -112,6 +112,75 @@ it("never presents a destination for a review hold or claims business fulfillmen
   expect(screen.getByText(/needs review/)).toBeInTheDocument();
   client.clear();
 });
+it("encodes the backend Solana Pay request and offers a wallet link for the exact checkout", async () => {
+  const payload = `solana:https://staging.getazums.com/v1/native-checkout/${token}/solana-pay`;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ...order,
+          network: "solana_devnet",
+          token_identifier: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+          receiving_address: "isolated-token-account",
+          qr_kind: "solana_pay_transaction",
+          qr_payload: payload,
+        }),
+      ),
+    ),
+  );
+  const client = show();
+  const image = await screen.findByAltText(
+    "Solana Pay transaction request for Solana Devnet USDC",
+  );
+  const png = createRequire(__filename)("pngjs") as {
+    PNG: {
+      sync: {
+        read: (b: Buffer) => {
+          data: Uint8Array;
+          width: number;
+          height: number;
+        };
+      };
+    };
+  };
+  const decoded = png.PNG.sync.read(
+    Buffer.from(image.getAttribute("src")!.split(",")[1]!, "base64"),
+  );
+  expect(
+    jsQR(new Uint8ClampedArray(decoded.data), decoded.width, decoded.height)
+      ?.data,
+  ).toBe(payload);
+  expect(
+    screen.getByRole("link", { name: "Open Solana Pay wallet" }),
+  ).toHaveAttribute("href", payload);
+  expect(
+    screen.getByText(/Scan with a Solana Pay wallet set to Solana Devnet/),
+  ).toBeInTheDocument();
+  client.clear();
+});
+it("rejects a Solana Pay instruction substituted for another checkout", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ...order,
+          network: "solana_devnet",
+          qr_kind: "solana_pay_transaction",
+          qr_payload: `solana:https://staging.getazums.com/v1/native-checkout/${"b".repeat(64)}/solana-pay`,
+        }),
+      ),
+    ),
+  );
+  const client = show();
+  await screen.findByRole("heading", { name: "Checkout unavailable" });
+  expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: "Open Solana Pay wallet" }),
+  ).not.toBeInTheDocument();
+  client.clear();
+});
 it("removes stale payment instructions when a new read cannot be verified", async () => {
   const fetch = vi
     .fn()
@@ -131,4 +200,25 @@ it("removes stale payment instructions when a new read cannot be verified", asyn
   ).not.toBeInTheDocument();
   expect(screen.queryByText("private stack detail")).not.toBeInTheDocument();
   client.clear();
+});
+
+it("keeps isolated test-token identity and exact six-decimal units in the payer view", async () => {
+  const localOrder = {
+    ...order,
+    asset: "TEST_USDT",
+    network: "solana_devnet",
+    token_identifier: "C9cmcgqgaD1P1wGjyHpc1SLsHCiD8VHJCKyGciPrGyDe",
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(new Response(JSON.stringify(localOrder))),
+  );
+  show();
+  expect(await screen.findByText(/Testnet TEST_USDT only/)).toBeInTheDocument();
+  expect(
+    screen.getByText(/Send exactly 0.000001 TEST_USDT/),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText(/Send exactly 0.000001 USDC/),
+  ).not.toBeInTheDocument();
 });

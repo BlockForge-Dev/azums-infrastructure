@@ -1,0 +1,101 @@
+{
+  "status": "PASS_ACTUAL_LOCAL_RUNTIME_AND_SCHEMA69_AUTHORITY",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "binary_sha256": "03d21755b84d2cf88cda85df8dc31b503cf2a0833210f9a7fc554ebf775323aa",
+  "proof": {
+    "status": "PASS_LOCAL_DATABASE_AUTHORITY_AND_ACTUAL_STARTUP",
+    "facts": [
+      {
+        "check": "bootstrap_preserves_staging_schema45_record",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_startup_does_not_migrate_schema45",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_cannot_be_migrator",
+        "status": "PASS"
+      },
+      {
+        "check": "explicit_restricted_migrator_45_to_68",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_dba_local",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_staging_migrator",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_staging_wallet_operator",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_cannot_use_wallet_operator_command",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_runtime_runs_timeout_watchdog_without_operator_credential",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_credential_cannot_enter_ordinary_timeout_worker",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_has_only_required_resolution_column_permissions",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_cannot_change_customer_enrollment_accounts_transfers_or_identity",
+        "status": "PASS"
+      },
+      {
+        "check": "separate_operator_can_read_closed_status_without_provider_calls",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_dirty_journal",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_changed_checksum",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_future_revision",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_operator_write_leak",
+        "status": "PASS"
+      },
+      {
+        "check": "actual_api_starts_and_serves_with_separate_runtime_identity",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_and_failures_preserve_original_record",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_operator_have_no_superuser_or_inherited_authority",
+        "status": "PASS"
+      }
+    ],
+    "binary_sha256": "03d21755b84d2cf88cda85df8dc31b503cf2a0833210f9a7fc554ebf775323aa",
+    "tool_sha256": "1053096eb7698db8286fddec4573060b15bfbd274ac3059899788d4ec7624d0e",
+    "elapsed_seconds": 81.759,
+    "provider_requests": 0,
+    "vps_used": false,
+    "wallets_created": 0,
+    "live_databases_changed": false,
+    "scope": "isolated synthetic PostgreSQL and loopback API only"
+  },
+  "runtime_log_sha256": "87d4b1578729de9e0b184b6ea14b201e33132dc4584945ee1eb7a2b88373e3d3",
+  "provider_requests": 0,
+  "vps_used": false
+}

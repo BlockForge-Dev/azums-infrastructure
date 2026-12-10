@@ -1,0 +1,73 @@
+{
+  "status": "PASS_SCOPED_LOCAL_DATABASE_AUTHORITY_NOT_DEPLOYED",
+  "sealed_utc": "2026-11-22T12:25:07.184851+00:00",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "source_files": 874,
+  "checkpoint_commit": "ee0e5765815ec10f356acbd167d21c8e586fe11b",
+  "image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "oci_archive_sha256": "3ae706df040e60ef3b2c152f0833241df9d8ef7cd9163d7a10cf01117d7a9c02",
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/wallet-authority-source-3658a04bb63d59dc.zip",
+  "source_archive_sha256": "b054f866ea28a946449193ea0c3dbefaaecb0583eee9376d0361a57cf84458d3",
+  "rust_tests_each_platform": 292,
+  "unique_rust_tests": 292,
+  "special_harness_exclusions": [
+    [
+      "local_financial_system::process::action_process",
+      "launched only by the guarded local process controller"
+    ],
+    [
+      "native_observer::tests::durable_polling_isolates_failures_and_fences_expired_workers",
+      "requires a new disposable azums_native_observer_qa PostgreSQL"
+    ],
+    [
+      "paystack::integration_tests::verified_purchase_is_tenant_bound_exact_atomic_and_idempotent",
+      "requires a fresh explicitly named azums_commercial_qa PostgreSQL database"
+    ],
+    [
+      "staff::tests::password_mfa_grants_and_session_audiences_are_enforced",
+      "requires a new disposable azums_staff_qa PostgreSQL"
+    ],
+    [
+      "webhook::tests::isolated_https",
+      "requires the isolated HTTPS receiver"
+    ]
+  ],
+  "commercial_harness_executed_separately": true,
+  "windows_stages_passed": 9,
+  "storage_checks": 71,
+  "startup_checks_each_platform": 20,
+  "device_helper_tests": 14,
+  "service_spec_tests": 4,
+  "previous_packets_verified": 11,
+  "verdicts": {
+    "executed_local_wallet_foundation_functional_acceptance": "PASS_SCOPED",
+    "financial_correctness_under_restricted_runtime": "PASS_EXECUTED_ISOLATED_SCENARIOS",
+    "wallet_review_concurrency_safety": "PASS_EXECUTED_71_STORAGE_CHECKS",
+    "locally_measured_scalability": "NOT_RERUN_IN_THIS_CHANGE",
+    "long_run_stability": "NOT_RERUN_IN_THIS_CHANGE",
+    "local_wallet_foundation_gate": "PASS",
+    "complete_RSG02": "INCOMPLETE",
+    "external_provider_wallet_acceptance": "NOT_EXECUTED",
+    "hosted_wallet_activation": "HELD",
+    "production_readiness": "NOT_ACCEPTED"
+  },
+  "staging_read_sessions_this_turn": 1,
+  "new_real_provider_requests": 0,
+  "live_database_mutations": false,
+  "deployed": false,
+  "pushed": false,
+  "real_wallets_created": 0,
+  "old_case": "HELD_UNKNOWN_UNCHANGED",
+  "limits": [
+    "Synthetic financial assets and isolated receivers are not external-provider acceptance.",
+    "Exact Linux image startup/migration checks use synthetic local records; a new real staging encrypted backup and restore is still required before live DDL.",
+    "Read-only staging evidence is a dated snapshot, not perpetual drift clearance.",
+    "Local image/checkpoint evidence does not authorize deployment or provider use.",
+    "No new capacity, soak or complete RSG-01/RSG-02 certification is claimed.",
+    "Database roles restrict the service principal, not host root or the existing database administrator."
+  ],
+  "offline_backup_guard_tests": 7,
+  "retained_actual_copy_tables_verified": 171,
+  "evidence_packet": "evidence/reliability/RSG-02/2026-11-22/wallet-database-authority-3658a04bb63d-final",
+  "index_sha256": "ef61cfc86456335163446d1964e379abbee1936b50fd7fc783b0ac998dc999c5"
+}

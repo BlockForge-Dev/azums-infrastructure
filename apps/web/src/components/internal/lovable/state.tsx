@@ -9,6 +9,8 @@ export interface CCState {
   orgId: string | null;
   openOrg: (id: string | null) => void;
   section: SectionId;
+  canRestrict?: boolean;
+  reauthenticate?: () => void;
 }
 export const CCContext = createContext<CCState | null>(null);
 export function useCC() {

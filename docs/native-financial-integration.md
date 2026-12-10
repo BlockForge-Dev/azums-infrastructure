@@ -1,5 +1,7 @@
 # Native financial integration
 
+Current unpublished local wallet-control proof, failed-finality recovery and native Overview integration are described in [local-financial-acceptance.md](local-financial-acceptance.md). Migrations 0046/0047 and their local acceptance do not supersede the historical hosted evidence below. No deployment was performed for these changes.
+
 This change implements a genuine-provider USDC path in the existing Rust/Axum service and PostgreSQL database. The original fixture models remain isolated. Lovable React/TypeScript presentation components are reused; no alternate backend, authentication provider or customer ledger is introduced.
 
 **Implementation is not provider acceptance.** The first customer-owned wallet has not been accepted, native payment execution is not activated, and the full twelve-service platform is not production complete. The earlier founder wallet creation allowance stays consumed and closed. No replacement creation, funding or passkey approval is performed by this change.

@@ -9,7 +9,7 @@ use serde_json::json;
 fn need<T, E>(value: std::result::Result<T, E>) -> T {
     value.unwrap_or_else(|_| panic!("isolated USDC safety test"))
 }
-fn base_plan() -> BaseUsdcTransfer {
+pub(super) fn base_plan() -> BaseUsdcTransfer {
     let key = need(SecretKey::from_byte_array([7; 32]));
     BaseUsdcTransfer {
         sender: ethereum_public_address(&PublicKey::from_secret_key(
@@ -21,6 +21,7 @@ fn base_plan() -> BaseUsdcTransfer {
         nonce: 2,
         gas_price_wei: "10000000".into(),
         gas_limit: 100_000,
+        fee_quote: None,
     }
 }
 fn base_sign(plan: &BaseUsdcTransfer) -> (VerifiedTransaction, String, String, u8) {
@@ -42,6 +43,8 @@ fn solana_plan() -> (SolanaUsdcTransfer, Ed25519KeyPair) {
     let recipient = base58(&[8; 32]);
     (
         SolanaUsdcTransfer {
+            isolated_transport: false,
+            asset: SolanaAsset::Usdc,
             source: need(TokenAccount::parse(
                 &base58(&[10; 32]),
                 &owner,
@@ -57,9 +60,24 @@ fn solana_plan() -> (SolanaUsdcTransfer, Ed25519KeyPair) {
             amount_raw: "1000001".into(),
             recent_blockhash: base58(&[9; 32]),
             last_valid_block_height: 500,
+            fee_payer: None,
         },
         key,
     )
+}
+#[test]
+fn solana_pay_wire_requires_the_payer_and_cannot_be_submitted_as_a_verified_transaction() {
+    let (plan, key) = solana_plan();
+    let bytes = need(plan.unsigned_transaction());
+    assert_eq!(bytes[0], 1);
+    assert_eq!(&bytes[1..65], &[0; 64]);
+    assert_eq!(&bytes[65..69], &[1, 0, 2, 5]);
+    assert_eq!(&bytes[69..101], key.public_key().as_ref());
+    assert!(plan.verify_signature(&bytes[1..65]).is_err());
+    let message = &bytes[65..];
+    let signature = key.sign(message);
+    let verified = need(plan.verify_signature(signature.as_ref()));
+    assert_eq!(&verified.bytes()[65..], message);
 }
 #[test]
 fn exact_six_decimal_amount_and_erc20_wire_vector() {
@@ -265,7 +283,7 @@ fn base_evidence() -> BaseEvidence {
     let (signed, r, s, v) = base_sign(&plan);
     let hash = format!("0x{}", "22".repeat(32));
     let tx = json!({"hash":signed.id(),"from":plan.sender,"to":BASE_USDC,"type":"0x0","chainId":"0x14a34","nonce":"0x2","gas":"0x186a0","gasPrice":"0x989680","value":"0x0","input":format!("0x{}",hex(&need(plan.calldata()))),"v":format!("0x{:x}",CHAIN*2+35+u64::from(v)),"r":format!("0x{r}"),"s":format!("0x{s}"),"blockNumber":"0x64","blockHash":hash,"transactionIndex":"0x0"});
-    let receipt = json!({"transactionHash":signed.id(),"from":plan.sender,"to":BASE_USDC,"status":"0x1","gasUsed":"0xea60","blockNumber":"0x64","blockHash":hash,"transactionIndex":"0x0","logs":[{"address":BASE_USDC,"transactionHash":signed.id(),"transactionIndex":"0x0","blockHash":hash,"blockNumber":"0x64","logIndex":"0x0","removed":false,"topics":[format!("0x{}",hex(&keccak(b"Transfer(address,address,uint256)"))),format!("0x{}{}","00".repeat(12),&plan.sender[2..]),format!("0x{}{}","00".repeat(12),&plan.recipient[2..])],"data":format!("0x{:064x}",1_000_001)}]});
+    let receipt = json!({"transactionHash":signed.id(),"from":plan.sender,"to":BASE_USDC,"status":"0x1","gasUsed":"0xea60","effectiveGasPrice":"0x989680","effectiveGasPrice":"0x989680","blockNumber":"0x64","blockHash":hash,"transactionIndex":"0x0","logs":[{"address":BASE_USDC,"transactionHash":signed.id(),"transactionIndex":"0x0","blockHash":hash,"blockNumber":"0x64","logIndex":"0x0","removed":false,"topics":[format!("0x{}",hex(&keccak(b"Transfer(address,address,uint256)"))),format!("0x{}{}","00".repeat(12),&plan.sender[2..]),format!("0x{}{}","00".repeat(12),&plan.recipient[2..])],"data":format!("0x{:064x}",1_000_001)}]});
     let block = json!({"number":"0x64","hash":hash,"transactions":[signed.id()]});
     let finalized = json!({"number":"0x65","hash":format!("0x{}","33".repeat(32))});
     BaseEvidence {
@@ -289,6 +307,55 @@ fn base_finalized_observation_requires_original_signature_and_exact_event() {
     assert_eq!(proof["decimals"], 6);
     assert_eq!(proof["ledger_credit_created"], false);
     assert_eq!(proof["independent_finality_certified"], false);
+    assert_eq!(proof["execution_outcome"], "succeeded");
+    assert_eq!(proof["network_fee"]["execution_raw"], "600000000000");
+    assert_eq!(proof["network_fee"]["complete"], false);
+    assert!(proof["network_fee"]["total_raw"].is_null());
+}
+#[test]
+fn base_failed_finalized_original_has_no_transfer_and_keeps_execution_fee() {
+    let mut e = base_evidence();
+    e.receipt["status"] = json!("0x0");
+    e.receipt["logs"] = json!([]);
+    let proof = need(
+        e.plan
+            .receipt(&e.signed, &e.tx, &e.receipt, &e.block, &e.finalized),
+    )
+    .document();
+    assert_eq!(proof["execution_outcome"], "failed");
+    assert_eq!(proof["amount_raw"], "0");
+    assert_eq!(proof["transaction_id"], e.signed.id());
+    assert_eq!(proof["network_fee"]["execution_raw"], "600000000000");
+    assert_eq!(proof["network_fee"]["complete"], false);
+    for (field, bad) in [
+        ("status", json!("0x2")),
+        ("status", Value::Null),
+        ("gasUsed", json!("0x0")),
+        ("effectiveGasPrice", json!("0x0")),
+        ("effectiveGasPrice", Value::Null),
+    ] {
+        let mut receipt = e.receipt.clone();
+        receipt[field] = bad;
+        assert!(
+            e.plan
+                .receipt(&e.signed, &e.tx, &receipt, &e.block, &e.finalized)
+                .is_err(),
+            "{field}"
+        );
+    }
+    let mut tx = e.tx.clone();
+    tx["nonce"] = json!("0x3");
+    assert!(
+        e.plan
+            .receipt(&e.signed, &tx, &e.receipt, &e.block, &e.finalized)
+            .is_err()
+    );
+    e.finalized["number"] = json!("0x63");
+    assert!(
+        e.plan
+            .receipt(&e.signed, &e.tx, &e.receipt, &e.block, &e.finalized)
+            .is_err()
+    );
 }
 #[test]
 fn base_receipt_rejects_partial_payment_false_success_forged_events_and_duplicate_credit_evidence()
@@ -385,6 +452,45 @@ struct SolanaEvidence {
     status: Value,
     transaction: Value,
 }
+
+#[cfg(feature = "local-lab")]
+#[test]
+fn local_usdt_uses_the_same_exact_signature_receipt_and_failed_outcome_rules() {
+    let mut e = solana_evidence();
+    e.plan.asset = SolanaAsset::LocalUsdt;
+    let key = need(Ed25519KeyPair::from_seed_unchecked(&[7; 32]));
+    let signature = key.sign(&need(e.plan.message()));
+    e.signed = need(e.plan.verify_signature(signature.as_ref()));
+    assert!(e.signed.is_local_only());
+    e.transaction["transaction"] = json!([e.signed.encoded(), "base64"]);
+    for name in ["preTokenBalances", "postTokenBalances"] {
+        for balance in need(
+            e.transaction["meta"][name]
+                .as_array_mut()
+                .ok_or("isolated balances"),
+        ) {
+            balance["mint"] = json!(SolanaAsset::LocalUsdt.mint());
+        }
+    }
+    let result = need(e.plan.receipt(&e.signed, &e.status, &e.transaction, 102)).document();
+    assert_eq!(result["asset"], "TEST_USDT");
+    assert_eq!(result["amount_raw"], "1000001");
+    assert_eq!(result["decimals"], 6);
+    e.plan.asset = SolanaAsset::Usdc;
+    assert!(e.plan.verify_signature(signature.as_ref()).is_err());
+    e.plan.asset = SolanaAsset::LocalUsdt;
+    let mut wrong = e.transaction.clone();
+    wrong["meta"]["preTokenBalances"][0]["mint"] = json!(SOL_USDC);
+    assert!(e.plan.receipt(&e.signed, &e.status, &wrong, 102).is_err());
+    let error = json!({"InstructionError":[0,{"Custom":1}]});
+    e.transaction["meta"]["err"] = error.clone();
+    e.status["value"][0]["err"] = error;
+    e.transaction["meta"]["postTokenBalances"] = e.transaction["meta"]["preTokenBalances"].clone();
+    let failed = need(e.plan.receipt(&e.signed, &e.status, &e.transaction, 102)).document();
+    assert_eq!(failed["execution_outcome"], "failed");
+    assert_eq!(failed["amount_raw"], "0");
+    assert_eq!(failed["network_fee"]["total_raw"], "5000");
+}
 fn solana_evidence() -> SolanaEvidence {
     let (plan, key) = solana_plan();
     let sig = key.sign(&need(plan.message()));
@@ -405,6 +511,55 @@ fn solana_receipt_observes_exact_signed_bytes_finality_and_both_token_deltas() {
     assert_eq!(proof["amount_raw"], "1000001");
     assert_eq!(proof["ledger_credit_created"], false);
     assert_eq!(proof["transaction_id"], e.signed.id());
+    assert_eq!(proof["execution_outcome"], "succeeded");
+    assert_eq!(
+        proof["network_fee"],
+        json!({"unit":"lamports","execution_raw":"5000","total_raw":"5000","complete":true})
+    );
+}
+#[test]
+fn solana_failed_finalized_original_requires_consistent_error_and_zero_token_effects() {
+    let mut e = solana_evidence();
+    let error = json!({"InstructionError":[0,{"Custom":1}]});
+    e.status["value"][0]["err"] = error.clone();
+    e.transaction["meta"]["err"] = error;
+    // Contradictory token effects cannot be released as a failed payment.
+    assert!(
+        e.plan
+            .receipt(&e.signed, &e.status, &e.transaction, 102)
+            .is_err()
+    );
+    e.transaction["meta"]["postTokenBalances"] = e.transaction["meta"]["preTokenBalances"].clone();
+    let proof = need(e.plan.receipt(&e.signed, &e.status, &e.transaction, 102)).document();
+    assert_eq!(proof["execution_outcome"], "failed");
+    assert_eq!(proof["amount_raw"], "0");
+    assert_eq!(proof["network_fee"]["total_raw"], "5000");
+    for error in [
+        Value::Null,
+        json!(false),
+        json!(42),
+        json!({"InstructionError":[0,{"Custom":2}]}),
+    ] {
+        let mut status = e.status.clone();
+        status["value"][0]["err"] = error;
+        assert!(
+            e.plan
+                .receipt(&e.signed, &status, &e.transaction, 102)
+                .is_err()
+        );
+    }
+    let mut transaction = e.transaction.clone();
+    transaction["meta"]["postBalances"][0] = json!(10000000);
+    assert!(
+        e.plan
+            .receipt(&e.signed, &e.status, &transaction, 102)
+            .is_err()
+    );
+    assert!(
+        e.plan
+            .receipt(&e.signed, &e.status, &e.transaction, 100)
+            .is_err()
+    );
 }
 #[test]
 fn solana_receipt_rejects_failed_missing_partial_foreign_and_duplicate_balance_evidence() {
@@ -493,4 +648,121 @@ fn solana_receipt_rejects_unfinalized_or_substituted_transaction_and_signature_s
             .receipt(&e.signed, &e.status, &transaction, 102)
             .is_err()
     );
+}
+
+#[test]
+fn sponsored_solana_requires_both_exact_signatures_without_moving_customer_authority() {
+    let (legacy, customer) = solana_plan();
+    let old_json = need(serde_json::to_string(&legacy));
+    assert!(!old_json.contains("fee_payer"));
+    let restored: SolanaUsdcTransfer = need(serde_json::from_str(&old_json));
+    assert_eq!(need(legacy.message()), need(restored.message()));
+    let company = need(Ed25519KeyPair::from_seed_unchecked(&[81; 32]));
+    let payer = base58(company.public_key().as_ref());
+    let plan = need(legacy.clone().with_fee_payer(&payer));
+    assert!(
+        plan.unsigned_transaction().is_err(),
+        "public checkout cannot allocate company fees"
+    );
+    let message = need(plan.message());
+    assert_eq!(&message[..4], &[2, 1, 2, 6]);
+    let keys = [
+        &payer,
+        &legacy.source.owner,
+        &legacy.source.address,
+        &legacy.destination.address,
+        SOL_USDC,
+        azums_solana::TOKEN_PROGRAM,
+    ];
+    for (index, key) in keys.iter().enumerate() {
+        assert_eq!(
+            &message[4 + index * 32..4 + (index + 1) * 32],
+            &need(solana_public(key))
+        );
+    }
+    let instruction = 4 + 6 * 32 + 32;
+    assert_eq!(
+        &message[instruction..instruction + 9],
+        &[1, 5, 4, 2, 4, 3, 1, 10, 12]
+    );
+    let customer_signature = customer.sign(&message);
+    let fee_signature = company.sign(&message);
+    need(plan.verify_customer_signature(customer_signature.as_ref()));
+    assert!(plan.verify_signature(customer_signature.as_ref()).is_err());
+    assert!(
+        plan.verify_sponsored_signatures(customer_signature.as_ref(), &[0; 64])
+            .is_err()
+    );
+    assert!(
+        plan.verify_sponsored_signatures(fee_signature.as_ref(), customer_signature.as_ref())
+            .is_err()
+    );
+    let original =
+        need(plan.verify_sponsored_signatures(customer_signature.as_ref(), fee_signature.as_ref()));
+    assert_eq!(original.id(), base58(fee_signature.as_ref()));
+    assert_eq!(original.bytes()[0], 2);
+    assert_eq!(&original.bytes()[1..65], fee_signature.as_ref());
+    assert_eq!(&original.bytes()[65..129], customer_signature.as_ref());
+    assert_eq!(&original.bytes()[129..], message);
+    assert!(plan.clone().with_fee_payer(&base58(&[90; 32])).is_err());
+    for account in [
+        &legacy.source.owner,
+        &legacy.source.address,
+        &legacy.destination.address,
+        SOL_USDC,
+        azums_solana::TOKEN_PROGRAM,
+    ] {
+        assert!(legacy.clone().with_fee_payer(account).is_err());
+    }
+    let mut changed = plan.clone();
+    changed.amount_raw = "1000002".into();
+    assert!(
+        changed
+            .verify_sponsored_signatures(customer_signature.as_ref(), fee_signature.as_ref())
+            .is_err()
+    );
+    let mut changed = plan;
+    changed.recent_blockhash = base58(&[90; 32]);
+    assert!(
+        changed
+            .verify_sponsored_signatures(customer_signature.as_ref(), fee_signature.as_ref())
+            .is_err()
+    );
+}
+#[test]
+fn sponsored_solana_receipts_require_fee_payer_only_native_debit_and_exact_token_effects() {
+    let (legacy, customer) = solana_plan();
+    let company = need(Ed25519KeyPair::from_seed_unchecked(&[81; 32]));
+    let payer = base58(company.public_key().as_ref());
+    let plan = need(legacy.with_fee_payer(&payer));
+    let message = need(plan.message());
+    let original = need(plan.verify_sponsored_signatures(
+        customer.sign(&message).as_ref(),
+        company.sign(&message).as_ref(),
+    ));
+    let status = json!({"context":{"slot":102},"value":[{"slot":101,"confirmationStatus":"finalized","confirmations":null,"err":null}]});
+    let mut observed = json!({"slot":101,"version":"legacy","transaction":[original.encoded(),"base64"],"meta":{"err":null,"fee":10000,"loadedAddresses":{"writable":[],"readonly":[]},"preBalances":[10000000,0,2039280,2039280,1461600,1],"postBalances":[9990000,0,2039280,2039280,1461600,1],"preTokenBalances":[token_balance(2,&plan.source.owner,"5000001"),token_balance(3,&plan.destination.owner,"5000000")],"postTokenBalances":[token_balance(2,&plan.source.owner,"4000000"),token_balance(3,&plan.destination.owner,"6000001")]}});
+    let proof = need(plan.receipt(&original, &status, &observed, 102)).document();
+    assert_eq!(proof["amount_raw"], "1000001");
+    assert_eq!(proof["network_fee"]["fee_payer"], payer);
+    assert_eq!(proof["network_fee"]["sponsored"], true);
+    assert_eq!(proof["network_fee"]["total_raw"], "10000");
+    let mut wrong = observed.clone();
+    wrong["meta"]["postBalances"][1] = json!(1);
+    assert!(plan.receipt(&original, &status, &wrong, 102).is_err());
+    let mut wrong = observed.clone();
+    wrong["meta"]["postBalances"][0] = json!(9995000);
+    assert!(plan.receipt(&original, &status, &wrong, 102).is_err());
+    let mut wrong = observed.clone();
+    wrong["meta"]["postTokenBalances"][0]["accountIndex"] = json!(1);
+    assert!(plan.receipt(&original, &status, &wrong, 102).is_err());
+    let mut failed = status.clone();
+    let error = json!({"InstructionError":[0,{"Custom":1}]});
+    failed["value"][0]["err"] = error.clone();
+    observed["meta"]["err"] = error;
+    observed["meta"]["postTokenBalances"] = observed["meta"]["preTokenBalances"].clone();
+    let proof = need(plan.receipt(&original, &failed, &observed, 102)).document();
+    assert_eq!(proof["execution_outcome"], "failed");
+    assert_eq!(proof["amount_raw"], "0");
+    assert_eq!(proof["network_fee"]["total_raw"], "10000");
 }

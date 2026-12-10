@@ -1,0 +1,32 @@
+{
+  "environment": "staging",
+  "session_id": "f772447f-67d8-402d-bcf9-fe94cb65c45b",
+  "attempt_id": "314db30e-3943-47f9-9409-8db7f479451b",
+  "enrollment_id": "9742feda-e642-423e-b492-e6fbecb075f3",
+  "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+  "owner_id": "163af4f1-ed18-4aad-ba8f-a791e2464c2e",
+  "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+  "maximum_preparations": 3,
+  "maximum_provider_creations": 1,
+  "maximum_session_seconds": 1800,
+  "preparations": [
+    {
+      "ordinal": 1,
+      "preparation_id": "6d30f379-4ddf-4b05-b6a0-297310c2015f",
+      "window_id": "ce808f9d-ec5c-4af6-a187-8d625930ea78",
+      "disposition_id": "15cba5d4-3408-4ce8-bb2e-952d5e8dbdb2"
+    },
+    {
+      "ordinal": 2,
+      "preparation_id": "c070d888-4047-48d5-a5c9-bd886805c79f",
+      "window_id": "12155b6c-0345-4153-a2b3-3d98db1def9d",
+      "disposition_id": "495708c3-64b5-49bd-8c71-7efb1a180327"
+    },
+    {
+      "ordinal": 3,
+      "preparation_id": "f1fcd6a0-fdc2-4c75-9b64-e2bf760dce9f",
+      "window_id": "f6b08b4d-05d3-4ba7-8e9b-0cc4d2756e3a",
+      "disposition_id": "da823c75-8736-4ba9-b975-24cf7852ba42"
+    }
+  ]
+}

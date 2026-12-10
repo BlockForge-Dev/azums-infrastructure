@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatUnits } from "./amounts";
+import { readFileSync } from "node:fs";
 import {
   loadServices,
   loadWorkflows,
@@ -44,6 +45,63 @@ const page = {
   read_only: true,
 };
 afterEach(() => vi.unstubAllGlobals());
+const nativeWire = process.env["AZUMS_NATIVE_WORKFLOW_WIRE_FILE"];
+const crossChainWire = process.env["AZUMS_NATIVE_CCTP_WIRE_FILE"];
+if (crossChainWire)
+  it("keeps the Rust cross-chain parent on its own product and preserves the six-decimal principal", () => {
+    const { workflow } = JSON.parse(readFileSync(crossChainWire, "utf8"));
+    const decoded = workflowOperation.parse(workflow);
+    expect(decoded.kind).toBe("native_cross_chain");
+    expect(decoded.source_href).toBe("/app/cross-chain");
+    expect(decoded.amount?.raw).toBe("1000000");
+    expect(decoded.amount?.decimals).toBe(6);
+    expect(
+      workflowOperation.safeParse({
+        ...workflow,
+        service: "payouts",
+        source_href: "/app/payouts",
+      }).success,
+    ).toBe(false);
+  });
+if (nativeWire)
+  it("decodes original Rust-native financial activity responses", () => {
+    const values = JSON.parse(readFileSync(nativeWire, "utf8")) as unknown[];
+    expect(values).toHaveLength(2);
+    for (const value of values)
+      expect(workflowOperation.parse(value).amount?.decimals).toBe(6);
+  });
+it("keeps native six-decimal amounts distinct from fiat minor units and refuses overflow", () => {
+  const native = {
+    ...operation,
+    kind: "native_deposit",
+    service: "collections",
+    phase: "recorded",
+    source_status: "finalized_observation",
+    source_href: "/app/collections",
+    receipt_id: null,
+    amount: {
+      raw: "9007199254740993",
+      unit: "USDC",
+      decimals: 6,
+      kind: "token_raw",
+    },
+  };
+  expect(formatUnits(workflowOperation.parse(native).amount!.raw, 6)).toBe(
+    "9007199254.740993",
+  );
+  for (const amount of [
+    { ...native.amount, decimals: 2 },
+    { ...native.amount, kind: "provider_minor" },
+    { ...native.amount, raw: (2n ** 256n).toString() },
+    { ...native.amount, raw: "1e6" },
+  ])
+    expect(workflowOperation.safeParse({ ...native, amount }).success).toBe(
+      false,
+    );
+  expect(
+    workflowOperation.safeParse({ ...native, service: "billing" }).success,
+  ).toBe(false);
+});
 describe("genuine workflow read contract", () => {
   it("preserves exact provider minor units above the JavaScript integer limit", () => {
     const amount = workflowOperation.parse(operation).amount!;

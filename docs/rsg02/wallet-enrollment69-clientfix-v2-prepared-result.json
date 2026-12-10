@@ -1,0 +1,16 @@
+{
+  "status": "PASS_BOUND_LOCAL_PREPARATION_NOT_EXECUTED",
+  "candidate_id": "17ef648e-f797-4556-b96f-25e988862b78",
+  "continuation_id": "966e19b6-b420-4176-8bb7-eec2c8409635",
+  "abandonment_id": "73791aac-4585-4bf1-bef8-8f2f1e6c891e",
+  "offline_tests": 32,
+  "request_sha256": "20023dbd70ccc0c47713a00c4f1ca9dd469652a102c953ac4f21a22a77359a86",
+  "inputs_sha256": "874ec3a9523fe31241ef25f2f7379e8b2f37245be4bdc065e4885df07001aabd",
+  "retired_request_sha256": "03ca30107e5c7ce59b765d7d20f7aea6ecd593c881b89327c3de1d4a72aa2212",
+  "provider_queries": 0,
+  "ssh_sessions": 0,
+  "wallets_created": 0,
+  "packet": "evidence/reliability/RSG-02/2026-11-23/enrollment69-bound-17ef648e",
+  "rsg02": "IN_PROGRESS",
+  "index_sha256": "e16443a4edb794a1460c61095afc5ccf5f9e0fefc48270b208fcf6e6263b2912"
+}

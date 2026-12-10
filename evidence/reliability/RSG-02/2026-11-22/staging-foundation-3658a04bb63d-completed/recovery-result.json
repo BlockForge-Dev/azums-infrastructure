@@ -1,0 +1,31 @@
+{
+  "status": "PASS_APPROVED_ONE_SESSION_FOUNDATION_RECOVERY",
+  "failure_type": null,
+  "exit_code": 0,
+  "transport_classification": "SUCCESS",
+  "stdout_sha256": "2f402cd05031889afa3a9f879076f161867e738fcff28b71bb0e51e5b0d14233",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider_requests": 0,
+  "remote": {
+    "status": "PASS_APPROVED_STAGING_FOUNDATION",
+    "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+    "host_image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+    "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+    "migrations": 68,
+    "runtime_role": "azums_staging_runtime",
+    "original_tables_preserved_before_api_open": 171,
+    "old_guard_unchanged": true,
+    "old_guard_state": "unknown",
+    "old_reservation_count": 1,
+    "runtime_review_and_journal_writes_denied": true,
+    "frontend_and_postgres_containers_preserved": true,
+    "gateway_ips_preserved": true,
+    "financial_observer_mail_workers_paused": true,
+    "provider_credentials_mounted": false,
+    "provider_requests": 0,
+    "real_wallets_created": 0,
+    "financial_execution_enabled": false,
+    "ready_http_status": 200,
+    "completed_utc": "2026-11-22T20:38:09.661478+00:00"
+  }
+}

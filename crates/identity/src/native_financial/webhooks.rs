@@ -3,7 +3,7 @@ use super::*;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
-pub(super) use tests::assert_storage;
+pub(super) use tests::{assert_backlog, assert_storage};
 pub(super) fn hosts() -> Vec<String> {
     std::env::var("AZUMS_WEBHOOK_HOSTS")
         .unwrap_or_default()
@@ -47,11 +47,12 @@ pub(super) async fn create(
         .bind(org)
         .fetch_one(&mut *tx)
         .await?;
-    let count: i64 =
-        db::query_scalar("SELECT count(*) FROM native_webhook_endpoints WHERE organization_id=$1")
-            .bind(org)
-            .fetch_one(&mut *tx)
-            .await?;
+    let count: i64 = db::query_scalar(
+        "SELECT count(*) FROM native_webhook_endpoints WHERE organization_id=$1 AND active",
+    )
+    .bind(org)
+    .fetch_one(&mut *tx)
+    .await?;
     if count >= 5 {
         return Err(bad("endpoint bound reached"));
     }
@@ -208,9 +209,15 @@ async fn finish(state: &IdentityState, c: &Claim, code: Option<u16>) -> Result<(
     } else {
         "pending"
     };
-    db::query("UPDATE native_webhook_deliveries SET state=$3,lease_id=NULL,lease_until=NULL,last_result=$4,delivered_at=CASE WHEN $5 THEN clock_timestamp() ELSE NULL END,next_at=clock_timestamp()+($6*interval '1 second') WHERE id=$1 AND lease_id=$2").bind(c.delivery).bind(c.lease).bind(next).bind(result).bind(success).bind(5i64*2i64.pow(c.attempt as u32)).execute(&mut *tx).await?;
+    db::query("UPDATE native_webhook_deliveries SET state=$3,lease_id=NULL,lease_until=NULL,last_result=$4,delivered_at=CASE WHEN $5 THEN clock_timestamp() ELSE NULL END,next_at=clock_timestamp()+($6*interval '1 second') WHERE id=$1 AND lease_id=$2").bind(c.delivery).bind(c.lease).bind(next).bind(result).bind(success).bind(retry_delay(c.delivery,c.attempt)).execute(&mut *tx).await?;
     tx.commit().await?;
     Ok(())
+}
+fn retry_delay(delivery: Uuid, attempt: i32) -> i64 {
+    let base = 5i64 * 2i64.pow(attempt.clamp(1, 8) as u32);
+    let digest = crypto::hash(&format!("native-webhook-retry:{delivery}:{attempt}"));
+    let seed = u32::from_str_radix(&digest[..8], 16).unwrap_or(0);
+    base + i64::from(seed) % (base / 4 + 1)
 }
 pub(crate) async fn tick(state: &IdentityState) -> Result<usize> {
     if !enabled(&state.config) {

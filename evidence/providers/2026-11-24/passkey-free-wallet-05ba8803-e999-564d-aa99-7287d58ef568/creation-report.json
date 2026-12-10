@@ -1,0 +1,32 @@
+{
+  "status": "PASS_GENUINE_PASSKEY_FREE_UNFUNDED_WALLET_CREATION",
+  "observed_utc": "2026-11-24T09:19:32.660142+00:00",
+  "organization_id": "94dbb0ce-1d15-48d1-a834-51f7699c8db0",
+  "provider_activity_id": "01a20cda-8752-71a8-a8dc-31e84b371ba6",
+  "wallet_id": "05ba8803-e999-564d-aa99-7287d58ef568",
+  "accounts": [
+    {
+      "network": "solana_devnet",
+      "address": "9GVKmaH1x7mMVjxb6uyGDMjmx4ddFeBSw4XHNhmS5tS2",
+      "derivation_path": "m/44'/501'/0'/0'"
+    },
+    {
+      "network": "base_sepolia",
+      "address": "0x4A8d05FC799B78Fd340b89E98713Bb93264DB776",
+      "derivation_path": "m/44'/60'/0'/0/0"
+    }
+  ],
+  "authentication": "existing isolated test API key",
+  "passkey_used": false,
+  "provider_reads": 7,
+  "provider_creation_posts": 1,
+  "exactly_one_wallet_added": true,
+  "existing_wallet_preserved": true,
+  "new_suborganization_created": false,
+  "operator_controlled_smoke_test": true,
+  "customer_ownership_acceptance": false,
+  "platform_database_changed": false,
+  "signing_export_funding_broadcast_requested": false,
+  "production_ready": false,
+  "real_balance_observations_performed": false
+}

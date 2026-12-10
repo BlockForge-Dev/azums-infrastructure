@@ -4,6 +4,8 @@ use data_encoding::BASE64URL_NOPAD;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
+mod registration;
+pub use registration::RegisteredCredential;
 
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -67,7 +69,12 @@ impl Attestation {
         {
             return Err("unsupported or duplicate authenticator transport");
         }
+        registration::parse(self, origin)?;
         Ok(())
+    }
+    pub fn public_credential(&self, challenge: &str, origin: &str) -> Result<RegisteredCredential> {
+        self.validate(challenge, origin)?;
+        registration::parse(self, origin)
     }
     pub fn root_authenticator(&self, challenge: &str) -> Result<Value> {
         let challenge = decode(challenge, 32, 32)?;
@@ -86,6 +93,21 @@ pub struct Assertion {
     pub signature: String,
 }
 impl Assertion {
+    /// Verifies possession of the registered customer key, not merely wire shape.
+    /// `original_body` must be the server's immutable, purpose-bound request.
+    pub fn verify_registered(
+        &self,
+        original_body: &[u8],
+        origin: &str,
+        rp_id: &str,
+        credential: &str,
+        registered: &RegisteredCredential,
+        previous_counter: u32,
+    ) -> Result<u32> {
+        let counter = self.validate(original_body, origin, rp_id, credential)?;
+        registration::verify(self, registered, previous_counter)?;
+        Ok(counter)
+    }
     pub fn validate(
         &self,
         original_body: &[u8],
@@ -139,6 +161,22 @@ pub async fn submit_customer_assertion(
         .await
         .map_err(|_| "customer signing outcome unknown")?;
     bounded_json(response).await
+}
+
+#[cfg(feature = "local-lab")]
+pub async fn submit_isolated_customer_assertion(
+    endpoint: &crate::local_lab::LocalEndpoint,
+    original_body: &[u8],
+    assertion: &Assertion,
+) -> Result<Value> {
+    let body: Value =
+        serde_json::from_slice(original_body).map_err(|_| "invalid isolated original activity")?;
+    if body["type"] != "ACTIVITY_TYPE_SIGN_RAW_PAYLOAD_V2" || original_body.len() > 32768 {
+        return Err("only the bounded original customer request is permitted in the lab");
+    }
+    let exact =
+        std::str::from_utf8(original_body).map_err(|_| "isolated original UTF-8 required")?;
+    endpoint.request("/turnkey",None,serde_json::json!({"mode":"customer_assertion","original_body":exact,"assertion":assertion})).await
 }
 
 #[cfg(test)]

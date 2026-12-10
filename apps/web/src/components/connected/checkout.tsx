@@ -69,7 +69,8 @@ export function PublicCheckout({ token }: { token: string }) {
               <h1>{checkout.title}</h1>
               <p>{checkout.merchant_name}</p>
               <div className="payer-amount">
-                {formatUnits(checkout.amount_raw, 6)} <span>USDC</span>
+                {formatUnits(checkout.amount_raw, 6)}{" "}
+                <span>{checkout.asset}</span>
               </div>
               <p>
                 {checkout.network === "base_sepolia"
@@ -77,7 +78,7 @@ export function PublicCheckout({ token }: { token: string }) {
                   : "Solana Devnet"}
               </p>
               <div className="connected-notice">
-                Testnet USDC only. Do not send mainnet assets.
+                Testnet {checkout.asset} only. Do not send mainnet assets.
               </div>
               <dl className="record-details">
                 <div>
@@ -88,11 +89,16 @@ export function PublicCheckout({ token }: { token: string }) {
                 </div>
                 <div>
                   <dt>Received before expiry</dt>
-                  <dd>{formatUnits(checkout.finalized_on_time_raw, 6)} USDC</dd>
+                  <dd>
+                    {formatUnits(checkout.finalized_on_time_raw, 6)}{" "}
+                    {checkout.asset}
+                  </dd>
                 </div>
                 <div>
                   <dt>Remaining</dt>
-                  <dd>{formatUnits(checkout.remaining_raw, 6)} USDC</dd>
+                  <dd>
+                    {formatUnits(checkout.remaining_raw, 6)} {checkout.asset}
+                  </dd>
                 </div>
                 <div>
                   <dt>Expires</dt>
@@ -113,6 +119,9 @@ export function PublicCheckout({ token }: { token: string }) {
                   {checkout.qr_kind === "checkout_link" && (
                     <p>Scan to open this checkout on another device.</p>
                   )}
+                  {checkout.qr_kind === "solana_pay_transaction" && (
+                    <p>Scan with a Solana Pay wallet set to Solana Devnet.</p>
+                  )}
                   {qr && (
                     <img
                       src={qr}
@@ -121,21 +130,28 @@ export function PublicCheckout({ token }: { token: string }) {
                       alt={
                         checkout.qr_kind === "checkout_link"
                           ? "QR code to open this checkout on another device"
-                          : "QR code for the backend-issued testnet USDC receiving address"
+                          : checkout.qr_kind === "solana_pay_transaction"
+                            ? `Solana Pay transaction request for Solana Devnet ${checkout.asset}`
+                            : `QR code for the backend-issued testnet ${checkout.asset} receiving address`
                       }
                     />
                   )}
+                  {checkout.qr_kind === "solana_pay_transaction" &&
+                    checkout.qr_payload ===
+                      `solana:https://staging.getazums.com/v1/native-checkout/${token}/solana-pay` && (
+                      <a href={checkout.qr_payload}>Open Solana Pay wallet</a>
+                    )}
                   <p>
                     {checkout.network === "solana_devnet"
-                      ? "Receiving USDC token account"
+                      ? `Receiving ${checkout.asset} token account`
                       : "Receiving address"}
                   </p>
                   {checkout.network === "solana_devnet" && (
                     <p>
                       Use a transfer that accepts an existing token-account
                       destination. Do not use this token account as a wallet
-                      owner address. One-click wallet payment is not available
-                      yet.
+                      owner address. The Solana Pay request prepares a transfer
+                      to this exact token account for your wallet to review.
                     </p>
                   )}
                   <code className="break-all">
@@ -153,7 +169,8 @@ export function PublicCheckout({ token }: { token: string }) {
                     {copied ? "Copied" : "Copy address"}
                   </Button>
                   <p>
-                    Send exactly {formatUnits(checkout.remaining_raw, 6)} USDC
+                    Send exactly {formatUnits(checkout.remaining_raw, 6)}{" "}
+                    {checkout.asset}
                     on the network above. This destination is assigned only to
                     this order.
                   </p>

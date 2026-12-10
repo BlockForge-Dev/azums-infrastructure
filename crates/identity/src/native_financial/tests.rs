@@ -1,4 +1,7 @@
 use super::*;
+mod cctp_signing;
+mod cross_chain;
+mod finality;
 #[test]
 fn native_intents_are_exact_bounded_and_cannot_inject_execution_fields() {
     for raw in ["0", "-1", "1e6", "01", "100000001", "18446744073709551616"] {
@@ -9,6 +12,9 @@ fn native_intents_are_exact_bounded_and_cannot_inject_execution_fields() {
     assert!(parse::<orders::Create>(invalid).is_err());
 }
 pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
+    cctp_signing::assert_storage(stage).await;
+    base_accounts::tests::assert_storage(stage).await;
+    base_sponsorship::assert_storage(stage).await;
     fn need<T, E: std::fmt::Debug>(v: std::result::Result<T, E>) -> T {
         v.unwrap_or_else(|e| panic!("isolated native financial QA: {e:?}"))
     }
@@ -152,6 +158,20 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
     );
     assert_eq!(metered, 1);
     assert_eq!(
+        need(usage::read(stage, org).await)["usage"]["completed_operations"],
+        1
+    );
+    outcomes::assert_storage(
+        stage,
+        org,
+        user,
+        &headers,
+        "checkout",
+        id,
+        azums_providers::native_receipts::Status::ObservedComplete,
+    )
+    .await;
+    assert_eq!(
         need(receiving::retain(stage, org, collection, vec![deposit(2)]).await),
         0
     );
@@ -209,6 +229,8 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
     let control = json!({"network":"base_sepolia","address":address,"child":Uuid::new_v4(),"credential_id":"protocol_only_public_id"});
     let balance = json!({"assets":[{"symbol":"USDC","raw":"100000000"},{"symbol":"ETH","raw":"1000000000000000000"}]});
     let input = |reference: &str| transfers::Create {
+        asset: None,
+        fee_sponsorship_requested: false,
         wallet_id: wallet,
         merchant_reference: reference.into(),
         recipient: recipient.clone(),
@@ -217,24 +239,95 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
         source_token_account: None,
         destination_token_account: None,
     };
-    let plan = transfers::Plan::BaseSepolia(azums_providers::native::usdc::BaseUsdcTransfer {
+    let plan = quoted_plan(azums_providers::native::usdc::BaseUsdcTransfer {
         sender: address.clone(),
         recipient: recipient.clone(),
         amount_raw: "1000000".into(),
         nonce: 0,
         gas_price_wei: "1000000".into(),
         gas_limit: 100000,
+        fee_quote: None,
     });
     let one = input("original_native_1");
     let two = input("original_native_2");
     let k1 = crypto::hash("original_native_1");
     let k2 = crypto::hash("original_native_2");
+    // Old policy bodies stay valid but never imply approval of new fee terms.
+    assert_eq!(
+        need(policy::read(stage, org).await)["policy"]["base_fee_estimates_acknowledged"],
+        false
+    );
+    assert!(
+        transfers::admit(
+            stage,
+            org,
+            user,
+            transfers::Admission {
+                company_quote: None,
+                k: &k1,
+                request_sha: &k1,
+                input: &one,
+                kind: "payout",
+                plan: &plan,
+                wallet: &control,
+                balance: &balance
+            }
+        )
+        .await
+        .is_err()
+    );
+    need(policy::change(stage,org,user,json!({"expected_revision":1,"enabled":true,"max_operation_raw":"1000000","max_daily_raw":"1500000","recipients":[recipient],"wallet_ids":[wallet],"testnet_unscreened_acknowledged":true,"base_fee_estimates_acknowledged":true,"valid_for_seconds":600}),Uuid::new_v4()).await);
+    let mut insufficient = one.clone();
+    insufficient.max_fee_raw = "100000000000".into(); // Execution alone, excluding L1/operator.
+    assert!(
+        transfers::admit(
+            stage,
+            org,
+            user,
+            transfers::Admission {
+                company_quote: None,
+                k: &k1,
+                request_sha: &k1,
+                input: &insufficient,
+                kind: "payout",
+                plan: &plan,
+                wallet: &control,
+                balance: &balance
+            }
+        )
+        .await
+        .is_err()
+    );
+    let mut missing_quote = plan.clone();
+    if let transfers::Plan::BaseSepolia(p) = &mut missing_quote {
+        p.fee_quote = None;
+    }
+    assert!(
+        transfers::admit(
+            stage,
+            org,
+            user,
+            transfers::Admission {
+                company_quote: None,
+                k: &k1,
+                request_sha: &k1,
+                input: &one,
+                kind: "payout",
+                plan: &missing_quote,
+                wallet: &control,
+                balance: &balance
+            }
+        )
+        .await
+        .is_err()
+    );
     let (a, b) = tokio::join!(
         transfers::admit(
             stage,
             org,
             user,
             transfers::Admission {
+                company_quote: None,
                 k: &k1,
                 request_sha: &k1,
                 input: &one,
@@ -249,6 +342,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
             org,
             user,
             transfers::Admission {
+                company_quote: None,
                 k: &k2,
                 request_sha: &k2,
                 input: &two,
@@ -262,7 +356,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
     assert_ne!(
         a.is_ok(),
         b.is_ok(),
-        "concurrent day reservations cannot exceed the limit"
+        "concurrent day reservations cannot exceed the limit: {a:?}; {b:?}"
     );
     let (id, k, original) = if let Ok(id) = a {
         (id, k1, one)
@@ -276,6 +370,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
                 org,
                 user,
                 transfers::Admission {
+                    company_quote: None,
                     k: &k,
                     request_sha: &k,
                     input: &original,
@@ -295,6 +390,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
             org,
             user,
             transfers::Admission {
+                company_quote: None,
                 k: &k,
                 request_sha: &"b".repeat(64),
                 input: &original,
@@ -325,6 +421,8 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
         );
         let (v, rs) = sig.serialize_compact();
         transfers::Signature {
+            fee_payer_signature: None,
+            event_account_signature: None,
             r: azums_providers::native::hex(&rs[..32]),
             s: azums_providers::native::hex(&rs[32..]),
             v: i32::from(v).to_string(),
@@ -407,7 +505,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
     let evidence = need(records::list(stage, org).await);
     assert_eq!(evidence["counts"]["unresolved_transfers"], 1);
     assert_eq!(evidence["recovery"][0]["replacement_authorized"], false);
-    assert_eq!(evidence["signed_receipts_available"], false);
+    assert_eq!(evidence["signed_receipts_available"], true);
     let foreign = need(records::list(stage, Uuid::new_v4()).await);
     assert_eq!(foreign["events"], json!([]));
     assert_eq!(foreign["recovery"], json!([]));
@@ -431,12 +529,21 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
             .is_err()
     );
     assert_eq!(a["batches"][0]["items"][0]["state"], "not_prepared");
-    need(policy::change(stage,org,user,json!({"expected_revision":1,"enabled":true,"max_operation_raw":"1000000","max_daily_raw":"5000000","recipients":[recipient],"wallet_ids":[wallet],"testnet_unscreened_acknowledged":true,"valid_for_seconds":600}),Uuid::new_v4()).await);
+    need(policy::change(stage,org,user,json!({"expected_revision":2,"enabled":true,"max_operation_raw":"1000000","max_daily_raw":"5000000","recipients":[recipient],"wallet_ids":[wallet],"testnet_unscreened_acknowledged":true,"base_fee_estimates_acknowledged":true,"valid_for_seconds":600}),Uuid::new_v4()).await);
     let child_key = crypto::hash(&crypto::hash(&format!("native-batch:{batch_id}:0")));
     let child_sha = crypto::hash(&json!({"kind":"batch_item","intent":item1}).to_string());
     let mut child_plan = plan.clone();
     if let transfers::Plan::BaseSepolia(p) = &mut child_plan {
         p.nonce = 1;
+    }
+    // A quote for the old nonce must fail rather than blessing a replacement.
+    if let transfers::Plan::BaseSepolia(p) = &child_plan {
+        assert!(
+            need(p.fee_quote.as_ref().ok_or("quote"))
+                .validate(p, now())
+                .is_err()
+        );
+        child_plan = quoted_plan(p.clone());
     }
     let child = need(
         transfers::admit(
@@ -444,6 +551,7 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
             org,
             user,
             transfers::Admission {
+                company_quote: None,
                 k: &child_key,
                 request_sha: &child_sha,
                 input: &item1,
@@ -612,9 +720,121 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
             .await
             .is_err()
     );
+    need(
+        db::query("UPDATE organizations SET status='active' WHERE id=$1")
+            .bind(org)
+            .execute(pool)
+            .await,
+    );
+    super::super::wallet_ownership::assert_storage(stage, org, user, &headers).await;
     webhooks::assert_storage(stage, org, user, &headers).await;
+    finality::assert_failed_original(stage, org, id).await;
+    let native_receipt = outcomes::assert_storage(
+        stage,
+        org,
+        user,
+        &headers,
+        "transfer",
+        id,
+        azums_providers::native_receipts::Status::FailedFinalized,
+    )
+    .await;
+    need(
+        route(
+            stage,
+            &Method::GET,
+            &format!("/v1/organizations/{org}/native/outcomes"),
+            &api,
+            json!({}),
+            Uuid::new_v4(),
+        )
+        .await,
+    );
+    assert!(route(stage,&Method::POST,&format!("/v1/organizations/{org}/native/outcomes/transfer/{id}/issue"),&api,json!({"expected_source_sha256":native_receipt["receipt"]["document"]["source_sha256"]}),Uuid::new_v4()).await.is_err(),"a read-only key cannot borrow the owner's cookie to issue receipts");
+    let activity = need(
+        super::super::workflows::route(
+            stage,
+            &Method::GET,
+            &format!("/v1/organizations/{org}/workflows/native_transfer/{id}"),
+            &headers,
+        )
+        .await,
+    );
+    assert_eq!(activity["phase"], "failed");
+    assert_eq!(activity["service"], "payouts");
+    assert_eq!(activity["amount"]["raw"], "1000000");
+    assert_eq!(activity["amount"]["decimals"], 6);
+    let checkout_activity = need(
+        super::super::workflows::route(
+            stage,
+            &Method::GET,
+            &format!(
+                "/v1/organizations/{org}/workflows/native_checkout/{}",
+                need(orders::list(stage, org, None).await)["orders"][0]["id"]
+                    .as_str()
+                    .unwrap_or("invalid")
+            ),
+            &headers,
+        )
+        .await,
+    );
+    assert_eq!(checkout_activity["phase"], "recorded");
+    assert_eq!(checkout_activity["stablecoin_settlement_asserted"], false);
+    let limited = need(
+        super::super::workflows::route(
+            stage,
+            &Method::GET,
+            &format!("/v1/organizations/{org}/workflows"),
+            &api,
+        )
+        .await,
+    );
+    assert_eq!(
+        limited["operations"],
+        json!([]),
+        "a scoped key cannot borrow an owner cookie for activity reads"
+    );
+    assert!(
+        super::super::workflows::route(
+            stage,
+            &Method::GET,
+            &format!("/v1/organizations/{org}/workflows/native_transfer/{id}"),
+            &api
+        )
+        .await
+        .is_err()
+    );
+    if let Ok(path) = std::env::var("AZUMS_TEST_WORKFLOW_NATIVE_EVIDENCE") {
+        need(std::fs::write(
+            path,
+            need(serde_json::to_vec(&json!([activity, checkout_activity]))),
+        ));
+    }
     let evidence = need(std::env::var("AZUMS_TEST_NATIVE_CONTRACT_EVIDENCE"));
+    let invoice_response = usage::assert_storage(stage, org, user, &headers, &api).await;
+    fees::assert_storage(stage, org, id).await;
+    let compliance = compliance::assert_storage(stage, org, user, wallet, id, &headers, &api).await;
+    let automated = automated_sweeps::assert_storage(stage, org, user, wallet).await;
+    let solana_metadata = solana_pay::assert_storage(stage, org, user, &headers, wallet).await;
+    for section in ["billing", "outcomes", "compliance"] {
+        let mut conn = need(stage.pool.acquire().await);
+        let view =
+            need(super::super::staff_sections::read(&mut conn, &stage.config, section).await);
+        assert!(
+            view["total_count"].as_u64().is_some_and(|n| n > 0),
+            "canonical admin projection {section}"
+        );
+        assert_eq!(view["administrative_writes_enabled"], false);
+        assert_eq!(view["financial_execution_enabled"], false);
+        for forbidden in ["signature_cipher", "mfa_cipher", "seed_hex", "secret_key"] {
+            assert!(!view.to_string().contains(forbidden));
+        }
+    }
+    let gas = sponsorship::tests::assert_storage(stage).await;
+    cross_chain::assert_storage(stage).await;
     let responses = json!({
+        "get_v1_organizations_org_native_gas":gas,
+        "get_v1_organizations_org_native_compliance":compliance,
         "get_v1_organizations_org_native_collections":need(receiving::list(stage,org,None).await),
         "get_v1_organizations_org_native_orders":need(orders::list(stage,org,None).await),
         "post_v1_organizations_org_native_orders":need(orders::list(stage,org,Some(original_order_id)).await)["orders"][0],
@@ -624,10 +844,38 @@ pub(crate) async fn assert_storage_boundaries(stage: &IdentityState) {
         "get_v1_organizations_org_native_batches":need(batches::list(stage,org,None).await),
         "get_v1_organizations_org_native_treasury":need(treasury::list(stage,org).await),
         "get_v1_organizations_org_native_records":need(records::list(stage,org).await),
-        "get_v1_organizations_org_native_webhooks":need(webhooks::list(stage,org).await)
+        "get_v1_organizations_org_native_webhooks":need(webhooks::list(stage,org).await),
+        "get_v1_organizations_org_native_billing":need(usage::read(stage,org).await),
+        "get_v1_organizations_org_native_billing_invoices_id":need(usage::invoice(stage,org,need(uid(need(invoice_response["original_invoice_id"].as_str().ok_or("invoice"))))).await),
+        "post_v1_organizations_org_native_billing_invoices":invoice_response,
+        "get_v1_organizations_org_native_outcomes":need(outcomes::list(stage,org).await),
+        "get_v1_organizations_org_native_outcomes_kind_id":need(outcomes::preview(stage,org,"transfer",id).await),
+        "get_v1_organizations_org_native_outcomes_receipts_id":native_receipt,
+        "get_v1_organizations_org_native_treasury_policies":automated,
+        "get_v1_native_checkout_token_solana_pay":solana_metadata
     });
     need(std::fs::write(
         evidence,
         need(serde_json::to_vec(&responses)),
     ));
+}
+
+// Isolated read-evidence fixture only; production preparation obtains this
+// snapshot through Alchemy's network-verified fixed oracle adapter.
+pub(super) fn quoted_plan(
+    mut p: azums_providers::native::usdc::BaseUsdcTransfer,
+) -> transfers::Plan {
+    fn need<T, E: std::fmt::Debug>(r: std::result::Result<T, E>) -> T {
+        r.unwrap_or_else(|e| panic!("isolated fee snapshot: {e:?}"))
+    }
+
+    let execution = (need(p.gas_price_wei.parse::<u128>()) * u128::from(p.gas_limit)).to_string();
+    let total = need(azums_providers::balances::add_raw(&execution, "130"));
+    p.fee_quote = Some(need(serde_json::from_value(json!({
+    "unsigned_sha256":azums_providers::digest(&need(p.unsigned())),
+    "block_number":100,"block_hash":format!("0x{}","12".repeat(32)),"quoted_at_epoch":now(),
+    "execution_raw":execution,"l1_estimate_raw":"123","operator_estimate_raw":"7","total_estimate_raw":total,
+    "oracle_code_sha256":"a".repeat(64),"estimate_only":true,"onchain_total_cap_enforced":false
+    }))));
+    transfers::Plan::BaseSepolia(p)
 }

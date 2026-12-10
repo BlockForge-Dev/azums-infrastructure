@@ -1,0 +1,153 @@
+{
+  "status": "PASS_EXECUTED_LOCAL_DATABASE_CAPABILITY_PROBES_ONLY",
+  "source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "operator_sha256": "bc0568a8e7b76b0a322bc5715d9f46c4ca3e1f1152a3c777d7ede701193a8a8b",
+  "backup_helper_sha256": "8c28c9f0d0839975fce018453a891fe9236318ed98e85a06d59c97b67e2abe36",
+  "crypto_checks": {
+    "current_user_dpapi_roundtrip": true,
+    "authenticated_roundtrip": true,
+    "corruption_truncation_wrong_key_denied_before_restore": 3,
+    "size_limit_enforced": true
+  },
+  "original_local_archive_sha256": "b21250c7d98d15e478ed7de7ed9f0f5eba1093e24ec37f2c7ae77da6d4b2293a",
+  "elapsed_seconds": 166.572,
+  "facts": [
+    {
+      "check": "separate_restricted_session_principal",
+      "status": "PASS"
+    },
+    {
+      "check": "cannot_create_schema",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_grant_self_superuser",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_create_role",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_assume_owner",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_disable_financial_triggers",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_set_replication_bypass",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_truncate_financial_records",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_write_migration_journal",
+      "status": "PASS",
+      "expected_sqlstate": "42501"
+    },
+    {
+      "check": "cannot_delete_signed_receipt",
+      "status": "PASS",
+      "expected_sqlstate": "P0001"
+    },
+    {
+      "check": "normal_select_and_nonmutating_update_privilege",
+      "status": "PASS"
+    },
+    {
+      "check": "sqlx_existing_journal_table_ensure",
+      "status": "BLOCKED",
+      "sqlstate_permission_denied": true,
+      "full_api_startup_tested": false
+    }
+  ],
+  "provider_requests": 0,
+  "vps_used": false,
+  "actual_staging_records_copied": false,
+  "production_roles_changed": false,
+  "limitations": [
+    "Only disposable local roles were created.",
+    "This is not application-level tenant isolation, migration lifecycle or full financial regression acceptance under a new runtime role.",
+    "Do not deploy these lab grants to staging."
+  ],
+  "restore_probe": {
+    "facts": [
+      {
+        "check": "separate_restricted_session_principal",
+        "status": "PASS"
+      },
+      {
+        "check": "cannot_create_schema",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_grant_self_superuser",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_create_role",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_assume_owner",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_disable_financial_triggers",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_set_replication_bypass",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_truncate_financial_records",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_write_migration_journal",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "check": "cannot_delete_signed_receipt",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "check": "normal_select_and_nonmutating_update_privilege",
+        "status": "PASS"
+      },
+      {
+        "check": "sqlx_existing_journal_table_ensure",
+        "status": "BLOCKED",
+        "sqlstate_permission_denied": true,
+        "full_api_startup_tested": false
+      }
+    ],
+    "all_authoritative_rows_and_sequences_unchanged": true,
+    "public_security_definer_function_count": 0,
+    "grants_sha256": "00f5d88665a7939403b96300b802637efe88f14107282fa69a57f1404749bd13",
+    "full_application_suite_under_runtime_role": "NOT_TESTED",
+    "runtime_row_level_tenant_isolation": "NOT_TESTED_NOT_CONFERRED_BY_DML_GRANTS"
+  },
+  "verified_original_tables": 214
+}

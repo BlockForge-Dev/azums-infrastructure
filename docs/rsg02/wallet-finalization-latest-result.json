@@ -1,0 +1,10 @@
+{
+  "status": "STAGING_REPAIR_PASS_WALLET_CREATION_NOT_ACCEPTED",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/wallet-finalization-held-71184bf49de3-d6da1376",
+  "index_sha256": "c92f9e378661bb039c3b3709d9ccc47b9d11317846822386d39a59bdf8a26315",
+  "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+  "wallet_acceptance": false,
+  "final_transport_guard_packet": "evidence/reliability/RSG-02/2026-11-23/wallet-transport-final-71184bf49de3-f5d941e0",
+  "final_transport_guard_index_sha256": "b39b4c345b6381313ebb59db1c685888b30ebe88f23ddb5643429c6a7cd262e3",
+  "final_transport_guard_tests": 10
+}

@@ -1,0 +1,27 @@
+{
+  "critical_os_crash_boundaries": [
+    "before_signing_fence",
+    "after_signing_provider_commit",
+    "before_dispatch_fence",
+    "after_provider_commit",
+    "after_dispatch_fence"
+  ],
+  "direct_provider_failure_cases": [
+    "custody_outage",
+    "custody_revoked",
+    "custody_stale_credentials",
+    "delayed_signing_reply_retains_one_original_signature",
+    "screening_timeout",
+    "wallet_creation_reply_timeout_after_provider_commit"
+  ],
+  "provider_failover": {
+    "status": "NOT_APPLICABLE",
+    "reason": "No automatic multi-provider failover is supported; missing evidence stops new financial work safely."
+  },
+  "circuit_breaker": {
+    "status": "NOT_APPLICABLE",
+    "reason": "No universal circuit breaker is added; durable financial fences remain authoritative."
+  },
+  "webhook_jitter": "bounded deterministic exponential notification retry; no economic dispatch retries",
+  "scope": "Named cases only; not exhaustive state-space or production certification"
+}

@@ -36,6 +36,8 @@ import { EmptyState } from "../ui/azums-presentation";
 import { useSession, ErrorNotice } from "./session";
 import { RecurringBilling } from "./recurring-billing";
 import { CurrencyQuotes } from "./currency-quotes";
+import { nativeCall } from "@/api/native-financial";
+import { NativeUsageStatements } from "./native-usage-statements";
 import {
   billingRecords,
   catalogPlanId,
@@ -64,6 +66,16 @@ export function BillingScreen() {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>();
   const root = [session.user.id, org.environment, org.id, "commercial"];
+  const nativeUsage = useQuery({
+    queryKey: [...root, "native-usage", [...org.permissions].sort().join(",")],
+    queryFn: ({ signal }) =>
+      nativeCall(
+        "get_v1_organizations_org_native_billing",
+        { org: org.id },
+        { signal },
+      ),
+    retry: false,
+  });
   const status = useQuery({
     queryKey: [...root, "status"],
     queryFn: ({ signal }) =>
@@ -159,6 +171,27 @@ export function BillingScreen() {
           Number((BigInt(seats) * 10000n) / BigInt(includedSeats)),
         )
       : null;
+  const usageBps = (
+    used: number | undefined,
+    included: number | null | undefined,
+  ) =>
+    used !== undefined &&
+    included !== null &&
+    included !== undefined &&
+    included > 0
+      ? Math.min(10000, Number((BigInt(used) * 10000n) / BigInt(included)))
+      : null;
+  const operationBps = usageBps(
+    nativeUsage.data?.usage.completed_operations,
+    current?.monthly_completed_operations,
+  );
+  const walletBps = usageBps(
+    nativeUsage.data?.usage.active_wallets,
+    current?.monthly_active_wallets,
+  );
+  const measuredBps = [seatBps, operationBps, walletBps].filter(
+    (n): n is number => n !== null,
+  );
   const pending = pendingRenewals(subscriptions.data?.dispatches ?? []);
   const selectedOrder = selected?.checkoutId
     ? orders.data?.checkouts.find((o) => o.id === selected.checkoutId)
@@ -256,8 +289,12 @@ export function BillingScreen() {
         />
         <MetricCard
           label="Meters near limit"
-          value={seatBps === null ? "—" : String(seatBps >= 8000 ? 1 : 0)}
-          change={seatBps === null ? "" : "80%+"}
+          value={
+            measuredBps.length
+              ? String(measuredBps.filter((n) => n >= 8000).length)
+              : "—"
+          }
+          change={measuredBps.length ? "80%+" : ""}
           footnote="of measured allowances"
           icon={<Gauge />}
         />
@@ -285,15 +322,15 @@ export function BillingScreen() {
           {[
             {
               label: "Completed operations",
-              used: null,
+              used: nativeUsage.data?.usage.completed_operations ?? null,
               included: current?.monthly_completed_operations ?? null,
-              bps: null,
+              bps: operationBps,
             },
             {
               label: "Active wallets",
-              used: null,
+              used: nativeUsage.data?.usage.active_wallets ?? null,
               included: current?.monthly_active_wallets ?? null,
-              bps: null,
+              bps: walletBps,
             },
             {
               label: "Team seats",
@@ -312,7 +349,9 @@ export function BillingScreen() {
                   <small>
                     {meter.used === null
                       ? "Measurement not connected"
-                      : `${meter.used.toLocaleString("en-US")} of ${meter.included ?? "custom"} included`}
+                      : meter.included === null
+                        ? `${meter.used.toLocaleString("en-US")} measured`
+                        : `${meter.used.toLocaleString("en-US")} of ${meter.included} included`}
                     {meter.used === null && meter.included !== null
                       ? ` · ${meter.included.toLocaleString("en-US")} included`
                       : ""}
@@ -344,6 +383,11 @@ export function BillingScreen() {
             : "Variable fees are not inferred from wallet balances or payment totals."}
         </p>
       </div>
+      <NativeUsageStatements
+        key={`${session.user.id}:${org.id}:${org.environment}:${org.permissions.join(",")}`}
+        value={nativeUsage.data}
+        onRefresh={() => nativeUsage.refetch()}
+      />
       <div className="section-heading">
         <div>
           <h2>Plans</h2>

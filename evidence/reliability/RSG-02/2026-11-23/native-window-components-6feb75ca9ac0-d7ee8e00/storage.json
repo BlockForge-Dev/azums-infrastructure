@@ -1,0 +1,145 @@
+{
+  "status": "PASS_LOCAL_NATIVE_DEVICE_WINDOW_STORAGE",
+  "facts": [
+    {
+      "check": "schema71_to72_preserves_historical_guard_registration_and_finalization",
+      "status": "PASS"
+    },
+    {
+      "check": "all_history_and_new_authorization_triggers_enabled_during_tests",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_complete_activity_inventory",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_complete_child_inventory",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_includes_parent_inception_activity",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_all_activity_states_checked",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_matching_activity_count",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_credential_binding_count",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_after_child_ids",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_observed_epoch",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_provider_epoch",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_intent_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "rejects_permission_over_15_minutes",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_api_cannot_create_authorization",
+      "status": "PASS"
+    },
+    {
+      "check": "disconnect_before_commit_leaves_no_partial_disposition_or_window",
+      "status": "PASS"
+    },
+    {
+      "check": "competing_authorizations_commit_exactly_one_window",
+      "status": "PASS"
+    },
+    {
+      "check": "authorization_never_resets_original_unknown_attempt_or_saved_key",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_rust_reservation_sql_has_exactly_one_concurrent_winner",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_rust_dispatch_sql_has_exactly_one_concurrent_winner",
+      "status": "PASS"
+    },
+    {
+      "check": "dispatch_requires_a_separate_live_runtime_role_watchdog",
+      "status": "PASS"
+    },
+    {
+      "check": "consumed_counter_cannot_be_reset",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen_request_cannot_be_replaced",
+      "status": "PASS"
+    },
+    {
+      "check": "crash_or_timeout_after_dispatch_cannot_authorize_resubmission",
+      "status": "PASS"
+    },
+    {
+      "check": "late_response_is_append_only_evidence_after_uncertain_closure",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_resolution_cannot_omit_consumed_window",
+      "status": "PASS"
+    },
+    {
+      "check": "different_activity_cannot_replace_observed_provider_reply",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_cannot_insert_provider_evidence",
+      "status": "PASS"
+    },
+    {
+      "check": "positive_fixture_resolution_binds_exact_consumed_window_and_activity",
+      "status": "PASS"
+    },
+    {
+      "check": "only_resolved_fixture_can_connect_without_replacing_original_unknown_history",
+      "status": "PASS"
+    },
+    {
+      "check": "append_only_turnkey_device_request_dispositions",
+      "status": "PASS"
+    },
+    {
+      "check": "append_only_turnkey_native_provider_replies",
+      "status": "PASS"
+    },
+    {
+      "check": "provider_reply_and_disposition_history_have_no_role_mutation_or_ddl_authority",
+      "status": "PASS"
+    },
+    {
+      "check": "closed_window_cannot_be_rearmed",
+      "status": "PASS"
+    },
+    {
+      "check": "independent_watchdog_closes_expired_unused_window_without_external_effect",
+      "status": "PASS"
+    }
+  ],
+  "source_unchanged": true,
+  "provider_queries": 0,
+  "staging_changed": false,
+  "fixture_scope": "historical synthetic database restoration only, all tested operations with enabled triggers and restricted roles; not genuine provider acceptance"
+}

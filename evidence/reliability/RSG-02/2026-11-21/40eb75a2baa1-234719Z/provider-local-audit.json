@@ -1,0 +1,81 @@
+{
+  "operation": "RSG02-PROVIDER-LOCAL-AUDIT",
+  "observed_utc": "2026-11-21T22:43:46.427333+00:00",
+  "scope": "Local file/schema inspection only; no credentials emitted, signatures made or provider calls",
+  "entries": [
+    {
+      "provider": "Alchemy",
+      "local_file": "alchemy-staging.json",
+      "present": true,
+      "account_state": "NOT_VERIFIED",
+      "current_connectivity": "NOT_TESTED",
+      "actual_permissions": "NOT_VERIFIED",
+      "credits_and_expiry": "NOT_VERIFIED",
+      "production_approved": false,
+      "readable_json": true,
+      "application_binding": true,
+      "network_binding": true,
+      "key_shape_valid": true
+    },
+    {
+      "provider": "Turnkey platform",
+      "local_file": "turnkey-staging.json",
+      "present": true,
+      "account_state": "NOT_VERIFIED",
+      "current_connectivity": "NOT_TESTED",
+      "actual_permissions": "NOT_VERIFIED",
+      "credits_and_expiry": "NOT_VERIFIED",
+      "production_approved": false,
+      "readable_json": true,
+      "role": "platform_staging",
+      "organization_id_present": true,
+      "organization_id_shape_valid": true,
+      "key_fields_present": true,
+      "application_mount_allowed": true
+    },
+    {
+      "provider": "Turnkey operator customer test",
+      "local_file": "turnkey-customer-local.json",
+      "present": true,
+      "account_state": "NOT_VERIFIED",
+      "current_connectivity": "NOT_TESTED",
+      "actual_permissions": "NOT_VERIFIED",
+      "credits_and_expiry": "NOT_VERIFIED",
+      "production_approved": false,
+      "readable_json": true,
+      "role": "customer_local",
+      "organization_id_present": false,
+      "organization_id_shape_valid": false,
+      "key_fields_present": true,
+      "application_mount_allowed": false
+    },
+    {
+      "provider": "Paystack",
+      "local_file": "paystack-test.json",
+      "present": true,
+      "account_state": "NOT_VERIFIED",
+      "current_connectivity": "NOT_TESTED",
+      "actual_permissions": "NOT_VERIFIED",
+      "credits_and_expiry": "NOT_VERIFIED",
+      "production_approved": false,
+      "readable_json": true,
+      "test_mode_declared": true,
+      "test_key_prefix_valid": true,
+      "integration_binding_present": true
+    },
+    {
+      "provider": "AnChain",
+      "local_file": "anchain-staging.json",
+      "present": false,
+      "account_state": "NOT_VERIFIED",
+      "current_connectivity": "NOT_TESTED",
+      "actual_permissions": "NOT_VERIFIED",
+      "credits_and_expiry": "NOT_VERIFIED",
+      "production_approved": false
+    }
+  ],
+  "provider_account_requests": 0,
+  "provider_credits_consumed": 0,
+  "vps_used": false,
+  "production_approved": false
+}

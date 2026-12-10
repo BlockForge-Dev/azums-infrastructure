@@ -1,0 +1,659 @@
+{
+  "operation": "RSG02-STAGING-SECURITY-READONLY-20261122",
+  "observed_utc": "2026-11-22T05:30:12.037627+00:00",
+  "ssh": {
+    "exit_code": 0,
+    "settings": {
+      "logingracetime": "120",
+      "maxauthtries": "6",
+      "maxsessions": "10",
+      "permitrootlogin": "yes",
+      "pubkeyauthentication": "yes",
+      "passwordauthentication": "yes",
+      "kbdinteractiveauthentication": "no",
+      "permitemptypasswords": "no",
+      "authenticationmethods": "any"
+    },
+    "match_context_tested": false
+  },
+  "ufw": {
+    "exit_code": 0,
+    "stdout": "Status: inactive\n"
+  },
+  "filtering_summary": {
+    "backend": "nft",
+    "chain_count": 22,
+    "rule_count": 81,
+    "input_chain_present": false,
+    "forward_policies": [
+      {
+        "family": "ip",
+        "policy": "drop"
+      },
+      {
+        "family": "ip6",
+        "policy": "accept"
+      }
+    ]
+  },
+  "staging_containers": [
+    {
+      "name": "azums-staging-presentation-1",
+      "image_id": "sha256:dcb9cbd2c6427cd48840670051839d5d1666986a7dd43cdf94f6fd88fb6be1b0",
+      "image_reference": "azums-app:real_20261120T113531Z_09c8897a",
+      "user": "node",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "3000/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [],
+      "flags": {}
+    },
+    {
+      "name": "azums-staging-web-1",
+      "image_id": "sha256:dcb9cbd2c6427cd48840670051839d5d1666986a7dd43cdf94f6fd88fb6be1b0",
+      "image_reference": "azums-app:real_20261120T113531Z_09c8897a",
+      "user": "node",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "3000/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [],
+      "flags": {}
+    },
+    {
+      "name": "azums-staging-api-1",
+      "image_id": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "user": "10001",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "8080/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [
+        {
+          "destination": "/run/secrets/alchemy_staging",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/anchain_staging",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/billing_fixed_catalog",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/billing_test_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/paystack_test",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/turnkey_platform_staging",
+          "writable": false,
+          "type": "bind"
+        }
+      ],
+      "flags": {
+        "AZUMS_SIGNER_FIXTURE_ENABLED": "false",
+        "AZUMS_PAYSTACK_ENABLED": "true",
+        "AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY": "false",
+        "AZUMS_FAULTS_ENABLED": "false",
+        "AZUMS_LAB_ENABLED": "false",
+        "AZUMS_NATIVE_WALLETS_ENABLED": "true",
+        "AZUMS_ENV": "staging",
+        "AZUMS_PAYSTACK_RECURRING_READY": "false"
+      }
+    },
+    {
+      "name": "azums-staging-payment-worker-1",
+      "image_id": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "user": "10001",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "8080/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [
+        {
+          "destination": "/run/secrets/billing_fixed_catalog",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/billing_test_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/paystack_test",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "writable": false,
+          "type": "bind"
+        }
+      ],
+      "flags": {
+        "AZUMS_SIGNER_FIXTURE_ENABLED": "false",
+        "AZUMS_PAYSTACK_ENABLED": "true",
+        "AZUMS_PAYSTACK_TEST_TRANSPORT_ONLY": "false",
+        "AZUMS_FAULTS_ENABLED": "false",
+        "AZUMS_LAB_ENABLED": "false",
+        "AZUMS_ENV": "staging",
+        "AZUMS_PAYSTACK_RECURRING_READY": "false"
+      }
+    },
+    {
+      "name": "azums-staging-native-observer-1",
+      "image_id": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "user": "10001",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "8080/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [
+        {
+          "destination": "/run/secrets/alchemy_staging",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/database_url",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/turnkey_platform_staging",
+          "writable": false,
+          "type": "bind"
+        }
+      ],
+      "flags": {
+        "AZUMS_PAYSTACK_ENABLED": "false",
+        "AZUMS_NATIVE_WALLETS_ENABLED": "true",
+        "AZUMS_ENV": "staging"
+      }
+    },
+    {
+      "name": "azums-staging-mailer-1",
+      "image_id": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+      "image_reference": "azums-real:real_20261120T112123Z_0b3cf3f1",
+      "user": "10001",
+      "read_only": true,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges:true"
+      ],
+      "ports": {
+        "8080/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [
+        {
+          "destination": "/run/secrets/database_url",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/identity_key",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/sandbox_token",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/run/secrets/zoho_smtp_password",
+          "writable": false,
+          "type": "bind"
+        }
+      ],
+      "flags": {
+        "AZUMS_SIGNER_FIXTURE_ENABLED": "false",
+        "AZUMS_PAYSTACK_ENABLED": "false",
+        "AZUMS_FAULTS_ENABLED": "false",
+        "AZUMS_LAB_ENABLED": "false",
+        "AZUMS_ENV": "staging"
+      }
+    },
+    {
+      "name": "azums-staging-postgres-1",
+      "image_id": "sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+      "image_reference": "postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+      "user": "",
+      "read_only": false,
+      "cpu_nanos": 0,
+      "memory_limit": 0,
+      "pids_limit": null,
+      "privileged": false,
+      "cap_add": null,
+      "cap_drop": null,
+      "security_options": null,
+      "ports": {
+        "5432/tcp": null
+      },
+      "restart": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "logging": {
+        "driver": "json-file",
+        "bounded_options": {}
+      },
+      "mounts": [
+        {
+          "destination": "/run/secrets/postgres_password",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "destination": "/var/lib/postgresql/data",
+          "writable": true,
+          "type": "volume"
+        }
+      ],
+      "flags": {}
+    }
+  ],
+  "provider_metadata": [
+    {
+      "provider_kind": "alchemy",
+      "consumers": [
+        "azums-staging-api-1",
+        "azums-staging-native-observer-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/alchemy_staging",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 258,
+        "modified_epoch": 1794958352.9047706
+      },
+      "key_present": true,
+      "application_is_staging": true,
+      "networks": [
+        "solana_devnet",
+        "base_sepolia"
+      ],
+      "unrecognized_network_present": false,
+      "capture_timestamp_present": true,
+      "status": "METADATA_READ"
+    },
+    {
+      "provider_kind": "turnkey_platform",
+      "consumers": [
+        "azums-staging-api-1",
+        "azums-staging-native-observer-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/turnkey_platform_staging",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 373,
+        "modified_epoch": 1794991586.1979198
+      },
+      "role": "platform_staging",
+      "organization_id": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+      "public_key_present": true,
+      "private_credential_present": true,
+      "provider_permission_verified": false,
+      "status": "METADATA_READ"
+    },
+    {
+      "provider_kind": "anchain",
+      "consumers": [
+        "azums-staging-api-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/anchain_staging",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 147,
+        "modified_epoch": 1795077249.484241
+      },
+      "declared_provider": "anchain_data",
+      "environment": "staging",
+      "key_present": true,
+      "screening_coverage_verified": false,
+      "status": "METADATA_READ"
+    },
+    {
+      "provider_kind": "paystack_test",
+      "consumers": [
+        "azums-staging-api-1",
+        "azums-staging-payment-worker-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/paystack_test",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 185,
+        "modified_epoch": 1794958807.7405608
+      },
+      "mode": "test",
+      "key_present": true,
+      "test_prefix": true,
+      "live_prefix": false,
+      "webhook_signing_secret_present": false,
+      "status": "METADATA_READ"
+    },
+    {
+      "provider_kind": "paystack_api_key",
+      "consumers": [
+        "azums-staging-api-1",
+        "azums-staging-payment-worker-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/billing_test_key",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 48,
+        "modified_epoch": 1795043924.0115716
+      },
+      "key_present": true,
+      "test_prefix": true,
+      "live_prefix": false
+    },
+    {
+      "provider_kind": "paystack_catalog",
+      "consumers": [
+        "azums-staging-api-1",
+        "azums-staging-payment-worker-1"
+      ],
+      "mounted_read_only": true,
+      "destination": "/run/secrets/billing_fixed_catalog",
+      "file_metadata": {
+        "mode": "0o444",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 2235,
+        "modified_epoch": 1795043924.0117395
+      },
+      "version": "founder-proposed-v1-2026-11-17",
+      "approved": false,
+      "plan_count": 6,
+      "currencies": [
+        "NGN"
+      ],
+      "intervals": [
+        "annually",
+        "monthly"
+      ],
+      "renewal_modes": [
+        "automatic"
+      ],
+      "provider_plan_bindings": 6,
+      "settlement_reference_present": true,
+      "status": "METADATA_READ"
+    }
+  ],
+  "gateway": [
+    {
+      "name": "azums-website-caddy-1",
+      "image": "caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "mounted_config_sha256": "23133b0f2e90dad4360bc0e6a8058f8a9b89e472038147987634135a3c0042d7",
+      "mount_read_only": true,
+      "file_metadata": {
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0,
+        "bytes": 3373,
+        "modified_epoch": 1795039699.3435357
+      },
+      "staging_host_present": true,
+      "production_also_routed": true,
+      "admin_api_off": true,
+      "trusted_proxies_configured": true,
+      "trusted_proxies_strict": true,
+      "client_ip_cloudflare": true,
+      "authentication_directives_present": {
+        "basic_auth": false,
+        "basicauth": false,
+        "forward_auth": false,
+        "authenticate": false,
+        "authorize": false,
+        "tls_client_auth": false
+      },
+      "internal_path_mentioned": false,
+      "administrative_path_patterns": [
+        "/admin",
+        "/admin/*",
+        "/diagnostics",
+        "/diagnostics/*",
+        "/health",
+        "/health/*",
+        "/jobs",
+        "/jobs/*",
+        "/legacy",
+        "/operator",
+        "/operator/*",
+        "/v1/*",
+        "/v1/auth/local-mailbox",
+        "/v1/auth/local-mailbox/*",
+        "/v1/billing/provider-callback",
+        "/v1/pricing",
+        "/v1/pricing/currencies",
+        "/v1/public/beta-requests",
+        "/v1/sandbox",
+        "/v1/sandbox/*"
+      ],
+      "reverse_proxy_targets": [
+        "production-api:8080",
+        "website:8080",
+        "{backend}:8080",
+        "{presentation}:8080"
+      ],
+      "runtime_config_equivalence_verified": false
+    }
+  ],
+  "database_metadata": {
+    "exit_code": 0,
+    "stdout": "BEGIN\n{\"current_role\" : \"azums_staging\", \"database\" : \"azums_staging\", \"database_owner\" : \"azums_staging\", \"connection_limit\" : -1}\n[{\"role\" : \"azums_staging\", \"superuser\" : true, \"create_role\" : true, \"create_database\" : true, \"bypass_rls\" : true, \"replication\" : true, \"can_login\" : true, \"connection_limit\" : -1}]\n[{\"usename\":\"azums_staging\",\"backend_type\":\"client backend\",\"count\":14}]\n[{\"nspname\":\"public\",\"owner\":\"pg_database_owner\"}]\n{\"public_tables\" : 171, \"rls_enabled\" : 0, \"rls_forced\" : 0}\n[{\"contype\":\"f\",\"count\":302}, \n {\"contype\":\"t\",\"count\":4}, \n {\"contype\":\"c\",\"count\":404}, \n {\"contype\":\"u\",\"count\":222}, \n {\"contype\":\"p\",\"count\":171}]\n{\"noninternal_triggers\" : 157, \"disabled_noninternal_triggers\" : 0}\nCOMMIT\n"
+  },
+  "backup_config_found_in_bounded_scan": false,
+  "documented_backup_directories_found": 0,
+  "anonymous_https": [
+    {
+      "method": "HEAD",
+      "host": "staging.getazums.com",
+      "path": "/internal",
+      "status": 200,
+      "redirect_scheme": null,
+      "redirect_host": null,
+      "redirect_followed": false,
+      "credentials_sent": false,
+      "cookie_values_retained": false,
+      "tls_verified": true
+    },
+    {
+      "method": "HEAD",
+      "host": "staging.getazums.com",
+      "path": "/v1/internal/overview",
+      "status": 403,
+      "redirect_scheme": null,
+      "redirect_host": null,
+      "redirect_followed": false,
+      "credentials_sent": false,
+      "cookie_values_retained": false,
+      "tls_verified": true
+    }
+  ],
+  "limitations": [
+    "No provider permission, connectivity, quota or screening request performed.",
+    "SSH Match context and external Hostinger/Cloudflare settings not queried.",
+    "Gateway findings describe the mounted file, not in-memory configuration attestation.",
+    "No customer rows, database URL credentials, private customer keys or backup contents read.",
+    "Backup scan is restricted to documented directories, not an exhaustive filesystem search.",
+    "Static configuration alone does not prove enforcement."
+  ],
+  "provider_requests": 0,
+  "remote_mutations": false
+}

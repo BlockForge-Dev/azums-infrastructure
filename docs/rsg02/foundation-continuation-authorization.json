@@ -1,0 +1,23 @@
+{
+  "status": "APPROVED_EXACT_FOUNDATION_CONTINUATION_ONLY",
+  "approval_reference": "call_e1b0fd96b9ba411cad92a8f0475d810e:Approve this exact foundation continuation",
+  "request_sha256": "9298d7cc8edfc5f77ae1d448d8869979cd598abf2b24979ff6ec5923ad2d01f5",
+  "inputs_manifest_sha256": "07e231e6a0d05c4d2e0ae091a318246158524975e486bc8a5a953fdf51fb3d70",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "approved_utc": "2026-11-22T20:31:34.334543+00:00",
+  "limits": {
+    "pinned_ssh_sessions": 3,
+    "operation_seconds": 2700,
+    "api_maintenance_seconds": 1800,
+    "provider_spend_usd": 0
+  },
+  "authority": {
+    "staging_foundation": true,
+    "encrypted_staging_backup_local_restore": true,
+    "provider_calls": false,
+    "production_changes": false,
+    "wallet_creation": false,
+    "signing": false,
+    "fund_movement": false
+  }
+}

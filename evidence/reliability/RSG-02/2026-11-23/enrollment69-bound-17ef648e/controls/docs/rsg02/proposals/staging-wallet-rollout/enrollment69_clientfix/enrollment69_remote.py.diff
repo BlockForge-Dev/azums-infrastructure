@@ -1,0 +1,30 @@
+--- previous/enrollment69_remote.py
++++ corrected/enrollment69_remote.py
+@@ -73,6 +73,10 @@
+     return json.loads(result)
+ 
+ def verify_unused():
++    failed=BASE/'enrollment_9402a069-8dda-4b91-991a-a3f910ab6ee0'
++    assert json.loads((failed/'closed.json').read_text())['status']=='PASS_ENROLLMENT_SCOPE_REMOVED'
++    assert not any((failed/n).exists() for n in ('replacement_observation_dispatched_once.json','authorization.json','manual-scope.json','opened.json'))
++    assert sql("SELECT (SELECT count(*) FROM native_wallet_enrollments WHERE manual_attempt_id='9402a069-8dda-4b91-991a-a3f910ab6ee0')+(SELECT count(*) FROM turnkey_oneoff_creations WHERE id='9402a069-8dda-4b91-991a-a3f910ab6ee0')+(SELECT count(*) FROM turnkey_continuation_approvals WHERE candidate_id='9402a069-8dda-4b91-991a-a3f910ab6ee0');")=='0'
+     assert sql('SELECT count(*) FROM _sqlx_migrations WHERE success;')=='69'
+     assert sql("SELECT turnkey_unused_preparation(a) FROM turnkey_continuation_approvals a WHERE id='"+PRIOR+"';")=='t'
+     assert sql('SELECT count(*) FROM turnkey_preparation_abandonments;')=='0'
+@@ -100,7 +104,7 @@
+     query="SELECT json_build_object('current_user',current_user,'session_user',session_user,'schema_version',(SELECT count(*) FROM _sqlx_migrations WHERE success),'superuser',(SELECT rolsuper FROM pg_roles WHERE rolname=current_user),'operator_writes',has_table_privilege(current_user,'turnkey_preparation_abandonments','INSERT'),'observed_epoch',floor(extract(epoch FROM clock_timestamp()))::bigint);"
+     mount=next(m for m in common['volumes'] if m['target']=='/run/secrets/database_url')
+     script='export PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=5000"; exec psql "$(cat /run/secrets/database_url)" -XqAt -v ON_ERROR_STOP=1 -c "$1"'
+-    raw=run(['docker','run','--pull=never','--rm','--label','azums.test=rsg02-enrollment69-runtime-read','--network',network,'--read-only','--memory','128m','--cpus','0.25','--pids-limit','64','--cap-drop','ALL','--security-opt','no-new-privileges:true','--mount','type=bind,source='+mount['source']+',target=/run/secrets/database_url,readonly',pg['Image'],'sh','-c',script,'runtime-read',query],20)
++    raw=run(['docker','run','--pull=never','--rm','--label','azums.test=rsg02-enrollment69-runtime-read','--user','10001:10001','--network',network,'--read-only','--memory','128m','--cpus','0.25','--pids-limit','64','--cap-drop','ALL','--security-opt','no-new-privileges:true','--mount','type=bind,source='+mount['source']+',target=/run/secrets/database_url,readonly',pg['Image'],'sh','-c',script,'runtime-read',query],20)
+     return json.loads(raw)
+ 
+ def fresh_browser_handoff():
+@@ -155,6 +159,7 @@
+     backend=before_provider_dispatch(current,postgres,network,base)['watchdog_network']
+     old_hash=sql("SELECT encode(sha256(convert_to(to_jsonb(g)::text,'UTF8')),'hex') FROM turnkey_oneoff_creations g WHERE id='"+OLD+"';")
+     mark('watchdog_preflight');watchdog_end=start_watchdog(common,backend)
++    mark('runtime_readonly_client_preflight')
+     runtime=runtime_metadata(common,backend)
+     # Pinned running UI image is the previously accepted frontend handoff artifact.
+     frontend={'source_sha256':FRONTEND,'origin':'https://staging.getazums.com','handoff_checked':True,'observed_epoch':int(time.time())}

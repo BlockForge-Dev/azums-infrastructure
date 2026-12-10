@@ -1,0 +1,22 @@
+{
+  "status": "PASS_FRESH_ENCRYPTED_BACKUP_AND_LOCAL_SCHEMA71_PROOF",
+  "export_seconds": 220.562,
+  "archive_sha256": "1eba8dd28449aafc7eba06f84dfff6a2b5e518cbc6b4dc63f4d7246bb28cba39",
+  "probe": {
+    "original_sequences_unchanged": true,
+    "migrations_before": 70,
+    "migrations_after": 71,
+    "original_tables_verified": 219,
+    "original_column_values_unchanged": true,
+    "prior_migration_journal_unchanged": true,
+    "actual_runtime": "azums_staging_runtime",
+    "actual_readiness_http_status": 200,
+    "runtime_mounts_exclude_migrator_operator": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "host_ports_published": false,
+    "network": "network-disabled PostgreSQL clone namespace"
+  },
+  "incomplete_prior_export_preserved": true,
+  "old_api_recovered_before_new_attempt": true
+}

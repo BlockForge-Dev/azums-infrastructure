@@ -10,11 +10,13 @@ pub(super) struct Scope {
     pub organization_id: Uuid,
     pub owner_id: Uuid,
     pub provider_parent: Uuid,
-    issued_epoch: u64,
-    expires_epoch: u64,
+    pub(super) issued_epoch: u64,
+    pub(super) expires_epoch: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(super) continuation_id: Option<Uuid>,
 }
 impl Scope {
-    fn validate(
+    pub(super) fn validate(
         &self,
         environment: &str,
         origin: &str,
@@ -22,11 +24,16 @@ impl Scope {
     ) -> std::result::Result<(), &'static str> {
         if environment != "staging"
             || origin != "https://staging.getazums.com"
-            || ![
+            || (![
                 "ff2cd097-f846-4453-b395-a2c944c85771",
                 "f1577464-b68b-43c1-abc2-da162d1b7f17",
             ]
             .contains(&self.attempt_id.to_string().as_str())
+                && self.continuation_id.is_none())
+            || self.attempt_id.is_nil()
+            || self
+                .continuation_id
+                .is_some_and(|id| id.is_nil() || id == self.attempt_id)
             || self.organization_id.to_string() != "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8"
             || self.owner_id.to_string() != "163af4f1-ed18-4aad-ba8f-a791e2464c2e"
             || self.provider_parent.to_string() != "60d45888-5f74-48f4-bfcf-104c6ff09050"
@@ -76,11 +83,12 @@ pub(super) async fn available(
     let Some((scope, _)) = target(&state.config, org, s.user_id) else {
         return Ok(false);
     };
-    Ok(!consumed(&mut conn, scope.attempt_id, org).await?)
+    Ok(!consumed(&mut conn, &scope).await?)
 }
-pub(super) async fn consumed(conn: &mut PgConnection, attempt: Uuid, org: Uuid) -> Result<bool> {
-    Ok(db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1) OR EXISTS(SELECT 1 FROM turnkey_oneoff_creations WHERE organization_id=$2)")
-        .bind(attempt).bind(org).fetch_one(conn).await?)
+pub(super) async fn consumed(conn: &mut PgConnection, scope: &Scope) -> Result<bool> {
+    let scope_sha = crypto::hash(&serde_json::to_string(scope).map_err(|_| internal())?);
+    Ok(db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE manual_attempt_id=$1) OR EXISTS(SELECT 1 FROM native_wallet_accounts WHERE organization_id=$2) OR CASE WHEN $3::uuid IS NULL THEN EXISTS(SELECT 1 FROM turnkey_oneoff_creations WHERE organization_id=$2) ELSE NOT turnkey_continuation_enrollment_allowed($3,$1,$2,$4,$5,$6) END")
+        .bind(scope.attempt_id).bind(scope.organization_id).bind(scope.continuation_id).bind(scope.owner_id).bind(scope.provider_parent).bind(scope_sha).fetch_one(conn).await?)
 }
 pub(super) async fn watchdog(
     pool: &PgPool,
@@ -106,6 +114,8 @@ pub(super) async fn watchdog(
         .await
         .map_err(|_| "timeout evidence unavailable")?;
     }
+    db::query("UPDATE turnkey_native_device_windows SET state=CASE WHEN dispatch_attempts=0 THEN 'expired' ELSE 'unknown' END,closed_at=clock_timestamp(),closure_sha256=request_sha256 WHERE closed_at IS NULL AND expires_epoch<=floor(extract(epoch FROM clock_timestamp()))")
+        .execute(&mut *tx).await.map_err(|_|"native timeout closure unavailable")?;
     // An enrollment already bound to an armed attempt cannot be reset by expiry.
     db::query("UPDATE native_wallet_enrollments e SET state='expired',last_code='manual_credential_window_expired',updated_at=now() WHERE manual_attempt_id IS NOT NULL AND state IN ('awaiting_credential','awaiting_manual_approval') AND expires_at<=clock_timestamp() AND NOT EXISTS(SELECT 1 FROM turnkey_oneoff_creations g WHERE g.id=e.manual_attempt_id)").execute(&mut *tx).await.map_err(|_|"manual draft expiry unavailable")?;
     db::query("INSERT INTO turnkey_oneoff_watchdog_ticks(id) VALUES($1)")
@@ -350,7 +360,9 @@ pub(super) async fn assert_storage_boundaries(stage: &IdentityState) {
             .and_then(Value::as_str)
             .ok_or(()),
     );
-    let attestation = json!({"credentialId":data_encoding::BASE64URL_NOPAD.encode(&[7u8;32]),"clientDataJson":data_encoding::BASE64URL_NOPAD.encode(json!({"type":"webauthn.create","challenge":challenge,"origin":"https://staging.getazums.com","crossOrigin":false}).to_string().as_bytes()),"attestationObject":data_encoding::BASE64URL_NOPAD.encode(&[9u8;64]),"transports":["AUTHENTICATOR_TRANSPORT_INTERNAL"]});
+    let test_credential =
+        super::test_passkeys::Passkey::new(challenge, "https://staging.getazums.com", &[7u8; 32]);
+    let attestation = need(serde_json::to_value(&test_credential.attestation));
     let e = id.to_string();
     let route = ["wallet-enrollments", e.as_str(), "credential"];
     let ready = need(
@@ -453,9 +465,13 @@ pub(super) async fn assert_storage_boundaries(stage: &IdentityState) {
     );
     super::manual_reconciliation::assert_storage_boundaries(&state, id, &scope).await;
     let replacement = need(Uuid::parse_str("f1577464-b68b-43c1-abc2-da162d1b7f17"));
+    let replacement_scope = Scope {
+        attempt_id: replacement,
+        ..scope
+    };
     let mut conn = need(pool.acquire().await);
     assert!(
-        need(consumed(&mut conn, replacement, org).await),
+        need(consumed(&mut conn, &replacement_scope).await),
         "an existing guard consumes the workspace allowance even for a different candidate attempt"
     );
 }

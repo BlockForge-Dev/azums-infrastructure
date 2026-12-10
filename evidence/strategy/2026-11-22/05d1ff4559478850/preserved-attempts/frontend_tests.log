@@ -1,0 +1,98 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mC:/Users/hp/God/.local/strategy/2026-11-22-correctness/apps/web[39m
+
+ [32m✓[39m src/components/connected/native-cross-chain.test.tsx [2m([22m[2m6 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 1176[2mms[22m[39m
+   [33m[2m✓[22m[39m renders genuine empty records without invented transfer actions or average time [33m 824[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-wallets.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 6726[2mms[22m[39m
+   [33m[2m✓[22m[39m recovers a lost setup response after reload using the same reference and key even after admission closes [33m 3135[2mms[22m[39m
+   [33m[2m✓[22m[39m replays the original public attestation after a lost acknowledgement without a second passkey prompt [33m 1747[2mms[22m[39m
+   [33m[2m✓[22m[39m resumes the creator's durable setup after browser storage is cleared without a new creation request [33m 964[2mms[22m[39m
+   [33m[2m✓[22m[39m excludes stale and quarantined balances from the recent total while retaining their history [33m 871[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-cross-chain-actions.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m[33m 3891[2mms[22m[39m
+   [33m[2m✓[22m[39m reconciles an uncertain approval without asking the customer to sign again [33m 1782[2mms[22m[39m
+   [33m[2m✓[22m[39m rejects a signing request that differs from the reviewed parent before invoking a passkey [33m 1150[2mms[22m[39m
+   [33m[2m✓[22m[39m approves one original via passkey, suppresses concurrent clicks and does not automatically dispatch [33m 951[2mms[22m[39m
+ [32m✓[39m src/components/internal/console.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 2755[2mms[22m[39m
+   [33m[2m✓[22m[39m opens all thirteen admin sections through links instead of disabled navigation [33m 1150[2mms[22m[39m
+   [33m[2m✓[22m[39m renders the selected admin page and genuine-shaped financial records rather than the overview fallback [33m 1030[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps navigation viewable while refusing detailed records without a platform-read grant [33m 567[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-cross-chain-create.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 4475[2mms[22m[39m
+   [33m[2m✓[22m[39m retains exact six/nine/eighteen decimal intent and one request identity after a lost response [33m 2377[2mms[22m[39m
+   [33m[2m✓[22m[39m rejects missing destination consent without starting financial admission [33m 1323[2mms[22m[39m
+   [33m[2m✓[22m[39m suppresses concurrent submissions while the original admission is pending [33m 765[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-gas.test.tsx [2m([22m[2m4 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 1209[2mms[22m[39m
+   [33m[2m✓[22m[39m shows one genuine empty state without inventing a company budget or Base paymaster [33m 967[2mms[22m[39m
+ [2m[90m↓[39m[22m src/components/connected/native-usage-statements.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+ [32m✓[39m src/components/connected/checkout.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 3219[2mms[22m[39m
+   [33m[2m✓[22m[39m renders the exact remaining units and independently decodable backend destination QR [33m 1575[2mms[22m[39m
+   [33m[2m✓[22m[39m never presents a destination for a review hold or claims business fulfillment [33m 682[2mms[22m[39m
+   [33m[2m✓[22m[39m encodes the backend Solana Pay request and offers a wallet link for the exact checkout [33m 355[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-compliance.test.tsx [2m([22m[2m3 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 840[2mms[22m[39m
+   [33m[2m✓[22m[39m shows genuine empty records without inventing provider clearance or reviewer powers [33m 652[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-base-accounts.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 2477[2mms[22m[39m
+   [33m[2m✓[22m[39m shows actual empty registration state without claiming active coverage or creating accounts [33m 526[2mms[22m[39m
+   [33m[2m✓[22m[39m retains one original registration request after a lost acknowledgment [33m 1619[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-wallet-control.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1999[2mms[22m[39m
+   [33m[2m✓[22m[39m prepares ownership without automatically opening or approving a wallet passkey [33m 1254[2mms[22m[39m
+   [33m[2m✓[22m[39m reconciles a lost proof response without asking for a second signature [33m 410[2mms[22m[39m
+   [33m[2m✓[22m[39m concurrent clicks open only one customer prompt and retain the original target [33m 316[2mms[22m[39m
+ [32m✓[39m src/components/connected/native-base-sponsorship.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 3286[2mms[22m[39m
+   [33m[2m✓[22m[39m shows unconfigured gas honestly without preparing a payout or inventing an allocation [33m 692[2mms[22m[39m
+   [33m[2m✓[22m[39m rejects a foreign tenant gas response and never renders its journal [33m 581[2mms[22m[39m
+   [33m[2m✓[22m[39m retains an exact ETH policy and its original identity after a lost response and duplicate clicks [33m 1870[2mms[22m[39m
+ [32m✓[39m src/components/connected/mfa-secrets.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2479[2mms[22m[39m
+   [33m[2m✓[22m[39m encodes a locally generated QR that independently decodes to the exact server-issued TOTP URI [33m 1048[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps the setup key out of displayed input until revealed and copies only on user action [33m 1014[2mms[22m[39m
+ [32m✓[39m src/components/connected/auth-errors.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1042[2mms[22m[39m
+   [33m[2m✓[22m[39m shows only the credential message for invalid customer sign-in [33m 728[2mms[22m[39m
+ [32m✓[39m src/components/connected/workflow-activity.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1274[2mms[22m[39m
+   [33m[2m✓[22m[39m shows exact billing amounts, reads the next cursor and resets on a scope change [33m 917[2mms[22m[39m
+   [33m[2m✓[22m[39m shows a failed read without turning it into an empty successful activity list [33m 349[2mms[22m[39m
+ [32m✓[39m src/components/internal/lovable/enforcement-form.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 918[2mms[22m[39m
+   [33m[2m✓[22m[39m preserves read access without enabling a privileged change [33m 346[2mms[22m[39m
+   [33m[2m✓[22m[39m requires exact confirmation, prevents double click and retains the same intent after lost connectivity [33m 381[2mms[22m[39m
+ [32m✓[39m src/components/internal/lovable/financial-projection.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/api/reliability.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 693[2mms[22m[39m
+   [33m[2m✓[22m[39m matches exact integer raw units for a deterministic thousand-value corpus [33m 599[2mms[22m[39m
+ [32m✓[39m src/components/connected/session-lifecycle.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 645[2mms[22m[39m
+   [33m[2m✓[22m[39m never accepts a stale identity after Strict Mode cleanup and another refresh [33m 635[2mms[22m[39m
+ [32m✓[39m src/api/pricing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m src/api/commercial.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 164[2mms[22m[39m
+ [32m✓[39m src/api/native-wallets.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m src/api/client.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/components/internal/lovable/model.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [31m❯[39m src/api/retained-contract.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 28[2mms[22m[39m
+[31m   [31m×[31m decodes the retained actual M30 HTTP wires using the same browser validator[39m[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/site/contact.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+ [32m✓[39m src/api/workflows.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m src/api/native-financial.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m src/api/staff-restrictions.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m src/api/pending.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m src/components/connected/isolation.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+ [32m✓[39m src/api/wallet-ownership.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m src/api/identity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 107[2mms[22m[39m
+ [32m✓[39m src/api/integrations.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m src/components/connected/billing-data.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/connected/solution-journeys.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m uses existing routes and shows the complete workflow without issuing requests [33m 750[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/api/retained-contract.test.ts[2m > [22mdecodes the retained actual M30 HTTP wires using the same browser validator
+[31m[1mError[22m: ENOENT: no such file or directory, open 'C:\Users\hp\God\.local\strategy\2026-11-22-correctness\evidence\v2\m30\developer-scenarios.json'[39m
+[36m [2m❯[22m src/api/retained-contract.test.ts:[2m10:27[22m[39m
+    [90m  8|[39m     [32m"../../../../evidence/v2/m30/developer-scenarios.json"[39m[33m,[39m
+    [90m  9|[39m   )[33m;[39m
+    [90m 10|[39m   [35mconst[39m data [33m=[39m [33mJSON[39m[33m.[39m[34mparse[39m([34mreadFileSync[39m(file[33m,[39m [32m"utf8"[39m)) [35mas[39m {
+    [90m   |[39m                           [31m^[39m
+    [90m 11|[39m     wires[33m:[39m {
+    [90m 12|[39m       path[33m:[39m string[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m34 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (36)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m166 passed[39m[22m[2m | [22m[33m15 skipped[39m[90m (182)[39m
+[2m   Start at [22m 14:02:31
+[2m   Duration [22m 154.10s[2m (transform 6.51s, setup 46.66s, import 42.15s, tests 41.96s, environment 124.76s)[22m
+

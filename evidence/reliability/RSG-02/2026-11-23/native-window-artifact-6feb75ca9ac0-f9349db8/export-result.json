@@ -1,0 +1,23 @@
+{
+  "status": "BUILT_PENDING_RUNTIME_AND_FINAL_ACCEPTANCE",
+  "exit_code": 0,
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "checkpoint_commit": "102ff5ea9a8d359e10c30421462feac8a5c0c203",
+  "seconds": 1586.927,
+  "log_sha256": "a165d226c2d16732eac759aeb8848e0ec138914bd7bda07482f4c12b5860f30f",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "source_unchanged": true,
+  "image_id": "sha256:36c56cd91411af03d7bfe6e7d245e9d1d7024433846dad156e1fa7a6a6323de7",
+  "runtime_user": "10001:10001",
+  "tag": "azums-native-window:6feb75ca9ac0",
+  "archive": ".local/rsg02/20261121T222247Z-5e023960/native-stamp-completion-local/linux-6feb75ca9ac0-1ed876bd/backend-verified-oci.tar",
+  "archive_sha256": "1c44e55478ef6454482f266218f3b53da3c3bee91999d0eed3b0e9cb81d6ad46",
+  "archive_bytes": 41024512,
+  "oci_manifest_digest": "sha256:f5efd2ded0f8b70618db4340409f8132b7b3562df73ce4ea926091ecd8a28eac",
+  "oci_config_digest": "sha256:b1ab7499ffa929cad2239045891fb74e5a804c7b71017bef45467224bd6b6d46",
+  "verified_oci_blobs": 5,
+  "linux_binary_sha256": "f0cd38fd5b81d9f5d39a4a258a3edac036f990d7d66df0916d6d6ed7142dca26",
+  "uploaded": false
+}

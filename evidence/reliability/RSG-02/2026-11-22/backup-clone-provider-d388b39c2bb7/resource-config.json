@@ -1,0 +1,63 @@
+{
+  "status": "PASS_LOCAL_COMPOSE_MODEL_ONLY",
+  "operator_sha256": "e5050c6cce02085b2f53dd20e80a3f36b0077a1c46060f5b7b44cc039a30c6f8",
+  "inputs_sha256": {
+    "infra/real/compose.yaml": "97c0519e05c4ddce1ab53a3fb8d29ad9ed90c32a648bf6b2e30afe3432c3d583",
+    "infra/real/providers.staging.override.yaml": "ba56726831c817dadf9b28ad97713cf9b3069582bc4ae5f2bad6bb2a2ae4590b",
+    "infra/real/native-wallets.staging.override.yaml": "a44998e83c5872bcd51eb961db7e1e9d1a0e997fda500be6fc5c2c57e1383c6e",
+    "infra/real/observability.staging.override.yaml": "f5d96ba32e00b5e1eee9e5fded6eff20359dbdb1441c85151e1b87469635a4bc",
+    "infra/real/workflows.staging.override.yaml": "bb8fc2ed0c348b6d0070527128173517df8cd4274061c2e16da9420b5db3a38e",
+    "infra/real/anchain.staging.override.yaml": "5ddb87e3420de5bfc5e57bc5b3492d3d046bc827b8c52d2f898657773aeb87cf",
+    "infra/rsg02/staging-resources.override.yaml": "31fcd292dd15c59ce51e05118984a40302c7569942f703cede30e0e687716131"
+  },
+  "services": {
+    "postgres": {
+      "ram_ceiling_mib": 1536,
+      "cpu_ceiling": 0.75,
+      "pid_ceiling": 128
+    },
+    "api": {
+      "ram_ceiling_mib": 512,
+      "cpu_ceiling": 0.75,
+      "pid_ceiling": 128
+    },
+    "payment-worker": {
+      "ram_ceiling_mib": 384,
+      "cpu_ceiling": 0.4,
+      "pid_ceiling": 128
+    },
+    "native-observer": {
+      "ram_ceiling_mib": 384,
+      "cpu_ceiling": 0.3,
+      "pid_ceiling": 128
+    },
+    "mailer": {
+      "ram_ceiling_mib": 192,
+      "cpu_ceiling": 0.15,
+      "pid_ceiling": 64
+    },
+    "web": {
+      "ram_ceiling_mib": 512,
+      "cpu_ceiling": 0.5,
+      "pid_ceiling": 128
+    },
+    "presentation": {
+      "ram_ceiling_mib": 128,
+      "cpu_ceiling": 0.2,
+      "pid_ceiling": 64
+    }
+  },
+  "service_ram_ceiling_sum_mib": 3648,
+  "service_cpu_ceiling_sum": 3.05,
+  "networks_mounts_permissions_images_commands_unchanged_except_declared_postgres_tuning": true,
+  "all_environment_interpolation_supplied_from_synthetic_values": true,
+  "provider_secret_files_read": false,
+  "services_started": 0,
+  "provider_requests": 0,
+  "vps_used": false,
+  "limitations": [
+    "This validates model syntax and resource-only deltas, not capacity or hosted compatibility.",
+    "CPU ceilings total more than two cores and are not reservations.",
+    "Existing mounted secrets, image rollback, connection demand and approved provider budgets require separate deployment review."
+  ]
+}

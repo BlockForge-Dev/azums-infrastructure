@@ -1,0 +1,18 @@
+{
+  "status": "APPROVED_EXACT_SCHEMA69_REPLACEMENT_PREPARATION_ONLY",
+  "approval_reference": "founder-direct-approved-enrollment69-2026-11-23",
+  "user_answer": "approved",
+  "request_sha256": "93a65d20d3cfab3f58564d0c684c04235a81f25e0a74aa8d64bb10f03f695db4",
+  "inputs_sha256": "2f96e64d94c5cd2f2931635582d9ca30372444fa753791fbdcbe60d5e80d04fe",
+  "candidate_id": "9402a069-8dda-4b91-991a-a3f910ab6ee0",
+  "context": "Founder explicitly approved the bounded enrollment preparation after being directed to its approval card. This is registration/preparation approval only; exact frozen-intent creation approval remains separate.",
+  "max_ssh_sessions": 3,
+  "overall_seconds": 1800,
+  "maximum_provider_queries": 8,
+  "provider_deadline_seconds": 20,
+  "maximum_incremental_usd": "0.01",
+  "scope_seconds_at_most": 900,
+  "wallet_creation_authorized": false,
+  "signing_or_funds_authorized": false,
+  "production_changes_authorized": false
+}

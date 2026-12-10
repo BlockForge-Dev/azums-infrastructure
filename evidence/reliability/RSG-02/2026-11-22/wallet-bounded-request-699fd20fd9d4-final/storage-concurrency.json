@@ -1,0 +1,336 @@
+{
+  "status": "PASS_LOCAL_CONTINUATION_AND_BOUNDED_NONACCEPTANCE_STORAGE",
+  "operator_sha256": "17a830c8be583b15a2688377bd6240a761cdd84baea61bff0cab46c94f791c2b",
+  "migration_sha256": {
+    "migrations/0001_m06_foundation.sql": "8b0d28b3c49df39c1b1f4b58c184b32a9314957593010fa5b826e8bd107890a6",
+    "migrations/0002_m07_identity.sql": "f500e1551bd891f6f733bb94181359ed46582b95f26af50784fa6be45051f734",
+    "migrations/0003_v2_m08_fixtures.sql": "4e5437a7510c61d4a62016d976642234df0d129ee57f509332fa2dda329f8e37",
+    "migrations/0004_v2_m09_onboarding.sql": "0234c3c4ebd86f03f8b3293da363908fe66393864694e98b93875360f4aae8c5",
+    "migrations/0005_v2_m10_registry.sql": "1eba80e592e383241a40fdfe2d9baf0151a7bf7fc4b30e2593f26716d64300bf",
+    "migrations/0006_v2_m11_signers.sql": "334d346c3270936834665070b8895db611a52318174393ede776836e2ba7d6fb",
+    "migrations/0007_v2_m12_wallets.sql": "395d5724737c2e5f9bc0a1682172098e959eadc5aa0e3764a5fdb188d5ab51cf",
+    "migrations/0008_v2_m13_destinations.sql": "c37d693d74651e976c60d20c67b496752efa812dc78c62962090c1eaab3b2b12",
+    "migrations/0009_v2_m14_solana.sql": "529a89d17ef0b9b05215c703538da7ec91e470effb349d30d746af28f2e60c24",
+    "migrations/0010_v2_m15_base.sql": "2b2038a6568400b5bf9580bc398e079c59d14c27e43ae503e4ba274ee337e666",
+    "migrations/0011_v2_m16_collections.sql": "2ed71a6e97e43dd6cc07ef435e9383b11f4f1d3c6aa86839b50324b204b69960",
+    "migrations/0012_v2_m17_checkout.sql": "d8e14aca80ac49dd1902e04b0d0734a52c695e8c4dae4504fc5c4f4bcfa250d8",
+    "migrations/0013_v2_m18_payouts.sql": "0002004e3f4209f3923c23f97eff792c4d185605401e4c2956b04f4c8af59b46",
+    "migrations/0014_v2_m19_batches.sql": "04f0cf406df809c78ba3e0c7ed357ceb9f93d2a58a9fff21ca34175e748d749b",
+    "migrations/0015_v2_m20_financial_authorization.sql": "1fba7f2d5e180865f1739dd52b37f9ce72e6cb99529a32e22f52e9c8b64f38e2",
+    "migrations/0016_v2_m21_solana_sponsorship.sql": "305ba4c6ce215192dd74c91c2c7a6fa20a6cc31fb72905d75fe793ac3adcfc8a",
+    "migrations/0017_v2_m22_base_sponsorship.sql": "e98e6cf08d2cbc5ea075ac19e44de06f265895c9b345c0f6e7fce5b01fe534aa",
+    "migrations/0018_v2_m23_treasury.sql": "c9fe8bc6d2aa5e0e3929f8410324c1a66421f9dd433ad8dc8b375bdc51ab871a",
+    "migrations/0019_v2_m24_risk.sql": "c9c5bae4fb354b72069a0d79f99928b48d0347febbf02a66c6d1aa06cb6fc7bf",
+    "migrations/0020_v2_m25_cctp.sql": "cb16e589e7eb23916c24683658d0d5541504e143f17135ce4cafadd343ba5276",
+    "migrations/0021_v2_m26_outcomes.sql": "3f6a1474d9641e3025cc2223c688d6874a37446c98d3179ec05bd6e606d6160f",
+    "migrations/0022_v2_m27_evidence.sql": "84253cb30ce6a89c3bb538fb0191004dbc382c6037c1b9caf771c0e3669978f2",
+    "migrations/0023_v2_m28_recovery.sql": "b2b9c3b8a0ed6c2b3300665a41e586e12ee2ffda917759e7274acc387c90edfe",
+    "migrations/0024_v2_m29_billing.sql": "7d0e8d7d29d99d3bba4392d41520678b815a36807ae343df71e087526360d5df",
+    "migrations/0025_v2_m30_developer_support.sql": "33df4f937bda7d0e4f18ecbf94a50a2bed7168af560a569aaad792b5571eb818",
+    "migrations/0026_hosted_mail_delivery.sql": "d77b4a859de32185b8c7bc04d363579fa4e56d4b2b45e887fcb84dbbc8b7a0e9",
+    "migrations/0027_real_deployment_environments.sql": "e322ac3d32642bc824a63809e1b443574c2e4304afed591ae43bb94c899710f0",
+    "migrations/0028_commercial_plan_payments.sql": "6bf4fce2a16db55885ca65a3703de03feae4661968c48629fd3bb0d616c9c847",
+    "migrations/0029_native_customer_wallets.sql": "22fccbbdf0cd7416e77dafb5618a6231c13a8776c419de7175a84ec9379343ce",
+    "migrations/0030_billing_currency_quotes.sql": "dc5ea4c915d5ab894a95cd5e977c769ea6a0adf28bc3f5759d0d767eaa104be5",
+    "migrations/0031_recurring_subscription_lifecycle.sql": "166a6146caa186e5421fcc6a5cfd0595c1bbac21db1c17ba5115d48f2def5a52",
+    "migrations/0032_staff_access.sql": "d388b7115f1d3ebac843d4a2eb87efa5c084e5af6aaa7cabe7e30a3c628ad642",
+    "migrations/0033_website_beta_requests.sql": "aea58da4ce488517336fd38b7708cea4a167653a48b71c765137d7ae157a228a",
+    "migrations/0034_website_beta_confirmations.sql": "2168cccf715d9d66dc5baf2b4baad3c74a82c0b8105188d01e69f603b6d6ed97",
+    "migrations/0035_turnkey_oneoff_creation_guard.sql": "2022c811d5b2757f20327deb9e6a09301ccbc213dcf6a1be8475dd26a5e1b884",
+    "migrations/0036_mfa_setup_notices.sql": "ddfa16b08bc5550b3db6d2dd233bdb2a0c3158bd0688066bd597c1b32a659ff7",
+    "migrations/0037_staff_platform_reads.sql": "0fb514a4c62c2e68b9ce7fdd34ebe6bc10771615e44fc052c40e3c18c4f2e7e4",
+    "migrations/0038_unaccepted_subscription_closure.sql": "1bfac3a38fc3caa98979e66e00208bf5293499c97379c556794ffad86b9c188b",
+    "migrations/0039_manual_wallet_handoff.sql": "8f196fef3a2b45f479b4afc6087b18a7977a0c937e4459950b7046d91b9cc2e6",
+    "migrations/0040_worker_observability.sql": "ae372dfd117e7a049fc847254dc56384af051807666d09f35aa1ebe17bcd3351",
+    "migrations/0041_native_observer_scheduling.sql": "44d7a35208092d5bad84ef1384a97058fb2d7d56ca893fd77fb29418b515a8c5",
+    "migrations/0042_native_receiving_and_orders.sql": "de2557177b0a29d21daec14f8e02edee4e571bf56fd86112eadc928073adc21f",
+    "migrations/0043_native_transfer_admission.sql": "265bbb2ec0106b1804a43ce6018728edbfc2a555363f304b9759b2de923d919f",
+    "migrations/0044_native_webhooks.sql": "3eaa48a8cd465ec05b3f119184efe00439cb7ba3c855ba9366c61c75fb2dc15f",
+    "migrations/0045_native_signing_observations.sql": "3e118f30431cd190634f0b5d4d2b8629b69856724a107c12dd4ff35007fc1faa",
+    "migrations/0046_native_wallet_ownership.sql": "36d8ff1841e88cdfc21f31999350a467af1554b2eb869cc5c7f91c538a833a60",
+    "migrations/0047_native_finalized_failures.sql": "d9951457581366372871a104296ed75f62fd44ee08899a2764011710f4dfc61b",
+    "migrations/0048_native_usage_invoices.sql": "b2f48929d034b2cb559664c5c3f7748b003dd57b3e152bd5af02883c8188f4bd",
+    "migrations/0049_native_outcome_receipts.sql": "dfa90f63b3cb90882c6e7a0523f2cf1011bb840323c3b8e1186872dff66a3dc7",
+    "migrations/0050_native_sweep_policies.sql": "731b691e9a82e650719b613d81ae8501e55874e0fe0719a081aa642e871c70b3",
+    "migrations/0051_native_fee_evidence.sql": "f4487a78ab4786a088d789f08b72d4be1f2335ad039a6eee82585fb2d43b1fec",
+    "migrations/0052_native_base_fee_consent.sql": "6061ee1674e68221bd9bcb276d1b6a6d1a19f70e62bbd83194584f657eef2f0e",
+    "migrations/0053_native_compliance_review.sql": "a2c96536ba0d38464d56eabb2f6ecaed4acf1ccd242a80f6cfe64f36a3212653",
+    "migrations/0054_native_solana_sponsorship.sql": "8720137f3f2f5d8e501879f43a2e33aa13f9f9716c94fc2199f6a66eb163de77",
+    "migrations/0055_native_cross_chain_reservations.sql": "153555c90e7c78ea980c9eda7fe640ac1dab4c0f5a9251b3e5cfe1d345eee322",
+    "migrations/0056_native_cctp_source_archives.sql": "3db586c05ae3c27b923dbbe0442d3c24d33a6a4fa6636bc7938bd353845e0fa2",
+    "migrations/0057_native_base_smart_accounts.sql": "5ce1a8a66bb5f5c9a8be4f40c3e72158b51675793965e5fb6d9f81f3a31a05f2",
+    "migrations/0058_native_cross_chain_outcomes.sql": "7c5d1a24c3de5adc16955855a90a2a3b462119baaf3c9840f927c0e136add64f",
+    "migrations/0059_native_cctp_signing_recovery.sql": "974412cd3897296aa3bee69239c675e5749dc9c7b0f5e2639feb96b471359df6",
+    "migrations/0060_native_cctp_preparations.sql": "d7d1d95f81caed245e4e50badffd68d51226d3c926f4087d3fde167d4301070f",
+    "migrations/0061_native_cctp_attestations.sql": "8ea4d1539afba66002ad1b7887848e662e641e9f4ebc1f7ef670133f775b0510",
+    "migrations/0062_native_cctp_mint_preparations.sql": "9b089416d16d53154443b90eb4963f426c7e4e8cc57a60623d54043453ca1640",
+    "migrations/0063_native_base_paymaster_journal.sql": "e2b6a5592a4503da300e3a90e52277ff5c6c38b383c3678356da60efd993e33e",
+    "migrations/0064_native_test_asset_accounting.sql": "e7954be24d4c316f1cae340c218d8621a2514de4b09e31aa7b01dd25c9086010",
+    "migrations/0065_staff_organization_restrictions.sql": "bcb8ee5fd55be64281877ae77fe9693c9713735af99e5bc5057b987c70505e5c",
+    "migrations/0066_native_webhook_active_destinations.sql": "7a28de6e7689c27f837bf9c26b7980d21aeabd776b4153c9958dfa0360d25a50",
+    "migrations/0067_manual_wallet_continuations.sql": "eb6d201a4c61f458dcc3e56ca042e3d1411bfcd140957921dbd787c153a8f704",
+    "migrations/0068_original_request_nonacceptance.sql": "76f5f1e452d2d4c02b67e030153822f37710ce49194973c0982fadc7f1ae992c"
+  },
+  "facts": [
+    {
+      "check": "migration_preserves_original_expired_history",
+      "status": "PASS"
+    },
+    {
+      "check": "migration_preserves_original_unknown_history",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_complete_activity_inventory_False",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_complete_child_inventory_False",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_credential_lookup_empty_False",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_original_intent_sha256_ffffffffffff",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_provider_parent_00000000-000",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_after_sha256_ffffffffffff",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_observed_epoch_1795342290",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_observed_epoch_1795342411",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "invalid_matching_creation_count_None",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "wrong_owner",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "wrong_tenant",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "expired_founder_scope",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "unknown_plus_absence_is_not_no_effect",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "unreserved_with_contradictory_activity_status",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "unreserved_with_result_metadata",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reserved_with_unreserved_assertion",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reserved_ACTIVITY_STATUS_PENDING",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reserved_ACTIVITY_STATUS_FAILED",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reserved_ACTIVITY_STATUS_COMPLETED",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "exact_terminal_rejection_metadata_admitted_only_after_evidence_gate",
+      "status": "PASS_LOCAL_FIXTURE_ONLY"
+    },
+    {
+      "check": "distinct_concurrent_continuation_approvals_admit_one_workspace_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "distinct_concurrent_customer_enrollments_admit_one_manual_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "cannot_arm_without_fresh_exact_intent_approval",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "cannot_reuse_enrollment_approval_for_creation",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "changed_customer_registration",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "changed_frozen_intent_body",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "exact_candidate_cannot_be_armed_twice",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "concurrent_arming_rejects_unapproved_distinct_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_rust_status_sql_exports_bound_browser_continuation_metadata",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_new_runtime_role_has_no_operator_continuation_table_privileges",
+      "status": "PASS_DEFAULT_GRANTS_ONLY"
+    },
+    {
+      "check": "concurrent_dispatch_reservations_consume_one",
+      "status": "PASS"
+    },
+    {
+      "check": "unknown_candidate_cannot_reopen",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "no_third_attempt",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "retained_turnkey_continuation_approvals",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "retained_turnkey_continuation_intents",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "all_original_guard_enrollment_event_rows_unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "migration68_preserves_closed_original_case_rows",
+      "status": "PASS"
+    },
+    {
+      "check": "window_review_denies_all_activity_states_checked",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_includes_parent_inception_activity",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_credential_lookup_empty",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_matching_creation_count",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_provider_date_header",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_provider_clock_epoch",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_request_timestamp_upper_bound_ms",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_after_sha256",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_original_dispatch_not_reserved",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_activity_status",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_observed_epoch",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_observed_epoch",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_changed_dispatcher_audit",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_needs_explicit_contract_review",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_cannot_extend_owner_window",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "window_review_denies_provider_clock_skew",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "provider_clock_parser_rejects_normalized_invalid_dates_and_wrong_weekdays",
+      "status": "PASS"
+    },
+    {
+      "check": "distinct_original_disposition_reviews_serialize_one",
+      "status": "PASS"
+    },
+    {
+      "check": "disposition_review_is_not_new_creation_consent",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reviewed_case_still_denies_incomplete_new_snapshot",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "reviewed_bounded_nonacceptance_allows_only_separate_fresh_continuation",
+      "status": "PASS_NO_WALLET_OR_DISPATCH"
+    },
+    {
+      "check": "original_disposition_history_append_only",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "original_disposition_history_append_only",
+      "status": "PASS_DENIED"
+    },
+    {
+      "check": "original_unknown_count_and_enrollment_unchanged_no_customer_wallet_created",
+      "status": "PASS"
+    }
+  ],
+  "elapsed_seconds": 209.986,
+  "provider_requests": 0,
+  "vps_used": false,
+  "financial_operations": 0,
+  "wallets_created": 0,
+  "network": "none",
+  "source_records": "synthetic local fixtures only",
+  "limitation": "Direct local storage probes do not establish genuine provider proof, customer control or hosted wallet creation."
+}

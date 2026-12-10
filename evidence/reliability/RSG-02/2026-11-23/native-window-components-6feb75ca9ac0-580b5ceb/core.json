@@ -1,0 +1,43 @@
+{
+  "status": "PASS_LOCAL_NATIVE_DEVICE_WINDOW_CORE",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "exit_code": 0,
+      "seconds": 2886.056,
+      "source_unchanged": true,
+      "log_sha256": "67b82a8de7c8a0a02f38753c523bc6fdbd96765716c8d4e8e954c60fc93b8946"
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "seconds": 377.66,
+      "source_unchanged": true,
+      "log_sha256": "bf83ea6a584aed687817ce1a110896e9eff1ab791e9b3b04c81b99d047cb72ff"
+    },
+    {
+      "stage": "normal_features",
+      "exit_code": 0,
+      "seconds": 114.721,
+      "source_unchanged": true,
+      "log_sha256": "ba6e84d7f8dbe4e51953d1a7cdca0e4e6d17ee5eae3bcb228a201ecb2cfba777"
+    },
+    {
+      "stage": "native_routes",
+      "exit_code": 0,
+      "seconds": 0.213,
+      "source_unchanged": true,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+    },
+    {
+      "stage": "device_helper",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "source_unchanged": true,
+      "log_sha256": "b4b67724e600d00dac6f47dcab206ca8e303e25b4fc554065985bf538c748fb4"
+    }
+  ],
+  "provider_queries": 0,
+  "staging_changed": false
+}

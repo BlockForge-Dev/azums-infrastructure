@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "frontend_source_sha256": "c78eaf2d3100f9aaf2ee963459291268126a037e96712200f219e87afb186c03",
+  "backend_source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_manifest": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+  "archive_sha256": "610b56ed41324c79ee220f0b4c05996fb4872185664d77ace40a7d28c3d7b9e3",
+  "archive_bytes": 82852352,
+  "controls": {
+    "docs/rsg02/proposals/staging-wallet-rollout/ui_rollout.py": "7bc5693300588acff26725e293f16575fda7dd2e021583d79d44cdb53affdcbb",
+    "docs/rsg02/proposals/staging-wallet-rollout/ui_rollout_remote.py": "07a65d288e0d6627c8ff12ca317f5608b8fd9a7e4761dfe4e87d89b6d4a56745",
+    "docs/rsg02/proposals/staging-wallet-rollout/ui_service_spec.py": "1a09aa215099a49b7dd712ee437acb63b5787f2a8ec7c86c49ea57558f5759a8",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_ui_service_spec.py": "6f7455faadb2995cb7f84a5867370aefc70fb98241a2430d7452ec3ee1e8af14",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_execute.py": "d4cb8dec6646a0292247e2cacbbe9199d6702e8fe0ad9880f34fb6d128b99144",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_run.py": "e84a0ad031dc5ea654e6171b043b139bb32b3f3a20cf2f4af50af70b0bc70b54",
+    "docs/rsg02/proposals/staging-wallet-rollout/recovery_install.py": "db02d52cb3ca8cd07062d270b2d6639c827544a2fd19c9ae3e1d6f9f3bec29b5"
+  },
+  "frontend_artifact_metadata_sha256": "f1634f3bdb27523936952e5e5b58b482ca28e86c5e0167e531ac8e9d88ef1ca1",
+  "source_hashes_sha256": "af5056a616ca8926078fdbf031c860574c6cbfad16be32737187d3f3b1326251",
+  "source_changes_from_accepted_local_ui": [
+    "src/components/connected/native-wallet-continuation.test.tsx",
+    "src/components/connected/native-wallets.tsx"
+  ]
+}

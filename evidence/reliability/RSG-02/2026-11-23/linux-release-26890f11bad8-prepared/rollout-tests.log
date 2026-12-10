@@ -1,0 +1,28 @@
+{"status": "SEPARATE_READONLY_STAGING_APPROVAL_REQUIRED", "ssh_sessions": 1, "provider_requests": 0, "service_changes": 0}
+{"status": "SEPARATE_EXACT_SCHEMA69_ROLLOUT_APPROVAL_REQUIRED", "provider_requests": 0, "wallet_creation_authorized": false}
+{"status": "RECOVERED_ORIGINAL_SCHEMA68_API_UPGRADE_NOT_ACCEPTED", "provider_requests": 0, "workers_paused": true}
+test_default_has_no_external_call (test_replacement_recheck.Recheck.test_default_has_no_external_call) ... ok
+test_missing_approval_never_dispatches (test_replacement_recheck.Recheck.test_missing_approval_never_dispatches) ... ok
+test_read_rejects_any_write_before_subprocess (test_replacement_recheck.Recheck.test_read_rejects_any_write_before_subprocess) ... ok
+test_read_sets_readonly_and_time_limits (test_replacement_recheck.Recheck.test_read_sets_readonly_and_time_limits) ... ok
+test_wrong_container_project_is_rejected (test_replacement_recheck.Recheck.test_wrong_container_project_is_rejected) ... ok
+test_default_is_inert (test_replacement_rollout.Rollout.test_default_is_inert) ... ok
+test_expired_or_consumed_allowance_cannot_dispatch (test_replacement_rollout.Rollout.test_expired_or_consumed_allowance_cannot_dispatch) ... ok
+test_grant_delta_has_no_financial_or_identity_authority (test_replacement_rollout.Rollout.test_grant_delta_has_no_financial_or_identity_authority) ... ok
+test_identity_database_mounts_and_environment_cannot_change (test_replacement_rollout.Rollout.test_identity_database_mounts_and_environment_cannot_change) ... ok
+test_loader_program_is_inert_and_compiles (test_replacement_rollout.Rollout.test_loader_program_is_inert_and_compiles) ... ok
+test_no_approval_blocks_all_phases (test_replacement_rollout.Rollout.test_no_approval_blocks_all_phases) ... ok
+test_original_projection_and_sequences_are_required (test_replacement_rollout.Rollout.test_original_projection_and_sequences_are_required) ... ok
+test_production_container_is_rejected (test_replacement_rollout.Rollout.test_production_container_is_rejected) ... ok
+test_recovery_rejects_unknown_schema_without_service_mutation (test_replacement_rollout.Rollout.test_recovery_rejects_unknown_schema_without_service_mutation) ... ok
+test_schema68_recovery_never_retries_migration (test_replacement_rollout.Rollout.test_schema68_recovery_never_retries_migration) ... ok
+test_schema69_without_verified_image_stays_held (test_replacement_rollout.Rollout.test_schema69_without_verified_image_stays_held) ... ok
+test_any_open_financial_gate_is_rejected (test_replacement_service_spec.ReplacementService.test_any_open_financial_gate_is_rejected) ... ok
+test_changes_only_image_and_source_label (test_replacement_service_spec.ReplacementService.test_changes_only_image_and_source_label) ... ok
+test_extra_authority_mount_or_scope_is_rejected (test_replacement_service_spec.ReplacementService.test_extra_authority_mount_or_scope_is_rejected) ... ok
+test_wrong_origin_revision_image_or_service_rejected (test_replacement_service_spec.ReplacementService.test_wrong_origin_revision_image_or_service_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.090s
+
+OK

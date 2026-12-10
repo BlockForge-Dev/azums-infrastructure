@@ -1,0 +1,23 @@
+{
+  "actual-backup-summary.json": "7f2db309113470767236db0e19bb4d42feaab238c4a7f921613e5e3739bc03fa",
+  "actual-clone-upgrade.json": "97dc7019b9c153db317d7801930282ec5c526d93953a3b84413210230ed93375",
+  "deployed-rust-readiness.json": "1d5d2f30297e36e28ed39cf2bb287576868dadc4ce4b5c173a240677fe91df20",
+  "direct-alchemy-identities.json": "302a006b1fc103092444d7afac4236cd2429b9d3ca170529183e744ef119b432",
+  "docs/rsg02/ALCHEMY-IDENTITY-APPROVAL.md": "631d879c5e2abfaf89f1e987153c68b926fe0aecfd9cb6a35145ef640749d8ba",
+  "docs/rsg02/BACKUP-RESTORE-LOCAL-VALIDATION.md": "1936d2d6f19367747dc6b2e8a543cca4f2f8c9fa16de1fd3716c1590b4e94ccf",
+  "docs/rsg02/PROVIDER-CONNECTIVITY-EVIDENCE.md": "cbe3aaf16496dac0c9525a1c4353ddeca33cba0c373c1fc67e2819b2f7c0156f",
+  "docs/rsg02/RUST-PROVIDER-READINESS-APPROVAL.md": "c2df12638180d32fdc5dc01c6aba093f6756ec358efbd0e9e19770c0a67e7f9e",
+  "docs/rsg02/WALLET-CONTINUATION-LOCAL-APPROVAL.md": "26014f05f876218a1d79173939a2c784bd42afe345fe9234db4ca0ef7a07f7c9",
+  "local-role-probes.json": "4d5565b8ed9394febdaf672a5f34f82dfe8eb57f591b39c4721ff451aeaa5e45",
+  "manifest.json": "f6ea17c7fea3cfbd2690dc86f4d0577b74e65cf9819d60c8964240c09a69a26a",
+  "preserved-local-failures.json": "ed8f3b0c64a78412be63333b8d5e433f9a4b9a767f386f4f14e48cde452f5472",
+  "resource-config.json": "2bb9eee90e62f741d3af3941e252c2b94ffa380e5a26a0d61cce1caae8205555",
+  "tools/check_rsg02_alchemy_probe.py": "19c29a5dc70ad45edef02633f57b21ba0a838726fedbed0f7cbd470f116b2785",
+  "tools/rsg02_actual_clone_upgrade.py": "2956fdc552b6e145102a79e8fccb938a043c5403a405b4919e816897ff1d8732",
+  "tools/rsg02_alchemy_identity_probe.py": "f6eaa5ba39bfffc09009b667fdfc7d6524dd64f11772ec603dd8d23113d045bb",
+  "tools/rsg02_encrypted_backup.py": "8c28c9f0d0839975fce018453a891fe9236318ed98e85a06d59c97b67e2abe36",
+  "tools/rsg02_progress_publish.py": "d0eb344d17942a325a1f2093f2fa7028900b83dff1da228735c9d19dd8aba775",
+  "tools/rsg02_resource_config_check.py": "e5050c6cce02085b2f53dd20e80a3f36b0077a1c46060f5b7b44cc039a30c6f8",
+  "tools/rsg02_runtime_role_probe.py": "bc0568a8e7b76b0a322bc5715d9f46c4ca3e1f1152a3c777d7ede701193a8a8b",
+  "tools/rsg02_rust_readiness_probe.py": "1a20022c792cf2ccce91baded5e39d073fa04d150bfe6129068a397064360acb"
+}

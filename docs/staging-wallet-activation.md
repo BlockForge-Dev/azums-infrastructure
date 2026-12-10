@@ -1,5 +1,7 @@
 # One-off unfunded Turnkey creation: revised scope
 
+Latest executed update (22 November): [schema/role foundation is installed](rsg02/FOUNDATION-ROLLOUT-COMPLETED.md) and [the original-case reviewed disposition is persisted](rsg02/ORIGINAL-CASE-RECONCILIATION-COMPLETED.md). The old guard remains closed unknown/reserved once. No new continuation or creation is authorized. Older statements below about helper non-execution are historical reports; the founder later answered yes or unsure, and no human non-approval witness is inferred. The reviewed provider/time-bound policy is the accepted reconciliation path. Do not reopen either historical candidate.
+
 ## Current checkpoint: replacement closed without provider submission
 
 The founder explicitly approved replacement

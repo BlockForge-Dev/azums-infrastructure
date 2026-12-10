@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_BY_ENFORCED_CSP_NO_DEVICE_PROMPT",
+  "app_origin": "https://app.turnkey.com",
+  "target": "https://api.turnkey.com/public/v1/submit/create_sub_organization",
+  "csp_allows_direct_target": false,
+  "public_policy_sha256": "9d89813699d8a1cf197820a96acc459421c83c8a7469585a6440af0903ece910",
+  "public_policies": [
+    "default-src 'self'; script-src 'self'; script-src-elem 'self' 'sha256-XZ7ubvKaonNQjX6o5uR/qRm7dtDUaG93ix9v1e+O/gI=' https://js.stripe.com https://js.stripe.com/v3 https://cdn-cookieyes.com https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://snap.licdn.com https://static.ads-twitter.com https://widget.usepylon.com; style-src 'self' 'unsafe-inline' https://*.usepylon.com; img-src 'self' data: https://cdn-cookieyes.com https://www.google.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://px.ads.linkedin.com https://www.linkedin.com https://analytics.twitter.com https://t.co https://*.usepylon.com https://pylon-avatars.s3.us-west-1.amazonaws.com https://avatars.slack-edge.com https://coin-images.coingecko.com https://assets.coingecko.com; media-src 'self' https://*.usepylon.com; font-src 'self' data: https://*.usepylon.com; connect-src 'self' https://api.stripe.com https://solana-rpc.publicnode.com/ https://api.devnet.solana.com https://cdn-cookieyes.com https://log.cookieyes.com https://www.google.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://px.ads.linkedin.com https://analytics.twitter.com https://t.co https://*.usepylon.com wss://*.pusher.com; frame-src 'self' https://js.stripe.com https://www.googletagmanager.com https://td.doubleclick.net https://export.turnkey.com https://export.preprod.turnkey.engineering https://export.dev.turnkey.engineering; base-uri 'self'; form-action 'self'; object-src 'none'"
+  ],
+  "account_session_used": false,
+  "provider_api_calls": 0,
+  "device_prompt_requested": false,
+  "wallet_creation_authorized": false
+}

@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -64,7 +65,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState<unknown>(null);
   const epoch = useRef(0);
   const pending = useRef(new PendingRequests());
-  async function refresh() {
+  const refresh = useCallback(async () => {
     const current = ++epoch.current;
     setLoading(true);
     setError(null);
@@ -93,13 +94,14 @@ export function SessionGate({ children }: { children: ReactNode }) {
     } finally {
       if (current === epoch.current) setLoading(false);
     }
-  }
+  }, [cache]);
+  const invalidate = useCallback(() => {
+    epoch.current++;
+  }, []);
   useEffect(() => {
     void refresh();
-    return () => {
-      epoch.current = -1;
-    };
-  }, []);
+    return invalidate;
+  }, [refresh, invalidate]);
   function expired() {
     epoch.current++;
     void cache.cancelQueries();

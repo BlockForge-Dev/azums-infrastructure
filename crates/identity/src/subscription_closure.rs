@@ -230,6 +230,7 @@ mod tests {
             interval: "monthly".into(),
             renewal: "automatic".into(),
             provider_plan_code: Some("PLN_original".into()),
+            provisioned_wallet_limit: None,
             features: vec![],
         }
     }

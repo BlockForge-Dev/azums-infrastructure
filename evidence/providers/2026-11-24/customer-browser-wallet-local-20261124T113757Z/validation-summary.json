@@ -1,0 +1,55 @@
+{
+  "scope": "LOCAL_CUSTOMER_BROWSER_KEY_WALLET_SOFTWARE_ACCEPTANCE",
+  "status": "PASS_LOCAL_ONLY",
+  "generated_at_utc": "2026-11-24T11:37:57.395286+00:00",
+  "source_files": 508,
+  "component_test_inputs_verified_unchanged": true,
+  "only_changed_since_frontend_gate_checkpoint": [
+    "crates/identity/src/local_financial_system.rs",
+    "crates/identity/src/local_financial_system/browser_workflow.rs",
+    "crates/identity/src/local_financial_system/server/custody.rs",
+    "tools/check_browser_wallet_flow.py",
+    "tools/check_browser_wallet_persistence.mjs"
+  ],
+  "wallet_flow_checks": 13,
+  "sql_checks": 38,
+  "real_chrome_checks": 13,
+  "provider_unit_tests": 137,
+  "identity_unit_tests": 116,
+  "frontend_full_suite": {
+    "numPassedTests": 175,
+    "numFailedTests": 0,
+    "numPendingTests": 16
+  },
+  "actual_rust_frontend_wire_tests": {
+    "numPassedTests": 3,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "provider_requests": 0,
+  "vps_sessions": 0,
+  "pushed": false,
+  "deployed": false,
+  "real_money_used": false,
+  "genuine_customer_provider_acceptance": "PENDING",
+  "hosted_production_readiness": "NOT_CERTIFIED",
+  "previous_operator_wallet_is_not_customer_browser_acceptance": true,
+  "retained_failed_runs": [
+    {
+      "folder": "browser-wallet-flow-1d6046e0db",
+      "stage": "Git linker selected before test execution"
+    },
+    {
+      "folder": "browser-wallet-flow-bc2e3666c1",
+      "stage": "early test harness exit before wallet workflow evidence"
+    },
+    {
+      "folder": "browser-wallet-flow-764d238201",
+      "stage": "incomplete simulated account derivation metadata correctly rejected"
+    },
+    {
+      "folder": "browser-wallet-flow-ad244ac949",
+      "stage": "safe duplicate dispatch rejection required a corrected test assertion"
+    }
+  ]
+}

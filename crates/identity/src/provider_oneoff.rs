@@ -1,6 +1,7 @@
-//! Private staging operator fence. This module cannot create a Turnkey policy,
-//! credential, wallet, activity, signature or transaction. Device submission is
-//! separate and must consume the original reservation first.
+//! Private staging operator fence. Preparation/readback never submit.
+//! Separately enabled native-window commands alone forward a device-approved
+//! frozen unfunded creation after a committed single-use dispatch claim.
+//! No reusable policy/credential, transaction signing or funds authority.
 use super::*;
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -21,7 +22,7 @@ async fn customer_bound(pool: &PgPool, plan: &Plan) -> std::result::Result<bool,
     )
     .map_err(|_| "customer public registration invalid")?;
     let original = attestation.registration_json()?;
-    db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>clock_timestamp() AND manual_attempt_id=$5 AND manual_parent=$6)")
+    db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND manual_attempt_id=$5 AND manual_parent=$6 AND ((state='awaiting_manual_approval' AND expires_at>clock_timestamp()) OR (state IN ('awaiting_manual_approval','expired') AND turnkey_accepted_registration(native_wallet_enrollments) AND provider_suborganization IS NULL AND provider_wallet IS NULL AND provider_customer_root IS NULL AND provider_activity IS NULL)))")
         .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&original)).bind(plan.id).bind(plan.provider_parent)
         .fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")
 }
@@ -126,7 +127,7 @@ async fn reserve(pool: &PgPool, id: Uuid, sha: &str) -> std::result::Result<(), 
         .begin()
         .await
         .map_err(|_| "guard storage unavailable")?;
-    let changed=db::query("UPDATE turnkey_oneoff_creations g SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at AND EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp()) AND EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent AND e.state='awaiting_manual_approval' AND e.dispatch_attempts=0 AND e.expires_at>clock_timestamp())")
+    let changed=db::query("UPDATE turnkey_oneoff_creations g SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at AND turnkey_continuation_dispatch_allowed(g.id) AND EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp()) AND EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent AND e.dispatch_attempts=0 AND ((e.state='awaiting_manual_approval' AND e.expires_at>clock_timestamp()) OR turnkey_finalization_registration_ready(e)))")
         .bind(id).bind(sha).execute(&mut *tx).await.map_err(|_|"reservation rejected")?.rows_affected();
     if changed != 1 {
         return Err("original allowance consumed, expired or changed; reconcile without retry");
@@ -144,7 +145,25 @@ pub async fn run(
     if config.environment != "staging" {
         return Err("one-off operator is staging-only");
     }
+    if args
+        .first()
+        .is_some_and(|s| s.starts_with("native-window-"))
+    {
+        return super::native_device_window::run(pool, config, &args).await;
+    }
     match args.first().map(String::as_str) {
+        Some("continuation-reopen-registration") if args.len() == 2 => {
+            super::wallet_continuation::reopen_registration(pool, config, Path::new(&args[1])).await
+        }
+        Some("continuation-replace-preparation") if args.len() == 2 => {
+            super::wallet_continuation::replace_preparation(pool, config, Path::new(&args[1])).await
+        }
+        Some("continuation-authorize") if args.len() == 2 => {
+            super::wallet_continuation::authorize(pool, config, Path::new(&args[1])).await
+        }
+        Some("review-original") if args.len() == 2 => {
+            super::wallet_continuation::review_original(pool, config, Path::new(&args[1])).await
+        }
         Some("inspect-intent") if args.len() == 2 => {
             let raw = std::fs::read(&args[1]).map_err(|_| "private original intent unavailable")?;
             if raw.len() > 32768 {
@@ -185,6 +204,20 @@ pub async fn run(
                     "customer-bound manual passkey handoff is not ready; no arming or provider creation permitted",
                 );
             }
+            let attestation: azums_providers::passkey::Attestation = serde_json::from_value(
+                plan.parameters["rootUsers"][0]["authenticators"][0]["attestation"].clone(),
+            )
+            .map_err(|_| "original customer registration missing")?;
+            let registration_sha = crypto::hash(&attestation.registration_json()?);
+            // Reject an unactivated/changed continuation before any provider read.
+            let pending_continuation = super::wallet_continuation::preflight_intent(
+                pool,
+                config,
+                plan.id,
+                &sha,
+                &registration_sha,
+            )
+            .await?;
             let file = std::env::var("AZUMS_TURNKEY_PLATFORM_SETTINGS_FILE")
                 .map_err(|_| "read-only provider identity unavailable")?;
             let provider = azums_providers::turnkey::Turnkey::load("staging", Path::new(&file))?;
@@ -213,6 +246,10 @@ pub async fn run(
             let children = provider.suborganization_snapshot().await?;
             let snapshot =
                 serde_json::to_string(&children).map_err(|_| "snapshot encoding failed")?;
+            let continuation = match pending_continuation {
+                Some(pending) => Some(pending.reconcile(pool, &provider).await?),
+                None => None,
+            };
             let mut tx = pool
                 .begin()
                 .await
@@ -221,7 +258,10 @@ pub async fn run(
             if !owner {
                 return Err("reviewed active owner with verified email and MFA required");
             }
-            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at,provider_root) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,LEAST(clock_timestamp()+interval '15 minutes',expires_at),$11 FROM native_wallet_enrollments WHERE id=$10 AND expires_at>clock_timestamp()").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).bind(plan.enrollment_id).bind(provider_root).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
+            if let Some(ref approval) = continuation {
+                approval.persist(&mut tx).await?;
+            }
+            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at,provider_root) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,LEAST(clock_timestamp()+interval '15 minutes',CASE WHEN EXISTS(SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=$1 AND turnkey_finalization_intent_matches(native_wallet_enrollments,i)) THEN to_timestamp($12::bigint) ELSE expires_at END,COALESCE(to_timestamp($12::bigint),expires_at)),$11 FROM native_wallet_enrollments WHERE id=$10 AND (expires_at>clock_timestamp() OR turnkey_finalization_registration_ready(native_wallet_enrollments))").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).bind(plan.enrollment_id).bind(provider_root).bind(continuation.as_ref().map(|a|a.expires_epoch())).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
             db::query("INSERT INTO turnkey_oneoff_events(attempt_id,event,evidence_sha256) VALUES($1,'armed',$2)").bind(plan.id).bind(sha).execute(&mut *tx).await.map_err(|_|"arming audit unavailable")?;
             tx.commit()
                 .await
@@ -257,9 +297,9 @@ pub async fn run(
             )
             .await
         }
-        _ => {
-            Err("provider-oneoff <prepare file|reserve id intent-sha|close id|expire id|status id>")
-        }
+        _ => Err(
+            "provider-oneoff <prepare file|reserve id intent-sha|close id|expire id|status id|continuation-authorize approval-file|review-original approval-file>",
+        ),
     }
 }
 async fn export_intent(
@@ -329,7 +369,41 @@ async fn export_intent(
     Ok(())
 }
 async fn print_status(pool: &PgPool, id: Uuid) -> std::result::Result<(), &'static str> {
-    let raw:String=db::query_scalar("SELECT jsonb_build_object('id',id,'organization_id',organization_id,'provider_parent',provider_parent,'activity_type',activity_type,'child_name',child_name,'intent_sha256',intent_sha256,'armed_at_utc',armed_at AT TIME ZONE 'UTC','expires_at_utc',expires_at AT TIME ZONE 'UTC','expires_at_lagos',(expires_at AT TIME ZONE 'Africa/Lagos'),'state',state,'dispatch_attempts',dispatch_attempts,'closed_at',closed_at,'dispatch_eligible',state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()<expires_at,'new_provider_permission_granted',false,'provider_creation_submitted_by_operator',false)::text FROM turnkey_oneoff_creations WHERE id=$1").bind(id).fetch_one(pool).await.map_err(|_|"original guard record unavailable")?;
+    let raw:String=db::query_scalar(r#"SELECT jsonb_build_object(
+      'id',g.id,'organization_id',g.organization_id,'provider_parent',g.provider_parent,
+      'activity_type',g.activity_type,'child_name',g.child_name,'intent_sha256',g.intent_sha256,
+      'armed_at_utc',g.armed_at AT TIME ZONE 'UTC','expires_at_utc',g.expires_at AT TIME ZONE 'UTC',
+      'expires_at_lagos',g.expires_at AT TIME ZONE 'Africa/Lagos','state',g.state,
+      'dispatch_attempts',g.dispatch_attempts,'closed_at',g.closed_at,
+      'dispatch_eligible',g.state='prepared' AND g.dispatch_attempts=0 AND g.closed_at IS NULL
+          AND clock_timestamp()<g.expires_at AND turnkey_continuation_dispatch_allowed(g.id),
+      'new_provider_permission_granted',false,'this_status_command_submits_provider_request',false,
+      'reservation_consumed',g.dispatch_attempts=1,
+      'continuation',(SELECT jsonb_build_object(
+        'authorization_id',a.id,'predecessor_id',a.predecessor_id,'candidate_id',a.candidate_id,
+        'organization_id',a.organization_id,'owner_id',a.owner_id,'provider_parent',a.provider_parent,
+        'proof_kind',a.proof_kind,'original_state',p.state,'original_dispatch_attempts',p.dispatch_attempts,
+        'original_activity_id',a.provider_activity,'original_activity_status',i.evidence_document::jsonb->>'activity_status',
+        'predecessor_closed',p.closed_at IS NOT NULL,
+        'complete_activity_inventory',i.evidence_document::jsonb->'complete_activity_inventory',
+        'complete_child_inventory',i.evidence_document::jsonb->'complete_child_inventory',
+        'credential_lookup_empty',i.evidence_document::jsonb->'credential_lookup_empty',
+        'all_activity_states_checked',i.evidence_document::jsonb->'all_activity_states_checked',
+        'includes_parent_inception_activity',i.evidence_document::jsonb->'includes_parent_inception_activity',
+        'provider_date_header',i.evidence_document::jsonb->>'provider_date_header',
+        'provider_clock_epoch',i.evidence_document::jsonb->'provider_clock_epoch',
+        'dispatcher_audit_sha256',i.evidence_document::jsonb->>'dispatcher_audit_sha256',
+        'request_timestamp_upper_bound_ms',i.evidence_document::jsonb->'request_timestamp_upper_bound_ms',
+        'original_case_disposition_id',i.evidence_document::jsonb->>'original_case_disposition_id',
+        'disposition_approval_sha256',i.evidence_document::jsonb->>'disposition_approval_sha256',
+        'evidence_sha256',i.evidence_sha256,'registration_sha256',i.registration_sha256,
+        'scope_approval_sha256',a.founder_approval_sha256,'intent_approval_sha256',i.founder_approval_sha256,
+        'intent_sha256',i.intent_sha256,'scope_expires_epoch',a.expires_epoch,'intent_expires_epoch',i.expires_epoch,
+        'accepted_registration_finalization',i.accepted_registration_finalization,'finalization_issued_epoch',i.issued_epoch,
+        'finalization_expires_epoch',i.expires_epoch,'finalization_original_scope_expired',i.issued_epoch>=a.expires_epoch
+      ) FROM turnkey_continuation_approvals a JOIN turnkey_continuation_intents i ON i.continuation_id=a.id
+        JOIN turnkey_oneoff_creations p ON p.id=a.predecessor_id WHERE a.candidate_id=g.id)
+    )::text FROM turnkey_oneoff_creations g WHERE g.id=$1"#).bind(id).fetch_one(pool).await.map_err(|_|"original guard record unavailable")?;
     println!("{raw}");
     Ok(())
 }

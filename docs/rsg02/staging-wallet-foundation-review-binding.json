@@ -1,0 +1,19 @@
+{
+  "status": "READY_FOR_FOUNDER_REVIEW_NOT_AUTHORIZED",
+  "request": "docs/rsg02/STAGING-WALLET-FOUNDATION-EXECUTION-APPROVAL.md",
+  "request_sha256": "52dd1d5797d73236c859ccb1611c15d4b4b4c792cc4c65b4862307941104984d",
+  "plan_sha256": "cb22eadc008ab63f5620fdfde15e14c9f0be434844d809eccf43465d54839196",
+  "input_manifest_sha256": "d25aaac9be85046198004bdf1a59de740a333847cf660a03fbb9bb9cd6511567",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "evidence_packet": "evidence/reliability/RSG-02/2026-11-22/wallet-database-authority-3658a04bb63d-final",
+  "evidence_index_sha256": "ef61cfc86456335163446d1964e379abbee1936b50fd7fc783b0ac998dc999c5",
+  "local_gate": "PASS_SCOPED_LOCAL_DATABASE_AUTHORITY_NOT_DEPLOYED",
+  "policy_approval": "EVIDENCE_POLICY_ONLY_ALREADY_APPROVED",
+  "staging_execution_approval": null,
+  "provider_use_approval": null,
+  "wallet_creation_authorized": false,
+  "expected_incremental_provider_cost_usd": 0,
+  "maintenance_max_minutes": 30,
+  "overall_operation_max_minutes": 45
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS_FINAL_STORAGE_SOURCE_BINDING",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "storage_folder": ".local\\rsg02\\20261121T222247Z-5e023960\\native-stamp-completion-local\\storage-0e1a12d993",
+  "storage_result_sha256": "4d10589e3bca94592310cafb989583a830d32de36e9d32ad32c356c390885106",
+  "checks": 34,
+  "source_unchanged_reported_by_runner": true,
+  "all_source_files_frozen_before_storage_start": true,
+  "manifest_matches_final_code_validator": true,
+  "binding_basis": "runner compares complete initial and end manifests; observer recomputes unchanged final manifest",
+  "provider_queries": 0,
+  "wallet_accepted": false
+}

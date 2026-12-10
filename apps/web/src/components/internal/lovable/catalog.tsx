@@ -133,6 +133,7 @@ export const ACCOUNT_STATES = [
   "under_review",
   "restricted",
   "suspended",
+  "reinstated",
   "reinstatement_pending",
   "closed",
 ] as const;
@@ -142,6 +143,7 @@ export const ACCOUNT_STATE_LABEL: Record<AccountState, string> = {
   under_review: "Under Review",
   restricted: "Restricted",
   suspended: "Suspended",
+  reinstated: "Reinstated",
   reinstatement_pending: "Reinstatement Pending",
   closed: "Closed",
 };

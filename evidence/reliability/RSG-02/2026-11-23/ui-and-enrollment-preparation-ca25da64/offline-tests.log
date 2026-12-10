@@ -1,0 +1,71 @@
+test_guard_or_session_mismatch_blocks_dump (test_backup_adapter.Target.test_guard_or_session_mismatch_blocks_dump) ... ok
+test_quiesced_exact_staging_reaches_one_readonly_dump (test_backup_adapter.Target.test_quiesced_exact_staging_reaches_one_readonly_dump) ... FAIL
+test_running_service_blocks_dump (test_backup_adapter.Target.test_running_service_blocks_dump) ... ok
+test_wrong_database_blocks_dump (test_backup_adapter.Target.test_wrong_database_blocks_dump) ... ok
+test_wrong_image_blocks_dump (test_backup_adapter.Target.test_wrong_image_blocks_dump) ... ok
+test_wrong_project_blocks_dump (test_backup_adapter.Target.test_wrong_project_blocks_dump) ... ok
+test_wrong_service_blocks_dump (test_backup_adapter.Target.test_wrong_service_blocks_dump) ... ok
+test_early_rejection_retains_safe_diagnostic_without_raw_secret (test_encrypted_transport.Transport.test_early_rejection_retains_safe_diagnostic_without_raw_secret) ... ok
+test_pinned_host_and_auth_errors_classified (test_encrypted_transport.Transport.test_pinned_host_and_auth_errors_classified) ... ok
+test_size_limit_fails_closed (test_encrypted_transport.Transport.test_size_limit_fails_closed) ... ok
+test_timeout_does_not_pass_empty_archive (test_encrypted_transport.Transport.test_timeout_does_not_pass_empty_archive) ... ok
+test_valid_output_is_authenticated_and_matches (test_encrypted_transport.Transport.test_valid_output_is_authenticated_and_matches) ... ok
+test_egress_or_unverified_network_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_egress_or_unverified_network_rejected) ... ok
+test_foreign_containers_and_stopped_services_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_foreign_containers_and_stopped_services_rejected) ... ok
+test_missing_or_different_database_network_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_missing_or_different_database_network_rejected) ... ok
+test_preflight_does_not_mutate_inputs_or_grant_authority (test_enrollment_preflight_v2.EnrollmentPreflight.test_preflight_does_not_mutate_inputs_or_grant_authority) ... ok
+test_prepared_api_missing_backend_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_prepared_api_missing_backend_rejected) ... ok
+test_reproduces_old_prefix_assertion_with_two_staging_networks (test_enrollment_preflight_v2.EnrollmentPreflight.test_reproduces_old_prefix_assertion_with_two_staging_networks) ... ok
+test_default_commands_are_inert (test_enrollment_run.EnrollmentRunner.test_default_commands_are_inert) ... {"status": "SEPARATE_ENROLLMENT_APPROVAL_REQUIRED", "provider_requests": 0, "ssh_sessions": 0, "candidate_id": "ca25da64-0a28-4d4c-91d6-fcd2b32d3670"}
+{"status": "SEPARATE_STAGING_UI_APPROVAL_REQUIRED", "ssh_sessions": 0, "provider_requests": 0}
+ok
+test_missing_approval_blocks_both_controllers (test_enrollment_run.EnrollmentRunner.test_missing_approval_blocks_both_controllers) ... ok
+test_preparation_contains_no_arm_or_provider_submit (test_enrollment_run.EnrollmentRunner.test_preparation_contains_no_arm_or_provider_submit) ... ok
+test_readiness_requires_fresh_owner_mfa_and_exact_foreground_pid (test_enrollment_run.EnrollmentRunner.test_readiness_requires_fresh_owner_mfa_and_exact_foreground_pid) ... ok
+test_financial_dispatch_is_refused (test_enrollment_spec.Enrollment.test_financial_dispatch_is_refused) ... ok
+test_foreign_target_or_second_service_is_refused (test_enrollment_spec.Enrollment.test_foreign_target_or_second_service_is_refused) ... ok
+test_one_owner_one_candidate_exact_expiry (test_enrollment_spec.Enrollment.test_one_owner_one_candidate_exact_expiry) ... ok
+test_only_manual_scope_and_wallet_read_flag_added (test_enrollment_spec.Enrollment.test_only_manual_scope_and_wallet_read_flag_added) ... ok
+test_provider_key_in_app_is_refused (test_enrollment_spec.Enrollment.test_provider_key_in_app_is_refused) ... ok
+test_scope_path_outside_reviewed_folder_is_refused (test_enrollment_spec.Enrollment.test_scope_path_outside_reviewed_folder_is_refused) ... ok
+test_changed_request_blocks (test_foundation_continue.Continuation.test_changed_request_blocks) ... ok
+test_control_drift_blocks (test_foundation_continue.Continuation.test_control_drift_blocks) ... ok
+test_exact_source_review_and_reconciled_old_attempt_pass (test_foundation_continue.Continuation.test_exact_source_review_and_reconciled_old_attempt_pass) ... ok
+test_missing_approval_stops_before_ssh (test_foundation_continue.Continuation.test_missing_approval_stops_before_ssh) ... ok
+test_unreconciled_original_operation_blocks (test_foundation_continue.Continuation.test_unreconciled_original_operation_blocks) ... ok
+test_wrong_approval_scope_blocks (test_foundation_continue.Continuation.test_wrong_approval_scope_blocks) ... ok
+test_approval_is_required_before_any_process (test_original_review.OriginalReview.test_approval_is_required_before_any_process) ... ok
+test_default_is_inert (test_original_review.OriginalReview.test_default_is_inert) ... {"status": "SEPARATE_PROVIDER_AND_APPEND_APPROVAL_REQUIRED", "ssh_sessions": 0, "provider_requests": 0}
+ok
+test_frozen_remote_has_only_review_cli (test_original_review.OriginalReview.test_frozen_remote_has_only_review_cli) ... ok
+test_provider_and_operator_are_ephemeral_not_api (test_original_review.OriginalReview.test_provider_and_operator_are_ephemeral_not_api) ... ok
+test_exact_header_and_all_binary_values_survive (test_recovery_install.Loader.test_exact_header_and_all_binary_values_survive) ... ok
+test_missing_exact_approval_blocks (test_recovery_install.Loader.test_missing_exact_approval_blocks) ... ok
+test_remote_command_contains_no_embedded_quote_or_program (test_recovery_install.Loader.test_remote_command_contains_no_embedded_quote_or_program) ... ok
+test_scope_cannot_dispatch (test_recovery_install.Loader.test_scope_cannot_dispatch) ... {"status": "SEPARATE_RECOVERY_APPROVAL_REQUIRED", "provider_requests": 0, "ssh_sessions": 0}
+ok
+test_no_external_or_parent_credential_path (test_service_spec.Scope.test_no_external_or_parent_credential_path) ... ok
+test_only_api_and_original_identity_networks_are_preserved (test_service_spec.Scope.test_only_api_and_original_identity_networks_are_preserved) ... ok
+test_secret_rebinding_and_gateway_drift_are_denied (test_service_spec.Scope.test_secret_rebinding_and_gateway_drift_are_denied) ... ok
+test_wrong_project_service_image_and_runtime_are_denied (test_service_spec.Scope.test_wrong_project_service_image_and_runtime_are_denied) ... ok
+test_preserves_commands_and_addresses_without_mutating_input (test_ui_service_spec.UI.test_preserves_commands_and_addresses_without_mutating_input) ... ok
+test_production_service_and_foreign_network_refused (test_ui_service_spec.UI.test_production_service_and_foreign_network_refused) ... ok
+test_provider_or_database_credentials_refused (test_ui_service_spec.UI.test_provider_or_database_credentials_refused) ... ok
+test_third_service_or_mount_refused (test_ui_service_spec.UI.test_third_service_or_mount_refused) ... ok
+
+======================================================================
+FAIL: test_quiesced_exact_staging_reaches_one_readonly_dump (test_backup_adapter.Target.test_quiesced_exact_staging_reaches_one_readonly_dump)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\test_backup_adapter.py", line 27, in test_quiesced_exact_staging_reaches_one_readonly_dump
+    def test_quiesced_exact_staging_reaches_one_readonly_dump(self):self.run_remote('valid')
+                                                                    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\test_backup_adapter.py", line 25, in run_remote
+    self.assertEqual(stopped.exception.code,0 if case=='valid' else 91)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 91 != 0
+
+----------------------------------------------------------------------
+Ran 50 tests in 1.168s
+
+FAILED (failures=1)

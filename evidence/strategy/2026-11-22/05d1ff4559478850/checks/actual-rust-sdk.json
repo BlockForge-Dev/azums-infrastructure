@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ACTUAL_RUST_NATIVE_SDK_READS_AND_AUTHORIZATION",
+  "sdk_result": {
+    "status": "PASS_ACTUAL_RUST_SDK_AND_TWO_SOLUTION_READ_RECIPES",
+    "native_read_routes": 7,
+    "solution_recipes": 2,
+    "two_tenant_isolation": true,
+    "missing_scope_denied": true,
+    "native_write_scoped_key_still_requires_human_mfa": true,
+    "financial_operations_created": 0,
+    "real_provider_requests": 0,
+    "scope": "Isolated actual Rust API and PostgreSQL with synthetic QA identities; empty financial records only."
+  },
+  "backend_image": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "backend_source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "actual_runtime": "azums_staging_runtime",
+  "network_internal": true,
+  "provider_settings_mounted": false,
+  "real_provider_requests": 0,
+  "real_funds": false,
+  "synthetic_identity_setup": "Disposable database fixture only; no real customer account or MFA secret used.",
+  "financial_records_created": 0,
+  "limits": [
+    "Empty financial native reads and authorization only; no funded provider workflow or legacy sandbox order execution."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PASS_LOCAL_BUILT_PUBLIC_UI",
+  "screens": [
+    {
+      "name": "desktop-home",
+      "file": "desktop-home.png"
+    },
+    {
+      "name": "desktop-marketplace",
+      "file": "desktop-marketplace.png"
+    },
+    {
+      "name": "desktop-fintech",
+      "file": "desktop-fintech.png"
+    },
+    {
+      "name": "mobile-home",
+      "file": "mobile-home.png"
+    },
+    {
+      "name": "mobile-marketplace",
+      "file": "mobile-marketplace.png"
+    },
+    {
+      "name": "mobile-fintech",
+      "file": "mobile-fintech.png"
+    }
+  ],
+  "external_requests": [],
+  "script_errors": [],
+  "api_requests_blocked": true,
+  "hosted_or_customer_auth_tested": false,
+  "financial_execution_tested": false
+}

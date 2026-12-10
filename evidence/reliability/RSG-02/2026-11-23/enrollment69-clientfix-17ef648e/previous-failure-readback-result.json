@@ -1,0 +1,39 @@
+{
+  "status": "PASS_FAILED_PREFLIGHT_RECONCILED_NO_REPLACEMENT_DISPATCH",
+  "provider_queries": 0,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": {
+    "status": "PASS_FAILED_PREFLIGHT_RECONCILED_NO_REPLACEMENT_DISPATCH",
+    "metadata": {
+      "schema": 69,
+      "prior_unused": true,
+      "replacement_rows": 0,
+      "candidate_approvals": 0,
+      "candidate_enrollments": 0,
+      "candidate_guards": 0,
+      "founder_wallets": 0
+    },
+    "runtime_client_uid10001": {
+      "current_user": "azums_staging_runtime",
+      "session_user": "azums_staging_runtime",
+      "schema": 69,
+      "operator_writes": false
+    },
+    "credential_file_uid": 10001,
+    "credential_file_mode": "0o400",
+    "scope_removed": true,
+    "markers": [
+      "baseline_preflight.json",
+      "closed.json",
+      "failure.json",
+      "scope_removal_dispatched_once.json",
+      "watchdog_preflight.json",
+      "watchdog_started_before_scope.json"
+    ],
+    "provider_queries": 0,
+    "database_writes": 0,
+    "wallets_created": 0,
+    "workers_paused": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "application_pid_killed": 41088,
+      "billable_operations": 1,
+      "case": "before_signing_fence",
+      "economic_effects": 1,
+      "new_process_reconciled_original": true,
+      "organization_id": "f660ef68-5a4e-4413-a21b-d94d4dfaed92",
+      "original_request_sha256": "bbadd746c7afa15a89577da6869dc19a1d0c81fc60f31289d7c1b59fa4454304",
+      "provider_pid_survived": 42964,
+      "provider_signing_activity_id": "943e2058-aa7e-41de-9f4a-aab7a5ad6805",
+      "provider_submissions": 1,
+      "retained_original": {
+        "created_at": "2026-11-21T16:47:55+00:00",
+        "dispatch_attempts": 1,
+        "signing_attempts": 1,
+        "state": "finalized",
+        "transaction_id": "2j6ZdGUMmiWr79Vft33Xg8b5dHdkPNhhQNgPLfPCcVsvga4dYGAXmPxzM5gyuxE9sJaaRoGr4XTVQWkU1yzyUuBM",
+        "updated_at": "2026-11-21T16:48:00.382207+00:00"
+      },
+      "status": "PASS",
+      "transfer_id": "a3ca48bf-7e4a-4d55-9a9c-9ef21627d2e2"
+    },
+    {
+      "application_pid_killed": 44068,
+      "billable_operations": 1,
+      "case": "after_signing_provider_commit",
+      "economic_effects": 1,
+      "new_process_reconciled_original": true,
+      "organization_id": "f660ef68-5a4e-4413-a21b-d94d4dfaed92",
+      "original_request_sha256": "0a44834a0c93ce064ef085317dd49d30dd5de76887c85515f863d8ee88758480",
+      "provider_pid_survived": 42964,
+      "provider_signing_activity_id": "94cfe400-abc0-4052-8211-f9b50b05b5a7",
+      "provider_submissions": 1,
+      "retained_original": {
+        "created_at": "2026-11-21T16:48:00+00:00",
+        "dispatch_attempts": 1,
+        "signing_attempts": 1,
+        "state": "finalized",
+        "transaction_id": "39JuYt9W1xfogoCWfqDTTACTsKCa6C4kLxR6GDp6sAWALwD4LDAtmkU5wBXpLwyZgYEyk28qPbfbCyU1vCgnsnx3",
+        "updated_at": "2026-11-21T16:48:06.069986+00:00"
+      },
+      "status": "PASS",
+      "transfer_id": "8af791c9-a1e9-4ad4-a0bc-609859f5421a"
+    },
+    {
+      "application_pid_killed": 39600,
+      "billable_operations": 1,
+      "case": "before_dispatch_fence",
+      "economic_effects": 1,
+      "new_process_reconciled_original": true,
+      "organization_id": "f660ef68-5a4e-4413-a21b-d94d4dfaed92",
+      "original_request_sha256": "3eb4af056d711769021ce117b9db1eaacf6638aa350743218d5b62521f2342ac",
+      "provider_pid_survived": 42964,
+      "provider_signing_activity_id": "51a732e6-1f6b-43d1-b729-1069cabaf654",
+      "provider_submissions": 1,
+      "retained_original": {
+        "created_at": "2026-11-21T16:48:06+00:00",
+        "dispatch_attempts": 1,
+        "signing_attempts": 1,
+        "state": "finalized",
+        "transaction_id": "5ZUPZCVuCbqun7iunvwPaQij4XGLtv44dGE3e6QtGiAGYtpQVKCJdzrLLv78Z3QjDYrzdKVnXSPQ1rWcrVK8Hy7P",
+        "updated_at": "2026-11-21T16:48:10.634782+00:00"
+      },
+      "status": "PASS",
+      "transfer_id": "1b37662a-35db-4b54-a921-8546d08b5bdc"
+    },
+    {
+      "application_pid_killed": 44620,
+      "billable_operations": 1,
+      "case": "after_provider_commit",
+      "economic_effects": 1,
+      "new_process_reconciled_original": true,
+      "organization_id": "f660ef68-5a4e-4413-a21b-d94d4dfaed92",
+      "original_request_sha256": "d1ab3f20a775a6e99fba99d857bbdc0d7becdc7dc2939a9a1ca77e02b82b42df",
+      "provider_pid_survived": 42964,
+      "provider_signing_activity_id": "96ef77af-2a12-4aaf-b4d6-adca25b7762d",
+      "provider_submissions": 1,
+      "retained_original": {
+        "created_at": "2026-11-21T16:48:11+00:00",
+        "dispatch_attempts": 1,
+        "signing_attempts": 1,
+        "state": "finalized",
+        "transaction_id": "3raPuoxj5Pu8xdmc5vvqkDxoA2PfDTd8MHk9ErbGsptDjJyhzWuukjKBdfGAeRVGxEN8xjQipYsVfUpnxDZKZtFL",
+        "updated_at": "2026-11-21T16:48:14.049439+00:00"
+      },
+      "status": "PASS",
+      "transfer_id": "5fa915e7-4a9a-4fe6-ad4f-b88b45a06459"
+    },
+    {
+      "application_pid_killed": 32028,
+      "case": "after_dispatch_fence",
+      "new_dispatch_denied": true,
+      "organization_id": "f660ef68-5a4e-4413-a21b-d94d4dfaed92",
+      "original_request_sha256": "3d48eaa2c1cb708a5c027bab3547dd5e966a061e196accf130d3a2b727b32494",
+      "outcome": "unknown_original_retained_for_review",
+      "provider_pid_survived": 42964,
+      "provider_signing_activity_id": "049cd75a-37e8-4ab9-a460-2e34cfbfdbbb",
+      "provider_submissions": 0,
+      "retained_original": {
+        "created_at": "2026-11-21T16:48:14+00:00",
+        "dispatch_attempts": 1,
+        "signing_attempts": 1,
+        "state": "dispatching",
+        "transaction_id": "2Y8STrKTHZPtDDpJHMgSPksnhkoBQykyZX6cAe1Au1BkKsL1f2JYS1AMYCPKK2D6s72qrZ9BPjMwj8sTWEwuknFC",
+        "updated_at": "2026-11-21T16:48:16.782992+00:00"
+      },
+      "status": "PASS",
+      "transfer_id": "14af5ba7-f1d4-4b0d-9e0f-f2685312f0d8"
+    }
+  ],
+  "production_certified": false,
+  "real_funds_moved": false,
+  "real_provider_requests": 0,
+  "scope": "LOCAL_OS_PROCESS_CRASH_WITH_INDEPENDENT_SIMULATED_PROVIDER",
+  "status": "PASS",
+  "test_asset": "TEST_USDT"
+}

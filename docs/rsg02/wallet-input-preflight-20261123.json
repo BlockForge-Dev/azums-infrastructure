@@ -1,0 +1,17 @@
+{
+  "status": "PASS_LOCAL_WALLET_EXECUTION_INPUT_PREFLIGHT_ONLY",
+  "verified_utc": "2026-11-23T18:24:12.636741+00:00",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "frozen_intent_sha256": "98ec4471c74dcadf92280429ea4e877bedd7521c4f95d21375f763e7a4dc3f7d",
+  "retained_registration_matches": true,
+  "single_public_parent_credential_present": true,
+  "sealed_artifacts_verified": true,
+  "api_rollout_execution_approval": "PENDING",
+  "fresh_provider_reconciliation": "REQUIRED_NOT_PERFORMED",
+  "customer_session_and_native_device_prompts": "REQUIRED_NOT_VERIFIED_THIS_RUN",
+  "new_native_window_started": false,
+  "provider_calls": 0,
+  "ssh_sessions": 0,
+  "new_creation_submitted": false,
+  "genuine_wallet_ownership": "UNVERIFIED"
+}

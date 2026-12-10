@@ -1,0 +1,11 @@
+{
+  "status": "LOCAL_SETUP_SESSION_BUILD_CANDIDATE_ONLY",
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "storage_checks_previous_source": 74,
+  "final_source_storage_rerun_required": true,
+  "actual_cleanup_subprocess_proof": "PASS",
+  "rust_profile": "release; opt-level=1 only for azums-identity and azums-api; all Rust tests run in this same profile",
+  "production_performance_approved": false,
+  "provider_requests": 0,
+  "staging_changed": false
+}

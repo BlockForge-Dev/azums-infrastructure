@@ -5,6 +5,29 @@ use std::collections::BTreeSet;
 pub const SOL_USDC: &str = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU";
 pub const BASE_USDC: &str = "0x036CbD53842c5426634e7929541eC2318f3dCF7e";
 const TOKEN_PROGRAM: &str = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+/// Exact canonical uint256 addition for native fee components. Never floating point.
+pub fn add_raw(a: &str, b: &str) -> Result<String> {
+    decimal(a, 0)?;
+    decimal(b, 0)?;
+    let mut a = a.bytes().rev();
+    let mut b = b.bytes().rev();
+    let mut result = Vec::new();
+    let mut carry = 0u8;
+    loop {
+        let x = a.next();
+        let y = b.next();
+        if x.is_none() && y.is_none() && carry == 0 {
+            break;
+        }
+        let n = x.map_or(0, |v| v - b'0') + y.map_or(0, |v| v - b'0') + carry;
+        result.push(b'0' + n % 10);
+        carry = n / 10;
+    }
+    result.reverse();
+    let value = String::from_utf8(result).map_err(|_| "raw unit encoding failed")?;
+    decimal(&value, 0)?;
+    Ok(value)
+}
 pub fn decimal(raw: &str, decimals: u8) -> Result<String> {
     const MAX: &str =
         "115792089237316195423570985008687907853269984665640564039457584007913129639935";
@@ -31,6 +54,47 @@ fn amount(symbol: &str, raw: &str, decimals: u8, token: Option<&str>) -> Result<
         json!({"symbol":symbol,"raw":raw,"decimals":decimals,"decimal":decimal(raw,decimals)?,"token_identifier":token,"spendable_raw":Value::Null}),
     )
 }
+fn solana_token_total(token: &Value, address: &str, mint: &str) -> Result<(u64, bool, usize)> {
+    let accounts = token["value"]
+        .as_array()
+        .filter(|v| v.len() <= 100)
+        .ok_or("bounded token account observations required")?;
+    let mut total = 0_u64;
+    let mut keys = BTreeSet::new();
+    let mut frozen = false;
+    for a in accounts {
+        let id = a["pubkey"]
+            .as_str()
+            .ok_or("token account identity missing")?;
+        if !keys.insert(id)
+            || a["account"]["owner"] != TOKEN_PROGRAM
+            || a["account"]["data"]["parsed"]["type"] != "account"
+        {
+            return Err("invalid or duplicate token account");
+        }
+        let info = &a["account"]["data"]["parsed"]["info"];
+        if info["owner"] != address
+            || info["mint"] != mint
+            || info["tokenAmount"]["decimals"].as_u64() != Some(6)
+        {
+            return Err("token owner mint or decimals mismatch");
+        }
+        let amount = info["tokenAmount"]["amount"]
+            .as_str()
+            .ok_or("exact token units missing")?;
+        let n = amount
+            .parse::<u64>()
+            .map_err(|_| "invalid exact Solana token units")?;
+        if n.to_string() != amount {
+            return Err("noncanonical token units");
+        }
+        total = total
+            .checked_add(n)
+            .ok_or("aggregate token units overflow")?;
+        frozen |= info["state"] == "frozen";
+    }
+    Ok((total, frozen, accounts.len()))
+}
 impl Alchemy {
     pub async fn wallet_balances(&self, network: Network, address: &str) -> Result<Value> {
         let identity = self.verify_network(network).await?;
@@ -55,46 +119,22 @@ impl Alchemy {
                 if token["context"]["slot"].as_u64().is_none_or(|v| v < slot) {
                     return Err("token observation precedes native observation");
                 }
-                let accounts = token["value"]
-                    .as_array()
-                    .filter(|v| v.len() <= 100)
-                    .ok_or("bounded token account observations required")?;
-                let mut total = 0_u64;
-                let mut keys = BTreeSet::new();
-                let mut frozen = false;
-                for a in accounts {
-                    let id = a["pubkey"]
-                        .as_str()
-                        .ok_or("token account identity missing")?;
-                    if !keys.insert(id)
-                        || a["account"]["owner"] != TOKEN_PROGRAM
-                        || a["account"]["data"]["parsed"]["type"] != "account"
-                    {
-                        return Err("invalid or duplicate token account");
+                let (total, frozen, account_count) = solana_token_total(&token, address, SOL_USDC)?;
+                let mut assets = vec![
+                    amount("SOL", &raw, 9, None)?,
+                    amount("USDC", &total.to_string(), 6, Some(SOL_USDC))?,
+                ];
+                if self.is_local_lab() {
+                    let mint = crate::native::solana_asset::SolanaAsset::LocalUsdt.mint();
+                    let local=self.read(network,"getTokenAccountsByOwner",json!([address,{"mint":mint},{"encoding":"jsonParsed","commitment":"finalized","minContextSlot":slot}])).await?;
+                    if local["context"]["slot"].as_u64().is_none_or(|v| v < slot) {
+                        return Err("local token observation precedes native observation");
                     }
-                    let info = &a["account"]["data"]["parsed"]["info"];
-                    if info["owner"] != address
-                        || info["mint"] != SOL_USDC
-                        || info["tokenAmount"]["decimals"].as_u64() != Some(6)
-                    {
-                        return Err("token owner mint or decimals mismatch");
-                    }
-                    let amount = info["tokenAmount"]["amount"]
-                        .as_str()
-                        .ok_or("exact token units missing")?;
-                    let n = amount
-                        .parse::<u64>()
-                        .map_err(|_| "invalid exact Solana token units")?;
-                    if n.to_string() != amount {
-                        return Err("noncanonical token units");
-                    }
-                    total = total
-                        .checked_add(n)
-                        .ok_or("aggregate token units overflow")?;
-                    frozen |= info["state"] == "frozen";
+                    let (raw, _, _) = solana_token_total(&local, address, &mint)?;
+                    assets.push(amount("TEST_USDT", &raw.to_string(), 6, Some(&mint))?);
                 }
                 Ok(
-                    json!({"provider":"alchemy","network":network,"address":address,"network_identity":identity,"assets":[amount("SOL",&raw,9,None)?,amount("USDC",&total.to_string(),6,Some(SOL_USDC))?],"native_context":native["context"],"token_context":token["context"],"token_account_count":accounts.len(),"frozen_token_account_observed":frozen,"atomic_snapshot":false,"finality":"single_provider_reported_finalized","ledger_credit_created":false,"testnet":true}),
+                    json!({"provider":"alchemy","network":network,"address":address,"network_identity":identity,"assets":assets,"native_context":native["context"],"token_context":token["context"],"token_account_count":account_count,"frozen_token_account_observed":frozen,"isolated_test_data":self.is_local_lab(),"atomic_snapshot":false,"finality":"single_provider_reported_finalized","ledger_credit_created":false,"testnet":true}),
                 )
             }
             Network::BaseSepolia => {

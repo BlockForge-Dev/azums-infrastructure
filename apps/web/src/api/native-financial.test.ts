@@ -1,10 +1,99 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { nativeCall, usdcRaw } from "./native-financial";
+import { nativeCall, usdcRaw, type NativeResponse } from "./native-financial";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 const org = "11111111-1111-4111-8111-111111111111";
 const collection = "22222222-2222-4222-8222-222222222222";
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+const wire = process.env["AZUMS_NATIVE_FINANCIAL_WIRE_FILE"];
+if (wire)
+  it("decodes actual Rust receipts and rejects nested foreign tenant or source substitution", async () => {
+    const documents = JSON.parse(readFileSync(wire, "utf8")) as Record<
+      string,
+      NativeResponse<"get_v1_organizations_org_native_outcomes_receipts_id">
+    >;
+    const response =
+      documents["get_v1_organizations_org_native_outcomes_receipts_id"]!;
+    const id = response.receipt.document.receipt_id;
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify(response)));
+    vi.stubGlobal("fetch", fetch);
+    await nativeCall("get_v1_organizations_org_native_outcomes_receipts_id", {
+      org: response.organization_id,
+      id,
+    });
+    const other = structuredClone(response);
+    other.receipt.document.organization_id =
+      "00000000-0000-4000-8000-000000000000";
+    fetch.mockResolvedValue(new Response(JSON.stringify(other)));
+    await expect(
+      nativeCall("get_v1_organizations_org_native_outcomes_receipts_id", {
+        org: response.organization_id,
+        id,
+      }),
+    ).rejects.toMatchObject({ code: "native_contract_mismatch" });
+    fetch.mockResolvedValue(new Response(JSON.stringify(response)));
+    await expect(
+      nativeCall("get_v1_organizations_org_native_outcomes_receipts_id", {
+        org: response.organization_id,
+        id: "00000000-0000-4000-8000-000000000000",
+      }),
+    ).rejects.toMatchObject({ code: "native_contract_mismatch" });
+  });
+if (wire)
+  it("decodes actual Rust native usage statements and exports complete hash-matching evidence", async () => {
+    const documents = JSON.parse(readFileSync(wire, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    const usage = documents["get_v1_organizations_org_native_billing"] as {
+      organization_id: string;
+    };
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify(usage)));
+    vi.stubGlobal("fetch", fetch);
+    await nativeCall("get_v1_organizations_org_native_billing", {
+      org: usage.organization_id,
+    });
+    const exported = documents[
+      "get_v1_organizations_org_native_billing_invoices_id"
+    ] as {
+      organization_id: string;
+      invoice: { id: string; document: unknown; document_sha256: string };
+    };
+    fetch.mockResolvedValue(new Response(JSON.stringify(exported)));
+    const full = await nativeCall(
+      "get_v1_organizations_org_native_billing_invoices_id",
+      { org: exported.organization_id, id: exported.invoice.id },
+    );
+    expect(full.invoice.document_complete).toBe(true);
+    expect(
+      createHash("sha256")
+        .update(JSON.stringify(full.invoice.document))
+        .digest("hex"),
+    ).toBe(full.invoice.document_sha256);
+    for (const mutation of [
+      (v: Record<string, unknown>) => {
+        v["variable_collection_authorized"] = true;
+      },
+      (v: Record<string, unknown>) => {
+        v["organization_id"] = collection;
+      },
+    ]) {
+      const bad = JSON.parse(JSON.stringify(usage)) as Record<string, unknown>;
+      mutation(bad);
+      fetch.mockResolvedValue(new Response(JSON.stringify(bad)));
+      await expect(
+        nativeCall("get_v1_organizations_org_native_billing", {
+          org: usage.organization_id,
+        }),
+      ).rejects.toMatchObject({ code: "native_contract_mismatch" });
+    }
+  });
 it("accepts the actual HTTP envelope, including the server-generated request ID", async () => {
   const payload = {
     organization_id: org,

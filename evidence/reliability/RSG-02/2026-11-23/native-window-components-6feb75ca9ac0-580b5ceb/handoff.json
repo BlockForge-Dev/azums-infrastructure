@@ -1,0 +1,36 @@
+{
+  "status": "PASS_LOCAL_NATIVE_WINDOW_HANDOFF_ONLY",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "helper_hashes": {
+    "detached_native_create.mjs": "e688410bca7a5d3ece3627451683f8556d65fd7cbbf40b1bc337d1ee8dbff99f",
+    "detached_native_create.test.mjs": "fa23d841a513e85fcff1810ad9efe2955519588cc93afb2a756064e92de68365",
+    "native_create_capsule.py": "e6cee54eb614df38a6191c459bb7baceceece6f9f21fed3c5ea9711bf33afcc7",
+    "test_native_create_capsule.py": "47f8e8facc272f1e62b25f824b7aa692e4e1106bbf298f70289ac67fc095410d",
+    "detached_whoami.mjs": "dd2793bc6bb0d00214888e735a353aa6fbe225fc7070e113388cc79887ed7b16",
+    "detached_whoami.test.mjs": "06e6d86c6d7ca2419c9a4a15e630833f3133710a5f6cc2390158b6f4d77d9b2c",
+    "detached_transport.py": "e2fc96301e6bded21289387a7d5131712c8c18466ec18d5b33154d2c6020dcc9",
+    "run_native_window_handoff_gate.py": "6b7a93807cf807362ab63f533b8140a8d554b905476ed6d718a0423feb44c1c5"
+  },
+  "provider_queries": 0,
+  "real_native_prompts": 0,
+  "wallet_created": false,
+  "fixture_scope": "simulated WebAuthn assertions; actual local RSA/AES encryption; isolated filesystem and transport callbacks",
+  "stages": [
+    {
+      "stage": "browser",
+      "tests": 19,
+      "exit_code": 0,
+      "seconds": 2.078,
+      "log_sha256": "7567a5944becf2f1844f7bb05dc63eeccfb07c6236758ec0c0897e4a1c7c05d7"
+    },
+    {
+      "stage": "envelope",
+      "tests": 10,
+      "exit_code": 0,
+      "seconds": 2.76,
+      "log_sha256": "9a50ad133c366b7d17ba7743ec13dab710a74f3453e2252d1ff688fe946de65d"
+    }
+  ],
+  "source_unchanged": true,
+  "helpers_unchanged": true
+}

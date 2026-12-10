@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CUSTOMER_DRIVER_FETCH_RESPONSE_REPAIR",
+  "before_sha256": "da9a21b59d789c84bd7d6a0b871080c2ce6e5128fc8091b8a6e54c5608d7e396",
+  "after_sha256": "8f65b1372389a951e1e70f6d6f0ffd77a1325e51d84797d1b8e624acf56e4e0d",
+  "checks": 3,
+  "actual_fetch_response_used": true,
+  "provider_queries": 0,
+  "ssh_sessions": 0,
+  "authentication_unchanged": true,
+  "one_post_marker_unchanged": true
+}

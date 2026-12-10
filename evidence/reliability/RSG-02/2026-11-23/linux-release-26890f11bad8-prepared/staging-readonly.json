@@ -1,0 +1,99 @@
+{
+  "status": "PASS_READONLY_BASELINE",
+  "provider_requests": 0,
+  "exit_code": 0,
+  "stdout_sha256": "1d5414a68b86530a24e443d26f41bcaac8beeb0a0548945d22b1feda0df9ebd5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": {
+    "status": "PASS_READONLY_BASELINE",
+    "observed_utc": "2026-11-23T02:32:45.658863+00:00",
+    "services": {
+      "api": {
+        "image": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+        "running": true,
+        "has_manual_scope": false,
+        "has_privileged_mount": false,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      },
+      "web": {
+        "image": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+        "running": true,
+        "has_manual_scope": false,
+        "has_privileged_mount": false,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      },
+      "presentation": {
+        "image": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+        "running": true,
+        "has_manual_scope": false,
+        "has_privileged_mount": false,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      },
+      "postgres": {
+        "image": "sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+        "running": true,
+        "has_manual_scope": false,
+        "has_privileged_mount": false,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      },
+      "payment-worker": {
+        "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+        "running": false,
+        "has_manual_scope": false,
+        "has_privileged_mount": true,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": true
+      },
+      "native-observer": {
+        "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+        "running": false,
+        "has_manual_scope": false,
+        "has_privileged_mount": true,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      },
+      "mailer": {
+        "image": "sha256:fa9eb5c5cd0fa624b0f33b645fc8318337e0b81f92151fa3d558fdebaa962e8b",
+        "running": false,
+        "has_manual_scope": false,
+        "has_privileged_mount": false,
+        "financial_dispatch_enabled": false,
+        "paystack_enabled": false
+      }
+    },
+    "metadata": {
+      "migrations": 68,
+      "latest_migration": 68,
+      "original_guard": {
+        "state": "unknown",
+        "reservations": 1,
+        "closed": true
+      },
+      "prior_approval": {
+        "id": "9b09c17c-2917-4a42-9f94-0e66b80e374a",
+        "expires_epoch": 1795397020,
+        "expired": true
+      },
+      "prior_candidate_enrollments": 0,
+      "prior_candidate_guards": 0,
+      "founder_wallets": 0,
+      "replacement_table_present": false,
+      "runtime_can_insert_continuations": false,
+      "operator_can_insert_continuations": true,
+      "security_definer_count": 0
+    },
+    "authority": {
+      "runtime_safe": true,
+      "operator_safe": true,
+      "original_review_count": 1
+    },
+    "provider_requests": 0,
+    "database_writes": 0,
+    "service_changes": 0,
+    "secret_values_returned": false
+  }
+}

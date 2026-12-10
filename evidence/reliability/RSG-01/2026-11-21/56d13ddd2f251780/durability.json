@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_POSTGRES_DURABILITY_FAULTS",
+  "qa_run": "f77c920fb9bf",
+  "resource_limits": {
+    "cpu": 2,
+    "memory_mib": 1024,
+    "pressure_tmpfs_mib": 8
+  },
+  "scenarios": [
+    {
+      "scenario": "restore_point_1_and_validated_foreign_keys",
+      "status": "PASS",
+      "elapsed_seconds": 22.493,
+      "tables": 214,
+      "invalid_foreign_keys": 0,
+      "backup_sha256": "b49ef70862ce56bd612f10dd536f90e57065d8821651f40874455413701aa02a"
+    },
+    {
+      "scenario": "database_connection_termination_rolls_back_uncommitted_work",
+      "status": "PASS",
+      "elapsed_seconds": 0.363
+    },
+    {
+      "scenario": "postgres_kill_restart_wal_recovery",
+      "status": "PASS",
+      "elapsed_seconds": 7.651,
+      "committed_retained": true,
+      "uncommitted_rolled_back": true,
+      "financial_cursor_outbox_audit_fingerprint_preserved": true
+    },
+    {
+      "scenario": "two_retained_points_and_corrupted_backup_rejection",
+      "status": "PASS",
+      "elapsed_seconds": 16.993,
+      "recovery_points": 2,
+      "second_point_restored_and_verified": true,
+      "truncation_detected": true,
+      "retained_hashes": [
+        "b49ef70862ce56bd612f10dd536f90e57065d8821651f40874455413701aa02a",
+        "8677dc48631625d910948f686061cb1dd7e9d5913f31d56d5807959881229f1a"
+      ]
+    },
+    {
+      "scenario": "bounded_postgres_tablespace_exhaustion",
+      "status": "PASS",
+      "elapsed_seconds": 7.252,
+      "tmpfs_limit_bytes": 8388608,
+      "sqlstate": "53100",
+      "failed_insert_rolled_back": true,
+      "financial_records_preserved": true,
+      "pgdata_disk_exhaustion_tested": false
+    }
+  ],
+  "real_provider_requests": 0,
+  "pushed": false,
+  "vps_used": false,
+  "production_disaster_recovery_certified": false,
+  "pgdata_host_disk_exhaustion_tested": false
+}

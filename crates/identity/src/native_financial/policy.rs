@@ -9,10 +9,12 @@ struct Change {
     recipients: Vec<String>,
     wallet_ids: Vec<Uuid>,
     testnet_unscreened_acknowledged: bool,
+    #[serde(default)]
+    base_fee_estimates_acknowledged: bool,
     valid_for_seconds: u64,
 }
 pub(super) async fn read(state: &IdentityState, org: Uuid) -> Result<Value> {
-    let raw:Option<String>=db::query_scalar("SELECT json_build_object('id',id,'revision',revision,'enabled',enabled,'max_operation_raw',max_operation_raw::text,'max_daily_raw',max_daily_raw::text,'recipients',recipients,'wallet_ids',wallet_ids,'testnet_unscreened_acknowledged',testnet_unscreened_acknowledged,'expires_at',expires_at)::text FROM native_transfer_policies WHERE organization_id=$1 ORDER BY revision DESC LIMIT 1").bind(org).fetch_optional(&state.pool).await?;
+    let raw:Option<String>=db::query_scalar("SELECT json_build_object('id',id,'revision',revision,'enabled',enabled,'max_operation_raw',max_operation_raw::text,'max_daily_raw',max_daily_raw::text,'recipients',recipients,'wallet_ids',wallet_ids,'testnet_unscreened_acknowledged',testnet_unscreened_acknowledged,'base_fee_estimates_acknowledged',base_fee_estimates_acknowledged,'expires_at',expires_at)::text FROM native_transfer_policies WHERE organization_id=$1 ORDER BY revision DESC LIMIT 1").bind(org).fetch_optional(&state.pool).await?;
     Ok(
         json!({"organization_id":org,"environment":state.config.environment,"policy":raw.map(|s|decode(&s)).transpose()?,"dispatch_enabled":transfers::dispatch_enabled(),"real_money_enabled":false,"external_compliance_clearance":false}),
     )
@@ -84,8 +86,8 @@ pub(super) async fn change(
         }
     }
     let id = Uuid::new_v4();
-    db::query("WITH t AS(SELECT clock_timestamp() AS stamp) INSERT INTO native_transfer_policies(id,organization_id,revision,enabled,max_operation_raw,max_daily_raw,recipients,wallet_ids,testnet_unscreened_acknowledged,created_by,created_at,expires_at) SELECT $1,$2,$3,$4,$5::numeric,$6::numeric,$7::jsonb,$8::jsonb,true,$9,stamp,stamp+($10*interval '1 second') FROM t")
- .bind(id).bind(org).bind(revision+1).bind(input.enabled).bind(&input.max_operation_raw).bind(&input.max_daily_raw).bind(serde_json::to_string(&recipients).map_err(|_|internal())?).bind(serde_json::to_string(&ids).map_err(|_|internal())?).bind(user).bind(input.valid_for_seconds as i64).execute(&mut *tx).await?;
+    db::query("WITH t AS(SELECT clock_timestamp() AS stamp) INSERT INTO native_transfer_policies(id,organization_id,revision,enabled,max_operation_raw,max_daily_raw,recipients,wallet_ids,testnet_unscreened_acknowledged,created_by,created_at,expires_at,base_fee_estimates_acknowledged) SELECT $1,$2,$3,$4,$5::numeric,$6::numeric,$7::jsonb,$8::jsonb,true,$9,stamp,stamp+($10*interval '1 second'),$11 FROM t")
+ .bind(id).bind(org).bind(revision+1).bind(input.enabled).bind(&input.max_operation_raw).bind(&input.max_daily_raw).bind(serde_json::to_string(&recipients).map_err(|_|internal())?).bind(serde_json::to_string(&ids).map_err(|_|internal())?).bind(user).bind(input.valid_for_seconds as i64).bind(input.base_fee_estimates_acknowledged).execute(&mut *tx).await?;
     audit(&mut tx,Some(org),user,"native.financial_policy_changed",id,request,json!({"revision":revision+1,"testnet":true,"signing_authority_granted":false,"external_compliance_clearance":false})).await?;
     tx.commit().await?;
     read(state, org).await

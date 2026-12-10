@@ -1,0 +1,123 @@
+--- accepted/crates/identity/src/local_financial_system/database_authority.rs
++++ candidate/crates/identity/src/local_financial_system/database_authority.rs
+@@ -68,6 +68,7 @@
+         "turnkey_original_case_dispositions",
+         "turnkey_continuation_approvals",
+         "turnkey_continuation_intents",
++        "turnkey_preparation_abandonments",
+         "_sqlx_migrations",
+     ] {
+         for privilege in ["INSERT", "UPDATE", "DELETE", "TRUNCATE", "TRIGGER"] {
+--- accepted/crates/identity/src/provider_oneoff.rs
++++ candidate/crates/identity/src/provider_oneoff.rs
+@@ -145,6 +145,9 @@
+         return Err("one-off operator is staging-only");
+     }
+     match args.first().map(String::as_str) {
++        Some("continuation-replace-preparation") if args.len() == 2 => {
++            super::wallet_continuation::replace_preparation(pool, config, Path::new(&args[1])).await
++        }
+         Some("continuation-authorize") if args.len() == 2 => {
+             super::wallet_continuation::authorize(pool, config, Path::new(&args[1])).await
+         }
+--- accepted/crates/identity/src/wallet_continuation.rs
++++ candidate/crates/identity/src/wallet_continuation.rs
+@@ -474,6 +474,15 @@
+ #[cfg(test)]
+ mod tests;
+ 
++mod preparation_replacement;
++pub(super) async fn replace_preparation(
++    pool: &PgPool,
++    config: &Config,
++    path: &Path,
++) -> std::result::Result<(), &'static str> {
++    preparation_replacement::authorize(pool, config, path).await
++}
++
+ mod request_window;
+ pub(super) async fn review_original(
+     pool: &PgPool,
+--- accepted/crates/platform/src/database.rs
++++ candidate/crates/platform/src/database.rs
+@@ -101,6 +101,7 @@
+         "turnkey_original_case_dispositions",
+         "turnkey_continuation_approvals",
+         "turnkey_continuation_intents",
++        "turnkey_preparation_abandonments",
+     ] {
+         let deny:bool=sqlx::query_scalar("SELECT NOT (pg_catalog.has_table_privilege(current_user,$1,'UPDATE') OR pg_catalog.has_table_privilege(current_user,$1,'DELETE') OR pg_catalog.has_table_privilege(current_user,$1,'TRUNCATE') OR pg_catalog.has_table_privilege(current_user,$1,'TRIGGER') OR ($2 AND pg_catalog.has_table_privilege(current_user,$1,'INSERT')))")
+             .bind(format!("public.{table}")).bind(matches!(access,Access::Runtime)).fetch_one(pool).await.map_err(|_|"operator table authority unavailable")?;
+--- accepted/crates/platform/src/lib.rs
++++ candidate/crates/platform/src/lib.rs
+@@ -601,6 +601,15 @@
+                 MigrationType::Simple,
+                 Cow::Borrowed(include_str!(
+                     "../../../migrations/0068_original_request_nonacceptance.sql"
++                )),
++                false,
++            ),
++            Migration::new(
++                69,
++                Cow::Borrowed("case bound unused preparation replacement"),
++                MigrationType::Simple,
++                Cow::Borrowed(include_str!(
++                    "../../../migrations/0069_unused_preparation_replacement.sql"
+                 )),
+                 false,
+             ),
+--- accepted/infra/rsg02/staging-database-roles.grants.sql
++++ candidate/infra/rsg02/staging-database-roles.grants.sql
+@@ -1,4 +1,4 @@
+--- Apply after all 68 migrations, as the separate schema owner/admin.
++-- Apply after all 69 migrations, as the separate schema owner/admin.
+ -- Include staging-runtime-tables.sql in the SAME transaction before COMMIT.
+ BEGIN;
+ SET LOCAL lock_timeout='5s';
+@@ -6,7 +6,7 @@
+ DO $$ BEGIN
+  IF current_database()<>'azums_staging' OR NOT EXISTS(SELECT 1 FROM public.azums_environment WHERE singleton AND environment='staging')
+  THEN RAISE EXCEPTION 'exact staging database/environment required'; END IF;
+- IF (SELECT count(*) FROM public._sqlx_migrations WHERE success)<>68 OR (SELECT max(version) FROM public._sqlx_migrations)<>68
++ IF (SELECT count(*) FROM public._sqlx_migrations WHERE success)<>69 OR (SELECT max(version) FROM public._sqlx_migrations)<>69
+  THEN RAISE EXCEPTION 'exact successful migration prefix required'; END IF;
+  IF EXISTS(SELECT 1 FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.prosecdef)
+  THEN RAISE EXCEPTION 'unreviewed security-definer function'; END IF;
+@@ -42,3 +42,6 @@
+ GRANT USAGE,SELECT ON SEQUENCE public.turnkey_oneoff_events_id_seq TO azums_staging_wallet_operator;
+ -- No TRUNCATE, trigger/DDL, migration-journal write, IAM/grant or financial
+ -- journal write authority is assigned to the private wallet operator.
++
++GRANT SELECT ON public.turnkey_preparation_abandonments TO azums_staging_runtime,azums_staging_wallet_operator;
++GRANT INSERT ON public.turnkey_preparation_abandonments TO azums_staging_wallet_operator;
+--- accepted/tools/check_database_authority.py
++++ candidate/tools/check_database_authority.py
+@@ -45,7 +45,7 @@
+             if p.returncode==0:break
+             time.sleep(.3)
+         else:raise RuntimeError('isolated PostgreSQL startup failed')
+-        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==68
++        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==69
+         journal="CREATE TABLE public._sqlx_migrations(version bigint PRIMARY KEY,description text NOT NULL,installed_on timestamptz NOT NULL DEFAULT now(),success boolean NOT NULL,checksum bytea NOT NULL,execution_time bigint NOT NULL);"
+         sql(journal)
+         for version,path in enumerate(migrations[:45],1):
+@@ -60,7 +60,7 @@
+         assert sql('SELECT count(*) FROM public._sqlx_migrations;').stdout.strip()==b'45'
+         cli('runtime_cannot_be_migrator','azums_staging_runtime',('database-migrate',),False)
+         cli('explicit_restricted_migrator_45_to_68','azums_staging_migrator',('database-migrate',))
+-        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'68' and digest()==before
++        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'69' and digest()==before
+         sql((ROOT/'infra/rsg02/staging-database-roles.grants.sql').read_text()+(ROOT/'infra/rsg02/staging-runtime-tables.sql').read_text()+'\nCOMMIT;')
+         for role in [admin,'azums_staging_migrator','azums_staging_wallet_operator']:
+             cli('ordinary_server_rejects_'+role,role,success=False)
+@@ -76,8 +76,8 @@
+         cli('separate_operator_can_read_closed_status_without_provider_calls','azums_staging_wallet_operator',('provider-oneoff','status','00000000-0000-0000-0000-000000009904'))
+         # Same journal mutation is sampled before/after each denied startup.
+         for label,mutate,restore in [
+-            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=68;","UPDATE public._sqlx_migrations SET success=true WHERE version=68;"),
+-            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=68;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=68;"),
++            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=69;","UPDATE public._sqlx_migrations SET success=true WHERE version=69;"),
++            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=69;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=69;"),
+             ('future_revision',"INSERT INTO public._sqlx_migrations(version,description,success,checksum,execution_time) VALUES(999,'isolated future',true,decode(repeat('00',48),'hex'),0);","DELETE FROM public._sqlx_migrations WHERE version=999;"),
+         ]:
+             sql(mutate);snapshot=sql("SELECT encode(sha256(convert_to(jsonb_agg(to_jsonb(m) ORDER BY version)::text,'UTF8')),'hex') FROM public._sqlx_migrations m;").stdout

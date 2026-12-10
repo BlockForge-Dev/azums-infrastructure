@@ -2,9 +2,11 @@
 //! No public staff registration, customer-role promotion or financial mutations.
 use super::*;
 use serde::Deserialize;
+mod restrictions;
 
 pub(super) fn path(path: &str) -> bool {
-    staff_sections::section(path).is_some()
+    restrictions::path(path).is_some()
+        || staff_sections::section(path).is_some()
         || matches!(
             path,
             "/v1/internal/auth/login"
@@ -97,7 +99,7 @@ async fn record(
 }
 async fn issue(conn: &mut PgConnection, user: Uuid, verified: bool) -> Result<String> {
     let value = crypto::random_token();
-    db::query("INSERT INTO iam_sessions(id,user_id,token_hash,mfa_verified,audience,expires_at) VALUES($1,$2,$3,$4,'staff',now()+make_interval(secs=>$5))")
+    db::query("INSERT INTO iam_sessions(id,user_id,token_hash,mfa_verified,audience,expires_at,staff_mfa_verified_at) VALUES($1,$2,$3,$4,'staff',now()+make_interval(secs=>$5),CASE WHEN $4 THEN clock_timestamp() ELSE NULL END)")
         .bind(Uuid::new_v4()).bind(user).bind(crypto::hash(&value)).bind(verified).bind(if verified {1800.0_f64}else{300.0_f64}).execute(conn).await?;
     Ok(value)
 }
@@ -293,6 +295,11 @@ pub(super) async fn route(
         reply.cookie = Some(cookie(&state.config, "", 0));
         return Ok(reply);
     }
+    if let Some(org) = restrictions::path(path) {
+        return restrictions::route(state, method, org, headers, body, request)
+            .await
+            .map(ok);
+    }
     // Authenticate before any provider read and release the DB connection during
     // external I/O. Recheck after the probe so revocation cannot return stale data.
     if method == Method::GET && path == "/v1/internal/integrations" {
@@ -343,7 +350,15 @@ pub(super) async fn route(
     }
     let value = match (method, path) {
         (&Method::GET, "/v1/internal/session") => {
-            json!({"staff_id":user,"email":row.try_get::<String,_>("email")?,"name":row.try_get::<String,_>("display_name")?,"role":"read_only_admin","permissions":if row.try_get::<bool,_>("platform_read")? {vec!["internal.overview.read","internal.platform.read"]}else{vec!["internal.overview.read"]},"mfa_verified":true,"environment":state.config.environment,"expires_epoch":row.try_get::<i64,_>("expires_epoch")?})
+            let restrict = restrictions::granted(&mut tx, user).await?;
+            let mut scopes = vec!["internal.overview.read"];
+            if row.try_get::<bool, _>("platform_read")? {
+                scopes.push("internal.platform.read");
+            }
+            if restrict {
+                scopes.push(restrictions::PERMISSION);
+            }
+            json!({"staff_id":user,"email":row.try_get::<String,_>("email")?,"name":row.try_get::<String,_>("display_name")?,"role":if restrict{"organization_reviewer"}else{"read_only_admin"},"permissions":scopes,"mfa_verified":true,"environment":state.config.environment,"expires_epoch":row.try_get::<i64,_>("expires_epoch")?})
         }
         (&Method::GET, "/v1/internal/overview") => {
             let counts=db::query("SELECT (SELECT count(*) FROM organizations) AS organizations,(SELECT count(*) FROM iam_users) AS users,(SELECT count(*) FROM native_wallet_accounts) AS wallets,(SELECT count(*) FROM commercial_payment_receipts r JOIN commercial_checkouts c ON c.id=r.checkout_id WHERE c.state='paid') AS payment_receipts").fetch_one(&mut *tx).await?;
@@ -374,29 +389,54 @@ pub async fn access_operator(
     config: &Config,
     args: Vec<String>,
 ) -> std::result::Result<Value, &'static str> {
+    let reviewer = args
+        .first()
+        .is_some_and(|s| s == "grant-restrictions-reviewer");
     if config.environment != "staging"
-        || args.len() != 2
+        || args.len() != if reviewer { 3 } else { 2 }
         || !matches!(
             args[0].as_str(),
-            "grant-readonly" | "grant-platform-readonly" | "revoke"
+            "grant-readonly" | "grant-platform-readonly" | "revoke" | "grant-restrictions-reviewer"
         )
     {
         return Err(
-            "usage on staging only: staff-access <grant-readonly|grant-platform-readonly|revoke> <existing verified email>",
+            "staging staff-access: grant-readonly|grant-platform-readonly|revoke <email>; grant-restrictions-reviewer <email> <operator-reference>",
         );
     }
-    let email = email(&args[1]).map_err(|_| "valid existing email required")?;
+    let address = email(&args[1]).map_err(|_| "valid existing email required")?;
+    let reference = if reviewer {
+        native_financial::text(&args[2], 120).map_err(|_| "operator reference required")?
+    } else {
+        format!("host_operator_{}", Uuid::new_v4())
+    };
+    if reference.chars().count() < 8 {
+        return Err("operator reference must identify this grant review");
+    }
     let result:Result<Value>=async {
         let mut tx=pool.begin().await?;
-        let user:Uuid=db::query_scalar("SELECT id FROM iam_users WHERE email=$1 AND email_verified AND mfa_cipher IS NOT NULL FOR UPDATE").bind(email).fetch_optional(&mut *tx).await?.ok_or_else(||denied("existing verified email and MFA required"))?;
-        let grant=args[0]!="revoke";
-        let platform=args[0]=="grant-platform-readonly";
+        let user:Uuid=db::query_scalar("SELECT id FROM iam_users WHERE email=$1 AND email_verified AND mfa_cipher IS NOT NULL FOR UPDATE").bind(address).fetch_optional(&mut *tx).await?.ok_or_else(||denied("existing verified email and MFA required"))?;
+        let had_restrictions=restrictions::granted(&mut tx,user).await?;
+        let grant=args[0]!="revoke";let platform=matches!(args[0].as_str(),"grant-platform-readonly"|"grant-restrictions-reviewer");
         db::query("INSERT INTO iam_staff_access(user_id,role,active,platform_read) VALUES($1,'read_only_admin',$2,$3) ON CONFLICT(user_id) DO UPDATE SET active=excluded.active,platform_read=excluded.platform_read").bind(user).bind(grant).bind(platform).execute(&mut *tx).await?;
-        if !platform { db::query("DELETE FROM iam_sessions WHERE user_id=$1 AND audience='staff'").bind(user).execute(&mut *tx).await?; }
-        audit(&mut tx,None,user,if platform{"staff.platform_readonly_granted_by_host_operator"}else if grant{"staff.readonly_granted_by_host_operator"}else{"staff.access_revoked_by_host_operator"},user,Uuid::new_v4(),json!({"permissions":if platform {vec!["internal.overview.read","internal.platform.read"]}else if grant {vec!["internal.overview.read"]}else{vec![]},"environment":"staging"})).await?;
-        tx.commit().await?;Ok(json!({"user_id":user,"active":grant,"role":"read_only_admin","environment":"staging","financial_or_admin_writes":false,"platform_records_read":platform}))
+        db::query("INSERT INTO iam_staff_restriction_grants(id,user_id,granted,operator_reference) VALUES($1,$2,$3,$4)").bind(Uuid::new_v4()).bind(user).bind(reviewer).bind(&reference).execute(&mut *tx).await?;
+        if !platform || reviewer || had_restrictions {db::query("DELETE FROM iam_sessions WHERE user_id=$1 AND audience='staff'").bind(user).execute(&mut *tx).await?;}
+        let mut scopes=if platform {vec!["internal.overview.read","internal.platform.read"]}else if grant {vec!["internal.overview.read"]}else{vec![]};
+        if reviewer {scopes.push(restrictions::PERMISSION);}
+        audit(&mut tx,None,user,if reviewer{"staff.restriction_permission_granted_by_host_operator"}else if platform{"staff.platform_readonly_granted_by_host_operator"}else if grant{"staff.readonly_granted_by_host_operator"}else{"staff.access_revoked_by_host_operator"},user,Uuid::new_v4(),json!({"permissions":scopes,"operator_reference":reference,"environment":"staging","operator_origin":"host_operator","target_user_id":user})).await?;
+        tx.commit().await?;
+        Ok(json!({"user_id":user,"active":grant,"role":if reviewer{"organization_reviewer"}else{"read_only_admin"},"environment":"staging","financial_or_admin_writes":reviewer,"platform_records_read":platform,"organization_restrictions_write":reviewer,"signing_or_funds_authority":false}))
     }.await;
     result.map_err(|_| "staff access change failed; verify existing verified account and database")
+}
+
+#[cfg(test)]
+pub(crate) async fn assert_restrictions(
+    state: &IdentityState,
+    org: Uuid,
+    user: Uuid,
+    h: &HeaderMap,
+) -> Value {
+    restrictions::tests::assert_lifecycle(state, org, user, h).await
 }
 
 #[cfg(test)]

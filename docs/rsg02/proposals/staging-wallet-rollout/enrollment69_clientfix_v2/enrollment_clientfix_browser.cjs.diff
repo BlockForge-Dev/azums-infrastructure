@@ -1,0 +1,19 @@
+--- reviewed-v1/enrollment69_browser.cjs
++++ bound-v2/enrollment_clientfix_browser.cjs
+@@ -7,12 +7,12 @@
+ const candidate='17ef648e-f797-4556-b96f-25e988862b78';
+ const state={phase:'inert',candidate_id:candidate,customer_passkey_requested:false,provider_requests:0,virtual_authenticator_used:false};
+ if(!process.argv.includes('--open')){console.log(JSON.stringify(state));process.exit(0);}
+-const auth=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-authorization.json','utf8'));
++const auth=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-v2-authorization.json','utf8'));
+ assert.equal(auth.status,'APPROVED_EXACT_SCHEMA69_REPLACEMENT_PREPARATION_ONLY');
+ const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+-assert.equal(sha(ROOT+'/docs/rsg02/WALLET-ENROLLMENT69-CLIENTFIX-APPROVAL.md'),auth.request_sha256);
+-assert.equal(sha(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-inputs.json'),auth.inputs_sha256);
+-const frozen=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-inputs.json','utf8'));
++assert.equal(sha(ROOT+'/docs/rsg02/WALLET-ENROLLMENT69-CLIENTFIX-V2-APPROVAL.md'),auth.request_sha256);
++assert.equal(sha(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-v2-inputs.json'),auth.inputs_sha256);
++const frozen=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-clientfix-v2-inputs.json','utf8'));
+ for(const [name,digest] of Object.entries(frozen.controls))assert.equal(sha(ROOT+'/'+name),digest);
+ assert.equal(frozen.candidate_id,candidate);
+ fs.mkdirSync(folder,{recursive:false});

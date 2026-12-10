@@ -1,0 +1,18 @@
+{
+  "status": "LOCAL_UNUSED_PREPARATION_BUILD_CANDIDATE_ONLY",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "storage_checks_passed": 52,
+  "clock_alignment_cases_passed": 5,
+  "rust_validation": "PENDING_OFFLINE_LINUX_BUILD",
+  "runtime_validation": "PENDING",
+  "local_resource_policy": {
+    "initial_free_gib": 4.5,
+    "continuous_reserve_gib": 3.5,
+    "sampling_seconds": 0.5,
+    "reason": "Reuse existing unchanged-dependency Cargo cache; only candidate compilation is canceled if reserve is approached. No deleting accepted evidence, stopping applications, or claiming an unexecuted gate."
+  },
+  "provider_calls": 0,
+  "staging_changed": false,
+  "deployed": false,
+  "wallet_created": false
+}

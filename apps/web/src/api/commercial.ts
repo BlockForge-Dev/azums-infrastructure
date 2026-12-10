@@ -14,6 +14,12 @@ export const planSchema = z.object({
   renewal: z.enum(["manual", "automatic"]),
   provider_plan_code: z.string().optional(),
   features: z.array(z.string()),
+  provisioned_wallet_limit: z
+    .number()
+    .int()
+    .positive()
+    .max(2147483647)
+    .optional(),
 });
 export const plansSchema = z.object({
   configured: z.boolean(),

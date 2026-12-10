@@ -1,0 +1,37 @@
+{
+  "status": "PASS_FRESH_ENCRYPTED_BACKUP_AND_LOCAL_SCHEMA69_PROOF",
+  "encrypted_archive_sha256": "009d5f50093fc09987ef765fbb0e8abfd9c011098d136acd8d7b7442c5ea8fd5",
+  "encrypted_archive_bytes": 1663590,
+  "export": {
+    "exit_code": 0,
+    "classification": "SUCCESS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "writer_errors": [],
+    "failure_type": null,
+    "elapsed_seconds": 6.54,
+    "export": {
+      "plaintext_bytes": 1663543,
+      "plaintext_sha256": "d9c9f61936663abd68b45f03fde6aa89d2ba1895ca1971100a029233f5d5d88d"
+    },
+    "events": [],
+    "provider_requests": 0,
+    "automatic_retry": false
+  },
+  "restore_acceptance": {
+    "original_sequences_unchanged": true,
+    "migrations_before": 68,
+    "migrations_after": 69,
+    "original_tables_verified": 217,
+    "original_column_values_unchanged": true,
+    "prior_migration_journal_unchanged": true,
+    "actual_runtime": "azums_staging_runtime",
+    "actual_readiness_http_status": 200,
+    "runtime_mounts_exclude_migrator_operator": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "host_ports_published": false,
+    "network": "network-disabled PostgreSQL clone namespace"
+  },
+  "personal_records_in_packet": false,
+  "key_or_database_dump_in_packet": false
+}

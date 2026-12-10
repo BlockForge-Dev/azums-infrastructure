@@ -54,6 +54,31 @@ pub async fn run_native_observer(
             tracing::warn!(event = "native_observer_heartbeat_unavailable");
         }
         let transfers = super::native_financial::transfers::tick(&state).await;
+        if super::native_financial::fees::tick(&state).await.is_err() {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "native_fee_evidence_deferred",
+            )
+            .await;
+        }
+        if super::native_financial::automated_sweeps::tick(&state)
+            .await
+            .is_err()
+        {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "sweep_proposal_review_required",
+            )
+            .await;
+        }
         if transfers.is_err() {
             let _ = record(
                 pool,
@@ -90,6 +115,20 @@ pub async fn run_native_observer(
                 instance,
                 false,
                 "signing_observation_deferred",
+            )
+            .await;
+        }
+        if super::native_financial::tick_cctp_attestations(&state)
+            .await
+            .is_err()
+        {
+            let _ = record(
+                pool,
+                config,
+                "native-observer",
+                instance,
+                false,
+                "cctp_attestation_observation_deferred",
             )
             .await;
         }

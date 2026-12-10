@@ -29,6 +29,12 @@ const names: Record<WorkflowOperation["kind"], string> = {
   subscription_payment: "Plan payment",
   subscription_setup: "Renewal setup",
   subscription_invoice: "Subscription invoice",
+  native_collection: "Receiving account",
+  native_deposit: "Deposit observed",
+  native_checkout: "Checkout created",
+  native_transfer: "USDC transfer",
+  native_sweep: "Treasury sweep",
+  native_cross_chain: "Cross-chain transfer",
 };
 export function WorkflowActivity() {
   const { session, org } = useSession();
@@ -70,7 +76,7 @@ function Activity() {
     <section className="panel" aria-label="Workspace activity">
       <PanelHeading
         title="Workspace activity"
-        description="Your wallet setup and Azums plan payments, with their current status."
+        description="Your wallet, payment and billing activity, with its current status."
         action={
           <Button
             variant="ghost"
@@ -95,7 +101,7 @@ function Activity() {
       ) : page.isError ? null : !page.data.operations.length ? (
         <EmptyState
           title="Your activity starts here"
-          description="Wallet setup and subscription activity will appear after you make a request. Stablecoin payments appear only after their workflows are connected."
+          description="Your authorized wallet, payment and subscription records will appear here as you use Azums."
         />
       ) : (
         <div className="table-scroll">

@@ -1,0 +1,15 @@
+{
+  "status": "FAILED_OR_UNCERTAIN_NO_RETRY",
+  "action": "open",
+  "new_creation_authorized": false,
+  "exit_code": 1,
+  "stdout_sha256": "020cabf94c66a6f16701a05f3de49dfa86ebf4ef69f582dd1fa474069eebb976",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": {
+    "status": "HELD_ENROLLMENT_SETUP_FAILED_NO_RETRY",
+    "phase": "continuation_observation_once",
+    "failure_type": "AssertionError",
+    "new_creation_authorized": false,
+    "maximum_provider_queries": 8
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS_READ_ONLY_RECONCILIATION",
+  "ssh_sessions_used": 3,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "64b75c22c4e63a5e062ac1889ae845488917f6d2ad6007c80ee41cc5e52f6813",
+  "transport_classification": "UNCLASSIFIED_TRANSPORT_FAILURE",
+  "provider_requests": 0,
+  "live_state": "UNCHANGED_SCHEMA_45_ALL_SERVICES_RUNNING",
+  "operation_folder_exists": false
+}

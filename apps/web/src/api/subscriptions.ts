@@ -2,10 +2,15 @@ import { z } from "zod";
 import type { ProviderOperations } from "./provider-generated";
 import { planSchema } from "./commercial";
 
-const fixedPlan = planSchema.extend({
-  renewal: z.literal("automatic"),
-  provider_plan_code: z.string(),
-});
+const fixedPlan = planSchema
+  .extend({
+    renewal: z.literal("automatic"),
+    provider_plan_code: z.string(),
+  })
+  .transform(({ provisioned_wallet_limit: limit, ...plan }) => ({
+    ...plan,
+    ...(limit === undefined ? {} : { provisioned_wallet_limit: limit }),
+  }));
 const currency = z.enum(["USD", "NGN", "GHS", "ZAR", "KES", "XOF"]);
 const reference = z
   .object({

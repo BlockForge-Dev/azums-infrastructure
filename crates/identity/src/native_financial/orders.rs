@@ -23,8 +23,20 @@ pub(super) async fn list(state: &IdentityState, org: Uuid, target: Option<Uuid>)
     )
 }
 async fn view(state: &IdentityState, org: Uuid, id: Uuid, owned: bool) -> Result<Value> {
-    let r=db::query("SELECT o.*,floor(extract(epoch FROM o.created_at))::bigint AS created_epoch,floor(extract(epoch FROM o.expires_at))::bigint AS expiry_epoch,o.amount_raw::text AS raw,r.address,r.owner_address,r.network,r.token_identifier,r.decimals,r.activation_position,e.state AS wallet_state,p.last_result,(SELECT COALESCE(sum(d.amount_raw) FILTER(WHERE d.block_time>floor(extract(epoch FROM o.created_at))::bigint AND d.block_time<=floor(extract(epoch FROM o.expires_at))::bigint),0)::text FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id) AS on_time_raw,(SELECT COALESCE(sum(d.amount_raw) FILTER(WHERE d.block_time>floor(extract(epoch FROM o.expires_at))::bigint),0)::text FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id) AS late_raw,(SELECT count(*) FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id AND d.block_time<=floor(extract(epoch FROM o.created_at))::bigint) AS before_order_count FROM native_payment_orders o JOIN native_receiving_accounts r ON r.organization_id=o.organization_id AND r.id=o.receiving_id JOIN native_receiving_polling p ON p.receiving_id=r.id JOIN native_wallet_accounts a ON a.id=r.wallet_id AND a.organization_id=r.organization_id JOIN native_wallet_enrollments e ON e.id=a.enrollment_id AND e.organization_id=a.organization_id WHERE o.organization_id=$1 AND o.id=$2")
- .bind(org).bind(id).fetch_optional(&state.pool).await?.ok_or_else(missing)?;
+    let mut conn = state.pool.acquire().await?;
+    view_on(&mut conn, state, org, id, owned).await
+}
+// Reuse the transaction connection during assessment. Acquiring another pool
+// slot while holding the organization lock deadlocks a saturated pool.
+async fn view_on(
+    conn: &mut PgConnection,
+    state: &IdentityState,
+    org: Uuid,
+    id: Uuid,
+    owned: bool,
+) -> Result<Value> {
+    let r=db::query("SELECT o.*,floor(extract(epoch FROM o.created_at))::bigint AS created_epoch,floor(extract(epoch FROM o.expires_at))::bigint AS expiry_epoch,o.amount_raw::text AS raw,r.address,r.owner_address,r.network,r.asset,r.token_identifier,r.decimals,r.activation_position,e.state AS wallet_state,p.last_result,(SELECT COALESCE(sum(d.amount_raw) FILTER(WHERE d.block_time>floor(extract(epoch FROM o.created_at))::bigint AND d.block_time<=floor(extract(epoch FROM o.expires_at))::bigint),0)::text FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id) AS on_time_raw,(SELECT COALESCE(sum(d.amount_raw) FILTER(WHERE d.block_time>floor(extract(epoch FROM o.expires_at))::bigint),0)::text FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id) AS late_raw,(SELECT count(*) FROM native_deposits d WHERE d.organization_id=o.organization_id AND d.receiving_id=o.receiving_id AND d.block_time<=floor(extract(epoch FROM o.created_at))::bigint) AS before_order_count FROM native_payment_orders o JOIN native_receiving_accounts r ON r.organization_id=o.organization_id AND r.id=o.receiving_id JOIN native_receiving_polling p ON p.receiving_id=r.id JOIN native_wallet_accounts a ON a.id=r.wallet_id AND a.organization_id=r.organization_id JOIN native_wallet_enrollments e ON e.id=a.enrollment_id AND e.organization_id=a.organization_id WHERE o.organization_id=$1 AND o.id=$2")
+ .bind(org).bind(id).fetch_optional(&mut *conn).await?.ok_or_else(missing)?;
     let expiry: i64 = r.try_get("expiry_epoch")?;
     let collection: Uuid = r.try_get("receiving_id")?;
     let expected: String = r.try_get("raw")?;
@@ -54,9 +66,9 @@ async fn view(state: &IdentityState, org: Uuid, id: Uuid, owned: bool) -> Result
     let token: String = r.try_get("token_identifier")?;
     let name: String = db::query_scalar("SELECT name FROM organizations WHERE id=$1")
         .bind(org)
-        .fetch_one(&state.pool)
+        .fetch_one(&mut *conn)
         .await?;
-    let mut v = json!({"id":id,"title":r.try_get::<String,_>("title")?,"network":network,"asset":"USDC","token_identifier":token,"decimals":6,"amount_raw":expected,
+    let mut v = json!({"id":id,"title":r.try_get::<String,_>("title")?,"network":network,"asset":r.try_get::<String,_>("asset")?,"token_identifier":token,"decimals":6,"amount_raw":expected,
  "amount_decimal":azums_providers::balances::decimal(&expected,6).map_err(bad)?,"receiving_address":address,
  "qr_payload":address,"qr_kind":if network=="solana_devnet" {"checkout_link"} else {"receiving_address"},"merchant_name":name,"business_identity_verified":false,"state":phase,
  "finalized_on_time_raw":summary.finalized_on_time_raw,"late_observed_raw":summary.late_observed_raw,"remaining_raw":summary.remaining_raw,"overpaid_raw":summary.overpaid_raw,
@@ -73,7 +85,10 @@ async fn view(state: &IdentityState, org: Uuid, id: Uuid, owned: bool) -> Result
         .map_err(|_| internal())?;
         let token = String::from_utf8(raw).map_err(|_| internal())?;
         if network == "solana_devnet" {
-            v["qr_payload"] = json!(format!("https://staging.getazums.com/checkout/{token}"));
+            v["qr_payload"] = json!(format!(
+                "solana:https://staging.getazums.com/v1/native-checkout/{token}/solana-pay"
+            ));
+            v["qr_kind"] = json!("solana_pay_transaction");
         }
         if owned {
             v["collection_id"] = json!(collection);
@@ -170,7 +185,7 @@ pub(super) async fn assess_destination(
         .bind(org)
         .fetch_one(&mut *tx)
         .await?;
-    let v = view(state, org, id, false).await?;
+    let v = view_on(&mut tx, state, org, id, false).await?;
     let phase = v["state"].as_str().ok_or_else(internal)?;
     let evidence = json!({"id":id,"state":phase,"finalized_on_time_raw":v["finalized_on_time_raw"],"late_observed_raw":v["late_observed_raw"],"remaining_raw":v["remaining_raw"],"testnet":true,"ledger_credit_created":false});
     event(

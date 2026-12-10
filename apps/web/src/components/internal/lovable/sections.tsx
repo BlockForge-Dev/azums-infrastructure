@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { BookOpen, Lock, ShieldOff } from "lucide-react";
 import {
-  ACCOUNT_STATES,
   ACCOUNT_STATE_LABEL,
   CAPABILITIES,
   ENFORCEMENT_ACTIONS,
@@ -19,6 +18,7 @@ import {
   unavailable,
 } from "./data";
 import { EnforcementForm } from "./enforcement-form";
+import { restrictionStates } from "@/api/staff-restrictions";
 function Header({ id, children }: { id: SectionId; children?: ReactNode }) {
   const s = SECTIONS.find((x) => x.id === id)!;
   const { env } = useCC();
@@ -377,15 +377,14 @@ export function EnforcementSection() {
         </Panel>
         <Panel title="Account states">
           <div className="flex flex-wrap gap-1.5">
-            {ACCOUNT_STATES.map((s) => (
+            {restrictionStates.map((s) => (
               <Status key={s} v={ACCOUNT_STATE_LABEL[s]} />
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Suspension, reinstatement and closure require dual approval. Every
-            action needs a permission, reason, evidence, case reference, scope,
-            dates, notification policy and appeal path, and produces an audit
-            event.
+            Changes require an explicit staff permission, recent MFA, a reason
+            and a case reference. Each accepted change records its revision and
+            audit evidence.
           </p>
         </Panel>
         <Panel title="Financial safety rules">

@@ -1,0 +1,18 @@
+{
+  "status": "APPROVED_EXACT_BOUNDED_WALLET_SETUP_EXECUTION",
+  "answer": "disable aproval , both login and auth\\\njust dont ask for approval again\n\nget this wallet creation right and create wallet and finish everything a custimer will do on the wallet part",
+  "decision_reference": "latest-user-directive-to-complete-wallet-and-use-recommended-steps-without-repeated-approval",
+  "authority_interpretation": "The latest direct wallet-creation instruction supersedes the prior no-third-preparation approval restriction for this already-presented bounded plan. It is not represented as a verbatim yes to its hash. Preserve customer authentication, MFA and genuine native possession checks; do not weaken them.",
+  "observed_utc": "2026-11-24T08:26:15.905675+00:00",
+  "execution_deadline_utc": "2026-11-24T09:26:15.905675+00:00",
+  "request_sha256": "3427c092c5bd2f623f8ecdb825faea7798a3812e1e16418fbab07378904f600d",
+  "artifact_index_sha256": "d44619983c17b9ee28f60090f84da7e476f8d0d75ede870fa17dda176b4f6dd0",
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "scope_sha256": "ce75f55b91663ce6cc545990882d9d072207954bc2bb4a95bb0aa4a006d4797d",
+  "one_unfunded_creation_limit": 1,
+  "funds_authorized": false,
+  "transaction_signing_authorized": false,
+  "production_changes_authorized": false,
+  "push_authorized": false,
+  "authentication_bypass_authorized_or_used": false
+}

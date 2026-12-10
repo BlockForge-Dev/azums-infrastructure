@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "candidate_id": "ca25da64-0a28-4d4c-91d6-fcd2b32d3670",
+  "continuation_id": "9b09c17c-2917-4a42-9f94-0e66b80e374a",
+  "frontend_source_sha256": "c78eaf2d3100f9aaf2ee963459291268126a037e96712200f219e87afb186c03",
+  "ui_request_sha256": "339498bf3d7917e636a63fdc74630c1f7ba3d8f76ebc0cb3141c46cec2aee716",
+  "controls": {
+    "docs/rsg02/proposals/staging-wallet-rollout/enrollment_run.py": "3f61eadcedbe20a980b0579a6a4fc4c3f72ba946359a39892ef53e35363d95c5",
+    "docs/rsg02/proposals/staging-wallet-rollout/enrollment_remote.py": "4f880669eb551fe03f43b5a31abded5938a839de1f4f75b348fed6da6fb8da47",
+    "docs/rsg02/proposals/staging-wallet-rollout/enrollment_spec.py": "429aa1f9a09efe233fa55d6d289a8a1b0e35f83f1a2c047d0f846b51921dfc5f",
+    "docs/rsg02/proposals/staging-wallet-rollout/customer_wallet_browser.cjs": "8a1a92a3ab8151907fdba833198a5e1e68e4b23b8bebb8f4f7a5af96898974ce",
+    "docs/rsg02/proposals/staging-wallet-rollout/wallet_foreground.py": "7bc469515df05f9dd8abf6dc4594fa3cd2a18fa4631c244f8035fcc8a2022496",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_enrollment_spec.py": "f2585f474d4bf70e28b4a2816c7a16c7c9a6bc3aed4f5bb490eae2408bddbf8c",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_enrollment_run.py": "dda07c2400abc78782f445071a23e02e7a2df455b458f9c99227f74f3ebbc6a9",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_execute.py": "d4cb8dec6646a0292247e2cacbbe9199d6702e8fe0ad9880f34fb6d128b99144",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_run.py": "e84a0ad031dc5ea654e6171b043b139bb32b3f3a20cf2f4af50af70b0bc70b54",
+    "docs/rsg02/proposals/staging-wallet-rollout/recovery_install.py": "db02d52cb3ca8cd07062d270b2d6639c827544a2fd19c9ae3e1d6f9f3bec29b5"
+  },
+  "maximum_ssh_sessions": 3,
+  "maximum_provider_queries": 8,
+  "maximum_scope_seconds": 900,
+  "provider_cost_ceiling_usd": "0.01",
+  "wallet_creation_authorized": false
+}

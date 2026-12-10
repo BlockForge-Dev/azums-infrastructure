@@ -678,6 +678,7 @@ mod tests {
             interval: "monthly".into(),
             renewal: "automatic".into(),
             provider_plan_code: None,
+            provisioned_wallet_limit: None,
             features: vec![],
         };
         assert!(matches!(

@@ -1,0 +1,406 @@
+{
+  "cases": [
+    {
+      "case": "wallet_creation_reply_timeout_after_provider_commit",
+      "dispatch_attempts": 1,
+      "elapsed_seconds": 4.9737187,
+      "enrollment_id": "039c5c39-331c-42a5-a249-ea97cfef8397",
+      "original_customer_reconciled": true,
+      "provider_suborganization": "035368ce-0258-4349-a588-696aee93ba6d",
+      "provider_workspaces_created": 1,
+      "real_provider_requests": 0,
+      "retry_did_not_repeat_creation": true,
+      "status": "PASS"
+    },
+    {
+      "case": "delayed_signing_reply_retains_one_original_signature",
+      "elapsed_seconds": 3.9139757,
+      "original_request_sha256": "118aa5e3c6751c48fa00903a77236095d97fac483ee62c9d4285c1475b2d8dd9",
+      "original_signature_recovered": true,
+      "provider_activity_id": "5880fe4c-dc05-46fd-b67c-b16d02941db3",
+      "provider_signatures": 1,
+      "real_provider_requests": 0,
+      "signing_attempts": 1,
+      "status": "PASS",
+      "transfer_id": "4cf3f813-6b71-4c4b-9ee7-1c6409655419",
+      "unsafe_resigning_denied": true
+    },
+    {
+      "case": "checkout_assessment_one_connection_pool",
+      "elapsed_ms": 228,
+      "nested_acquisition_required": false,
+      "pool_max_connections": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "saturated_real_financial_admission_preserves_recovery_and_effects",
+      "extra_effects_transfers_or_usage": 0,
+      "global_new_limit": 64,
+      "global_rejection_us": 20574,
+      "recovery_reads_succeeded": 2,
+      "safe_rejections": 2,
+      "status": "PASS",
+      "tenant_new_limit": 8
+    },
+    {
+      "canonical_instructions": 1,
+      "case": "50_identical_payouts_changed_key_intent_and_lost_reply",
+      "elapsed_ms": 2080,
+      "status": "PASS"
+    },
+    {
+      "billable_effects": 1,
+      "case": "16_dispatchers_and_16_reconcilers",
+      "economic_effects": 1,
+      "provider_submissions": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cancel_after_provider_commit_and_missing_history",
+      "elapsed_ms": 1184,
+      "original_attempts": 1,
+      "original_finality_recovered": true,
+      "process_kill_test": false,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_wrong_network",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_rate_limited",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_unavailable",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_malformed",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_stale",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "rpc_slow",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_invalid_signature",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_missing_coverage",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_credits_exhausted",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_review",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_block",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_foreign_tenant",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_wrong_network",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "screening_timeout",
+      "clearance_invented": false,
+      "status": "PASS"
+    },
+    {
+      "case": "custody_stale_credentials",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "custody_revoked",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "custody_outage",
+      "new_financial_effects": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "contradictory_clear_does_not_replace_original_screening_block",
+      "original_evidence_preserved": true,
+      "status": "PASS"
+    },
+    {
+      "case": "revocation_and_suspension_win_before_new_admission",
+      "records_preserved": true,
+      "staff_lifecycle_endpoint_tested": false,
+      "status": "PASS"
+    },
+    {
+      "attempts": 1,
+      "case": "provider_signing_denial_preserves_closed_attempt",
+      "operator_resolution_required_if_activity_missing": true,
+      "state": "signing_unknown",
+      "status": "PASS"
+    },
+    {
+      "case": "exhausted_new_work_quota_preserves_recovery_reads",
+      "new_work_limit": 120,
+      "quota_reset_or_security_bypass": false,
+      "status": "PASS"
+    },
+    {
+      "audit_failure_rolls_back": true,
+      "case": "approved_staff_restriction_lifecycle",
+      "conflicting_administrators": 2,
+      "first_transition": {
+        "accepted": true,
+        "case_reference": "RSG01-local-case-01",
+        "customer_signing_authority_granted": false,
+        "id": "860aa440-1138-4777-9d13-57a72f1e4ab3",
+        "organization_id": "93f217a2-ba99-4828-8578-6def7c51d9fe",
+        "previous_state": "active",
+        "real_money_enabled": false,
+        "revision": 1,
+        "state": "under_review"
+      },
+      "immutable_original_replay": true,
+      "monitoring_preserved": true,
+      "no_financial_attempt_revived": true,
+      "real_staff_grants_created": 0,
+      "reviewer_session": {
+        "email": "rsg01-dfd437db-6425-4091-bd0b-c3b9320d4ec9@example.test",
+        "environment": "staging",
+        "expires_epoch": 1795292897,
+        "mfa_verified": true,
+        "name": "RSG01 staff fixture",
+        "permissions": [
+          "internal.overview.read",
+          "internal.platform.read",
+          "internal.organizations.restrict"
+        ],
+        "role": "organization_reviewer",
+        "staff_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9"
+      },
+      "revocation_rechecked": true,
+      "stale_and_missing_mfa_rejected": true,
+      "states": [
+        "active",
+        "under_review",
+        "restricted",
+        "suspended",
+        "reinstated"
+      ],
+      "status": "PASS",
+      "transitions": 6,
+      "view": {
+        "can_write": true,
+        "customer_signing_authority_granted": false,
+        "history": [
+          {
+            "actor_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:15.432631+00:00",
+            "id": "a91230e8-66bc-450a-98d2-63d797c8b3c5",
+            "previous_revision": 5,
+            "previous_state": "reinstated",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "f1482a51-0038-47a7-a11b-3269956e6ad9",
+            "revision": 6,
+            "state": "active"
+          },
+          {
+            "actor_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:15.215114+00:00",
+            "id": "9097608b-4f48-4e8c-9954-156f9887054c",
+            "previous_revision": 4,
+            "previous_state": "suspended",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "84e674d4-8108-44dd-9725-e1f754f092cf",
+            "revision": 5,
+            "state": "reinstated"
+          },
+          {
+            "actor_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:14.658767+00:00",
+            "id": "e5845568-bd47-46c1-9043-b709f2d272a9",
+            "previous_revision": 3,
+            "previous_state": "under_review",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "6083ed2b-2d1c-4a0c-b44c-b88bd5140c47",
+            "revision": 4,
+            "state": "suspended"
+          },
+          {
+            "actor_id": "67b9f472-24d4-4e23-8cc1-8b3710efef0b",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:14.12244+00:00",
+            "id": "6e78d8b9-f896-4db1-9cf0-f81964ed1355",
+            "previous_revision": 2,
+            "previous_state": "restricted",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "06f78a9f-8ec8-4bc4-befe-72c6ef3699cd",
+            "revision": 3,
+            "state": "under_review"
+          },
+          {
+            "actor_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:12.823051+00:00",
+            "id": "5c9fc43e-2678-48c5-8641-b4d66ec3564b",
+            "previous_revision": 1,
+            "previous_state": "under_review",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "6f019cd4-d158-4b69-acc9-5dd7997b6513",
+            "revision": 2,
+            "state": "restricted"
+          },
+          {
+            "actor_id": "dfd437db-6425-4091-bd0b-c3b9320d4ec9",
+            "case_reference": "RSG01-local-case-01",
+            "created_at": "2026-11-21T19:58:12.489837+00:00",
+            "id": "860aa440-1138-4777-9d13-57a72f1e4ab3",
+            "previous_revision": 0,
+            "previous_state": "active",
+            "reason": "RSG01 isolated local authorized restriction test",
+            "request_id": "28ad090f-1bfb-414e-adc6-d428c208ea3b",
+            "revision": 1,
+            "state": "under_review"
+          }
+        ],
+        "limit": 50,
+        "new_financial_work_allowed": true,
+        "organization_id": "93f217a2-ba99-4828-8578-6def7c51d9fe",
+        "real_money_enabled": false,
+        "recent_mfa_required": true,
+        "revision": 6,
+        "state": "active"
+      }
+    }
+  ],
+  "cookie_disclosed": false,
+  "financial_state_unchanged_by_read_overload": true,
+  "process_id": 25480,
+  "production_certified": false,
+  "profiles": [
+    {
+      "attempts_per_second": 55.41999209710913,
+      "boundary": "in_process_native_handler_not_full_http",
+      "concurrency": 10,
+      "elapsed_seconds": 1.804403,
+      "pool_idle_after": 3,
+      "pool_size": 5,
+      "profile": "A_startup",
+      "rate_limit_per_minute": 120,
+      "requests": 100,
+      "safely_rejected": 19,
+      "success_p50_us": 149448,
+      "success_p95_us": 299388,
+      "success_p99_us": 336028,
+      "successful": 81,
+      "successful_per_second": 44.89019359865839,
+      "unexpected_errors": 0,
+      "workload": "authorized_collection_list"
+    },
+    {
+      "attempts_per_second": 145.31249218945354,
+      "boundary": "in_process_native_handler_not_full_http",
+      "concurrency": 50,
+      "elapsed_seconds": 3.4408604,
+      "pool_idle_after": 3,
+      "pool_size": 5,
+      "profile": "B_growth",
+      "rate_limit_per_minute": 120,
+      "requests": 500,
+      "safely_rejected": 414,
+      "success_p50_us": 304949,
+      "success_p95_us": 514077,
+      "success_p99_us": 526098,
+      "successful": 86,
+      "successful_per_second": 24.99374865658601,
+      "unexpected_errors": 0,
+      "workload": "authorized_collection_list"
+    },
+    {
+      "attempts_per_second": 89.35004312569183,
+      "boundary": "in_process_native_handler_not_full_http",
+      "concurrency": 100,
+      "elapsed_seconds": 11.1919364,
+      "pool_idle_after": 4,
+      "pool_size": 5,
+      "profile": "C_stress_100",
+      "rate_limit_per_minute": 120,
+      "requests": 1000,
+      "safely_rejected": 916,
+      "success_p50_us": 1093488,
+      "success_p95_us": 1599511,
+      "success_p99_us": 1626597,
+      "successful": 84,
+      "successful_per_second": 7.505403622558113,
+      "unexpected_errors": 0,
+      "workload": "authorized_collection_list"
+    },
+    {
+      "attempts_per_second": 105.54034795365128,
+      "boundary": "in_process_native_handler_not_full_http",
+      "concurrency": 500,
+      "elapsed_seconds": 9.4750493,
+      "pool_idle_after": 3,
+      "pool_size": 5,
+      "profile": "C_stress_500",
+      "rate_limit_per_minute": 120,
+      "requests": 1000,
+      "safely_rejected": 983,
+      "success_p50_us": 4775985,
+      "success_p95_us": 4827642,
+      "success_p99_us": 4827642,
+      "successful": 17,
+      "successful_per_second": 1.7941859152120718,
+      "unexpected_errors": 0,
+      "workload": "authorized_collection_list"
+    }
+  ],
+  "provider": {
+    "customer_signatures": 11,
+    "customer_workspaces_created": 2,
+    "duplicate_submissions": 1,
+    "ledger_effects": 14,
+    "platform_signature_denials": 4,
+    "screening_requests": 33,
+    "simulated_provider": true,
+    "submission_calls": 15,
+    "token_totals": {
+      "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": "30000000",
+      "C9cmcgqgaD1P1wGjyHpc1SLsHCiD8VHJCKyGciPrGyDe": "70000000"
+    }
+  },
+  "real_funds_moved": false,
+  "real_provider_requests": 0,
+  "scope": "ISOLATED_RSG01_FINANCIAL_FAULTS_AND_HANDLER_CAPACITY",
+  "status": "PASS"
+}

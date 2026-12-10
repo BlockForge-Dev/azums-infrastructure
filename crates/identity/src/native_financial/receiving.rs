@@ -3,6 +3,8 @@ use super::*;
 #[serde(deny_unknown_fields)]
 struct Create {
     wallet_id: Uuid,
+    #[serde(default)]
+    asset: Option<assets::SolanaAsset>,
     token_account: Option<String>,
 }
 #[derive(Deserialize)]
@@ -41,7 +43,12 @@ pub(super) async fn create(
 ) -> Result<Value> {
     let input: Create = parse(body)?;
     let k = key(h)?;
-    let intent = json!({"wallet_id":input.wallet_id,"token_account":input.token_account});
+    let asset = assets::selected(input.asset);
+    assets::admit(state, org, asset).await?;
+    let mut intent = json!({"wallet_id":input.wallet_id,"token_account":input.token_account});
+    if asset.local_only() {
+        intent["asset"] = json!(asset.symbol());
+    }
     let sha = crypto::hash(&intent.to_string());
     let old:Option<(Uuid,String)>=db::query_as("SELECT id,request_sha256 FROM native_receiving_accounts WHERE organization_id=$1 AND environment=$2 AND idempotency_hash=$3").bind(org).bind(&state.config.environment).bind(&k).fetch_optional(&state.pool).await?;
     if let Some((id, original)) = old {
@@ -54,8 +61,9 @@ pub(super) async fn create(
     let network: Network =
         serde_json::from_value(wallet["network"].clone()).map_err(|_| internal())?;
     let account = native_wallets::alchemy(&state.config)?
-        .receiving_account(
+        .receiving_token_account(
             network,
+            asset,
             wallet["address"].as_str().ok_or_else(internal)?,
             input.token_account.as_deref(),
         )
@@ -82,8 +90,8 @@ pub(super) async fn create(
     if !connected {
         return Err(denied("customer wallet control requires review"));
     }
-    db::query("INSERT INTO native_receiving_accounts(id,organization_id,wallet_id,environment,network,asset,token_identifier,decimals,address,owner_address,activation_position,proof_document,proof_sha256,created_by,idempotency_hash,request_sha256) VALUES($1,$2,$3,$4,$5,'USDC',$6,6,$7,$8,$9,$10,$11,$12,$13,$14)")
- .bind(id).bind(org).bind(input.wallet_id).bind(&state.config.environment).bind(network.name()).bind(&account.token_identifier).bind(&account.address).bind(&account.owner).bind(i64::try_from(account.position).map_err(|_|internal())?).bind(&document).bind(crypto::hash(&document)).bind(user).bind(k).bind(sha).execute(&mut *tx).await?;
+    db::query("INSERT INTO native_receiving_accounts(id,organization_id,wallet_id,environment,network,asset,token_identifier,decimals,address,owner_address,activation_position,proof_document,proof_sha256,created_by,idempotency_hash,request_sha256) VALUES($1,$2,$3,$4,$5,$15,$6,6,$7,$8,$9,$10,$11,$12,$13,$14)")
+ .bind(id).bind(org).bind(input.wallet_id).bind(&state.config.environment).bind(network.name()).bind(&account.token_identifier).bind(&account.address).bind(&account.owner).bind(i64::try_from(account.position).map_err(|_|internal())?).bind(&document).bind(crypto::hash(&document)).bind(user).bind(k).bind(sha).bind(asset.symbol()).execute(&mut *tx).await?;
     db::query("INSERT INTO native_receiving_polling(receiving_id,last_position) VALUES($1,$2)")
         .bind(id)
         .bind(i64::try_from(account.position).map_err(|_| internal())?)

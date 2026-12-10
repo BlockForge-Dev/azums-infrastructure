@@ -1,0 +1,132 @@
+{
+  "status": "FAIL",
+  "scope": "ACTUAL_AXUM_NATIVE_ROUTE_REGISTRATION",
+  "paths_checked": 63,
+  "methods_checked": 74,
+  "missing": [
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/cancel",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/signing-request",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/attestation",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/attestation/retry",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/sign",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/signature",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/signing-reconcile",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/reconcile",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/source/dispatch",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/signing-request",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/sign",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/signature",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/signing-reconcile",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/reconcile",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/fees",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/cross-chain/{id}/destination/dispatch",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/policy",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base-accounts",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base-accounts",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base/policy",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base/payouts",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/gas/base/requests/{id}/close",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/compliance",
+      "method": "get"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/compliance",
+      "method": "post"
+    },
+    {
+      "path": "/v1/organizations/{org}/native/compliance/{id}/reviews",
+      "method": "post"
+    }
+  ]
+}

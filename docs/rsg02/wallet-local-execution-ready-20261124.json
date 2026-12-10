@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_REPAIR_VERIFIED_AWAITING_NEW_UNUSED_WINDOW_DECISION",
+  "user_ready_was_received": true,
+  "failed_preparation": "e285f262-5e19-464c-a2d4-526b01feec1c",
+  "failed_preparation_expired_closed_never_reserved": true,
+  "old_unknown_guard_preserved": true,
+  "proposed_replacement": "f304f991-ba19-400b-85e6-334f6a06808c",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "packet": "evidence/reliability/RSG-02/2026-11-24/unused-native-preparation-f351454ff632-6755fcfb",
+  "packet_index_sha256": "231d45b8b940ce3bf9b2f22d41f8b4a07660348a17f4b34666bd53f0917f2da1",
+  "execution_request": "docs/rsg02/UNUSED-NATIVE-PREPARATION-EXECUTION.md",
+  "execution_request_sha256": "85632ffe10ad2e35dceb31a80567447d70db7211375e8fc902bdc86fa92631a9",
+  "local_checks": {
+    "rust_tests": 309,
+    "isolated_sql_checks": 52,
+    "controller_tests": 39,
+    "clock_cases_included_in_controller_total": 5,
+    "actual_linux_runtime_checks": 22,
+    "portable_image_load": "PASS"
+  },
+  "schema73_deployed": false,
+  "new_provider_requests_during_local_checks": 0,
+  "wallet_creation_accepted": false,
+  "customer_ownership_accepted": false,
+  "funds_moved": false,
+  "rsg02_complete": false,
+  "approval_answer_recorded": false
+}

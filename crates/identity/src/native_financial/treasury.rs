@@ -9,7 +9,11 @@ struct Create {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Sweep {
+    #[serde(default)]
+    asset: Option<assets::SolanaAsset>,
     source_wallet_id: Uuid,
+    #[serde(default)]
+    fee_sponsorship_requested: bool,
     merchant_reference: String,
     amount_raw: String,
     max_fee_raw: String,
@@ -90,5 +94,9 @@ pub(super) async fn sweep(
     if !existing {
         control(state, org, &network, &recipient).await?;
     }
-    transfers::create(state,org,user,h,json!({"wallet_id":input.source_wallet_id,"merchant_reference":input.merchant_reference,"recipient":recipient,"amount_raw":input.amount_raw,"max_fee_raw":input.max_fee_raw,"source_token_account":input.source_token_account,"destination_token_account":input.destination_token_account}),"treasury").await
+    let mut body = json!({"wallet_id":input.source_wallet_id,"merchant_reference":input.merchant_reference,"recipient":recipient,"amount_raw":input.amount_raw,"max_fee_raw":input.max_fee_raw,"fee_sponsorship_requested":input.fee_sponsorship_requested,"source_token_account":input.source_token_account,"destination_token_account":input.destination_token_account});
+    if let Some(asset) = input.asset {
+        body["asset"] = json!(asset);
+    }
+    transfers::create(state, org, user, h, body, "treasury").await
 }

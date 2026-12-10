@@ -17,7 +17,7 @@ function review() {
 }
 function harness(options={}) {
   const seen={get:0,fetch:[],out:[],confirm:0}, storage=new Map();
-  let clock=epoch;
+  let clock=options.now ?? epoch;
   const window={location:{origin:options.origin ?? 'https://app.turnkey.com'},confirm:() => {seen.confirm++;return options.confirm ?? true;}};window.top=window;
   const realm={window,TextEncoder,TextDecoder,crypto:webcrypto,atob,btoa,Uint8Array,AbortSignal,
     Date:class extends Date {static now(){return clock;}},
@@ -74,4 +74,57 @@ test('a reviewed replacement has the same single-workspace boundary and cannot r
   await assert.rejects(outside.run(bad),/reviewed/);assert.equal(outside.seen.get,0);assert.equal(outside.seen.fetch.length,0);
   const legacy=harness();legacy.storage.set('azums-oneoff-device:ff2cd097-f846-4453-b395-a2c944c85771','consumed');
   await assert.rejects(legacy.run(v),/already opened/);assert.equal(legacy.seen.get,0);
+});
+
+function continuationReview(kind='expired_without_reservation') {
+  const v=review(),id='22222222-2222-4222-8222-222222222222';
+  v.plan.id=id;v.reservation.id=id;v.plan.parameters.subOrganizationName=`Azums staging control proof ${id}`;
+  const registration={credentialId:'synthetic-public-credential',clientDataJson:'synthetic-public-context',attestationObject:'synthetic-public-object',transports:[]};
+  v.plan.parameters.rootUsers[0].authenticators[0].attestation=registration;
+  v.reservation.intent_sha256=digest(canonical(v.plan.parameters));
+  v.reservation.continuation={authorization_id:'33333333-3333-4333-8333-333333333333',predecessor_id:'ff2cd097-f846-4453-b395-a2c944c85771',candidate_id:id,organization_id:v.plan.organization_id,owner_id:v.plan.owner_id,provider_parent:v.plan.provider_parent,proof_kind:kind,original_state:kind==='expired_without_reservation'?'expired':'unknown',original_dispatch_attempts:kind==='expired_without_reservation'?0:1,original_activity_id:kind==='expired_without_reservation'?null:'44444444-4444-4444-8444-444444444444',original_activity_status:kind==='expired_without_reservation'?'not_submitted':'ACTIVITY_STATUS_REJECTED',predecessor_closed:true,complete_activity_inventory:true,complete_child_inventory:true,credential_lookup_empty:true,evidence_sha256:'a'.repeat(64),registration_sha256:digest(JSON.stringify(registration)),scope_approval_sha256:'b'.repeat(64),intent_approval_sha256:'c'.repeat(64),intent_sha256:v.reservation.intent_sha256,scope_expires_epoch:(epoch+600000)/1000,intent_expires_epoch:(epoch+600000)/1000};
+  return v;
+}
+test('a verified continuation consumes one candidate without clearing historical markers',async()=>{
+  const h=harness(),v=continuationReview('provider_rejected_before_execution');
+  const key='azums-oneoff-workspace:'+v.plan.organization_id;
+  const old=JSON.stringify({state:'consumed',attempt_id:v.reservation.continuation.predecessor_id});
+  h.storage.set(key,old);h.storage.set('azums-oneoff-device:'+v.reservation.continuation.predecessor_id,'retained');
+  assert.equal((await h.run(v)).state,'submitted_requires_rust_reconciliation');
+  assert.equal(h.storage.get(key),old);assert.equal(h.storage.get('azums-oneoff-device:'+v.reservation.continuation.predecessor_id),'retained');
+  await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.fetch.length,1);
+  await assert.rejects(h.run(review()),/already opened/);
+});
+test('invalid continuation evidence never opens a device prompt',async()=>{
+  const changes=[v=>{delete v.reservation.continuation;},v=>{v.reservation.continuation.complete_activity_inventory=false;},v=>{v.reservation.continuation.complete_child_inventory=false;},v=>{v.reservation.continuation.credential_lookup_empty=false;},v=>{v.reservation.continuation.original_dispatch_attempts=1;},v=>{v.reservation.continuation.original_activity_status='ACTIVITY_STATUS_PENDING';},v=>{v.reservation.continuation.intent_sha256='f'.repeat(64);},v=>{v.reservation.continuation.registration_sha256='f'.repeat(64);},v=>{v.reservation.continuation.owner_id='wrong';},v=>{v.reservation.continuation.scope_expires_epoch=(epoch-1000)/1000;},v=>{v.reservation.continuation.intent_approval_sha256=v.reservation.continuation.scope_approval_sha256;}];
+  for(const change of changes){const h=harness(),v=continuationReview();change(v);await assert.rejects(h.run(v));assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);}
+});
+test('pre-reservation no-effect evidence cannot ignore a consumed browser marker',async()=>{
+  const h=harness(),v=continuationReview();h.storage.set('azums-oneoff-device:'+v.reservation.continuation.predecessor_id,'retained');
+  await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.get,0);
+});
+test('another historical consumed case blocks continuation and remains retained',async()=>{
+  const h=harness(),v=continuationReview('provider_rejected_before_execution');
+  const key='azums-oneoff-device:f1577464-b68b-43c1-abc2-da162d1b7f17';h.storage.set(key,'retained');
+  await assert.rejects(h.run(v),/already opened/);assert.equal(h.storage.get(key),'retained');assert.equal(h.seen.get,0);
+});
+test('continuation cancellation and lost response each consume one browser allowance',async()=>{
+  for(const options of [{cancel:true},{unknown:true}]){const h=harness(options),v=continuationReview();const r=await h.run(v);assert.equal(r.state,options.cancel?'not_submitted_device_unavailable':'unknown_outcome');await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.get,1);assert.equal(h.seen.fetch.length,options.cancel?0:1);}
+});
+
+function closedWindowReview(){
+  const now=Date.parse('2026-11-22T09:00:00Z'),v=continuationReview();
+  Object.assign(v.reservation,{armed_at_utc:'2026-11-22T08:59:00',expires_at_utc:'2026-11-22T09:10:00'});
+  Object.assign(v.reservation.continuation,{proof_kind:'bounded_original_request_not_accepted',predecessor_id:'f1577464-b68b-43c1-abc2-da162d1b7f17',original_state:'unknown',original_dispatch_attempts:1,original_activity_id:null,original_activity_status:'no_accepted_original_activity',all_activity_states_checked:true,includes_parent_inception_activity:true,dispatcher_audit_sha256:'319d71b8496dc5197bf8a082657e9108f8c71dd3a79c213d71a333cecd7946cf',request_timestamp_upper_bound_ms:1795157922213,provider_date_header:'Sun, 22 Nov 2026 08:59:00 GMT',provider_clock_epoch:(now-60000)/1000,original_case_disposition_id:'55555555-5555-4555-8555-555555555555',disposition_approval_sha256:'d'.repeat(64),scope_expires_epoch:(now+600000)/1000,intent_expires_epoch:(now+600000)/1000});
+  return {now,v};
+}
+test('bounded original nonacceptance preserves history without asserting a provider rejection',async()=>{
+  const {now,v}=closedWindowReview(),h=harness({now});const key='azums-oneoff-device:'+v.reservation.continuation.predecessor_id;h.storage.set(key,'retained');
+  assert.equal((await h.run(v)).state,'submitted_requires_rust_reconciliation');assert.equal(h.storage.get(key),'retained');assert.equal(h.seen.fetch.length,1);
+  await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.fetch.length,1);
+});
+test('missing original bound, provider clock or complete coverage never opens a device prompt',async()=>{
+  for(const change of [c=>{c.all_activity_states_checked=false;},c=>{c.includes_parent_inception_activity=false;},c=>{c.provider_date_header='invalid';},c=>{c.provider_clock_epoch+=901;},c=>{c.request_timestamp_upper_bound_ms+=1;},c=>{c.original_activity_status='ACTIVITY_STATUS_PENDING';},c=>{c.disposition_approval_sha256=c.scope_approval_sha256;},c=>{c.dispatcher_audit_sha256='f'.repeat(64);},c=>{c.predecessor_id='ff2cd097-f846-4453-b395-a2c944c85771';}]){
+    const {now,v}=closedWindowReview(),h=harness({now});change(v.reservation.continuation);await assert.rejects(h.run(v));assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);
+  }
 });

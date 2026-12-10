@@ -1,0 +1,52 @@
+{
+  "status": "PASS_LOCAL_BOUNDED_WALLET_SETUP_REPAIR_ONLY",
+  "sealed_utc": "2026-11-24T08:44:15.674813+00:00",
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "rust_tests": 309,
+  "rust_test_stage_cached_with_identical_input_proof": true,
+  "sql_checks": 74,
+  "controller_tests": 57,
+  "actual_cleanup_subprocess_proof": true,
+  "actual_snapshot_checks": 4,
+  "actual_linux_runtime_checks": 24,
+  "runtime_image_id": "sha256:a3813a836b6348eb01deea0616d45ee7317a216180f283507b9d6aaf235c8477",
+  "source_inputs": 896,
+  "resource_measurements": {
+    "minimum_free_bytes": 4808372224,
+    "reserve_bytes": 3758096384,
+    "stop_reason": null,
+    "only_candidate_build_canceled": false,
+    "windows_process_tree_termination_used": false,
+    "tree_termination_exit_code": null,
+    "network": "none",
+    "provider_requests": 0,
+    "source_deleted": false,
+    "other_programs_stopped": false
+  },
+  "provider_queries_during_local_gates": 0,
+  "ssh_sessions_during_local_gates": 0,
+  "wallet_created": false,
+  "ownership_accepted": false,
+  "rsg02_complete": false,
+  "production_ready": false,
+  "remaining": [
+    "New exact bounded-preparation execution decision; previous approval explicitly forbids third window",
+    "Fresh encrypted staging backup and isolated actual-data restore proof",
+    "Reviewed schema73-to74 API-only staging rollout",
+    "Fresh original-attempt reconciliation",
+    "One real native device-approved unfunded creation",
+    "Provider customer-only root and both accounts readback",
+    "Saved customer passkey possession proof"
+  ],
+  "limitations": [
+    "These gates certify the local repair only, not real provider acceptance or production reliability.",
+    "Any reservation or uncertain provider result blocks later preparations; no automatic creation retry.",
+    "Provider reconciliation is one bounded command; pending or incomplete evidence remains held."
+  ],
+  "preserved_failures": [
+    "cleanup case-root mismatch on the real unused schema73 attempt",
+    "original local build deadline and owned child overrun",
+    "initial SQL fixture watchdog identifier error",
+    "initial cleanup fixture expiry-margin failure"
+  ]
+}

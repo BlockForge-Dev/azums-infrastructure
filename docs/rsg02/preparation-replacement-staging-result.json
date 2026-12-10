@@ -1,0 +1,21 @@
+{
+  "status": "PASS_APPROVED_SCHEMA69_API_UPGRADE",
+  "image_id": "sha256:e3ba165dffbd54b2e5fd61a04c4793008bb6c09124008583b79d804426bd9337",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "schema": 69,
+  "original_rows_and_sequences_unchanged": true,
+  "ui_preserved": true,
+  "workers_paused": true,
+  "provider_requests": 0,
+  "wallets_created": 0,
+  "recorded_utc": "2026-11-23T03:26:20.601505+00:00",
+  "request_sha256": "2cc444817d40d5f8033a35acabd48c6f86b11999a613df05bccbb0e7718052bd",
+  "inputs_sha256": "ea5fd0251ed9929fa6487e0933bc224d453690fc5d6ec33b289b4c56be402919",
+  "ssh_sessions_consumed": 2,
+  "additional_recovery_session_used": false,
+  "fresh_clone_original_tables_verified": 217,
+  "creation_acceptance": "NOT_EXECUTED",
+  "rsg02": "IN_PROGRESS",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/staging-schema69-63a3f4543eab",
+  "index_sha256": "8593110941f3aaeafa85a6a8e6c795c3429920df8ee88cf57f9a9a0229498c97"
+}

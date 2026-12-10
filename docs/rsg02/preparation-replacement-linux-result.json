@@ -1,0 +1,17 @@
+{
+  "status": "PASS_LOCAL_LINUX_RELEASE_PREPARATION_NOT_DEPLOYED",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "rust_tests": 295,
+  "linux_runtime_checks": 20,
+  "retained_tables_verified": 171,
+  "rollout_tests": 20,
+  "request_sha256": "2cc444817d40d5f8033a35acabd48c6f86b11999a613df05bccbb0e7718052bd",
+  "inputs_sha256": "ea5fd0251ed9929fa6487e0933bc224d453690fc5d6ec33b289b4c56be402919",
+  "staging_readonly_connections_executed": 1,
+  "staging_mutations_executed": 0,
+  "provider_calls": 0,
+  "wallets_created": 0,
+  "rsg02": "IN_PROGRESS_NOT_COMPLETE",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/linux-release-26890f11bad8-prepared",
+  "index_sha256": "531dde3a1e86dfea73eddcae51ac1a57e55cc25f39c5f9b472b14b641792b87c"
+}

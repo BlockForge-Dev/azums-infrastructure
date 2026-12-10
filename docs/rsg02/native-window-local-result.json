@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL_NATIVE_WINDOW_COMPONENT_GATES",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "source_files": 894,
+  "rust_tests_passed": 309,
+  "storage_checks_passed": 34,
+  "handoff_tests_passed": 29,
+  "command_wiring_tests_passed": 6,
+  "policy_and_method_approved": true,
+  "real_execution_authorized": false,
+  "provider_queries_in_local_gates": 0,
+  "ssh_sessions": 0,
+  "wallet_created": false,
+  "genuine_wallet_acceptance": false,
+  "deployed": false,
+  "production_changed": false,
+  "pushed": false,
+  "frontend_and_public_contract_source_unchanged": true,
+  "archive": ".local/rsg02/20261121T222247Z-5e023960/native-stamp-completion-local/source-6feb75ca9ac0e45b.zip",
+  "archive_sha256": "8a687ddda038924dceab34d942f76b64b6d4f259aa1e62322122ae79a243486b",
+  "linux_artifact_acceptance": "NOT_EXECUTED",
+  "hosted_wallet_acceptance": "NOT_EXECUTED",
+  "rust_configured_timeout_seconds": 1800,
+  "rust_observed_seconds": 2886.056,
+  "strict_local_process_timeout_certified": false,
+  "limitations": [
+    "Component functional evidence only; not full RSG-02, wallet ownership or production certification.",
+    "The Rust process returned zero after exceeding its configured timeout; the cause was not established. This is not timing or capacity evidence.",
+    "Linux image/runtime, actual staging backup/upgrade and genuine provider/device acceptance remain separate gates."
+  ],
+  "packet": "evidence/reliability/RSG-02/2026-11-23/native-window-components-6feb75ca9ac0-d7ee8e00",
+  "packet_index_sha256": "6ac4f5927f8ee99f086b3ef07aeaec3846530d49c20033e167b6fae682fbc1e3"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "PASS_FINAL_SOURCE_RUST_AND_BOUNDARIES",
+  "source_sha256": "84134c397c811ff55ec634c9628db0b70f0d5963868030e4fc10d857e757d54c",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 47.452,
+      "source_unchanged": true,
+      "log_sha256": "b0a70ff148bed74a3dfcc82a46b0429628919049adbffee1b30e8c0025e11e28"
+    },
+    {
+      "stage": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.889,
+      "source_unchanged": true,
+      "log_sha256": "3715b1afffcaa8c755a165146b8f9bd53f62918bce5d39dd98eec21f0d32193b"
+    },
+    {
+      "stage": "normal_feature_boundary",
+      "command": [
+        "python",
+        "tools/check_local_lab_boundary.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.45,
+      "source_unchanged": true,
+      "log_sha256": "3884ef59c508553b150c545c6b3521a690990ef0f6317399cc7830fc505f39dd"
+    },
+    {
+      "stage": "native_route_contract",
+      "command": [
+        "python",
+        "tools/check_native_route_contract.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.643,
+      "source_unchanged": true,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+    },
+    {
+      "stage": "device_helper",
+      "command": [
+        "node",
+        "tools/turnkey-oneoff-device.test.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.185,
+      "source_unchanged": true,
+      "log_sha256": "301983dd5440692f5b8551b33ef07d8bf864b167a665a036f53555ea71f2f717"
+    },
+    {
+      "stage": "local_financial_workflows",
+      "command": [
+        "python",
+        "tools/check_local_funded_workflows.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 236.515,
+      "source_unchanged": true,
+      "log_sha256": "813f69ed6cad9bdb3c6504d7d82db35baa611f1a0ec4fa1bd81c1babbc0b0af3"
+    }
+  ],
+  "provider_requests": 0,
+  "vps_used": false
+}

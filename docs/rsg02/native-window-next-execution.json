@@ -1,0 +1,20 @@
+{
+  "status": "AWAITING_EXPLICIT_EXECUTION_APPROVAL",
+  "created_utc": "2026-11-23T18:11:37.524945+00:00",
+  "request_sha256": "cbb92953224ed83ef1ee1ec6bea4d91fa865a734370a05215c714d8429027b5d",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "policy_method_approved": true,
+  "rollout_authorized": false,
+  "ssh_sessions": 0,
+  "provider_calls": 0,
+  "wallet_created": false,
+  "staging_modified": false,
+  "production_modified": false,
+  "pushed": false,
+  "artifact_binding_passed": true,
+  "rollout_unit_tests": 14,
+  "actual_local_postgres_checks": 5,
+  "scope": "Staging API/schema foundation only; no native creation admission",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/native-window-rollout-6feb75ca9ac0-cb7a4ddf",
+  "index_sha256": "8723b5c6b2293fa05ef6bb87f466daffdd661b6f6c9210cc76743dd62b86a3ef"
+}

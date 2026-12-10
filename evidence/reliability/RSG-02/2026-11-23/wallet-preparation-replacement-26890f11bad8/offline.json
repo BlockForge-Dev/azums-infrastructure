@@ -1,0 +1,12 @@
+{
+  "status": "PASS_OFFLINE_ORCHESTRATION",
+  "exit_code": 0,
+  "tests_run": 53,
+  "log_sha256": "80f06f5bc96e29caf62af0a4066404227eb513d41986344f6ae7986db83fdb2c",
+  "controls": {
+    "enrollment_preflight_v2.py": "a71f6659c4c33beee37154b1b04e049aafe3b81edb9f72768db74ec7c07dfa44",
+    "test_enrollment_preflight_v2.py": "029961b670c7de6cd164b9c0159535f6e0e0c68e50021fa24ab29bff0e353c82"
+  },
+  "provider_requests": 0,
+  "ssh_sessions": 0
+}

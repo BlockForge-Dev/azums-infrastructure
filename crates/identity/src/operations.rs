@@ -61,6 +61,10 @@ pub(super) struct Principal {
     scopes: Vec<String>,
 }
 impl Principal {
+    pub(super) fn user_id(&self) -> Uuid {
+        self.user
+    }
+
     pub(super) fn workflow_owner(&self) -> Option<Uuid> {
         self.key.is_none().then_some(self.user)
     }
@@ -142,6 +146,11 @@ pub(super) async fn execute(
     }
     if workflows::path(path) {
         return workflows::route(state, method, path, headers).await.map(ok);
+    }
+    if wallet_provisioning::path(path) {
+        return wallet_provisioning::route(state, method, path, headers, body, request)
+            .await
+            .map(ok);
     }
     if native_financial::enabled(&state.config) && native_financial::path(path) {
         return native_financial::route(state, method, path, headers, body, request)

@@ -95,6 +95,69 @@ pub(super) async fn team_seat_limit(
         .and_then(|p| p.team_seats)
         .map(i64::from))
 }
+
+/// Resolve the purchased provisioning capacity from the immutable paid term.
+/// Callers hold the organization lock when admitting work or claiming dispatch.
+pub(super) async fn wallet_plan_limit(
+    conn: &mut PgConnection,
+    config: &Config,
+    org: Uuid,
+) -> Result<Option<i32>> {
+    if !config.real_service() {
+        return Ok(None);
+    }
+    let (has_cap, document, digest): (bool, Option<String>, Option<String>) = db::query_as(
+        "WITH bound_grants AS (
+           SELECT g.id,g.plan_document,g.plan_sha256,g.valid_from,g.valid_until,
+                  r.id AS receipt_id,r.checkout_id
+           FROM commercial_access_grants g
+           JOIN commercial_payment_receipts r ON r.id=g.receipt_id AND r.organization_id=g.organization_id
+           JOIN commercial_checkouts c ON c.id=r.checkout_id AND c.organization_id=r.organization_id
+           WHERE g.organization_id=$1 AND c.environment=$2 AND g.valid_from<=statement_timestamp()
+         )
+         SELECT history.has_cap,eligible.plan_document,eligible.plan_sha256
+         FROM (SELECT EXISTS(SELECT 1 FROM bound_grants
+                             WHERE plan_document::jsonb ? 'provisioned_wallet_limit') AS has_cap) history
+         LEFT JOIN LATERAL (
+           SELECT g.plan_document,g.plan_sha256 FROM bound_grants g
+           WHERE NOT EXISTS(SELECT 1 FROM commercial_access_revocations r WHERE r.grant_id=g.id)
+             AND (g.valid_until>statement_timestamp() OR EXISTS(
+               SELECT 1 FROM commercial_billing_notifications n
+               JOIN commercial_subscription_invoices i ON i.id=n.invoice_id
+               JOIN commercial_subscriptions s ON s.id=i.subscription_id AND s.organization_id=n.organization_id
+               WHERE n.organization_id=$1 AND i.outcome='failed' AND i.period_start<=statement_timestamp()
+                 AND n.grace_until>statement_timestamp() AND g.valid_from<i.period_start AND g.valid_until>=i.period_start
+                 AND (g.checkout_id=s.checkout_id OR EXISTS(
+                   SELECT 1 FROM commercial_subscription_invoices preceding
+                   WHERE preceding.subscription_id=s.id AND preceding.receipt_id=g.receipt_id
+                 ))))
+           ORDER BY (g.valid_until>statement_timestamp()) DESC,g.valid_from DESC,g.id DESC
+           LIMIT 1
+         ) eligible ON history.has_cap",
+    )
+    .bind(org)
+    .bind(&config.environment)
+    .fetch_one(conn)
+    .await?;
+    if !has_cap {
+        return Ok(None);
+    }
+    let no_allowance = || {
+        Error(
+            StatusCode::PAYMENT_REQUIRED,
+            "an active plan with a wallet allowance is required",
+        )
+    };
+    let (document, digest) = document.zip(digest).ok_or_else(no_allowance)?;
+    if crypto::hash(&document) != digest {
+        return Err(internal());
+    }
+    let plan: Plan = serde_json::from_str(&document).map_err(|_| internal())?;
+    plan.provisioned_wallet_limit
+        .filter(|limit| *limit > 0)
+        .map(Some)
+        .ok_or_else(no_allowance)
+}
 pub(super) async fn require_team_seat(
     conn: &mut PgConnection,
     config: &Config,
@@ -695,6 +758,15 @@ mod integration_tests {
     #[ignore = "requires a fresh explicitly named azums_commercial_qa PostgreSQL database"]
     async fn verified_purchase_is_tenant_bound_exact_atomic_and_idempotent() {
         let url = need(std::env::var("AZUMS_TEST_DATABASE_URL"));
+        let plan_only = std::env::var("AZUMS_TEST_WALLET_PLAN_ONLY").as_deref() == Ok("true");
+        let expected_database = if plan_only {
+            let parsed = need(reqwest::Url::parse(&url));
+            assert_eq!(parsed.host_str(), Some("127.0.0.1"));
+            assert_eq!(parsed.path(), "/azums_wallet_plan_qa");
+            "azums_wallet_plan_qa"
+        } else {
+            "azums_commercial_qa"
+        };
         let pool = need(
             db::postgres::PgPoolOptions::new()
                 .max_connections(5)
@@ -706,7 +778,7 @@ mod integration_tests {
                 .fetch_one(&pool)
                 .await,
         );
-        assert_eq!(database, "azums_commercial_qa");
+        assert_eq!(database, expected_database);
         // Reproduce the actual hosted migration gap: 32-34 already exist before
         // the reserved recurring migration 31 is accepted and deployed.
         let all = azums_platform::migrator();
@@ -720,7 +792,10 @@ mod integration_tests {
             ),
             ..azums_platform::db::migrate::Migrator::DEFAULT
         };
-        need(baseline.run(&pool).await);
+        baseline
+            .run(&pool)
+            .await
+            .unwrap_or_else(|error| panic!("isolated test database migration failed: {error}"));
         let before: Vec<(i64, Vec<u8>)> = need(
             db::query_as("SELECT version,checksum FROM _sqlx_migrations ORDER BY version")
                 .fetch_all(&pool)
@@ -774,7 +849,7 @@ mod integration_tests {
                 .execute(&pool)
                 .await,
         );
-        let plan=json!({"id":"approved_qa","name":"Isolated test price","currency":"NGN","amount_minor":"9007199254740993","interval":"monthly","renewal":"manual","features":["api_keys","team_management"]}).to_string();
+        let plan=json!({"id":"approved_qa","name":"Isolated test price","currency":"NGN","amount_minor":"9007199254740993","interval":"monthly","renewal":"manual","features":["api_keys","team_management"],"provisioned_wallet_limit":11}).to_string();
         let digest = crypto::hash(&plan);
         need(db::query("INSERT INTO commercial_catalogs(version,document,document_sha256) VALUES('isolated_qa','{}',$1)").bind(&digest).execute(&pool).await);
         need(db::query("INSERT INTO commercial_checkouts(id,organization_id,buyer_id,environment,catalog_version,plan_id,plan_document,plan_sha256,amount_minor,currency,buyer_email,provider_reference,idempotency_hash,request_sha256,state) VALUES($1,$2,$3,'production','isolated_qa','approved_qa',$4,$5,9007199254740993,'NGN','isolated@example.test',$6,$7,$7,'initialization_unknown')").bind(id).bind(org).bind(buyer).bind(&plan).bind(&digest).bind(&reference).bind(&digest).execute(&pool).await);
@@ -805,6 +880,14 @@ mod integration_tests {
         let mut config = (*stage.config).clone();
         config.environment = "staging".into();
         stage.config = Arc::new(config);
+        if std::env::var("AZUMS_TEST_LOCAL_FUNDED_ONLY").as_deref() == Ok("true") {
+            Box::pin(super::super::local_financial_system::assert_workflows(
+                &stage,
+            ))
+            .await;
+            return;
+        }
+
         assert!(need(owns_reference(&state, &reference).await));
         assert!(!need(owns_reference(&stage, &reference).await));
         assert!(!need(
@@ -852,6 +935,14 @@ mod integration_tests {
         assert_eq!(status, "paid");
         let mut conn = need(pool.acquire().await);
         need(feature(&mut conn, &state.config, org, "api_keys").await);
+        assert_eq!(
+            need(wallet_plan_limit(&mut conn, &state.config, org).await),
+            Some(11)
+        );
+        assert_eq!(
+            need(wallet_plan_limit(&mut conn, &stage.config, org).await),
+            None
+        );
         drop(conn);
         let mut empty = need(pool.begin().await);
         need(db::query("INSERT INTO commercial_payment_journals(id,organization_id,receipt_id,kind,currency) SELECT $1,organization_id,id,'reversal','NGN' FROM commercial_payment_receipts").bind(Uuid::new_v4()).execute(&mut *empty).await);
@@ -876,6 +967,13 @@ mod integration_tests {
                 .await
                 .is_err()
         );
+        assert_eq!(
+            wallet_plan_limit(&mut conn, &state.config, org)
+                .await
+                .err()
+                .map(|err| err.0),
+            Some(StatusCode::PAYMENT_REQUIRED)
+        );
         drop(conn);
         let fee:String=need(db::query_scalar("SELECT sum(CASE direction WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END)::text FROM commercial_payment_entries WHERE account='processing_fee_expense'").fetch_one(&pool).await);
         assert_eq!(fee, "100");
@@ -899,6 +997,11 @@ mod integration_tests {
         );
         // Cross-currency and cross-tenant receipt bindings are enforced by SQL.
         assert!(db::query("INSERT INTO commercial_payment_journals(id,organization_id,receipt_id,kind,currency) SELECT $1,organization_id,id,'reversal','USD' FROM commercial_payment_receipts").bind(Uuid::new_v4()).execute(&pool).await.is_err());
+        if plan_only {
+            super::super::subscriptions::assert_lifecycle_boundaries(&stage, buyer).await;
+            pool.close().await;
+            return;
+        }
         super::super::native_wallets::assert_storage_boundaries(&pool, org, buyer).await;
         super::super::payment_currencies::assert_quote_boundaries(&state, org, buyer).await;
         super::super::subscriptions::assert_lifecycle_boundaries(&stage, buyer).await;
@@ -907,6 +1010,10 @@ mod integration_tests {
         super::super::manual_wallets::assert_storage_boundaries(&stage).await;
         super::super::workflows::assert_storage_boundaries(&stage).await;
         super::super::native_financial::tests::assert_storage_boundaries(&stage).await;
+        Box::pin(super::super::local_financial_system::assert_workflows(
+            &stage,
+        ))
+        .await;
         pool.close().await;
     }
 }

@@ -1,0 +1,12 @@
+    Checking azums-fixtures v0.1.0 (C:\Users\hp\God\crates\fixtures)
+    Checking azums-platform v0.1.0 (C:\Users\hp\God\crates\platform)
+    Checking azums-registry v0.1.0 (C:\Users\hp\God\crates\registry)
+    Checking azums-base v0.1.0 (C:\Users\hp\God\crates\base)
+    Checking azums-solana v0.1.0 (C:\Users\hp\God\crates\solana)
+    Checking azums-signer v0.1.0 (C:\Users\hp\God\crates\signer)
+    Checking azums-providers v0.1.0 (C:\Users\hp\God\crates\providers)
+    Checking azums-identity v0.1.0 (C:\Users\hp\God\crates\identity)
+    Checking azums-api v0.1.0 (C:\Users\hp\God\apps\api)
+    Checking azums-worker v0.1.0 (C:\Users\hp\God\apps\worker)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 19.07s
+PASS: normal API/worker builds exclude the local provider feature and identity test harness

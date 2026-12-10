@@ -1,0 +1,16 @@
+{
+  "status": "PASS_LOCAL_NATIVE_OPERATOR_COMMAND_WIRING",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "policy_sha256": "3db946481a5edfe4f79917b0c1a9ec6996827e073f5ada857f7c72154ea02a90",
+  "tests": 6,
+  "exit_code": 0,
+  "source_unchanged": true,
+  "helper_hashes": {
+    "native_window_operator_command.py": "eeada68bf901c4675fe8035a7b0d7e06de4d106120ef5a31912d121343934a17",
+    "test_native_window_operator_command.py": "eb62c0eee40008f9b8e8d87ce6dd40456badef235528799e5ba81cd4eb375e56",
+    "run_native_operator_gate.py": "b88a38a30a6ff35d63f366bc007b8d7fe74ff6c8dc4347c6d9d0074dcd70054c"
+  },
+  "provider_queries": 0,
+  "docker_commands_executed": 0,
+  "log_sha256": "907902f5d8eb8d0b6180ae3a82c65054728e94164ae42e3a0bc83e49ae97944d"
+}

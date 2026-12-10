@@ -1,4 +1,5 @@
 //! Genuine testnet receiving proofs. No ledger credit, signing or broadcasting.
+use crate::native::solana_asset::SolanaAsset;
 use crate::{
     Network, Result,
     alchemy::Alchemy,
@@ -207,10 +208,15 @@ pub fn solana_deposits(
     tx: &Value,
     status: &Value,
 ) -> Result<Vec<Deposit>> {
-    if account.network != Network::SolanaDevnet
-        || account.token_identifier != SOL_USDC
-        || account.decimals != 6
-    {
+    let asset = if account.token_identifier == SOL_USDC {
+        SolanaAsset::Usdc
+    } else if account.token_identifier == SolanaAsset::LocalUsdt.mint() {
+        SolanaAsset::LocalUsdt
+    } else {
+        return Err("unsupported exact receiving token");
+    };
+    asset.validate()?;
+    if account.network != Network::SolanaDevnet || account.decimals != 6 {
         return Err("exact Solana Devnet USDC account required");
     }
     azums_solana::base58(id, 64)?;
@@ -252,7 +258,7 @@ pub fn solana_deposits(
             return Err("one retained token balance required");
         };
         let b = matches[0];
-        if b["mint"] != SOL_USDC
+        if b["mint"] != account.token_identifier
             || b["owner"] != account.owner
             || b["uiTokenAmount"]["decimals"] != 6
         {
@@ -316,7 +322,7 @@ pub fn solana_deposits(
             continue;
         }
         let amount = if kind == "transferChecked" {
-            if info["mint"] != SOL_USDC || info["tokenAmount"]["decimals"] != 6 {
+            if info["mint"] != account.token_identifier || info["tokenAmount"]["decimals"] != 6 {
                 return Err("transfer token mismatch");
             };
             units(&info["tokenAmount"]["amount"])?
@@ -339,7 +345,7 @@ pub fn solana_deposits(
             event_index: index,
             sender: source.into(),
             recipient: account.address.clone(),
-            token_identifier: SOL_USDC.into(),
+            token_identifier: account.token_identifier.clone(),
             amount_raw: amount.to_string(),
             decimals: 6,
             position,
@@ -360,6 +366,20 @@ impl Alchemy {
         owner: &str,
         token_account: Option<&str>,
     ) -> Result<ReceivingAccount> {
+        self.receiving_token_account(network, SolanaAsset::Usdc, owner, token_account)
+            .await
+    }
+    pub async fn receiving_token_account(
+        &self,
+        network: Network,
+        asset: SolanaAsset,
+        owner: &str,
+        token_account: Option<&str>,
+    ) -> Result<ReceivingAccount> {
+        asset.validate()?;
+        if asset.local_only() && (!self.is_local_lab() || network != Network::SolanaDevnet) {
+            return Err("test receiving token requires isolated Solana transport");
+        }
         self.verify_network(network).await?;
         match network {
             Network::BaseSepolia => {
@@ -397,7 +417,7 @@ impl Alchemy {
                     || a["executable"] != false
                     || a["data"]["parsed"]["type"] != "account"
                     || info["owner"] != owner
-                    || info["mint"] != SOL_USDC
+                    || info["mint"] != asset.mint()
                     || info["state"] != "initialized"
                     || info["tokenAmount"]["decimals"] != 6
                     || info.get("delegate").is_some_and(|v| !v.is_null())
@@ -411,7 +431,7 @@ impl Alchemy {
                     network,
                     owner: owner.into(),
                     address: address.into(),
-                    token_identifier: SOL_USDC.into(),
+                    token_identifier: asset.mint(),
                     decimals: 6,
                     position: r["context"]["slot"]
                         .as_u64()
@@ -422,6 +442,9 @@ impl Alchemy {
         }
     }
     pub async fn deposit(&self, account: &ReceivingAccount, id: &str) -> Result<Vec<Deposit>> {
+        if account.token_identifier == SolanaAsset::LocalUsdt.mint() && !self.is_local_lab() {
+            return Err("local deposit proof cannot use a real provider");
+        }
         self.verify_network(account.network).await?;
         match account.network {
             Network::BaseSepolia => {

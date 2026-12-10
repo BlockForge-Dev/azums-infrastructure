@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "typecheck",
+      "exit_code": 0,
+      "elapsed_seconds": 43.831,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "lint",
+      "exit_code": 0,
+      "elapsed_seconds": 39.394,
+      "log_sha256": "e3a786d608cc680d02b14986bd66d8910db39821e72c8cc1f2c8c0c30a996b1f"
+    },
+    {
+      "stage": "frontend_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 147.537,
+      "log_sha256": "95478ada7b8d5aa4368f8d697a3658a2ed8d741bb2aaf64f49e95cc6ef4492af"
+    },
+    {
+      "stage": "production_build",
+      "exit_code": 0,
+      "elapsed_seconds": 19.81,
+      "log_sha256": "3fc026761b0e350b69792350c54fbf15d57f4cd04995818507680bb410fc8d38"
+    }
+  ]
+}

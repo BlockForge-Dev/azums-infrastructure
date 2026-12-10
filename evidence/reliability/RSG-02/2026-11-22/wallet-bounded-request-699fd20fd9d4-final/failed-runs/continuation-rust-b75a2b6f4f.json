@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "source_sha256": "699fd20fd9d493662aa43841c9f3089e519d0cfb08501d0fbb2ccc3456a86d37",
+  "operator_sha256": "25a5294e356721a11bf7a3817773a1ce4792b921ad24490e6f7ccaa5024ccf2b",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 124,
+      "elapsed_seconds": 1200.051,
+      "source_unchanged": true,
+      "log_sha256": "b19deda4dead7bfc84484b36681e5a4b8103b69e6f0c95442ea90d02f0e4f239"
+    }
+  ],
+  "provider_requests": 0,
+  "vps_used": false
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS_GENUINE_PASSKEY_FREE_TEST_WALLET_CREATION_AND_READBACK",
+  "recorded_utc": "2026-11-24T09:23:17.717032+00:00",
+  "wallet_id": "05ba8803-e999-564d-aa99-7287d58ef568",
+  "provider_activity_id": "01a20cda-8752-71a8-a8dc-31e84b371ba6",
+  "passkey_used": false,
+  "authentication": "existing local operator-test API credential",
+  "provider_creation_posts": 1,
+  "turnkey_read_requests": 7,
+  "alchemy_rpc_read_bound": 9,
+  "local_tests": 7,
+  "genuine_zero_testnet_SOL_ETH_USDC_balances": true,
+  "mocked_data_used": false,
+  "customer_database_or_authentication_changed": false,
+  "customer_ownership_acceptance": false,
+  "general_customer_onboarding_complete": false,
+  "rsg02_complete": false,
+  "funding_or_broadcast": false,
+  "private_key_export_or_upload": false,
+  "production_changes_or_vps_access": false,
+  "existing_wallet_preserved": true
+}

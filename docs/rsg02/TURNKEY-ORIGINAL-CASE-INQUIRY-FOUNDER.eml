@@ -1,0 +1,67 @@
+X-Unsent: 1
+From: Obinna Victor <founder@getazums.com>
+To: support@turnkey.com
+Subject: Azums onboarding audit: establish original creation non-submission/no effect
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello Turnkey Support,
+
+I am Obinna Victor, the solo founder of Azums. Our Turnkey account is registered
+under blockforgelabs@gmail.com. Please advise on authoritative evidence for an
+unfunded customer-onboarding attempt that our application reserved but our
+operator records show was never submitted. We are preserving the consumed
+reservation and will not create a replacement while its disposition is unresolved.
+
+Provider parent organization:
+60d45888-5f74-48f4-bfcf-104c6ff09050
+
+Original intended activity:
+ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8
+
+Exact intended sub-organization name:
+Azums staging control proof f1577464-b68b-43c1-abc2-da162d1b7f17
+
+Original application arming window (UTC):
+2026-11-20T06:51:06.029349Z to 2026-11-20T06:58:42.213413Z
+
+SHA-256 of the frozen creation PARAMETERS (not a Turnkey request fingerprint):
+72fc761e535710e6f9316a6314679702633328e0f556d708ba5390465ab98ff7
+
+The browser/device helper was not executed according to our retained operator
+audit, and we have no actual submitted request body, submission fingerprint or
+Turnkey activity ID. The local reservation was conservatively closed as unknown;
+it has not been reset, extended or reused.
+
+An authenticated readback on 2026-11-22, started at 09:12 UTC, found:
+- Five parent activities using list_activities with limit 100 and no filters;
+  none matched this exact name or the earlier closed-case name ending
+  ff2cd097-f846-4453-b395-a2c944c85771.
+- One historical control child, with the complete child inventory unchanged.
+- No child returned for the retained original customer's credential-ID lookup.
+- The platform reader outside the original root quorum and no delegated allow
+  policy observed.
+
+Please confirm or help us establish:
+1. Whether any creation for this original name/parameters was accepted, remains
+   pending, was rejected/failed, or produced a child. If so, please identify the
+   exact activity and result for us to reconcile instead of retrying.
+2. Whether the query inventory covers all relevant accepted/pending activities
+   for the original window, or whether another read/audit source is required.
+3. What provider evidence can conclusively establish non-submission/no effect
+   when our operator did not submit the request and no activity ID exists.
+4. Whether any previously accepted activity could still complete despite the
+   current empty matching inventory and absent customer-credential binding.
+
+We are not requesting creation, signing, exports, recovery, permission changes,
+account changes or cancellation of an unspecified activity. No such operation
+is authorized by this inquiry. Please do not create a workspace on our behalf.
+
+This is an onboarding control/evidence question; we are not reporting lost funds.
+No secrets, credentials or raw customer registration data are included. If account
+ownership confirmation is required, please direct us to the normal authenticated
+account process rather than requesting API keys or private keys by email.
+
+Thank you,
+Obinna Victor
+Founder, Azums

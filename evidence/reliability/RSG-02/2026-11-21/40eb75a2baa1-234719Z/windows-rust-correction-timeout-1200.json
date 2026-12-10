@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "operator_tool_sha256": "0a21936b8a905ce6afce148ea085ca7ee61c827dee26b6649eeb13163e8408fb",
+  "compiler_environment": "installed vcvars64; only compiler paths/include/lib plus whitelisted base environment; no provider credentials",
+  "stages": [
+    {
+      "stage": "rust_tests_msvc",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 124,
+      "elapsed_seconds": 1200.046,
+      "source_unchanged": true,
+      "log_sha256": "8b9496c3001080fbe4e3a3b00dc921b5de333a7ed54a664af25684ae45f0cf20"
+    }
+  ],
+  "provider_requests": 0
+}

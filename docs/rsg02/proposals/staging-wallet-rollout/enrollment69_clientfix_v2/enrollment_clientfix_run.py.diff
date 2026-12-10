@@ -1,0 +1,48 @@
+--- reviewed-v1/enrollment69_run.py
++++ bound-v2/enrollment_clientfix_run.py
+@@ -2,19 +2,23 @@
+ import argparse,datetime,hashlib,json,pathlib,queue,shlex,subprocess,sys,threading,time
+ sys.path.insert(1,str(pathlib.Path(__file__).resolve().parent.parent))
+ import replacement_rollout as rollout
+-import enrollment69_spec as spec
++import enrollment_clientfix_spec as spec
+ import wallet_foreground
+ from recovery_install import LOADER
+ ROOT=rollout.ROOT;BASE=rollout.BASE;HERE=pathlib.Path(__file__).resolve().parent
+-AUTH=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-authorization.json'
+-REQUEST=ROOT/'docs/rsg02/WALLET-ENROLLMENT69-CLIENTFIX-APPROVAL.md'
+-INPUTS=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-inputs.json'
++AUTH=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-v2-authorization.json'
++REQUEST=ROOT/'docs/rsg02/WALLET-ENROLLMENT69-CLIENTFIX-V2-APPROVAL.md'
++INPUTS=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-v2-inputs.json'
+ RUN=BASE/('enrollment-'+spec.CANDIDATE)
+ BROWSER=BASE/('customer-enrollment-'+spec.CANDIDATE)
+ sha=rollout.gate.approved.f.sha
+ save=rollout.gate.approved.f.controller.save
+ 
+ def verify():
++    assert pathlib.Path(spec.__file__).resolve().parent==HERE
++    assert spec.CANDIDATE=='17ef648e-f797-4556-b96f-25e988862b78'
++    assert spec.CONTINUATION=='966e19b6-b420-4176-8bb7-eec2c8409635'
++    assert spec.ABANDONMENT=='73791aac-4585-4bf1-bef8-8f2f1e6c891e'
+     a=json.loads(AUTH.read_text());assert a['status']=='APPROVED_EXACT_SCHEMA69_REPLACEMENT_PREPARATION_ONLY'
+     assert sha(REQUEST)==a['request_sha256'] and sha(INPUTS)==a['inputs_sha256']
+     b=json.loads(INPUTS.read_text());assert sha(INPUTS) in REQUEST.read_text()
+@@ -66,7 +70,7 @@
+     return execution
+ 
+ def remote_program():
+-    raw=b'\n'.join((HERE/n).read_bytes() for n in ('enrollment69_spec.py','enrollment_preflight_v2.py','enrollment69_remote.py'))
++    raw=b'\n'.join((HERE/n).read_bytes() for n in ('enrollment_clientfix_spec.py','enrollment_clientfix_preflight.py','enrollment_clientfix_remote.py'))
+     compile(raw,'exact_enrollment69_preparation','exec');return raw
+ 
+ def execute(action,a):
+@@ -128,7 +132,7 @@
+     a,b=verify()
+     if action=='browser-open':
+         assert not BROWSER.exists()
+-        subprocess.run(['node',str(HERE/'enrollment69_browser.cjs'),'--open'],check=True);return
++        subprocess.run(['node',str(HERE/'enrollment_clientfix_browser.cjs'),'--open'],check=True);return
+     if action in ('status','focus','begin','passkey','verify_saved','capture','browser-close'):
+         if action in ('begin','passkey'):browser_proof()
+         print(json.dumps(command('close' if action=='browser-close' else action)));return

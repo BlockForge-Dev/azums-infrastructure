@@ -1,0 +1,38 @@
+{
+  "rss_bytes": {
+    "min": 29302784,
+    "max": 36257792
+  },
+  "db_connections": {
+    "min": 7,
+    "max": 10
+  },
+  "db_lock_waiters": {
+    "min": 0,
+    "max": 0
+  },
+  "database_bytes": {
+    "min": 36165299,
+    "max": 171267763
+  },
+  "wal_growth_bytes": {
+    "min": 18714128,
+    "max": 556768120
+  },
+  "available_host_ram_bytes": {
+    "min": 3955232768,
+    "max": 10900303872
+  },
+  "free_workspace_disk_bytes": {
+    "min": 13528547328,
+    "max": 19719675904
+  },
+  "pending_deposit_lookups": {
+    "min": 0,
+    "max": 0
+  },
+  "pending_webhooks": {
+    "min": 0,
+    "max": 0
+  }
+}
