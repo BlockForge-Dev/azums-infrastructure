@@ -1,0 +1,11 @@
+{
+  "status": "APPROVED_EXACT_ENROLLMENT_PREPARATION_ONLY",
+  "approval_reference": "call_336240a4e94640cea17468bc62328dc8:user_approved_both_and_available_for_device_prompts",
+  "request_sha256": "31e50199d1cc4cc009064c692c820062d5e9734c4934d1496b3d0e95f5120f22",
+  "inputs_manifest_sha256": "58d3e0b1e51d337bec709b76f33bbf9f5975cc0fa905dddc76c681acd9a33798",
+  "observed_utc": "2026-11-23T00:48:23.728569+00:00",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "wallet_creation_authorized": false,
+  "wallet_signing_authorized": false,
+  "fund_movement_authorized": false
+}

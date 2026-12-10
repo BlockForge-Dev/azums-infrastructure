@@ -1,0 +1,14 @@
+{
+  "status": "APPROVED_EXACT_SCHEMA69_STAGING_API_ROLLOUT",
+  "approval_reference": "founder-user-reply-2026-11-23-appproved-wallet-repair-rollout",
+  "user_answer": "appproved",
+  "request_sha256": "2cc444817d40d5f8033a35acabd48c6f86b11999a613df05bccbb0e7718052bd",
+  "inputs_sha256": "ea5fd0251ed9929fa6487e0933bc224d453690fc5d6ec33b289b4c56be402919",
+  "context": "Direct reply to the request to approve the tested staging wallet repair linked in PREPARATION-REPLACEMENT-ROLLOUT-APPROVAL.md. Wallet creation itself is outside this rollout approval.",
+  "max_ssh_sessions": 3,
+  "overall_seconds": 1800,
+  "provider_requests": 0,
+  "wallet_creation_authorized": false,
+  "production_changes_authorized": false,
+  "git_push_authorized": false
+}

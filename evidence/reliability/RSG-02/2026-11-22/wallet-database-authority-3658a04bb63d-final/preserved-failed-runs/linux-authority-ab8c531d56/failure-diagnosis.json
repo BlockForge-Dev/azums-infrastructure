@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_PRESERVED",
+  "cause": "API logged api_started and all preceding denial checks passed; host-port readiness unavailable on internal-only Docker bridge.",
+  "correction": "Keep network internal and probe actual HTTP using a pinned local Node image sharing the API network namespace. No response is mocked.",
+  "application_source_changed": false,
+  "provider_requests": 0,
+  "test_isolation_weakened": false
+}

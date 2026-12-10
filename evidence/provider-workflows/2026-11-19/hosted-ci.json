@@ -1,0 +1,11 @@
+{
+  "status": "NOT_RUN",
+  "source_commit": "d91cb0f014ec1a213caf003b8984d6deda46636d",
+  "job_steps_started": false,
+  "reason": "GitHub job was not started because recent account payments failed or the spending limit needs increasing.",
+  "runs": [
+    "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44531218892",
+    "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44531219094"
+  ],
+  "local_validation_is_separate": true
+}

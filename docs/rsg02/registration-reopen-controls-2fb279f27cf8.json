@@ -1,0 +1,27 @@
+{
+  "status": "PASS_LOCAL_REGISTRATION_REOPEN_CONTROLS",
+  "tests_run": 16,
+  "source_sha256": "73d76a5a0ffb1470521328148f0517baa9bb532e5a6c2e12f289c2deade597e8",
+  "controls": {
+    "registration_reopen_release.py": "e3dc9e924c2a035067ba95cf0cecf912633e78a3044bd0e2bbea068b424bf8ac",
+    "registration_reopen_rollout.py": "d97cf8787a99b13b56942e013375340c39674457ef9a0789cf7524c4bcbaa647",
+    "registration_reopen_clone.py": "97f0fbebdad4eca583fc37fa5b941dde15fd210d8034ceb4ba3870073936a95d",
+    "registration_reopen_grants_delta.sql": "15fc3622f5f1622c648ec709c4a03c814087ae76830ead2ed8490f4a7e6a68e4",
+    "prepare_registration_reopen_enrollment.py": "256d42645f7806ceeb866fa1445c227fbbbd6d8dfba326062a33ba3482a37714",
+    "registration_reopen_enrollment_run.py": "2fe76dcee010f2721a5e5205f20f99ab4f031aaef16b29a25215c14875df6577",
+    "test_registration_reopen_controls.py": "4dc59a47c50d8103f43bdc76a42e18ebd8bd0a2921df7133007d3c103f6d0e69",
+    "test_registration_reopen_session.py": "0a3f865e710381c774b3517e2af3111e17204494e39bfd575e109cefd7766387",
+    "replacement_rollout_remote.py": "3939e08e6e4fdab386fdfd570e55f0d7b0e032b87dfa1cda7d341d2a8224db7e",
+    "replacement_service_spec.py": "3ac6fb633d0248bb4000d05c293e1181946bc67bd06465872bec1c39c021088b",
+    "clone_acceptance.py": "242e344ae16e1c86ecd7b0eab3d5e166274dec0c64efaadec5b0a2d760a2d53d",
+    "build_replacement_linux.py": "8a078b8b4f79bb67d8e923e5a660bceec0a299ea16e93f2fd2f18340d97d9678",
+    "export_replacement_linux.py": "b3f18a4fbd7b850f67e06f75d6eb2094be213199144fe00bdeca360642c3c050",
+    "prepare_replacement_linux_runtime.py": "2cfc9537d7e8a77c8c62d5cefbcaa40feac9489685132db55a47ef7617df746d",
+    "encrypted_transport.py": "9203cbe724ae4aed0ee838effe11e4a4218a191aece39316945789d2e944404e"
+  },
+  "log": ".local/rsg02/20261121T222247Z-5e023960/registration-reopen-local/controls-27a89d696c/tests.log",
+  "log_sha256": "1106337ae041faa155e2fffc5dc6704c405739c2353c88a559d6283e1a8f1258",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "simulated_dependencies_only": true
+}

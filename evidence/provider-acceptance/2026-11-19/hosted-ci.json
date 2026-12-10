@@ -1,0 +1,10 @@
+{
+  "status": "NOT_STARTED",
+  "source_commit": "53d39f4798f9ff9df4bd5104b53a6bc9c0d7081d",
+  "reason": "GitHub account payments or spending limit prevented job startup",
+  "runs": [
+    "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44495008059",
+    "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44495007908"
+  ],
+  "local_validation_separate": true
+}

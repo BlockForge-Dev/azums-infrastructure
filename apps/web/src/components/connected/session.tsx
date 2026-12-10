@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -19,6 +20,12 @@ import { z } from "zod";
 import type { OperationId } from "@/api/generated";
 import { BrandMark } from "../brand";
 import { PendingRequests } from "@/api/pending";
+import { displayError } from "@/api/display-error";
+import {
+  AuthenticatorSetup,
+  RecoveryCodes,
+  authenticatorUri,
+} from "./mfa-secrets";
 
 type SessionContext = {
   session: Session;
@@ -35,20 +42,17 @@ export function useSession() {
   if (!value) throw new Error("Session required");
   return value;
 }
-export function ErrorNotice({ error }: { error: unknown }) {
+export function ErrorNotice({
+  error,
+  context = "request",
+}: {
+  error: unknown;
+  context?: "request" | "login" | "verification";
+}) {
   if (!error) return null;
   return (
     <div className="connected-alert" role="alert">
-      <strong>
-        {error instanceof Error ? error.message : "Request unavailable"}
-      </strong>
-      {error instanceof ApiError && (
-        <small>
-          {error.code}
-          {error.requestId ? ` · Request ${error.requestId}` : ""}
-          {error.retryAfter ? ` · Retry-After: ${error.retryAfter}` : ""}
-        </small>
-      )}
+      <strong>{displayError(error, context)}</strong>
     </div>
   );
 }
@@ -61,7 +65,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState<unknown>(null);
   const epoch = useRef(0);
   const pending = useRef(new PendingRequests());
-  async function refresh() {
+  const refresh = useCallback(async () => {
     const current = ++epoch.current;
     setLoading(true);
     setError(null);
@@ -90,13 +94,14 @@ export function SessionGate({ children }: { children: ReactNode }) {
     } finally {
       if (current === epoch.current) setLoading(false);
     }
-  }
+  }, [cache]);
+  const invalidate = useCallback(() => {
+    epoch.current++;
+  }, []);
   useEffect(() => {
     void refresh();
-    return () => {
-      epoch.current = -1;
-    };
-  }, []);
+    return invalidate;
+  }, [refresh, invalidate]);
   function expired() {
     epoch.current++;
     void cache.cancelQueries();
@@ -207,9 +212,6 @@ function AuthFrame({ children }: { children: ReactNode }) {
         azums<span>®</span>
       </a>
       <section className="auth-card">{children}</section>
-      <p className="text-muted-foreground">
-        Secure account access - Email verification and MFA
-      </p>
     </main>
   );
 }
@@ -228,6 +230,8 @@ function AuthFlow({
   const [recovery, setRecovery] = useState(false);
   const [secret, setSecret] = useState("");
   const [codes, setCodes] = useState<string[]>([]);
+  const [uri, setUri] = useState("");
+  const [setupExpiresAt, setSetupExpiresAt] = useState(0);
   const [enrollError, setEnrollError] = useState<unknown>(null);
   const [enrolling, setEnrolling] = useState(false);
   async function enroll() {
@@ -236,8 +240,15 @@ function AuthFlow({
     try {
       const data = await call("post_v1_auth_mfa_enroll");
       const parsed = z
-        .object({ secret: z.string(), expires_in_seconds: z.literal(600) })
+        .object({
+          secret: z.string(),
+          otpauth_uri: z.string(),
+          expires_in_seconds: z.literal(600),
+        })
         .parse(data);
+      authenticatorUri(parsed.otpauth_uri, parsed.secret);
+      setUri(parsed.otpauth_uri);
+      setSetupExpiresAt(Date.now() + parsed.expires_in_seconds * 1000);
       setSecret(parsed.secret);
     } catch {
       setEnrollError(
@@ -315,33 +326,33 @@ function AuthFlow({
       ) : !session.user.mfa_enabled ? (
         <>
           {codes.length > 0 ? (
-            <>
-              <h2>Save your recovery codes</h2>
-              <p>
-                These codes are shown once. Store them securely before
-                continuing.
-              </p>
-              <pre className="one-time-secret">{codes.join("\n")}</pre>
-              <button
-                onClick={() => {
-                  setCodes([]);
-                  void refresh();
-                }}
-              >
-                I have saved my recovery codes
-              </button>
-            </>
+            <RecoveryCodes
+              codes={codes}
+              email={session.user.email}
+              onSaved={() => {
+                setCodes([]);
+                void refresh();
+              }}
+            />
           ) : !secret ? (
             <button disabled={enrolling} onClick={() => void enroll()}>
               Set up authenticator
             </button>
           ) : (
-            <>
-              <p>
-                Add this secret to your authenticator. It expires after ten
-                minutes. Keep it private.
-              </p>
-              <code className="one-time-secret">{secret}</code>
+            <AuthenticatorSetup
+              key={secret}
+              secret={secret}
+              uri={uri}
+              email={session.user.email}
+              expiresAt={setupExpiresAt}
+              onExpire={() => {
+                setSecret("");
+                setUri("");
+                setEnrollError(
+                  new Error("Setup expired. Start authenticator setup again."),
+                );
+              }}
+            >
               <ActionForm
                 operation="post_v1_auth_mfa_confirm"
                 fields={["code"]}
@@ -353,28 +364,11 @@ function AuthFlow({
                     })
                     .parse(value);
                   setSecret("");
+                  setUri("");
                   setCodes(parsed.recovery_codes);
                 }}
               />
-              {codes.length > 0 && (
-                <>
-                  <h2>Save your recovery codes</h2>
-                  <p>
-                    These codes are shown once. Store them securely before
-                    continuing.
-                  </p>
-                  <pre className="one-time-secret">{codes.join("\n")}</pre>
-                  <button
-                    onClick={() => {
-                      setCodes([]);
-                      void refresh();
-                    }}
-                  >
-                    I have saved my recovery codes
-                  </button>
-                </>
-              )}
-            </>
+            </AuthenticatorSetup>
           )}
         </>
       ) : (
@@ -482,7 +476,20 @@ export function ActionForm({
           />
         </label>
       ))}
-      <ErrorNotice error={error} />
+      <ErrorNotice
+        error={error}
+        context={
+          operation === "post_v1_auth_login"
+            ? "login"
+            : [
+                  "post_v1_auth_mfa_verify",
+                  "post_v1_auth_mfa_confirm",
+                  "post_v1_auth_verify-email",
+                ].includes(operation)
+              ? "verification"
+              : "request"
+        }
+      />
       <button type="submit" disabled={busy}>
         {busy ? "Working…" : label}
       </button>

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "apps/web/node_modules/typescript/bin/tsc",
+        "-p",
+        "sdk/typescript/tsconfig.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "apps/web/node_modules/typescript/bin/tsc",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "--noEmit",
+        "sdk/typescript/src/typecheck_examples.ts"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/check_v2_m30_sdk.mjs"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "compiler": "5.9.3",
+  "provider_workflow_exercised": false
+}

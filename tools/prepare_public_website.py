@@ -63,7 +63,7 @@ def main():
     public.mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'docs/contracts/real-service.openapi.json', public/'openapi.json')
     (public/'sdk').mkdir(exist_ok=True)
-    shutil.copyfile(ROOT/'apps/developer/azums-sdk.zip', public/'sdk/azums-sdk.zip')
+    shutil.copyfile(ROOT/'sdk/typescript/azums-sdk.zip', public/'sdk/azums-sdk.zip')
     package = folder/'release'
     package.mkdir()
     shutil.copytree(output, package/'output')

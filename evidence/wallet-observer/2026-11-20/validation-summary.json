@@ -1,0 +1,42 @@
+{
+  "status": "PASS_WITH_INITIAL_FAILURES_RETAINED",
+  "rust_workspace_tests_passed": 133,
+  "rust_ignored_tests": 3,
+  "ignored_database_suites_executed": [
+    "commercial",
+    "staff",
+    "native-observer"
+  ],
+  "frontend_tests_passed": 82,
+  "initial_frontend_run": {
+    "passed": 80,
+    "failed": 2,
+    "failure_type": "existing test time limits while compiling Rust concurrently",
+    "final_rerun": "all 82 passed with one file worker; unchanged assertions and timeouts"
+  },
+  "contracts_checks_passed": [
+    "frontend",
+    "commercial",
+    "provider"
+  ],
+  "initial_observer_runs": [
+    "old test called removed function; compile error corrected",
+    "unregistered migration caused isolated database failure; migration registered and fresh database passed"
+  ],
+  "new_real_provider_wallets": 0,
+  "source_sha256": {
+    "crates\\identity\\src\\native_observer.rs": "82ca5f7f78889c0efa351b3d0a993370a0dc06947a40ec61bea464d58029c4a3",
+    "crates\\identity\\src\\staff_sections.rs": "454b639be510ab24e4be54a7b0f4fd229c7bae1987549cc098d55e5ba6c3fb81",
+    "migrations\\0041_native_observer_scheduling.sql": "44d7a35208092d5bad84ef1384a97058fb2d7d56ca893fd77fb29418b515a8c5"
+  },
+  "deployed_application_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "migration_count": 41,
+  "hosted_http_and_assets": "PASS",
+  "hosted_qa_browser": "PASS",
+  "actual_provider_read_connectivity": "PASS_ALCHEMY_TURNKEY_PAYSTACK_TEST",
+  "native_wallet_provisioning": "NOT_ATTEMPTED_REQUIRES_REVIEWED_DEVICE_METHOD",
+  "hosted_ci": "NOT_STARTED_ACCOUNT_BILLING_BLOCKED",
+  "initial_vps_build": "optional cache image missing; successful fresh build from pinned Dockerfile",
+  "initial_hosted_browser_probe": "expected separator was misencoded by PowerShell; corrected test passed against unchanged application",
+  "production_unchanged": true
+}

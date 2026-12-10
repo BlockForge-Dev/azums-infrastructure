@@ -1,0 +1,15 @@
+{
+  "status": "BUILT_PENDING_RUNTIME_REVIEW",
+  "exit_code": 0,
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "checkpoint_commit": "59711900c736c3d97d625459083fc2522cbed1c3",
+  "seconds": 325.966,
+  "log_sha256": "6f52dca3719211aa4751d72b1ef2f435bf1ed3830dbf694474d4896453372a9f",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "source_unchanged": true,
+  "image_id": "sha256:84a828f085a7c1d06b5a2912583af50bb15494562dcac2f152e63cd82a17b1c5",
+  "runtime_user": "10001:10001",
+  "tag": "azums-bounded-native-setup:943ecdab33be"
+}

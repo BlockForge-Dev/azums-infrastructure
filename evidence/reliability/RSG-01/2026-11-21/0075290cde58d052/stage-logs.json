@@ -1,0 +1,176 @@
+{
+  "format": {
+    "path": ".local\\rsg01\\final-642483388ca1\\format.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "native_route_contract": {
+    "path": ".local\\rsg01\\final-642483388ca1\\native_route_contract.log",
+    "sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97",
+    "bytes": 147,
+    "exit_code": 0
+  },
+  "rust": {
+    "path": ".local\\rsg01\\final-642483388ca1\\rust.log",
+    "sha256": "224275c167ccb6900cd8a1f170bab5a14964b0165f8cb926b06ecdb01df28c84",
+    "bytes": 32218,
+    "exit_code": 0
+  },
+  "clippy": {
+    "path": ".local\\rsg01\\final-642483388ca1\\clippy.log",
+    "sha256": "bcea876bd9b19149707a64ff1e7b8a6f874c64d502c25df0b1ee8925fb38e041",
+    "bytes": 72,
+    "exit_code": 0
+  },
+  "normal_build": {
+    "path": ".local\\rsg01\\final-642483388ca1\\normal_build.log",
+    "sha256": "d520473c6d8d72422b9fdcbf07d7c7ae1b9ace160b03d34a79f16b5815d653c6",
+    "bytes": 130,
+    "exit_code": 0
+  },
+  "sdk_build": {
+    "path": ".local\\rsg01\\final-642483388ca1\\sdk_build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "financial": {
+    "path": ".local\\rsg01\\final-642483388ca1\\financial.log",
+    "sha256": "d1748916d65f80a2e985b325816387dd14bce36d3c36aa0d30ae2ee646ba073e",
+    "bytes": 13186,
+    "exit_code": 0
+  },
+  "financial_process": {
+    "path": ".local\\rsg01\\final-642483388ca1\\financial_process.log",
+    "sha256": "d1b33e45cd1a083927ec3b115238537ce37b13f62c68599298bd2053596d20bd",
+    "bytes": 372,
+    "exit_code": 0
+  },
+  "financial_writes": {
+    "path": ".local\\rsg01\\final-642483388ca1\\financial_writes.log",
+    "sha256": "7e1205d58d3144938e6daa00fce1f895f6ee17f3857479579e15630645717600",
+    "bytes": 370,
+    "exit_code": 0
+  },
+  "staff": {
+    "path": ".local\\rsg01\\final-642483388ca1\\staff.log",
+    "sha256": "0982f3d4ee005d116f1da54ab2da7df5d2d89848261186f7fe6249e8797eda0d",
+    "bytes": 1556,
+    "exit_code": 0
+  },
+  "observer": {
+    "path": ".local\\rsg01\\final-642483388ca1\\observer.log",
+    "sha256": "3e33fe071a5e907d2173322502eca2bf8c615eec81917567ca21dd35090dac93",
+    "bytes": 737,
+    "exit_code": 0
+  },
+  "webhook_tls": {
+    "path": ".local\\rsg01\\final-642483388ca1\\webhook_tls.log",
+    "sha256": "2aa53753ac09fc32d3d9859a2a4d64a55507181e2a61b4b19b09b144e220a39b",
+    "bytes": 430,
+    "exit_code": 0
+  },
+  "smtp": {
+    "path": ".local\\rsg01\\final-642483388ca1\\smtp.log",
+    "sha256": "818de9a720d46fda8fb5d42e950c1f4d710ee689a3eb7042acc0f13dda6119d1",
+    "bytes": 1217,
+    "exit_code": 0
+  },
+  "mfa_smtp": {
+    "path": ".local\\rsg01\\final-642483388ca1\\mfa_smtp.log",
+    "sha256": "6890fd2861f4fcb283276e7003db310c4e2637a0704b32897a05daad8e71c7b5",
+    "bytes": 974,
+    "exit_code": 0
+  },
+  "website_smtp": {
+    "path": ".local\\rsg01\\final-642483388ca1\\website_smtp.log",
+    "sha256": "2330446b51e96dc0064b7ae09a7eddda156f24182d1a707ca423c730775ef215",
+    "bytes": 1244,
+    "exit_code": 0
+  },
+  "audit": {
+    "path": ".local\\rsg01\\final-642483388ca1\\audit.log",
+    "sha256": "39df780377dba9112e87eb0f3b642ce50072c7be1fca86b62c32286820688daf",
+    "bytes": 314,
+    "exit_code": 0
+  },
+  "commercial_contract": {
+    "path": ".local\\rsg01\\final-642483388ca1\\commercial_contract.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "frontend_contract": {
+    "path": ".local\\rsg01\\final-642483388ca1\\frontend_contract.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "default_feature_boundary": {
+    "path": ".local\\rsg01\\final-642483388ca1\\default_feature_boundary.log",
+    "sha256": "343208fbd240c3fe85f56b1b3e880d223abe67ea04cbe1f65437a9765432069c",
+    "bytes": 426,
+    "exit_code": 0
+  },
+  "typescript": {
+    "path": ".local\\rsg01\\final-642483388ca1\\typescript.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "frontend_tests": {
+    "path": ".local\\rsg01\\final-642483388ca1\\frontend_tests.log",
+    "sha256": "33d5a803bff4fddd62efb23545ae74450f54f91b00b4f946bd9ecb86b7fb8b04",
+    "bytes": 225,
+    "exit_code": 0
+  },
+  "frontend_lint": {
+    "path": ".local\\rsg01\\final-642483388ca1\\frontend_lint.log",
+    "sha256": "89c56cecca3d12f140fb59b474c60768307993f98511821ce311c196a083d6a5",
+    "bytes": 4170,
+    "exit_code": 0
+  },
+  "frontend_build": {
+    "path": ".local\\rsg01\\final-642483388ca1\\frontend_build.log",
+    "sha256": "deab83fc61abed54f710aaf239c63a410f2eae8d2a902df1692761332babd275",
+    "bytes": 23616,
+    "exit_code": 0
+  },
+  "sdk_typescript": {
+    "path": ".local\\rsg01\\final-642483388ca1\\sdk_typescript.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit_code": 0
+  },
+  "financial_restore": {
+    "path": ".local\\rsg01\\final-642483388ca1\\financial_restore.log",
+    "sha256": "ecfce035bc6f0fa8f061d786bfa0f23a84bd8683939ca69e4e40fdf5a31e70a8",
+    "bytes": 2330,
+    "exit_code": 0
+  },
+  "durability": {
+    "path": ".local\\rsg01\\final-642483388ca1\\durability.log",
+    "sha256": "fd1d1c465c5955b4dcdc868cc8690b395b89333a6c0cbceb71b97eb0242534e8",
+    "bytes": 1273,
+    "exit_code": 0
+  },
+  "resource_exhaustion": {
+    "path": ".local\\rsg01\\final-642483388ca1\\resource_exhaustion.log",
+    "sha256": "983300b0a064d988750e4c5f1104327750b8d54d79bff1c0ba3199c748a8718c",
+    "bytes": 1002,
+    "exit_code": 0
+  },
+  "runtime_capacity_soak": {
+    "path": ".local\\rsg01\\final-642483388ca1\\runtime_capacity_soak.log",
+    "sha256": "249d74ee1e0e4f4820f543dbf776cd57c5175e544654ed4f76397a00de557ad2",
+    "bytes": 3065,
+    "exit_code": 0
+  },
+  "credential_scan": {
+    "path": ".local\\rsg01\\final-642483388ca1\\credential_scan.log",
+    "sha256": "f2441553b005a0e1e8a4fff6241332862a05945fc6a8d31f68083d99d49c076e",
+    "bytes": 123,
+    "exit_code": 0
+  }
+}

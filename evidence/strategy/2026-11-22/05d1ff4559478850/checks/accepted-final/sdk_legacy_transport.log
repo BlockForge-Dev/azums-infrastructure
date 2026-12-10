@@ -1,0 +1,7 @@
+PASS unsafe origins, credentials in URLs, invalid identities and browser construction are rejected before transport
+PASS serialization redacts credentials and missing idempotency/private material/imprecise numeric inputs cannot dispatch
+PASS scoped transport binds one tenant, preserves raw-unit strings and sends exactly one explicit idempotency key
+PASS a lost write response is unknown with one send and no automatic economic retry
+PASS timeout also covers response-body delivery, without silently waiting or resending
+PASS redirects cannot forward the API credential to another origin
+PASS HTTP failures expose only safe code/status/request ID and never the raw body or credential

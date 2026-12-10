@@ -1,0 +1,12 @@
+{
+  "prepare_finalization_source.py": "94498a4c3c6eea5f8e33b2c388470380d368ccacf920a14265ef6556e0521704",
+  "apply_finalization_repair.py": "5c3d815a108a4dd166d47d45e8ea9941aa8fe15fba258b102a10d841b46bd4f1",
+  "finalization_registration.sql": "3ac9f2e3e6ab39a322e2eab20a8e4d7131f612a55e7f96f8c3ffae4f826dda60",
+  "finalization.rs": "89e7b721aa98ff2b3c7a720c56138456e133b6e481a908ea1c499cf2f41dc2da",
+  "patch_finalization_device.py": "5320019f674a40cf11960273db7dc89b35eefb41574874ecfc22717029950ca8",
+  "check_finalization_storage.py": "e2500cb6910a299a10e08fa52ac13180190e20840563ea9c5792d71ddf868f20",
+  "check_finalization_sql_parse.py": "14b949c2990bb0c15fbaa353245dc555778b102636eb232f431b0b0fb774177f",
+  "validate_finalization.py": "653a7d6ae59612cd952d362186ab92a1928e9e409fa014ab77f1671ada4e3356",
+  "validate_finalization_runtime.py": "34d2368b8710afd7dd0eb27065930889193a91487c45541d94c938c76cee20a6",
+  "finalization_release.py": "1a2723b87ef54a0ccf97be471ddf5d53d7756e6b0b5c3f45ea90b0dfddbfece9"
+}

@@ -1,0 +1,21 @@
+"""Read the existing native CCTP journal; does not authorize financial effects."""
+
+def schemas(obj,array,nullable,s,uuid,n,flag,true,false):
+ network={'enum':['base_sepolia','solana_devnet']}
+ raw={'type':'string','pattern':'^(0|[1-9][0-9]*)$'}
+ stage={'enum':['completed','closed_before_burn','source_failed','destination_failed','destination_signing_unknown','destination_unknown','destination_signed','awaiting_destination_signature','awaiting_attestation','awaiting_destination','attestation_review','source_signing_unknown','source_unknown','source_signed','awaiting_source_signature','awaiting_source']}
+ workflow=obj({'id':uuid,'merchant_reference':s,'source_wallet_id':uuid,'destination_wallet_id':uuid,'source_network':network,'destination_network':network,'asset':{'const':'USDC'},'decimals':{'const':6},'amount_raw':raw,'net_amount_raw':nullable(raw),'protocol_fee_raw':nullable(raw),'max_protocol_fee_raw':raw,'source_fee_held_raw':raw,'destination_fee_held_raw':raw,'fee_review':flag,'source_transfer_id':nullable(uuid),'destination_transfer_id':nullable(uuid),'source_transaction_id':nullable(s),'destination_transaction_id':nullable(s),'stage':stage,'attestation_status':{'enum':['not_recorded','pending','verified','review']},'attestation_attempts':n,'attested_net_amount_raw':nullable(raw),'attested_protocol_fee_raw':nullable(raw),'created_at':s,'completed_at':nullable(s),'source_recovery_status':{'enum':['ready','not_recorded','review']}})
+ response=obj({'organization_id':uuid,'environment':{'const':'staging'},'workflows':array(workflow),'summary':obj({'completed_net_raw':raw,'in_transit':n,'needs_review':n,'total_count':n}),'limit':{'const':100},'creation_available':flag,'execution_available':flag,'real_money_enabled':false})
+ create=obj({'source_wallet_id':uuid,'destination_wallet_id':uuid,'merchant_reference':s,'source_token_account':s,'amount_raw':raw,'max_protocol_fee_raw':raw,'source_network_fee_budget_lamports':{'type':'integer','minimum':1,'maximum':1000000},'source_event_rent_budget_lamports':{'type':'integer','minimum':1,'maximum':9999999},'destination_fee_budget_wei':raw,'destination_fee_risk_acknowledged':true})
+ signing=obj({'id':uuid,'original_body':s,'credential_id':s,'intent':{'type':'object','properties':{'network':network,'amount_raw':raw,'max_protocol_fee_raw':raw,'gross_amount_raw':raw,'protocol_fee_raw':raw,'recipient':s,'native_value_raw':raw},'required':['network','amount_raw','max_protocol_fee_raw'],'additionalProperties':True},'rp_id':{'const':'staging.getazums.com'},'requires_customer_passkey':flag,'platform_can_sign':false,'authorization_method':{'enum':['passkey','browser_key']},'browser_public_key':nullable({'type':'string','pattern':'^04[0-9a-f]{128}$'})})
+ signing['required'].remove('authorization_method');signing['required'].remove('browser_public_key')
+ assertion=obj({'credentialId':s,'authenticatorData':s,'clientDataJson':s,'signature':s})
+ assertion={'oneOf':[assertion,obj({'public_key':{'type':'string','pattern':'^04[0-9a-f]{128}$'},'signature':{'type':'string','pattern':'^[A-Za-z0-9_-]{86}$'}})]}
+ specs=[('cross-chain','get',response,None,'payouts:read'),('cross-chain/{id}','get',response,None,'payouts:read'),('cross-chain','post',response,create,'payouts:write'),('cross-chain/{id}/cancel','post',response,obj({}),'payouts:write'),('cross-chain/{id}/source/signing-request','get',signing,None,'payouts:read'),('cross-chain/{id}/attestation','post',response,obj({}),'payouts:write'),('cross-chain/{id}/attestation/retry','post',response,obj({}),'payouts:write')]
+ for action,body in [('sign',assertion),('signature',obj({'r':s,'s':s,'v':s})),('signing-reconcile',obj({})),('reconcile',obj({})),('dispatch',obj({}))]:
+  specs.append(('cross-chain/{id}/source/'+action,'post',response,body,'payouts:write'))
+
+ specs += [('cross-chain/{id}/destination','post',response,obj({}),'payouts:write'),('cross-chain/{id}/destination/signing-request','get',signing,None,'payouts:read')]
+ for action,body in [('sign',assertion),('signature',obj({'r':s,'s':s,'v':s})),('signing-reconcile',obj({})),('reconcile',obj({})),('fees',obj({})),('dispatch',obj({}))]:
+  specs.append(('cross-chain/{id}/destination/'+action,'post',response,body,'payouts:write'))
+ return specs

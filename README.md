@@ -1,5 +1,17 @@
 # Azums
 
+The current frontend is **[`apps/web`](apps/web/README.md)**: React 19 and TypeScript for the public website, customer workspace and Lovable admin dashboard. Start UI work there.
+
+| Location | Purpose |
+| --- | --- |
+| `apps/web/src/components/site` | Current public website |
+| `apps/web/src/components/connected` | Current customer workspace |
+| `apps/web/src/components/internal/lovable` | Current Lovable admin dashboard |
+| `apps/web/src/components/ui` | Shared components used by the current UI |
+| `apps/api`, `crates` | Existing Rust backend |
+| `sdk/typescript` | Server SDK and its downloadable ZIP |
+| `tests/fixtures/legacy-web` | Frozen inputs required by historical local backend/browser tests |
+
 Azums V2 is a B2B non-custodial stablecoin infrastructure platform for fintechs and payment businesses. Planned capabilities cover wallets, customer deposit destinations, collections, checkout, payouts/batches, gas sponsorship, treasury sweeps, risk controls, Verified Outcomes, recovery, developer tools and separate infrastructure billing.
 
 **Active milestone: V2 M34 - Finance, legal and go-to-market readiness preparation. Local preparation verified: 36 offline tests, six illustrative invoices and exact 708/708 USD minor-unit postings. The 354 minor units of fixture collections are simulated; actual cash and funded reserves are unknown. All 17 product claims remain scoped, with nine open launch gates and DO_NOT_ENABLE_LIVE. Full M34 and specialist/customer/provider/hosted acceptance remain open. The runtime remains M30.**
@@ -13,6 +25,8 @@ The user replaced the previous blueprint with the six V2 PDFs on 11 November 202
 | Solana ↔ Base | Native USDC via CCTP; sandbox baseline and separately gated live route |
 
 Customer asset signing remains with the fintech, end user or verified external non-custodial signer. Azums does not hold customer keys or pooled payment principal. Initial target: a conditional May 2027 private beta; product descriptions are plans, not current live availability.
+
+Current service-by-service implementation and evidence boundaries: [platform services and financial reliability](docs/platform-service-implementation.md). It distinguishes the twelve-product target, genuine-record staging activity, isolated engineering demonstrations and remaining native acceptance gates.
 
 ## Run the engineering workspace
 

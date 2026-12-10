@@ -1,0 +1,68 @@
+{
+  "status": "PASS_AFTER_TEST_RUNNER_FIX",
+  "source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+  "initial_run": {
+    "group": "frontend",
+    "source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+    "started_at": "2026-11-19T21:57:46.632142+00:00",
+    "commands": [
+      {
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 45.06,
+        "status": "PASS",
+        "log": "frontend-0.log"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/vitest/vitest.mjs",
+          "run"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 37.29,
+        "status": "FAIL",
+        "log": "frontend-1.log",
+        "vitest_results": [
+          "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 4 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+          "Test Files  2 failed | 14 passed (16)",
+          "Tests  4 failed | 77 passed (81)"
+        ]
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/vite/bin/vite.js",
+          "build"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 25.71,
+        "status": "PASS",
+        "log": "frontend-2.log"
+      }
+    ],
+    "status": "FAIL",
+    "finished_at": "2026-11-19T21:59:34.693286+00:00"
+  },
+  "initial_failures": 4,
+  "remediation": "Cap Vitest jsdom workers at two; retain the existing assertions and timeouts.",
+  "successful_reruns": [
+    {
+      "log": "frontend-bounded-workers.log",
+      "sha256": "ad8ac54d695c3c2eaef2998df36eb48777b556e4ff5c8bfbc979bc65356ac4c9",
+      "tests_passed": 81,
+      "test_files_passed": 16
+    },
+    {
+      "log": "frontend-after-worker-cap.log",
+      "sha256": "7bda6c353f2128ea06993daa5e33f38c1d41d91b7fe9709653ebfdc9dcae9e65",
+      "tests_passed": 81,
+      "test_files_passed": 16
+    }
+  ],
+  "financial_application_changes": false
+}

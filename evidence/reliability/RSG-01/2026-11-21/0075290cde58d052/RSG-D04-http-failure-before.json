@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "finding": "RSG-D04_HTTP_ADMISSION_OVERLOAD",
+  "profile": "C_stress_100",
+  "concurrency": 100,
+  "requests": 1000,
+  "http_status_counts": {
+    "200": 249,
+    "429": 352,
+    "0": 1,
+    "503": 398
+  },
+  "unexpected_client_failures": 1,
+  "error_detail_retained_by_original_harness": false,
+  "http_admission_limit": 128,
+  "database_pool_connections": 8,
+  "api_source_sha256": "1775aa68b86df1d3b1b32c4296135f78b2a6deec2e3cb8bc5c399a540954f212",
+  "gate": "final-5e680000c6ab",
+  "real_provider_requests": 0
+}

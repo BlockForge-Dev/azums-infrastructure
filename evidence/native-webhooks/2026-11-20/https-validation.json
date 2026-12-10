@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_HTTPS_WIRE",
+  "checks": [
+    "real TLS verification",
+    "timeout after receiver commit",
+    "duplicate delivery produces one SQLite effect",
+    "raw amount preserved",
+    "invalid signature rejected",
+    "redirect not followed"
+  ],
+  "provider_requests": 0
+}

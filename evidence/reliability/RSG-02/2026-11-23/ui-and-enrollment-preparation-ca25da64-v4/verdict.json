@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL_PROGRESS_ENROLLMENT_SETUP_FAILED_CLOSED",
+  "observed_utc": "2026-11-23T01:25:11.504532+00:00",
+  "frontend_rollout": "PASS_EXECUTED_APPROVED_SCOPE",
+  "historical_founder_mfa_and_foreground": "PASS_AT_RECORDED_TIMESTAMPS",
+  "eligibility_approval": "SAVED_NOT_CREATION_AUTHORITY",
+  "customer_enrollment": "NOT_CREATED_AT_AUTHORITATIVE_CLOSE_READBACK",
+  "wallet_creation": "NOT_ATTEMPTED_FOR_NEW_CANDIDATE",
+  "ownership_and_funded_acceptance": "NOT_TESTED",
+  "local_network_preflight": "PASS_OFFLINE_ONLY_NOT_DEPLOYED",
+  "rsg02": "IN_PROGRESS_NOT_COMPLETE",
+  "original_guard_preserved": true,
+  "expiry_modified": false,
+  "failure_retried": false,
+  "new_provider_or_ssh_calls_during_sealing": 0,
+  "new_privileged_policy": "APPROVED_LOCAL_REPAIR_ONLY_NOT_DEPLOYED"
+}

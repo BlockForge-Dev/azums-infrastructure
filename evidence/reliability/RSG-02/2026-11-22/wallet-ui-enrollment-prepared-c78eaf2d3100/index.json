@@ -1,0 +1,18 @@
+{
+  "artifact-compiled-output-hashes.json": "5619e7d77671d1d0a3b2fe3eec8774b6aded6dd1f0be1df76062b30b76dace32",
+  "artifact-frontend-source-hashes.json": "af5056a616ca8926078fdbf031c860574c6cbfad16be32737187d3f3b1326251",
+  "artifact-validation.json": "f1634f3bdb27523936952e5e5b58b482ca28e86c5e0167e531ac8e9d88ef1ca1",
+  "gate-build-and-actual-image-startup.log": "c0d34b560d9a84b381b34c2a05ca2620e21c7f1c92ecde66081aa5c0c102e5c2",
+  "gate-frontend-tests.log": "cb74fbefa231e4ea5fa065d785d5f07e75a30e232a3169896e4f690b1e6f2734",
+  "gate-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gate-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gate-validation.json": "4f1f04f514621e57afb1dcbfaba8a3ceadd90d6252bd5019eea9d0d999f7b3f8",
+  "gate-vitest.json": "0d548866c1736d1d5cc6436a28b8f20687327f2a3d1be7e1fd2274a08595a7ef",
+  "local-control-tests.txt": "a275a07573f0fd4d3a6d22023d9f93343663805ed0451f82b7605ab9b24cc9de",
+  "validation.json": "168c5a9ea778f246a66eedc94dadef0c0648343dcc98e3e075d72e3877d766ca",
+  "WALLET-ENROLLMENT-PREPARATION-APPROVAL.md": "31e50199d1cc4cc009064c692c820062d5e9734c4934d1496b3d0e95f5120f22",
+  "wallet-enrollment-preparation-inputs.json": "58d3e0b1e51d337bec709b76f33bbf9f5975cc0fa905dddc76c681acd9a33798",
+  "WALLET-UI-ROLLOUT-APPROVAL.md": "339498bf3d7917e636a63fdc74630c1f7ba3d8f76ebc0cb3141c46cec2aee716",
+  "wallet-ui-rollout-inputs.json": "c6a18c64f98f3f4e4efb9af0612684953ef92f612768934becdd3475632672f1",
+  "wallet-ui.diff": "32e1ae617bc394aa907d78e039a6ca22b5e9d9c871fe5c2228c2f856fd24aa2f"
+}

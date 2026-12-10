@@ -1,0 +1,14 @@
+{
+  "creation_authorized_by_this_check": false,
+  "original_enrollment_unexpired": false,
+  "original_registration_matches": true,
+  "provider_dispatch_attempts": 0,
+  "provider_request_submitted": false,
+  "state": "expired",
+  "status": "PASS",
+  "scope": "GENUINE_RETAINED_CUSTOMER_PUBLIC_REGISTRATION_READ_ONLY",
+  "source_commit": "436b5aa1283597d8eddb257211be90a654259b69",
+  "recorded_at": "2026-11-20T06:08:55.048138+00:00",
+  "expiry_extended": false,
+  "new_provider_request": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "TEST_PURCHASE_ADMISSION_CLOSED_AFTER_EXACT_RENEWAL_MISMATCH",
+  "source_commit": "53d39f4798f9ff9df4bd5104b53a6bc9c0d7081d",
+  "original_acceptance_deadline": 1795087337,
+  "effective_acceptance_deadline": 1,
+  "new_test_purchases_enabled": false,
+  "real_money_enabled": false,
+  "existing_financial_records_unchanged": true,
+  "production_containers_unchanged": true,
+  "external_test_renewal_cancellation_confirmed": true,
+  "backend_renewal_setup_accepted": false,
+  "recorded_at": "2026-11-19T09:44:11.351547+00:00"
+}

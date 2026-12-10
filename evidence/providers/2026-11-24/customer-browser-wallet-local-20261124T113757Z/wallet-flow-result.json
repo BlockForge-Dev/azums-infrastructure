@@ -1,0 +1,31 @@
+{
+  "status": "PASS_LOCAL_BROWSER_WALLET_FLOW",
+  "checks": [
+    "actual Rust responses validate against current OpenAPI",
+    "client-selected enrollment is idempotent",
+    "invalid key and altered body rejected before provider dispatch",
+    "lost creation response and concurrent replay create exactly one workspace",
+    "original result recovered by public key",
+    "exclusive root configuration and platform signing denial verified",
+    "two network accounts bound to original enrollment",
+    "ownership requires exact original customer signature",
+    "ownership proof replay has no extra effects",
+    "exact balances read through existing observer",
+    "customer signature gates transfers",
+    "lost signing result recovers original signature without resigning",
+    "two finalized simulated transfers have exactly two ledger effects"
+  ],
+  "cargo_exit_code": 0,
+  "restricted_database": true,
+  "provider_requests": 0,
+  "vps_sessions": 0,
+  "deployment_or_push": false,
+  "genuine_provider_acceptance": false,
+  "elapsed_seconds": 93.263,
+  "cleanup_exit_code": 0,
+  "source_sha256": {
+    "crates/identity/src/browser_wallets.rs": "0795685d2fa2712d3a72b5829e630da2e634d5f61cb69e0566ced1f140df6ca2",
+    "crates/identity/src/local_financial_system/browser_workflow.rs": "842a57658d22773777707273d5e2e38cd649b6c5a9d272464e201c206b25e2ae",
+    "migrations/0075_browser_customer_wallet_keys.sql": "6521a1c92179f6fee05bd27c32d47fba79628cc0512d5e482a5298c45611d547"
+  }
+}

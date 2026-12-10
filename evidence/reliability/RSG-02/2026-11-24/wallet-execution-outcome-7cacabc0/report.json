@@ -1,0 +1,39 @@
+{
+  "status": "INCOMPLETE_GENUINE_WALLET_AND_OWNERSHIP_ACCEPTANCE",
+  "observed_utc": "2026-11-24T09:03:28.690500+00:00",
+  "staging_schema74_installed": true,
+  "fresh_encrypted_backup_and_actual_data_restore_passed": true,
+  "existing_founder_login_and_mfa_reused": true,
+  "authentication_disabled": false,
+  "rollout_ssh_sessions": 2,
+  "private_native_ssh_sessions": 1,
+  "provider_reads": 8,
+  "provider_creation_posts": 0,
+  "first_window_closed_before_reservation": true,
+  "second_window_issued": false,
+  "temporary_operator_envelope_keys_removed": true,
+  "wallet_created_in_this_execution": false,
+  "customer_ownership_proven": false,
+  "real_money_moved": false,
+  "production_changed": false,
+  "git_push": false,
+  "desktop_blocker": "Task-owned Chrome minimized off-screen; page controls unavailable; real Ready/native authentication not obtained.",
+  "local_helper_checks": 57,
+  "frontend_changes": "ROOT only: exact wallet ownership-response binding and genuine full-address display/copy; not deployed",
+  "frontend_validation": {
+    "basis": "delegated agent actual tool outputs; no dedicated log files",
+    "test_files": 4,
+    "tests_passed": 18,
+    "typecheck": "passed",
+    "focused_eslint": "passed",
+    "initial_parallel_run": "one existing recovery test exceeded unchanged 5s; complete single-worker rerun passed"
+  },
+  "remaining": [
+    "Reliable visible native device handoff",
+    "Freshly bounded reconciliation/preparation under an applicable execution scope",
+    "One device-approved unfunded provider creation",
+    "Actual customer-only ownership and account readback",
+    "Saved customer passkey possession proof",
+    "General customer provisioning acceptance; current founder one-off is not general self-service"
+  ]
+}

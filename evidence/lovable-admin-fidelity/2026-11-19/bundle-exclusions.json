@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_commit": "07836cd0f0869ae24d0ed6ff5bbc65c6f942e59d",
+  "original_example_markers_absent": [
+    "Northwind Remit",
+    "Kora Payroll",
+    "createMockClient",
+    "demoSeries",
+    "Preview as role"
+  ],
+  "scope": "RENDERER_JS_EXAMPLE_DATA_EXCLUSION"
+}

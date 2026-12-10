@@ -1,0 +1,9 @@
+{
+  "source_commit": "a2706da0fd385cd8b6761aeebde7d6163ec926d2",
+  "status": "NOT_STARTED_ACCOUNT_BILLING_LIMIT",
+  "local_checks_passed": true,
+  "hosted_ci_pass_claimed": false,
+  "run_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44548156320",
+  "provider_message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+  "recorded_at": "2026-11-19T14:55:24.801564+00:00"
+}

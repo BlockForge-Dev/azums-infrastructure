@@ -1,0 +1,32 @@
+{
+  "status": "ROLLOUT_HELD_TRANSPORT_FAILURE_STAGING_RECONCILED_UNCHANGED",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "approval_request_sha256": "52dd1d5797d73236c859ccb1611c15d4b4b4c792cc4c65b4862307941104984d",
+  "approval_reference": "call_5dbaf06bb60449c789442975a2fd4152",
+  "ssh_sessions_consumed": 3,
+  "new_provider_requests": 0,
+  "new_wallets_created": 0,
+  "host_image_uploads": 0,
+  "host_schema_migrations": 0,
+  "host_roles_changed": 0,
+  "staging_schema": 45,
+  "all_seven_staging_services_running": true,
+  "operation_directory_absent": true,
+  "original_wallet_hold_preserved": true,
+  "backup_status": "FAILED_BEFORE_ARCHIVE_CREATED",
+  "failure_type": "BrokenPipeError",
+  "transport_root_cause": "NOT_RETAINED_NOT_DIAGNOSED",
+  "local_rollout_tests": 22,
+  "new_continuation_authorized": false,
+  "continuation_request_sha256": "9298d7cc8edfc5f77ae1d448d8869979cd598abf2b24979ff6ec5923ad2d01f5",
+  "continuation_inputs_sha256": "07e231e6a0d05c4d2e0ae091a318246158524975e486bc8a5a953fdf51fb3d70",
+  "previous_foundation_packet_artifacts_verified": 87,
+  "previous_foundation_packet_index_sha256": "ef61cfc86456335163446d1964e379abbee1936b50fd7fc783b0ac998dc999c5",
+  "observed_utc": "2026-11-22T20:30:45.150774+00:00",
+  "limitations": [
+    "No new staging foundation acceptance.",
+    "No fresh real-provider evidence or customer wallet creation.",
+    "No funded transaction or production acceptance.",
+    "Earlier source-bound local proofs remain scoped local evidence."
+  ]
+}

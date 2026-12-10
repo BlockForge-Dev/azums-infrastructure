@@ -1,0 +1,7 @@
+{
+  "initial_preseal_result": "FAIL_CLOSED_SCOPE_CLASSIFICATION",
+  "cause": "Eleven byte-identical legacy compile fixtures are supplemental checkpoint inputs, outside the 874-file application manifest. The sealer initially treated them as new strategy files.",
+  "fix": "Verify their exact recorded checkpoint/root hashes and classify them separately as unchanged build inputs. Only actual SDK/UI/test changes enter the patch.",
+  "candidate_source_changed": false,
+  "packet_or_archive_created_before_failure": false
+}

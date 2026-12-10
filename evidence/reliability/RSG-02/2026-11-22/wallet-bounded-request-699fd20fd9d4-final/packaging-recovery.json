@@ -1,0 +1,7 @@
+{
+  "initial_failure": "Missing nested failed-runs directory in the local sealer; all application gates had already passed.",
+  "initial_sealer_sha256": "407aa43038cd455f3c637e732124f6a5257553a30cab5f416c312e332ce2fac1",
+  "unsealed_partial_directory": "evidence/reliability/RSG-02/2026-11-22/wallet-bounded-request-699fd20fd9d4",
+  "fix": "Create nested metadata directories; preserve partial output; verify and reuse the identical source archive; seal a new final directory.",
+  "application_test_source_changed": false
+}

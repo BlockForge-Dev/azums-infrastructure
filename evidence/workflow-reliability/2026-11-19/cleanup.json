@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "owned_project_cleanup": [
+    {
+      "project": "azums-reliability-2026-11-19-local",
+      "remaining_containers": 0,
+      "retained_volumes": 2
+    },
+    {
+      "project": "azums-reliability-2026-11-19-sandbox",
+      "remaining_containers": 0,
+      "retained_volumes": 2
+    },
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-local",
+      "remaining_containers": 0,
+      "retained_volumes": 2
+    },
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-sandbox",
+      "remaining_containers": 0,
+      "retained_volumes": 2
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Azums connected frontend
 
+This is the only frontend application. The active website is in `src/components/site`, the customer workspace in `src/components/connected`, and the Lovable admin dashboard in `src/components/internal/lovable`. Shared UI components are in `src/components/ui`.
+
+Historical static pages required by the backend's local fixture tests are isolated in `tests/fixtures/legacy-web` at the repository root. They are test inputs, not an application to develop or deploy as the current UI. The SDK archive is `sdk/typescript/azums-sdk.zip`.
+
 React 19 / TypeScript / TanStack Start Node renderer using the Lovable visual system.
 The existing Rust M30 API, PostgreSQL, custody model and financial state machines remain authoritative. No frontend database, service key or replacement auth provider is used. There is no mock runtime or financial success fallback.
 

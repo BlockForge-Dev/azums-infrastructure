@@ -1,0 +1,168 @@
+{
+  "scope": "CURRENT_SOURCE_NATIVE_TESTNET_IMPLEMENTATION",
+  "base_commit": "33616957deab1e933f87549ad213394548d45ebe",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.16
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 153.07,
+      "tests_passed": 154,
+      "ignored": 3
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 61.94
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_commercial_payments.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 56.88
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_staff_auth.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 53.5
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_frontend_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.52
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_commercial_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_provider_frontend.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.31
+    },
+    {
+      "command": [
+        "python",
+        "tools/secret_scan.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 56.75
+    }
+  ],
+  "real_provider_financial_execution": false,
+  "status": "PASS",
+  "frontend": {
+    "typecheck": "PASS",
+    "vitest_files_passed": 20,
+    "vitest_tests_passed": 97,
+    "build": "PASS"
+  },
+  "source_sha256": {
+    "Cargo.lock": "9ba09516a489f2edcac18a1b41b8b2ee8827eb5a8d525d35707221087e6fcfb3",
+    "apps/web/src/api/provider-generated.ts": "92cd587b20bdf5d95ac3278fc55cfc1fc90444db229857b05b18dcfff4b21ed1",
+    "apps/web/src/components/connected/checkout.tsx": "e4c1db6bfc0bdd79ea43c9dcb63359b11eb6745c855f3b5e3851ad3c730cb822",
+    "apps/web/src/components/connected/real-screen.tsx": "1ca8ee52d0f50d8acec3444b9f17846499a3655257aa28c01c45e34a70f7806b",
+    "crates/identity/Cargo.toml": "7946319b53905ab09992f7136f3d46acaba95a03d03043b87ee696e3117b5cb5",
+    "crates/identity/src/integrations.rs": "e223259cf9c8ded70536d0a2b6466be9e9ee64dcd1be9ec9921a51a1808ea852",
+    "crates/identity/src/lib.rs": "379a19cd3f33c8674773d3270d6375552853767d523af0989f803fe39f792286",
+    "crates/identity/src/operations.rs": "c5447ff62862a01b7763b68d48ccbb109dd680f66faa7eee620b0ddf363f443a",
+    "crates/identity/src/paystack.rs": "7dd8c242c7b5b285a19efa7855fc09f2e95faf2a97b0b99d4ddbe7d289cbc9ee",
+    "crates/identity/src/provider_oneoff.rs": "17a64b1fcea71f298602f2708b34ec2d89d1e19681cab6244a6028d4ff443eaf",
+    "crates/identity/src/staff_sections.rs": "4ba83cd43ba160b9657a5b6980afee1b6c7f05433421d709b37ec132eee09ae4",
+    "crates/identity/src/worker_health.rs": "a0b7f2df087c44fa3efc0b258144efc7e81597c603114cf92b6f14ba91ee3870",
+    "crates/platform/src/lib.rs": "11e85bdd61814a986b5ad01460624485f134886b842f2b485cc0bcfa9c91ac4a",
+    "crates/providers/src/alchemy.rs": "336ed37270c0d316399bf4b785412a0d85bdaf9d4d3ec0d915f4f2f413efe222",
+    "crates/providers/src/lib.rs": "cfa31a171fa140d032d3078cc406d2efad64ac6467d5b6dadfb81a0f6885d07d",
+    "crates/providers/src/native/usdc.rs": "718bea4152fbbe9714d05092506d7f7afa3c774bf7c96c7c4b60e124357b3845",
+    "docs/contracts/real-service.openapi.json": "dac2f12f4654e69e4ee0f90260baa134e01578183522138a3638da9f1789a844",
+    "docs/platform-service-implementation.md": "eb1399243a205c42cecedb9b64295dd3705d2c349d078c268c2c4c0ee8c7b6c1",
+    "tools/check_commercial_payments.py": "6a0aafca2d9fcdc6203f387195c15e25ef89c83f80c11a56c80386e8c521e2cb",
+    "tools/generate_commercial_contract.py": "c2186eff87b9bb1cd12e40a3a2af551a5185a65b24fc524804a7a37a1c494072",
+    "tools/generate_provider_frontend.py": "2ba7ea1ac78b99653745cb63d62d075ef1ad3fa270d7aff070db57b9d4b5b150",
+    "apps/web/src/api/native-contract.json": "31e0bf9d291535a989486ad594ab3c85c4a00d5bd2e0b5e23d19dbd9185cf34f",
+    "apps/web/src/api/native-financial.test.ts": "1e985a658ebe60f2b2df93bb86966b086f1faad4dd95a2fe166dc0be70062697",
+    "apps/web/src/api/native-financial.ts": "0d8a88491ac100349336929e50533ec16f05bde6ea9cac9aa0b72103685ee36a",
+    "apps/web/src/components/connected/checkout.test.tsx": "356a5ea724797c963a4230d580b2501ae34040f5b266c9eded7a8b492df7950c",
+    "apps/web/src/components/connected/native-batches.tsx": "553932016fcb9a29064f74f9fda5ae8ce6fc51df652f7f253fcdb86b1b133ee9",
+    "apps/web/src/components/connected/native-payments.tsx": "2254240f720a74fb677601e65100795cd67a60ae92027f08658a45b59f0013ea",
+    "apps/web/src/components/connected/native-records.tsx": "1a158de129e425c781a86f93c72d43a1c90df57a8cd6832e3254215fb634cbac",
+    "apps/web/src/components/connected/native-treasury.tsx": "35f7c61cd598e5255e9ab543a409bd5ea5369f46909ed66e8262e550db69d26f",
+    "crates/identity/src/native_financial.rs": "70b44be2166642e53824c653584a23786a4f465c2a76d7be4abf7c27714c5b55",
+    "crates/identity/src/native_financial/batches.rs": "9edcdd566ad47a6add5e0710017fb9ea378c81282f80ea44e65c616c776ae553",
+    "crates/identity/src/native_financial/orders.rs": "8e9ba2cd678c81027357929b34c863933e7a700603200b19640b761c87b67578",
+    "crates/identity/src/native_financial/policy.rs": "6654b8fbe5b85fcc13d1beeb34f991dcdd346180a49c457edb2425fb7ee270c0",
+    "crates/identity/src/native_financial/polling.rs": "a38b9ba3359529d0d3b6ce6d9cb5c9467461412c811db0b9d3aab677a1e1d4ce",
+    "crates/identity/src/native_financial/receiving.rs": "40b3d7829b06d85de3d89c0ad881da2f44db93368b13cf772cbaff547d799378",
+    "crates/identity/src/native_financial/records.rs": "6a04ea67d33f9b58dd205fa7c552c6b45ff53ba996403b5a09b4e6cc0878569f",
+    "crates/identity/src/native_financial/tests.rs": "53624149e2ffdf6de1c47b523c35709f3251a15af8612d6d0abe4b0bd73372ea",
+    "crates/identity/src/native_financial/transfers.rs": "95df591d2c2798696132fba56abb66ac564b886882a0e527b703aceb592dd1bd",
+    "crates/identity/src/native_financial/treasury.rs": "c282d6d40f88ef4df7f793cf2c306d682ba0dcbe006ce6f29fcacbb9c632bc1a",
+    "crates/providers/src/collections.rs": "6a50dc19d81f954355cc3b1ce80be61b216ab29e773ed9392216e902b8498c33",
+    "crates/providers/src/collections/tests.rs": "4669d4923e99efaf42f703669c263e9b9f610b1318c9543f5a3e8dad6ae28a9d",
+    "docs/native-financial-integration.md": "9f42ad3a07a7d75798936a1247beba195980eebf5d425dd0ad6ba7dbc3050e6b",
+    "migrations/0042_native_receiving_and_orders.sql": "de2557177b0a29d21daec14f8e02edee4e571bf56fd86112eadc928073adc21f",
+    "migrations/0043_native_transfer_admission.sql": "265bbb2ec0106b1804a43ce6018728edbfc2a555363f304b9759b2de923d919f",
+    "tools/native_financial_contract.py": "f17cccbaa015e532fbda2ecc3ccefb3ecd88ee550a90b7114f767d1ae3c95072"
+  },
+  "scope_note": "Default Rust suite: 154 passed, 3 ignored. Commercial/native and staff PostgreSQL suites separately executed. Final commercial/native suite repeated after the test-only suspension update. These are isolated protocol checks; provider acceptance remains false.",
+  "final_clippy_recheck": "PASS after the test-only suspension update",
+  "final_observation_review": {
+    "workspace_tests": "PASS",
+    "clippy": "PASS",
+    "note": "A pending transfer or lookup now reports deferred observation; it never implies success or retry."
+  },
+  "hosted_wire_fix": {
+    "test": "PASS",
+    "version": "1.10.1",
+    "note": "HTTP response request ID is explicitly modeled; no arbitrary fields are stripped."
+  },
+  "hosted_response_fix": {
+    "frontend_tests": 97,
+    "request_id_regression": "PASS",
+    "hosted_acceptance": "PASS",
+    "runtime_commit": "090646a05bc95bed132d4e9969d503182fd0badf"
+  }
+}

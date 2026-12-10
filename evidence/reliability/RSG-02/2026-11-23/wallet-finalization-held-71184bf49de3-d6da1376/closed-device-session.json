@@ -1,0 +1,24 @@
+{
+  "close": {
+    "status": "complete",
+    "action": "close",
+    "result": {
+      "original_allowance_closed": true
+    }
+  },
+  "session": {
+    "exit_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_attempt_only": true,
+    "new_creation_retry_authorized": false
+  },
+  "execution_marker": {
+    "candidate_id": "314db30e-3943-47f9-9409-8db7f479451b",
+    "at_utc": "2026-11-23T13:17:37.0045635Z",
+    "no_automatic_retry": true,
+    "native_approval_still_required": true,
+    "device_source_sha256": "d2c956eac68080fd717b5d1707647f567d48590e818eb0d34832584e89967061",
+    "full_input_readback": "normal Select All Copy exact match; UIA exposes only final line",
+    "intent_sha256": "98ec4471c74dcadf92280429ea4e877bedd7521c4f95d21375f763e7a4dc3f7d"
+  }
+}

@@ -1,0 +1,13 @@
+# Local customer CCTP workflow and recovery checkpoint
+
+Source `5e465bc4a1c7c1ef5944ed1fa8b33631110ac87712865983a49884293a9b4ae4` passes all fourteen backend gates, 256 regular Rust tests, 33 actual Rust/OpenAPI response contracts, 141 frontend tests, TypeScript, lint and the production frontend build. The frontend checks preceded three backend test-only lint corrections; its complete source and API inputs remain identical. No live provider financial call or deployment occurred.
+
+The customer Solana Devnet to Base Sepolia workflow now prepares one exact unsigned burn with independently reserved native budgets, retains customer/event proofs, fences original dispatch, atomically accepts source finality/archive, journals bounded attestation polling, prepares and signs the exact incoming mint, fences destination dispatch and atomically accepts one conserved parent completion. Attestation is shown separately from finalized destination settlement in the Lovable UI. Incoming mint needs ETH and no pre-existing USDC. Recovery retains organization restrictions, manual holds and customer authority while bypassing only new-subscription admission after a proven burn.
+
+Local tests cover stale or changed preparations, missing consent, insufficient destination capacity, concurrent admission, exact original signatures, lost dispatch results, exhausted poll rounds, authorized polling resume, invalid completion rollback and duplicate completion/event/usage prevention. Isolated synthetic journal projections are not genuine Circle attestations or funded receipts. The reverse protocol codecs are not a completed reverse financial workflow.
+
+The network-isolated restore preserves all 203 tables/sequences, six authenticated source archives, six event archives, three complete original customer/event signatures and three company receipts. It rejects changes to retained attestation messages/proofs/attempts, original poll identity and accepted state, and mint preparations. The single local restore took 48.523 seconds; it establishes no production RTO/RPO.
+
+Base paymaster financial execution, native USDT and accepted supported-network external screening remain open implementation work. Genuine customer device/provider wallet proof, funded deposits/payouts/sweeps/CCTP, approved gas budgets, renewal/tariff/provider approvals, the agreed external webhook receiver and production reliability remain separate acceptance requirements. The complete twelve-area list is not satisfied.
+
+Exact inputs, stage results, restore scope and private archive hash are in [validation.json](validation.json). This is an intermediate local checkpoint; work continues without pushing or VPS use.

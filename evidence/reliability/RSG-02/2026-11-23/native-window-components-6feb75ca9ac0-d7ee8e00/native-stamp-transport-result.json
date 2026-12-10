@@ -1,0 +1,13 @@
+{
+  "status": "PASS_NATIVE_ORIGIN_AND_SERVER_TRANSPORT",
+  "native_origin": "https://app.turnkey.com",
+  "provider_queries": 1,
+  "http_status": 200,
+  "root_identity_verified": true,
+  "observed_utc": "2026-11-23T14:51:37.662143+00:00",
+  "private_result_sha256": "cedb79d9311b8c9940bc8a86a5316afe3ce90a93aefbc7b59c8296738039211a",
+  "wallet_creation": false,
+  "wallet_acceptance": false,
+  "temporary_decryption_key_removed": true,
+  "browser_security_bypassed": false
+}

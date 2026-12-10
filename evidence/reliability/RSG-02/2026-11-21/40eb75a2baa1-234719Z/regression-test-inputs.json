@@ -1,0 +1,18 @@
+{
+  "retained_fixture": {
+    "evidence/v2/m30/developer-scenarios.json": "4d22a6178b9c0b2990ec495a7bc7ecf675a24920dee324ff3935bb9781227d25"
+  },
+  "local_wire_files": {
+    "rsg01-financial.json": "58901a54f7becce08566b889f0cd9235cb04ae483640d9ff3a27f3df259c3d3c",
+    "native-base-sponsorship.json": "fba0e4a6021131ebda817d39bf987226e56ac658691ff268d6d523618db945b1",
+    "native-cctp-mint.json": "e84d02fa3ab6cd2bc52cc2d7b469f07d01fb602e6f48bf966b5abbd9ab1a1ae1",
+    "native-base-accounts.json": "117ddfa54e9347fc8aaf7c24c0dc6bfd5ceb48c64188f2cf43ac1b1c297a4aee",
+    "native-responses.json": "1270f2c1ee97ceeda5bcdbc0b907ef0d658ffe0eabb71a35c5e9ad25d5177eeb",
+    "native-cctp-economics.json": "b4a35b5919d2c580457fcdcfe848d3511fdb00b34af8a4d1e1e1ae8d8c856180",
+    "native-compliance.json": "fa26c6561a63fa96d15398738d1aba23ada6507c02341f55df2e0073f9e020ae",
+    "native-workflow-responses.json": "5e312dbe68ddb7ac24e982fc6cf3a3c0259455e1deea6800c8dbb9981e08403a",
+    "wallet-ownership-responses.json": "073b8d9e9a8a6b8caba9905e25349457d906f947e05f9e3b36ca12d67adfa674"
+  },
+  "scope": "retained local simulated test data only; no provider acceptance",
+  "validator_sha256": "ab160313f755184e8297dabb91bbeb8c23f982937691fc69a0a9915d2fba3077"
+}

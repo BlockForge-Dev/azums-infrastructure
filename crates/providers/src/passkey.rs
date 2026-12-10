@@ -4,6 +4,8 @@ use data_encoding::BASE64URL_NOPAD;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
+mod registration;
+pub use registration::RegisteredCredential;
 
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -39,6 +41,12 @@ fn client_data(value: &str, kind: &str, challenge: &str, origin: &str) -> Result
     Ok(())
 }
 impl Attestation {
+    /// Preserve the original typed field order used for retained registration
+    /// digests and sealed records. An exported JSON object may reorder fields;
+    /// deserialize it before comparing with an existing registration digest.
+    pub fn registration_json(&self) -> Result<String> {
+        serde_json::to_string(self).map_err(|_| "customer registration encoding failed")
+    }
     pub fn validate(&self, challenge: &str, origin: &str) -> Result<()> {
         decode(&self.credential_id, 16, 1024)?;
         decode(&self.attestation_object, 32, 16384)?;
@@ -61,7 +69,12 @@ impl Attestation {
         {
             return Err("unsupported or duplicate authenticator transport");
         }
+        registration::parse(self, origin)?;
         Ok(())
+    }
+    pub fn public_credential(&self, challenge: &str, origin: &str) -> Result<RegisteredCredential> {
+        self.validate(challenge, origin)?;
+        registration::parse(self, origin)
     }
     pub fn root_authenticator(&self, challenge: &str) -> Result<Value> {
         let challenge = decode(challenge, 32, 32)?;
@@ -80,6 +93,21 @@ pub struct Assertion {
     pub signature: String,
 }
 impl Assertion {
+    /// Verifies possession of the registered customer key, not merely wire shape.
+    /// `original_body` must be the server's immutable, purpose-bound request.
+    pub fn verify_registered(
+        &self,
+        original_body: &[u8],
+        origin: &str,
+        rp_id: &str,
+        credential: &str,
+        registered: &RegisteredCredential,
+        previous_counter: u32,
+    ) -> Result<u32> {
+        let counter = self.validate(original_body, origin, rp_id, credential)?;
+        registration::verify(self, registered, previous_counter)?;
+        Ok(counter)
+    }
     pub fn validate(
         &self,
         original_body: &[u8],
@@ -135,9 +163,70 @@ pub async fn submit_customer_assertion(
     bounded_json(response).await
 }
 
+#[cfg(feature = "local-lab")]
+pub async fn submit_isolated_customer_assertion(
+    endpoint: &crate::local_lab::LocalEndpoint,
+    original_body: &[u8],
+    assertion: &Assertion,
+) -> Result<Value> {
+    let body: Value =
+        serde_json::from_slice(original_body).map_err(|_| "invalid isolated original activity")?;
+    if body["type"] != "ACTIVITY_TYPE_SIGN_RAW_PAYLOAD_V2" || original_body.len() > 32768 {
+        return Err("only the bounded original customer request is permitted in the lab");
+    }
+    let exact =
+        std::str::from_utf8(original_body).map_err(|_| "isolated original UTF-8 required")?;
+    endpoint.request("/turnkey",None,serde_json::json!({"mode":"customer_assertion","original_body":exact,"assertion":assertion})).await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn exported_public_registration_preserves_original_digest_after_object_reordering() {
+        let registration = Attestation {
+            credential_id: "public-credential".into(),
+            client_data_json: "public-context".into(),
+            attestation_object: "public-object".into(),
+            transports: vec![],
+        };
+        let retained = registration
+            .registration_json()
+            .unwrap_or_else(|_| panic!("registration"));
+        assert_eq!(
+            retained,
+            r#"{"credentialId":"public-credential","clientDataJson":"public-context","attestationObject":"public-object","transports":[]}"#
+        );
+        let exported = serde_json::to_value(&registration).unwrap_or_else(|_| panic!("export"));
+        assert_ne!(
+            digest(retained.as_bytes()),
+            digest(exported.to_string().as_bytes())
+        );
+        let restored: Attestation =
+            serde_json::from_value(exported.clone()).unwrap_or_else(|_| panic!("restore"));
+        assert_eq!(
+            retained,
+            restored
+                .registration_json()
+                .unwrap_or_else(|_| panic!("restore"))
+        );
+        let mut changed = exported.clone();
+        changed["credentialId"] = json!("changed-public-credential");
+        let changed: Attestation =
+            serde_json::from_value(changed).unwrap_or_else(|_| panic!("changed"));
+        assert_ne!(
+            digest(retained.as_bytes()),
+            digest(
+                changed
+                    .registration_json()
+                    .unwrap_or_else(|_| panic!("changed"))
+                    .as_bytes()
+            )
+        );
+        let mut injected = exported;
+        injected["extra"] = json!(true);
+        assert!(serde_json::from_value::<Attestation>(injected).is_err());
+    }
     fn assertion(body: &[u8], origin: &str, rp: &str) -> Assertion {
         let mut auth = Sha256::digest(rp.as_bytes()).to_vec();
         auth.extend([5, 0, 0, 0, 1]);

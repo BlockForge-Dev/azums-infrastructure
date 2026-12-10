@@ -1,0 +1,147 @@
+{
+  "scope": "GENUINE_STAGING_READ_ONLY_CONNECTIVITY_AFTER_WORKFLOW_RELEASE",
+  "source_commit": "a946442b3445502e39667d9a3e06cfcebf3afd42",
+  "recorded_at": "2026-11-19T00:07:38.899543+00:00",
+  "integration_status": {
+    "environment": "staging",
+    "generated_at_epoch": 1795046858,
+    "modules": [
+      {
+        "detail": "Azums login, email verification, MFA, invitations and member access are connected. New staging workspaces include the proposed two-seat Developer allowance.",
+        "href": "/app/team",
+        "id": "account",
+        "status": "available",
+        "title": "Account and team"
+      },
+      {
+        "detail": "Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.",
+        "href": "/app/wallets",
+        "id": "wallets",
+        "status": "limited",
+        "title": "Wallets and balances"
+      },
+      {
+        "detail": "Proposed tariffs and existing records are available. Test checkout configuration is incomplete.",
+        "href": "/app/billing",
+        "id": "billing",
+        "status": "limited",
+        "title": "Plans and billing"
+      },
+      {
+        "detail": "Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.",
+        "href": "/app/developers",
+        "id": "developers",
+        "status": "limited",
+        "title": "API keys and webhooks"
+      },
+      {
+        "detail": "Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.",
+        "href": "/app/collections",
+        "id": "collections",
+        "status": "unavailable",
+        "title": "Collections and merchant checkout"
+      },
+      {
+        "detail": "Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.",
+        "href": "/app/payouts",
+        "id": "payouts",
+        "status": "unavailable",
+        "title": "Payouts and treasury"
+      },
+      {
+        "detail": "A genuine CCTP workflow is not connected.",
+        "href": "/app/cross-chain",
+        "id": "cross-chain",
+        "status": "unavailable",
+        "title": "Cross-chain"
+      },
+      {
+        "detail": "External screening, production Verified Outcomes and recovery execution are not connected.",
+        "href": "/app/compliance",
+        "id": "compliance",
+        "status": "unavailable",
+        "title": "Compliance and recovery"
+      }
+    ],
+    "providers": [
+      {
+        "checked_at_epoch": 1795046858,
+        "configured": true,
+        "connection": "connected",
+        "detail": "RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",
+        "id": "alchemy",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795046858,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",
+        "id": "turnkey",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795046858,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Provider credentials are configured for read-only test access; checkout configuration is incomplete.",
+        "id": "paystack",
+        "mode": "test",
+        "networks": [],
+        "production_approved": false
+      }
+    ],
+    "real_money_enabled": false
+  },
+  "deployment": {
+    "identity_management_mutations_enabled": true,
+    "paystack_test_checkout_enabled": false,
+    "recurring_ready": false,
+    "dependency_cache_seed_commit": "8b58ae4afa8b68d5f1e6ccfa8973c789faff5cb8",
+    "backend_recipe_sha256": "a049ac12247cf31ba8aff130f79a8b7fad0d34429ae95ad0e1a83bfa0b42c821",
+    "api_clean_rebuilt_for_current_contract": true,
+    "frontend_only_activation": false,
+    "backend_inputs_match_frontend_commit": true,
+    "previous_release": "real_20261118T211154Z_9ed39c6a",
+    "status": "PASS",
+    "scope": "STAGING_IAM_AND_SCHEMA_AWARE_SUBSCRIPTION_RELEASE_PROBE_ONLY",
+    "release": "real_20261118T235346Z_a946442b",
+    "source_commit": "a946442b3445502e39667d9a3e06cfcebf3afd42",
+    "frontend_source_commit": "a946442b3445502e39667d9a3e06cfcebf3afd42",
+    "backend_source_commit": "a946442b3445502e39667d9a3e06cfcebf3afd42",
+    "renderer_image": "sha256:01e62e71e2bd4522f6f07bd78caed13f153bd52667acdf979dfa1e9b10ca6a6d",
+    "backend_image": "sha256:17c5b4528b7c7e8571b5ac30dc02d359c5a108c0e3adfdd4c8a240ce201b4f48",
+    "production_unchanged": true,
+    "staging_postgres_container_unchanged": true,
+    "old_migration_checksums_preserved": true,
+    "original_financial_records_unchanged": true,
+    "migration_versions_added": [
+      31
+    ],
+    "migration_count": 34,
+    "backup_sha256": "67acaefd606a0130e0930b915eb1c908df2df4dc2124ed7e1f3da65ceb9259f8",
+    "backup_archive_listing_verified": true,
+    "full_backup_restore_drill_performed": false,
+    "staff_account": "founder@getazums.com",
+    "staff_role": "read_only_admin",
+    "staff_password_changed": false,
+    "staff_permissions": [
+      "internal.overview.read"
+    ],
+    "financial_or_admin_writes_enabled": false,
+    "founder_hosted_sign_in_tested": false,
+    "updated_at": "2026-11-19T00:04:31.301248+00:00"
+  },
+  "hosted_customer_authenticated": false,
+  "operator_cannot_replace_customer_passkey": true
+}

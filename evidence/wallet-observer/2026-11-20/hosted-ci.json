@@ -1,0 +1,98 @@
+{
+  "recorded_at": "2026-11-20T02:26:13.437835+00:00",
+  "source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "status": "NOT_STARTED_ACCOUNT_BILLING_BLOCKED",
+  "checks": [
+    {
+      "name": "stack",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479674/job/136037193258",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "rust",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479614/job/136037192939",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "stack",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479614/job/136037192933",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "rust",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479674/job/136037192808",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479668/job/136037192743",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479692/job/136037192601",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "smtp-and-identity",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479683/job/136037192379",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "smtp-and-identity",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479693/job/136037192247",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    },
+    {
+      "name": "commercial",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/BlockForge-Dev/azums-infrastructure/actions/runs/44660479637/job/136037192183",
+      "annotations": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ],
+      "executed_steps": 0
+    }
+  ],
+  "account_limits_modified": false
+}

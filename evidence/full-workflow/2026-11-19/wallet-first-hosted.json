@@ -1,0 +1,89 @@
+{
+  "recorded_at": "2026-11-19T14:55:44.106513+00:00",
+  "deployment": {
+    "status": "PASS",
+    "scope": "STAGING_WALLET_SETUP_RECOVERY_AND_WORKER_MONITORING",
+    "release": "real_20261119T144927Z_a2706da0",
+    "source_commit": "a2706da0fd385cd8b6761aeebde7d6163ec926d2",
+    "infrastructure_commit": "a2706da0fd385cd8b6761aeebde7d6163ec926d2",
+    "frontend_source_commit": "a2706da0fd385cd8b6761aeebde7d6163ec926d2",
+    "backend_source_commit": "a2706da0fd385cd8b6761aeebde7d6163ec926d2",
+    "backend_image": "sha256:be4a6d71896d9cc1bb8c1dd8d313077e7cd04e9bff01ec347df6af180910e592",
+    "renderer_image": "sha256:5109261a947321f62284e88877f8f1ec9f159300a1e816a6419e53bc4fa49168",
+    "previous_release": "real_20261119T142020Z_12dca6a0",
+    "production_unchanged": true,
+    "staging_postgres_container_unchanged": true,
+    "old_migration_checksums_preserved": true,
+    "migration_count": 40,
+    "migration_versions_added": [],
+    "original_financial_values_and_states_unchanged": true,
+    "verification_scheduler_timestamps_excluded_from_fingerprint": true,
+    "staff_grants_and_authentication_unchanged": true,
+    "paystack_test_checkout_enabled": false,
+    "billing_flags_preserved": true,
+    "turnkey_oneoff_armed": false,
+    "worker_heartbeats": [
+      {
+        "code": "no_customer_wallets",
+        "fresh": true,
+        "service": "native-observer",
+        "success": true
+      },
+      {
+        "code": "poll_complete",
+        "fresh": true,
+        "service": "payment-worker",
+        "success": true
+      },
+      {
+        "code": "poll_complete",
+        "fresh": true,
+        "service": "mail-worker",
+        "success": true
+      }
+    ],
+    "independent_watchdog_active": true,
+    "manual_enrollment_scope_armed": false,
+    "native_observer_readonly": true,
+    "anchain_secret_mounted_readonly": true,
+    "automatic_anchain_queries": false,
+    "backup_sha256": "927d37d998218a9dd673e27318423e03b45673044debd35a0c16315811ce60db",
+    "backup_archive_listing_verified": true,
+    "full_backup_restore_drill_performed": false,
+    "updated_at": "2026-11-19T14:52:56.253630+00:00"
+  },
+  "final_counts": {
+    "commercial_checkouts": 1,
+    "commercial_payment_receipts": 1,
+    "commercial_access_grants": 1,
+    "commercial_subscriptions": 0,
+    "commercial_subscription_dispatches": 1,
+    "commercial_unaccepted_subscription_closures": 1,
+    "commercial_subscription_invoices": 0,
+    "native_wallet_enrollments": 0,
+    "native_wallet_accounts": 0,
+    "turnkey_oneoff_creations": 0,
+    "turnkey_oneoff_resolutions": 0
+  },
+  "worker_health": [
+    {
+      "code": "no_customer_wallets",
+      "fresh": true,
+      "service": "native-observer",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "payment-worker",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "mail-worker",
+      "success": true
+    }
+  ],
+  "watchdog_fresh": true
+}

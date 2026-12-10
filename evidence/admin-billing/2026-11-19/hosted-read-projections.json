@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "READ_ONLY_HOSTED_DATABASE_PROJECTIONS_NOT_BROWSER_AUTHENTICATION",
+  "source_commit": "2d07419aa1ce5f3caebcc2e3aaf5ca941b6a55c7",
+  "sections": {
+    "organizations": {
+      "projection": "PASS",
+      "rows": 2
+    },
+    "enforcement": {
+      "projection": "PASS",
+      "rows": 2
+    },
+    "payments": {
+      "projection": "PASS",
+      "rows": 1
+    },
+    "billing": {
+      "projection": "PASS",
+      "rows": 1
+    },
+    "outcomes": {
+      "projection": "PASS",
+      "rows": 1
+    },
+    "support": {
+      "projection": "PASS",
+      "rows": 4
+    },
+    "audit": {
+      "projection": "PASS",
+      "rows": 50
+    },
+    "wallets": {
+      "projection": "PASS",
+      "rows": 0
+    },
+    "infrastructure": {
+      "projection": "PASS",
+      "rows": 3
+    },
+    "risk": {
+      "projection": "not_connected",
+      "rows": 0
+    },
+    "compliance": {
+      "projection": "not_connected",
+      "rows": 0
+    }
+  },
+  "founder_explicit_platform_read": true,
+  "financial_mutations": 0,
+  "staff_session_manufactured": false
+}

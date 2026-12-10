@@ -1,0 +1,43 @@
+--- checkpoint-schema71-probe
++++ bound-schema72-probe
+@@ -45,7 +45,7 @@
+             if p.returncode==0:break
+             time.sleep(.3)
+         else:raise RuntimeError('isolated PostgreSQL startup failed')
+-        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==71
++        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==72
+         journal="CREATE TABLE public._sqlx_migrations(version bigint PRIMARY KEY,description text NOT NULL,installed_on timestamptz NOT NULL DEFAULT now(),success boolean NOT NULL,checksum bytea NOT NULL,execution_time bigint NOT NULL);"
+         sql(journal)
+         for version,path in enumerate(migrations[:45],1):
+@@ -59,8 +59,8 @@
+         cli('ordinary_startup_does_not_migrate_schema45','azums_staging_runtime',success=False)
+         assert sql('SELECT count(*) FROM public._sqlx_migrations;').stdout.strip()==b'45'
+         cli('runtime_cannot_be_migrator','azums_staging_runtime',('database-migrate',),False)
+-        cli('explicit_restricted_migrator_45_to_68','azums_staging_migrator',('database-migrate',))
+-        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'71' and digest()==before
++        cli('explicit_restricted_migrator_45_to_72','azums_staging_migrator',('database-migrate',))
++        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'72' and digest()==before
+         sql((ROOT/'infra/rsg02/staging-database-roles.grants.sql').read_text()+(ROOT/'infra/rsg02/staging-runtime-tables.sql').read_text()+'\nCOMMIT;')
+         for role in [admin,'azums_staging_migrator','azums_staging_wallet_operator']:
+             cli('ordinary_server_rejects_'+role,role,success=False)
+@@ -76,8 +76,8 @@
+         cli('separate_operator_can_read_closed_status_without_provider_calls','azums_staging_wallet_operator',('provider-oneoff','status','00000000-0000-0000-0000-000000009904'))
+         # Same journal mutation is sampled before/after each denied startup.
+         for label,mutate,restore in [
+-            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=71;","UPDATE public._sqlx_migrations SET success=true WHERE version=71;"),
+-            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=71;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=71;"),
++            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=72;","UPDATE public._sqlx_migrations SET success=true WHERE version=72;"),
++            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=72;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=72;"),
+             ('future_revision',"INSERT INTO public._sqlx_migrations(version,description,success,checksum,execution_time) VALUES(999,'isolated future',true,decode(repeat('00',48),'hex'),0);","DELETE FROM public._sqlx_migrations WHERE version=999;"),
+         ]:
+             sql(mutate);snapshot=sql("SELECT encode(sha256(convert_to(jsonb_agg(to_jsonb(m) ORDER BY version)::text,'UTF8')),'hex') FROM public._sqlx_migrations m;").stdout
+@@ -87,6 +87,9 @@
+         sql('GRANT INSERT ON public.turnkey_continuation_approvals TO azums_staging_runtime;')
+         cli('startup_rejects_operator_write_leak','azums_staging_runtime',success=False)
+         sql('REVOKE INSERT ON public.turnkey_continuation_approvals FROM azums_staging_runtime;')
++        sql('GRANT UPDATE(dispatch_attempts) ON public.turnkey_native_device_windows TO azums_staging_runtime;')
++        cli('startup_rejects_native_dispatch_column_leak','azums_staging_runtime',success=False)
++        sql('REVOKE UPDATE(dispatch_attempts) ON public.turnkey_native_device_windows FROM azums_staging_runtime;')
+         # Verify the ordinary executable actually serves using this principal.
+         log=(folder/'normal-api.log').open('wb')
+         try:

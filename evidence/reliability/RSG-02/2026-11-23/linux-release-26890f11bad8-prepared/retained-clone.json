@@ -1,0 +1,25 @@
+{
+  "status": "PASS_RETAINED_ACTUAL_COPY_LOCAL_SCHEMA69_UPGRADE",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "image_id": "sha256:ccb7bf83cb6c9b81847b6296426f2904682aeccd8c995a4c72bcb4b436a67ce9",
+  "archive_sha256": "f1a0ee7feb9c0466b39be7c8f055184bd994a6c5c2ea103bf115a1c00b5cf8ef",
+  "facts": {
+    "original_sequences_unchanged": true,
+    "migrations_before": 45,
+    "migrations_after": 69,
+    "original_tables_verified": 171,
+    "original_column_values_unchanged": true,
+    "prior_migration_journal_unchanged": true,
+    "actual_runtime": "azums_staging_runtime",
+    "actual_readiness_http_status": 200,
+    "runtime_mounts_exclude_migrator_operator": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "host_ports_published": false,
+    "network": "network-disabled PostgreSQL clone namespace"
+  },
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "live_data_changed": false,
+  "identity": "disposable clone key; historical decryption not tested"
+}

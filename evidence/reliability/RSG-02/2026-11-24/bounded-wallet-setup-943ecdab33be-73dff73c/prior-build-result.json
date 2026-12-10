@@ -1,0 +1,12 @@
+{
+  "status": "FAIL_LOCAL_LINUX_BUILD",
+  "exit_code": 125,
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "checkpoint_commit": "828eef983b43398a59aaed396113543ca9060d20",
+  "seconds": 2400.112,
+  "log_sha256": "e93a4594cfa246485d8ce0c2dff9892b2507241ab6e1f4610a7fcaf64d5ecfc9",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "source_unchanged": true
+}

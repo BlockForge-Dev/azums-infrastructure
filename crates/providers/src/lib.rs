@@ -1,13 +1,24 @@
 //! Genuine external testnet adapters used by the existing Rust API.
 //! No service, database, customer key store or replacement financial engine.
 pub mod alchemy;
+pub mod anchain;
 pub mod balances;
+pub mod browser_key;
+pub mod browser_oneoff;
+pub mod collections;
 pub mod fx;
+#[cfg(feature = "local-lab")]
+pub mod local_lab;
 pub mod native;
+pub mod native_receipts;
 pub mod operator;
 pub mod passkey;
+#[cfg(test)]
+mod reliability_tests;
 pub mod turnkey;
 mod turnkey_control;
+pub mod turnkey_native_stamp;
+pub mod webhook;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

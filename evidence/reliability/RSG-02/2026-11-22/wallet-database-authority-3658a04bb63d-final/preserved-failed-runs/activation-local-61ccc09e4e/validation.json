@@ -1,0 +1,38 @@
+{
+  "status": "FAIL",
+  "source_sha256": "6d51a3bc66e25032df8590e91a2d8c7a85b0d8f148990dbe9c5e6797f02bea04",
+  "operator_sha256": "e741195c79739e372dc1a2a16c104ba11640c0bf0b26766831d2a779f96d80b6",
+  "stages": [
+    {
+      "stage": "executable",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "azums-api",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 705.347,
+      "source_unchanged": true,
+      "log_sha256": "68b43ab5e76125a1dee0f0fd9a80b5e9bc17127efa31c4887cc75d2b9ce5d5d7"
+    },
+    {
+      "stage": "actual_database_startup",
+      "command": [
+        "python",
+        "tools/check_database_authority.py",
+        "C:\\Users\\hp\\God\\.local\\rsg02\\20261121T222247Z-5e023960"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 126.977,
+      "source_unchanged": true,
+      "log_sha256": "df062958f2a3a09b3e95a42ccdbd6aeeddf101a61ab3bba593dbe50874bdf612"
+    }
+  ],
+  "provider_requests": 0,
+  "vps_used": false
+}

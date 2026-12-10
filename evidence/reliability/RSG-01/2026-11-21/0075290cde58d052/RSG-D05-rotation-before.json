@@ -1,0 +1,30 @@
+{
+  "id": "RSG-D05",
+  "status": "REPRODUCED_BEFORE_FIX",
+  "qa_run": "e54ef366e264",
+  "failure": "local webhook backlog: Error(400, endpoint bound reached)",
+  "trigger": "Five disabled endpoints retain history; creating their replacement is incorrectly rejected.",
+  "implementation_file": "crates\\identity\\src\\native_financial\\webhooks.rs",
+  "implementation_sha256": "07ecf3a77ccbbc85493c662f5f8569377b0956614f23231f9b65d36006614211",
+  "log_sha256": "6d8d954cabd7f00c9213ab0e46745b7f37ed69c82c804971f63b9b72bef2fb93",
+  "note": "Developmental failing run, not final-source acceptance. Source was being extended during its compilation; this digest identifies the unchanged endpoint-limit implementation only.",
+  "real_provider_requests": 0,
+  "pushed": false,
+  "vps_used": false,
+  "disabled_same_url_probe": {
+    "status": "REPRODUCED_BEFORE_MIGRATION",
+    "sqlstate": "23505",
+    "old_lifetime_url_constraint_rejected_rotation": true,
+    "probe_rolled_back": true,
+    "old_migration_sha256": "3eaa48a8cd465ec05b3f119184efe00439cb7ba3c855ba9366c61c75fb2dc15f"
+  },
+  "new_migration_ddl_probe": {
+    "status": "PASS",
+    "scope": "ROLLED_BACK_LOCAL_DDL_NOT_FULL_APPLICATION_ACCEPTANCE",
+    "migration_sha256": "7a28de6e7689c27f837bf9c26b7980d21aeabd776b4153c9958dfa0360d25a50",
+    "same_url_replacement_allowed": true,
+    "active_duplicate_rejected": true,
+    "history_rows_retained": 5,
+    "probe_rolled_back": true
+  }
+}

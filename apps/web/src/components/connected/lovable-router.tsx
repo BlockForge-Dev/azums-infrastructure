@@ -11,7 +11,15 @@ export const Link = forwardRef<
     return <RouterLink {...props} to="/internal" ref={ref} />;
   if (to === "/docs") return <a {...props} href="/docs" ref={ref} />;
   if (to === "/site") return <RouterLink {...props} to="/site" ref={ref} />;
-  if (to === "/") return <RouterLink {...props} to="/app" ref={ref} />;
+  if (to === "/")
+    return (
+      <RouterLink
+        {...props}
+        to="/app"
+        activeOptions={{ exact: true }}
+        ref={ref}
+      />
+    );
   return (
     <RouterLink
       {...props}

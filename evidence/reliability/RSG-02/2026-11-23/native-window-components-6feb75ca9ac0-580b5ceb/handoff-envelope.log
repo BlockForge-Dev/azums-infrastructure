@@ -1,0 +1,15 @@
+test_cleanup_worker_handles_timeout_without_provider_or_rust_callbacks (__main__.CapsuleTests.test_cleanup_worker_handles_timeout_without_provider_or_rust_callbacks) ... ok
+test_competing_relays_cannot_submit_twice_or_remove_winner_key (__main__.CapsuleTests.test_competing_relays_cannot_submit_twice_or_remove_winner_key) ... ok
+test_exact_payload_decrypts_only_to_bounded_rust_stdin (__main__.CapsuleTests.test_exact_payload_decrypts_only_to_bounded_rust_stdin) ... ok
+test_expired_future_overlong_unapproved_and_wrong_environment_fail (__main__.CapsuleTests.test_expired_future_overlong_unapproved_and_wrong_environment_fail) ... ok
+test_forged_origin_uv_challenge_and_credential_fail (__main__.CapsuleTests.test_forged_origin_uv_challenge_and_credential_fail) ... ok
+test_independent_expiry_removes_only_the_matching_temporary_key (__main__.CapsuleTests.test_independent_expiry_removes_only_the_matching_temporary_key) ... ok
+test_invalid_capsule_never_reaches_transport (__main__.CapsuleTests.test_invalid_capsule_never_reaches_transport) ... ok
+test_read_only_aad_wrong_key_tampering_and_other_scope_fail (__main__.CapsuleTests.test_read_only_aad_wrong_key_tampering_and_other_scope_fail) ... ok
+test_single_callback_key_removal_and_no_plaintext_file (__main__.CapsuleTests.test_single_callback_key_removal_and_no_plaintext_file) ... ok
+test_uncertain_transport_never_retries_and_removes_key (__main__.CapsuleTests.test_uncertain_transport_never_retries_and_removes_key) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.192s
+
+OK

@@ -1,0 +1,41 @@
+# PROPOSED ONLY. Requires measured spare host capacity and separate deployment approval.
+# Apply exclusively with -p azums-staging; never to production.
+services:
+  postgres:
+    mem_limit: 1536m
+    cpus: 0.75
+    pids_limit: 128
+    command: [postgres, -c, max_connections=48, -c, shared_buffers=256MB, -c, work_mem=4MB]
+    logging: &logs
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+  api:
+    mem_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    logging: *logs
+  payment-worker:
+    mem_limit: 384m
+    cpus: 0.4
+    pids_limit: 128
+    logging: *logs
+  native-observer:
+    mem_limit: 384m
+    cpus: 0.3
+    pids_limit: 128
+    logging: *logs
+  mailer:
+    mem_limit: 192m
+    cpus: 0.15
+    pids_limit: 64
+    logging: *logs
+  web:
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    logging: *logs
+  presentation:
+    mem_limit: 128m
+    cpus: 0.2
+    pids_limit: 64
+    logging: *logs

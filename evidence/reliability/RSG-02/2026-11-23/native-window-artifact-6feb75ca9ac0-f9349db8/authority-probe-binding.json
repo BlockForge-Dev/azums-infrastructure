@@ -1,0 +1,12 @@
+{
+  "prior_adapter_sha256": "74f770fdf9209a6bb101b20cd08d5b89bffc1424ee1c15502c35d68957f9bd03",
+  "warm_adapter_sha256": "d7c406d20d373eeb972ebbad628f58cb7db7e37aef666d489da9502b08379c2f",
+  "candidate_source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "checkpoint_harness_sha256": "bec3162191b042ee0d9714bf34d71da1617993edb9017b4f175ad8b009ec9469",
+  "schema72_harness_sha256": "64b1ea969f95690b08c345638755d56a3876a4a8896de039cbff8865c98167ef",
+  "harness_binding": "terminal version 71 to 72; add native dispatch-column privilege rejection; preserve existing checks and deadlines",
+  "application_startup_deadline_seconds": 20,
+  "actual_http_deadline_ms": 1000,
+  "provider_queries": 0,
+  "ssh_sessions": 0
+}

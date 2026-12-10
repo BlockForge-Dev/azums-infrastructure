@@ -1,0 +1,30 @@
+{
+  "operation": "RSG02-HOST-INVENTORY-20261122",
+  "sealed_utc": "2026-11-22T04:54:59.339007+00:00",
+  "application_source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "build_checkpoint": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "reviewed_local_handoff": "1163f9313894328df361b2cbe8de4fa451e70ec0",
+  "private_inventory_sha256": "6f3be43a13b911d776fb7a249370681661accf3b35c4b799dc47623aabe81bd6",
+  "executed_ssh_sessions": 1,
+  "vps_accessed": true,
+  "hosted_changes": false,
+  "deployed": false,
+  "pushed": false,
+  "provider_requests_initiated_by_this_operation": 0,
+  "prior_release_packet_verified_unchanged": true,
+  "accepted_application_files_verified_unchanged": 829,
+  "migration_checksums_matched": 45,
+  "local_upgrade_and_synthetic_restore": "PASS_EXECUTED_SCOPE_ONLY",
+  "hosted_customer_data_migration": "NOT_TESTED",
+  "hosted_reliability": "NOT_TESTED",
+  "provider_acceptance": "NOT_TESTED_IN_THIS_OPERATION",
+  "production_readiness": "NOT_ACCEPTED",
+  "next_configuration_security_scope": "PROPOSED_NOT_APPROVED_OR_EXECUTED",
+  "preconnection_failure": "Original Paramiko helper could not import paramiko; no connection attempted. Native pinned SSH ran the identical reviewed remote script.",
+  "limitations": [
+    "Metadata is one point-in-time observation, not capacity certification.",
+    "Existing background service/provider activity was neither stopped nor measured.",
+    "UFW inactive does not prove absence of all filtering.",
+    "Local migration used a source-seeded database, not hosted customer data."
+  ]
+}

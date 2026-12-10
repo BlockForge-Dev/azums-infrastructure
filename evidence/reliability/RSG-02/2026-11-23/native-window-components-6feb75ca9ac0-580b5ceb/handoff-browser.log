@@ -1,0 +1,27 @@
+✔ private utility starts unarmed with zero provider or device requests (23.2533ms)
+✔ exact frozen customer intent is encrypted before output; no browser dispatch (94.8635ms)
+✔ wrong origin parent attempt window or supplied private key cannot prepare (2.2244ms)
+✔ wrong nonce hash expired overlong or too-short window cannot arm (22.3927ms)
+✔ double-click or rearming cannot issue a second native approval (52.8258ms)
+✔ wrong device UV challenge origin or cancelled prompt never yields a capsule (29.5743ms)
+✔ unrecognized or changed creation parameters cannot arm even with matching body hash (8.8334ms)
+✔ installation neither contacts network nor opens an authenticator (5.6887ms)
+✔ real local crypto roundtrip of simulated assertion is encrypted before DOM output (22.0953ms)
+✔ wrong origin or iframe is rejected before creating a card or prompt (1.8382ms)
+✔ expired future and overlong scopes do not open a prompt (0.9962ms)
+✔ wrong parent credential count or supplied private key is rejected (1.4509ms)
+✔ cancelled device never exports a capsule or retries (30.3357ms)
+✔ wrong credential UV origin challenge or top origin exports nothing (12.9058ms)
+✔ a prepared nonce or card cannot be installed again (1.5171ms)
+✔ tampering with ciphertext or AAD is detected by actual AES-GCM (7.5835ms)
+✔ double click produces only one native approval (3.3059ms)
+✔ prepared card cannot prompt before a separately bound fresh activation (4.6125ms)
+✔ an armed or consumed card cannot renew its expiry (3.2495ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 980.9167

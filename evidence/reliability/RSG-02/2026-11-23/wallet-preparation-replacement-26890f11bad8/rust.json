@@ -1,0 +1,45 @@
+{
+  "status": "PASS_ISOLATED_SOURCE_RUST_AND_BOUNDARIES",
+  "source_sha256": "26890f11bad8a1f7e6ae6fe3997ae6f73e222b656c4cfb73602a7936ca39b702",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "exit_code": 0,
+      "seconds": 45.068,
+      "log_sha256": "538c11eafd5e331981a3d41e64ce4e3ebdd0ed3d15187d7e3e46f2ed183c9e34",
+      "source_unchanged": true
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "seconds": 375.876,
+      "log_sha256": "5499812eb32e7af17a4db706da6cbc44eb16f0777594830e68d56ab017b501e9",
+      "source_unchanged": true
+    },
+    {
+      "stage": "normal_features",
+      "exit_code": 0,
+      "seconds": 5.559,
+      "log_sha256": "48ecb79d4bf8d93641667b5487ae4c7c908b13a7abc80f25f5f63c8837a9bbb1",
+      "source_unchanged": true
+    },
+    {
+      "stage": "native_routes",
+      "exit_code": 0,
+      "seconds": 0.394,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97",
+      "source_unchanged": true
+    },
+    {
+      "stage": "device_helper",
+      "exit_code": 0,
+      "seconds": 0.594,
+      "log_sha256": "94c26ec9f3e57ed442e2b56355efd512d962f6d9ed44d35a34669a8de5b5b217",
+      "source_unchanged": true
+    }
+  ],
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "accepted_root_unchanged": true
+}

@@ -1,0 +1,24 @@
+{
+  "provider": "anchain",
+  "source": "genuine_authenticated_Rust_adapter",
+  "backend_image": "sha256:83221d1cf07eefdb923dd90d7f787e437073dd1598bebb51ea280e7e25ca1cc5",
+  "request_attempts": 1,
+  "protocol": "ethereum_mainnet",
+  "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  "reference_address_only_not_customer_screening": true,
+  "connected": true,
+  "financial_clearance": false,
+  "testnet_applicable": false,
+  "production_approved": false,
+  "automatic_retry": false,
+  "address_valid": true,
+  "risk": {
+    "level": 1,
+    "score": 0,
+    "stale": false,
+    "verdict_epoch": 1795092915
+  },
+  "evidence_sha256": "64e4ff6aa8f8056da5c2e491651f15e3d286269baf542ec5b3d8a4b383edb031",
+  "observed_epoch": 1795092911,
+  "sanctions_check_completed": false
+}

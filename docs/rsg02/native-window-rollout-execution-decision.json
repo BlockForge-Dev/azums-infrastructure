@@ -1,0 +1,10 @@
+{
+  "status": "APPROVED_EXACT_NATIVE72_STAGING_ROLLOUT",
+  "observed_utc": "2026-11-23T20:32:50.893737+00:00",
+  "decision_reference": "user-explicit-full-wallet-sequence-approval-after-20261123T201018Z-status-review",
+  "answer": "Install the tested repair -> reconcile the old attempt -> submit one device-approved creation -> verify the actual customer-only ownership configuration and accounts -> prove control with your saved passkey. i aprove",
+  "request_sha256": "cbb92953224ed83ef1ee1ec6bea4d91fa865a734370a05215c714d8429027b5d",
+  "provider_calls_authorized": false,
+  "creation_authorized": false,
+  "scope": "Foundation subphase only; full sequence authority is separately recorded in wallet-full-workflow-execution-decision.json"
+}

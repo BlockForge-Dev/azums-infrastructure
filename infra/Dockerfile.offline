@@ -9,7 +9,7 @@ COPY --from=cargo_vendor / /opt/vendor/
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 COPY apps/api ./apps/api
-COPY apps/dashboard ./apps/dashboard
+COPY tests/fixtures/legacy-web/dashboard ./tests/fixtures/legacy-web/dashboard
 COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
 COPY apps/lab ./apps/lab
@@ -18,8 +18,8 @@ COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
 COPY docs/contracts ./docs/contracts
 COPY sdk/typescript ./sdk/typescript
-COPY apps/website ./apps/website
-COPY apps/developer ./apps/developer
+COPY tests/fixtures/legacy-web/website ./tests/fixtures/legacy-web/website
+COPY tests/fixtures/legacy-web/developer ./tests/fixtures/legacy-web/developer
 RUN mkdir -p .cargo
 RUN printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "/opt/vendor"\n' > .cargo/config.toml
 # Cached stages can contain newer Cargo fingerprints than copied source mtimes.

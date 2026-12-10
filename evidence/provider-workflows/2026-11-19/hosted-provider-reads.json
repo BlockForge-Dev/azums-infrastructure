@@ -1,0 +1,224 @@
+{
+  "recorded_at": "2026-11-19T12:44:59.595327+00:00",
+  "scope": "GENUINE_HOSTED_READS_AND_WEBSOCKET_SUBSCRIPTIONS_NO_FINANCIAL_DISPATCH",
+  "deployment_source": "07836cd0f0869ae24d0ed6ff5bbc65c6f942e59d",
+  "backend_source": "51573ef35c79ae6b0fa623fb32b891bc6603723e",
+  "backend_image": "sha256:83221d1cf07eefdb923dd90d7f787e437073dd1598bebb51ea280e7e25ca1cc5",
+  "providers": {
+    "alchemy": {
+      "status": "PASS",
+      "report": {
+        "checks": [
+          {
+            "finalized_or_head_position": 523995308,
+            "identity": {
+              "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+              "network": "solana_devnet",
+              "provider": "alchemy",
+              "testnet": true
+            },
+            "independent_finality_certified": false,
+            "source": "genuine_alchemy_testnet_rpc"
+          },
+          {
+            "finalized_or_head_position": "0x3a087a8",
+            "identity": {
+              "identity": "0x14a34",
+              "network": "base_sepolia",
+              "provider": "alchemy",
+              "testnet": true
+            },
+            "independent_finality_certified": false,
+            "source": "genuine_alchemy_testnet_rpc"
+          }
+        ],
+        "production_approved": false,
+        "provider": "alchemy",
+        "subscriptions": [
+          {
+            "bytes_received": 172,
+            "network": "solana_devnet",
+            "notification_received": true,
+            "notification_sha256": "e2b6229cfb52346ea44fec4df8a518c46886f22e1758a659102683e8097237d7",
+            "subscribed": true,
+            "subscription_closed": true
+          },
+          {
+            "bytes_received": 1931,
+            "network": "base_sepolia",
+            "notification_received": true,
+            "notification_sha256": "af825a585b07243897a689b35c116960086a3632efdc32d745e2b7ea70920e48",
+            "subscribed": true,
+            "subscription_closed": true
+          }
+        ],
+        "token_observations": [
+          {
+            "asset": "USDC",
+            "commitment": "finalized",
+            "customer_balances_inferred": false,
+            "decimals": 6,
+            "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+            "network": "solana_devnet",
+            "total_supply_raw": "18290531431881006227",
+            "transaction": {
+              "execution_error": null,
+              "reported_confirmation_status": "finalized",
+              "response_sha256": "4283e14da80be2ea570cf425de88eb3e48360fd840d4471c7c20da83207bf083",
+              "retrieved": true,
+              "signature": "4yeQxQ7A65jyWCfkfTsLtmozhK259KyC7yKp5tpKPkXt8HtFUQuJ2kuaZSqyZPz4FjfjcewMG37ATKVMmn64mCEM",
+              "slot": 523995276,
+              "source": "public_testnet_mint_activity_not_an_azums_customer_payment"
+            },
+            "usdt_testnet_configured": false
+          },
+          {
+            "asset": "USDC",
+            "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "customer_balances_inferred": false,
+            "decimals": 6,
+            "finality_tag": "finalized",
+            "finalized_block_number": "0x3a07289",
+            "independent_finality_certified": false,
+            "network": "base_sepolia",
+            "transaction": {
+              "block_hash": "0x495c4db1188f0f559d1027bb5f8ce378ef6ab99c3bfd4aa52bf2186121cc36e7",
+              "block_number": "0x3a07289",
+              "execution_status": "0x1",
+              "response_sha256": "88a64abdeed294487cf77e98262328cf26d91ac65806739cff4346cb4c1531e6",
+              "retrieved": true,
+              "source": "public_testnet_block_activity_not_an_azums_customer_payment",
+              "transaction_hash": "0x163481c4766e95dab2f3e91d64a2b8e34a369f9c47b8ccf1ad42b642e09ef8a5"
+            }
+          }
+        ]
+      }
+    },
+    "turnkey": {
+      "status": "PASS",
+      "report": {
+        "authenticated": true,
+        "platform_organization": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+        "platform_user_id": "e106882a-947b-4eb9-9da9-4cb6a3428642",
+        "platform_user_is_root": false,
+        "production_approved": false,
+        "source": "genuine_turnkey_api"
+      }
+    }
+  },
+  "readiness": {
+    "environment": "staging",
+    "generated_at_epoch": 1795092298,
+    "modules": [
+      {
+        "detail": "Azums login, email verification, MFA, invitations and member access are connected. New staging workspaces include the proposed two-seat Developer allowance.",
+        "href": "/app/team",
+        "id": "account",
+        "status": "available",
+        "title": "Account and team"
+      },
+      {
+        "detail": "Existing customer-bound testnet wallets and observations can be read when providers are configured. New enrollment requires an active one-creation approval and customer passkey. USDT is not connected.",
+        "href": "/app/wallets",
+        "id": "wallets",
+        "status": "limited",
+        "title": "Wallets and balances"
+      },
+      {
+        "detail": "Test checkout is restricted to a time-limited acceptance workspace. Existing billing records and monitoring remain available.",
+        "href": "/app/billing",
+        "id": "billing",
+        "status": "limited",
+        "title": "Plans and billing"
+      },
+      {
+        "detail": "Create, rotate and revoke staging API keys with tenant scopes. Developer test access does not require a paid receipt. Financial webhooks depend on connected financial processing.",
+        "href": "/app/developers",
+        "id": "developers",
+        "status": "limited",
+        "title": "API keys and webhooks"
+      },
+      {
+        "detail": "Native receiving destinations, verified payment settlement and merchant checkout have not completed integration.",
+        "href": "/app/collections",
+        "id": "collections",
+        "status": "unavailable",
+        "title": "Collections and merchant checkout"
+      },
+      {
+        "detail": "Customer-authorized native transfer dispatch, treasury execution and sponsorship are not connected.",
+        "href": "/app/payouts",
+        "id": "payouts",
+        "status": "unavailable",
+        "title": "Payouts and treasury"
+      },
+      {
+        "detail": "A genuine CCTP workflow is not connected.",
+        "href": "/app/cross-chain",
+        "id": "cross-chain",
+        "status": "unavailable",
+        "title": "Cross-chain"
+      },
+      {
+        "detail": "External screening, production Verified Outcomes and recovery execution are not connected.",
+        "href": "/app/compliance",
+        "id": "compliance",
+        "status": "unavailable",
+        "title": "Compliance and recovery"
+      }
+    ],
+    "providers": [
+      {
+        "checked_at_epoch": 1795092298,
+        "configured": true,
+        "connection": "connected",
+        "detail": "RPC observations use Solana Devnet and Base Sepolia. Connectivity does not authorize transfers.",
+        "id": "alchemy",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795092298,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Customer passkey and a fresh bounded provider approval are required to create a wallet. Azums holds no customer signing key.",
+        "id": "turnkey",
+        "mode": "test",
+        "networks": [
+          "solana_devnet",
+          "base_sepolia"
+        ],
+        "production_approved": false
+      },
+      {
+        "checked_at_epoch": 1795092298,
+        "configured": true,
+        "connection": "connected",
+        "detail": "Test checkout is restricted to a time-limited acceptance workspace. Other customer purchases and all live collections remain closed.",
+        "id": "paystack",
+        "mode": "test",
+        "networks": [],
+        "production_approved": false
+      }
+    ],
+    "real_money_enabled": false
+  },
+  "financial_counts": {
+    "commercial_checkouts": 1,
+    "commercial_payment_receipts": 1,
+    "commercial_subscriptions": 0,
+    "commercial_subscription_dispatches": 1,
+    "native_wallet_enrollments": 0,
+    "native_wallet_accounts": 0,
+    "turnkey_oneoff_creations": 0
+  },
+  "financial_counts_unchanged": true,
+  "wallet_creation_attempted": false,
+  "subscription_creation_attempted": false,
+  "funding_or_signing_attempted": false,
+  "real_money_enabled": false
+}

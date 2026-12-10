@@ -1,0 +1,198 @@
+{
+  "scope": "SAME_PHYSICAL_HOST_BOUNDED_COMPARISON_NOT_PRODUCTION_SLA",
+  "measurements": [
+    {
+      "profile": "A_funded",
+      "metric": "complete_workflow_cohort_elapsed_seconds",
+      "previous": 65.4455842,
+      "current": 70.0746296,
+      "ratio": 1.070731210616957,
+      "regression_threshold_ratio": 1.25,
+      "flagged": false,
+      "same_database_pool": true
+    },
+    {
+      "profile": "B_funded",
+      "metric": "complete_workflow_cohort_elapsed_seconds",
+      "previous": 65.1791507,
+      "current": 66.0176128,
+      "ratio": 1.0128639617269515,
+      "regression_threshold_ratio": 1.25,
+      "flagged": false,
+      "same_database_pool": true
+    },
+    {
+      "profile": "C_funded",
+      "metric": "complete_workflow_cohort_elapsed_seconds",
+      "previous": 64.379306,
+      "current": 67.9883243,
+      "ratio": 1.0560586704678054,
+      "regression_threshold_ratio": 1.25,
+      "flagged": false,
+      "same_database_pool": true
+    },
+    {
+      "profile": "A_startup",
+      "metric": "successful_read_p95_ms",
+      "previous": 567.9212000104599,
+      "current": 1270.3539000067394,
+      "ratio": 2.2368488797096187,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "A_startup",
+      "metric": "successful_read_requests_per_second",
+      "previous": 30.50650499332938,
+      "current": 15.367602502899427,
+      "ratio": 0.5037483810833048,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "B_growth",
+      "metric": "successful_read_p95_ms",
+      "previous": 1312.0393000135664,
+      "current": 1927.418100007344,
+      "ratio": 1.4690246702117953,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "B_growth",
+      "metric": "successful_read_requests_per_second",
+      "previous": 24.99442311952212,
+      "current": 12.965144828782583,
+      "ratio": 0.5187215070651516,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_100",
+      "metric": "successful_read_p95_ms",
+      "previous": 1263.4073999943212,
+      "current": 1618.0705000006128,
+      "ratio": 1.280719505052674,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_100",
+      "metric": "successful_read_requests_per_second",
+      "previous": 26.607474947764032,
+      "current": 22.296494322159912,
+      "ratio": 0.8379785893224567,
+      "regression_threshold_ratio": 0.8,
+      "flagged": false,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_500",
+      "metric": "successful_read_p95_ms",
+      "previous": 890.5142000003252,
+      "current": 2481.894900003681,
+      "ratio": 2.787035737333301,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_500",
+      "metric": "successful_read_requests_per_second",
+      "previous": 40.18417458223704,
+      "current": 16.714901781583063,
+      "ratio": 0.41595732537384744,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    }
+  ],
+  "flagged_regressions": [
+    {
+      "profile": "A_startup",
+      "metric": "successful_read_p95_ms",
+      "previous": 567.9212000104599,
+      "current": 1270.3539000067394,
+      "ratio": 2.2368488797096187,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "A_startup",
+      "metric": "successful_read_requests_per_second",
+      "previous": 30.50650499332938,
+      "current": 15.367602502899427,
+      "ratio": 0.5037483810833048,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "B_growth",
+      "metric": "successful_read_p95_ms",
+      "previous": 1312.0393000135664,
+      "current": 1927.418100007344,
+      "ratio": 1.4690246702117953,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "B_growth",
+      "metric": "successful_read_requests_per_second",
+      "previous": 24.99442311952212,
+      "current": 12.965144828782583,
+      "ratio": 0.5187215070651516,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_100",
+      "metric": "successful_read_p95_ms",
+      "previous": 1263.4073999943212,
+      "current": 1618.0705000006128,
+      "ratio": 1.280719505052674,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_500",
+      "metric": "successful_read_p95_ms",
+      "previous": 890.5142000003252,
+      "current": 2481.894900003681,
+      "ratio": 2.787035737333301,
+      "regression_threshold_ratio": 1.25,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    },
+    {
+      "profile": "C_stress_500",
+      "metric": "successful_read_requests_per_second",
+      "previous": 40.18417458223704,
+      "current": 16.714901781583063,
+      "ratio": 0.41595732537384744,
+      "regression_threshold_ratio": 0.8,
+      "flagged": true,
+      "qualification": "same offered workload and physical host; accepted subsets and background host contention may differ; no dedicated-host statistical claim"
+    }
+  ],
+  "disposition": "All flagged changes remain visible as measured regression signals. Shared-host and accepted-subset effects prevent attributing causation to code from one run. No throughput promise or safety-limit relaxation is made. Current measured limits govern this packet.",
+  "performance_optimization_changes": "none; transaction connection reuse fixes starvation while preserving validation and locking",
+  "correctness_limits_preserved": true,
+  "hardware_equivalence": {
+    "cpu": true,
+    "logical_cpus": true,
+    "architecture": true,
+    "physical_ram": true,
+    "docker_resources": true,
+    "database_limits": true
+  }
+}

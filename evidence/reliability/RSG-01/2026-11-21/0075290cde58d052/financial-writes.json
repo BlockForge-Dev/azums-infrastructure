@@ -1,0 +1,749 @@
+{
+  "gas_budget": {
+    "approved_global_daily_raw": "80000",
+    "boundary_proofs": [
+      {
+        "approved_global_daily_raw": "80000",
+        "extra_sponsored_request_rejected": true,
+        "no_extra_transfer_usage_signature_or_ledger_effect": true,
+        "reserved_liabilities_after": 0,
+        "spent_raw": "80000",
+        "status": "PASS"
+      },
+      {
+        "approved_global_daily_raw": "80000",
+        "extra_sponsored_request_rejected": true,
+        "no_extra_transfer_usage_signature_or_ledger_effect": true,
+        "reserved_liabilities_after": 0,
+        "spent_raw": "80000",
+        "status": "PASS"
+      },
+      {
+        "approved_global_daily_raw": "80000",
+        "extra_sponsored_request_rejected": true,
+        "no_extra_transfer_usage_signature_or_ledger_effect": true,
+        "reserved_liabilities_after": 0,
+        "spent_raw": "80000",
+        "status": "PASS"
+      },
+      {
+        "approved_global_daily_raw": "80000",
+        "extra_sponsored_request_rejected": true,
+        "no_extra_transfer_usage_signature_or_ledger_effect": true,
+        "reserved_liabilities_after": 0,
+        "spent_raw": "80000",
+        "status": "PASS"
+      }
+    ],
+    "maximum_per_workflow_raw": "10000",
+    "planned_sponsored_workflows": 8,
+    "scope": "EXPLICIT_QA_ONLY_APPROVAL_NOT_A_REAL_PROVIDER_BUDGET_CHANGE"
+  },
+  "production_capacity_certified": false,
+  "profiles": [
+    {
+      "amount_conservation_checked_per_provider": true,
+      "completed_workflows": 1,
+      "concurrent_workflows": 1,
+      "db_pool_limit": 16,
+      "elapsed_seconds": 65.4455842,
+      "handler_calls_per_second": 1.3293486652075757,
+      "measured_handler_calls": 87,
+      "operations": [
+        {
+          "calls": 1,
+          "operation": "financial GET batches/{id}",
+          "p50_us": 36964,
+          "p95_us": 36964,
+          "p99_us": 36964
+        },
+        {
+          "calls": 1,
+          "operation": "financial GET billing",
+          "p50_us": 99381,
+          "p95_us": 99381,
+          "p99_us": 99381
+        },
+        {
+          "calls": 4,
+          "operation": "financial GET orders/{id}",
+          "p50_us": 71060,
+          "p95_us": 88205,
+          "p99_us": 88205
+        },
+        {
+          "calls": 1,
+          "operation": "financial GET outcomes/transfer/{id}",
+          "p50_us": 40333,
+          "p95_us": 40333,
+          "p99_us": 40333
+        },
+        {
+          "calls": 1,
+          "operation": "financial GET payouts/{id}",
+          "p50_us": 20841,
+          "p95_us": 20841,
+          "p99_us": 20841
+        },
+        {
+          "calls": 9,
+          "operation": "financial GET payouts/{id}/signing-request",
+          "p50_us": 29192,
+          "p95_us": 48469,
+          "p99_us": 48469
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST batches",
+          "p50_us": 58548,
+          "p95_us": 58548,
+          "p99_us": 58548
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST batches/{id}/items/0/prepare",
+          "p50_us": 297871,
+          "p95_us": 297871,
+          "p99_us": 297871
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST batches/{id}/items/1/prepare",
+          "p50_us": 546700,
+          "p95_us": 546700,
+          "p99_us": 546700
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST billing/invoices",
+          "p50_us": 45883,
+          "p95_us": 45883,
+          "p99_us": 45883
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST collections",
+          "p50_us": 149237,
+          "p95_us": 149237,
+          "p99_us": 149237
+        },
+        {
+          "calls": 3,
+          "operation": "financial POST collections/{id}/observe",
+          "p50_us": 346390,
+          "p95_us": 346390,
+          "p99_us": 346390
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST gas/policy",
+          "p50_us": 81185,
+          "p95_us": 81185,
+          "p99_us": 81185
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST orders",
+          "p50_us": 103912,
+          "p95_us": 103912,
+          "p99_us": 103912
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST outcomes/transfer/{id}/issue",
+          "p50_us": 90971,
+          "p95_us": 90971,
+          "p99_us": 90971
+        },
+        {
+          "calls": 11,
+          "operation": "financial POST payouts",
+          "p50_us": 238368,
+          "p95_us": 481192,
+          "p99_us": 481192
+        },
+        {
+          "calls": 9,
+          "operation": "financial POST payouts/{id}/dispatch",
+          "p50_us": 287876,
+          "p95_us": 327479,
+          "p99_us": 327479
+        },
+        {
+          "calls": 14,
+          "operation": "financial POST payouts/{id}/reconcile",
+          "p50_us": 143816,
+          "p95_us": 179843,
+          "p99_us": 179843
+        },
+        {
+          "calls": 9,
+          "operation": "financial POST payouts/{id}/sign",
+          "p50_us": 287224,
+          "p95_us": 659901,
+          "p99_us": 659901
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST policy",
+          "p50_us": 107704,
+          "p95_us": 107704,
+          "p99_us": 107704
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST treasury",
+          "p50_us": 97632,
+          "p95_us": 97632,
+          "p99_us": 97632
+        },
+        {
+          "calls": 1,
+          "operation": "financial POST treasury/{id}/sweep",
+          "p50_us": 309080,
+          "p95_us": 309080,
+          "p99_us": 309080
+        },
+        {
+          "calls": 2,
+          "operation": "wallet POST wallet-enrollments",
+          "p50_us": 292687,
+          "p95_us": 292687,
+          "p99_us": 292687
+        },
+        {
+          "calls": 3,
+          "operation": "wallet POST wallet-enrollments/{id}/credential",
+          "p50_us": 460517,
+          "p95_us": 460517,
+          "p99_us": 460517
+        },
+        {
+          "calls": 2,
+          "operation": "wallet POST wallets/{id}/ownership",
+          "p50_us": 220817,
+          "p95_us": 220817,
+          "p99_us": 220817
+        },
+        {
+          "calls": 2,
+          "operation": "wallet POST wallets/{id}/ownership-request",
+          "p50_us": 242908,
+          "p95_us": 242908,
+          "p99_us": 242908
+        },
+        {
+          "calls": 1,
+          "operation": "wallet POST wallets/{id}/reconcile",
+          "p50_us": 158733,
+          "p95_us": 158733,
+          "p99_us": 158733
+        }
+      ],
+      "profile": "A_funded",
+      "provider_economic_effects": 12,
+      "scope": "in_process_financial_writes_not_normal_http_or_chain_throughput",
+      "simulated_customer_workspaces": 2,
+      "unauthorized_duplicate_effects": 0,
+      "workflow_completions_per_second": 0.015279869715029605
+    },
+    {
+      "amount_conservation_checked_per_provider": true,
+      "completed_workflows": 2,
+      "concurrent_workflows": 2,
+      "db_pool_limit": 16,
+      "elapsed_seconds": 65.1791507,
+      "handler_calls_per_second": 2.669565315462142,
+      "measured_handler_calls": 174,
+      "operations": [
+        {
+          "calls": 2,
+          "operation": "financial GET batches/{id}",
+          "p50_us": 9404,
+          "p95_us": 9404,
+          "p99_us": 9404
+        },
+        {
+          "calls": 2,
+          "operation": "financial GET billing",
+          "p50_us": 83239,
+          "p95_us": 83239,
+          "p99_us": 83239
+        },
+        {
+          "calls": 8,
+          "operation": "financial GET orders/{id}",
+          "p50_us": 39860,
+          "p95_us": 58879,
+          "p99_us": 58879
+        },
+        {
+          "calls": 2,
+          "operation": "financial GET outcomes/transfer/{id}",
+          "p50_us": 48986,
+          "p95_us": 48986,
+          "p99_us": 48986
+        },
+        {
+          "calls": 2,
+          "operation": "financial GET payouts/{id}",
+          "p50_us": 41150,
+          "p95_us": 41150,
+          "p99_us": 41150
+        },
+        {
+          "calls": 18,
+          "operation": "financial GET payouts/{id}/signing-request",
+          "p50_us": 24301,
+          "p95_us": 50836,
+          "p99_us": 50836
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST batches",
+          "p50_us": 101042,
+          "p95_us": 101042,
+          "p99_us": 101042
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST batches/{id}/items/0/prepare",
+          "p50_us": 287603,
+          "p95_us": 287603,
+          "p99_us": 287603
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST batches/{id}/items/1/prepare",
+          "p50_us": 292259,
+          "p95_us": 292259,
+          "p99_us": 292259
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST billing/invoices",
+          "p50_us": 59572,
+          "p95_us": 97004,
+          "p99_us": 97004
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST collections",
+          "p50_us": 345141,
+          "p95_us": 713516,
+          "p99_us": 713516
+        },
+        {
+          "calls": 6,
+          "operation": "financial POST collections/{id}/observe",
+          "p50_us": 159826,
+          "p95_us": 557267,
+          "p99_us": 557267
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST gas/policy",
+          "p50_us": 144887,
+          "p95_us": 144887,
+          "p99_us": 144887
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST orders",
+          "p50_us": 188007,
+          "p95_us": 321879,
+          "p99_us": 321879
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST outcomes/transfer/{id}/issue",
+          "p50_us": 105183,
+          "p95_us": 105183,
+          "p99_us": 105183
+        },
+        {
+          "calls": 22,
+          "operation": "financial POST payouts",
+          "p50_us": 238372,
+          "p95_us": 440746,
+          "p99_us": 484437
+        },
+        {
+          "calls": 18,
+          "operation": "financial POST payouts/{id}/dispatch",
+          "p50_us": 326658,
+          "p95_us": 1424836,
+          "p99_us": 1424836
+        },
+        {
+          "calls": 28,
+          "operation": "financial POST payouts/{id}/reconcile",
+          "p50_us": 191037,
+          "p95_us": 392914,
+          "p99_us": 644549
+        },
+        {
+          "calls": 18,
+          "operation": "financial POST payouts/{id}/sign",
+          "p50_us": 265443,
+          "p95_us": 434292,
+          "p99_us": 434292
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST policy",
+          "p50_us": 82312,
+          "p95_us": 82312,
+          "p99_us": 82312
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST treasury",
+          "p50_us": 135952,
+          "p95_us": 135952,
+          "p99_us": 135952
+        },
+        {
+          "calls": 2,
+          "operation": "financial POST treasury/{id}/sweep",
+          "p50_us": 524849,
+          "p95_us": 524849,
+          "p99_us": 524849
+        },
+        {
+          "calls": 4,
+          "operation": "wallet POST wallet-enrollments",
+          "p50_us": 167410,
+          "p95_us": 200659,
+          "p99_us": 200659
+        },
+        {
+          "calls": 6,
+          "operation": "wallet POST wallet-enrollments/{id}/credential",
+          "p50_us": 355976,
+          "p95_us": 528479,
+          "p99_us": 528479
+        },
+        {
+          "calls": 4,
+          "operation": "wallet POST wallets/{id}/ownership",
+          "p50_us": 166472,
+          "p95_us": 250202,
+          "p99_us": 250202
+        },
+        {
+          "calls": 4,
+          "operation": "wallet POST wallets/{id}/ownership-request",
+          "p50_us": 139692,
+          "p95_us": 152710,
+          "p99_us": 152710
+        },
+        {
+          "calls": 2,
+          "operation": "wallet POST wallets/{id}/reconcile",
+          "p50_us": 279634,
+          "p95_us": 279634,
+          "p99_us": 279634
+        }
+      ],
+      "profile": "B_funded",
+      "provider_economic_effects": 24,
+      "scope": "in_process_financial_writes_not_normal_http_or_chain_throughput",
+      "simulated_customer_workspaces": 4,
+      "unauthorized_duplicate_effects": 0,
+      "workflow_completions_per_second": 0.030684658798415428
+    },
+    {
+      "amount_conservation_checked_per_provider": true,
+      "completed_workflows": 4,
+      "concurrent_workflows": 4,
+      "db_pool_limit": 16,
+      "elapsed_seconds": 64.379306,
+      "handler_calls_per_second": 5.405463674926847,
+      "measured_handler_calls": 348,
+      "operations": [
+        {
+          "calls": 4,
+          "operation": "financial GET batches/{id}",
+          "p50_us": 27880,
+          "p95_us": 39193,
+          "p99_us": 39193
+        },
+        {
+          "calls": 4,
+          "operation": "financial GET billing",
+          "p50_us": 421013,
+          "p95_us": 498919,
+          "p99_us": 498919
+        },
+        {
+          "calls": 16,
+          "operation": "financial GET orders/{id}",
+          "p50_us": 63643,
+          "p95_us": 95503,
+          "p99_us": 95503
+        },
+        {
+          "calls": 4,
+          "operation": "financial GET outcomes/transfer/{id}",
+          "p50_us": 137635,
+          "p95_us": 161628,
+          "p99_us": 161628
+        },
+        {
+          "calls": 4,
+          "operation": "financial GET payouts/{id}",
+          "p50_us": 154995,
+          "p95_us": 164920,
+          "p99_us": 164920
+        },
+        {
+          "calls": 36,
+          "operation": "financial GET payouts/{id}/signing-request",
+          "p50_us": 107227,
+          "p95_us": 181141,
+          "p99_us": 186661
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST batches",
+          "p50_us": 300425,
+          "p95_us": 398748,
+          "p99_us": 398748
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST batches/{id}/items/0/prepare",
+          "p50_us": 909581,
+          "p95_us": 942267,
+          "p99_us": 942267
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST batches/{id}/items/1/prepare",
+          "p50_us": 831060,
+          "p95_us": 846157,
+          "p99_us": 846157
+        },
+        {
+          "calls": 8,
+          "operation": "financial POST billing/invoices",
+          "p50_us": 386470,
+          "p95_us": 687930,
+          "p99_us": 687930
+        },
+        {
+          "calls": 8,
+          "operation": "financial POST collections",
+          "p50_us": 207803,
+          "p95_us": 262330,
+          "p99_us": 262330
+        },
+        {
+          "calls": 12,
+          "operation": "financial POST collections/{id}/observe",
+          "p50_us": 331941,
+          "p95_us": 547406,
+          "p99_us": 547406
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST gas/policy",
+          "p50_us": 462757,
+          "p95_us": 478060,
+          "p99_us": 478060
+        },
+        {
+          "calls": 8,
+          "operation": "financial POST orders",
+          "p50_us": 154119,
+          "p95_us": 202697,
+          "p99_us": 202697
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST outcomes/transfer/{id}/issue",
+          "p50_us": 358297,
+          "p95_us": 516456,
+          "p99_us": 516456
+        },
+        {
+          "calls": 44,
+          "operation": "financial POST payouts",
+          "p50_us": 483789,
+          "p95_us": 1262760,
+          "p99_us": 1736393
+        },
+        {
+          "calls": 36,
+          "operation": "financial POST payouts/{id}/dispatch",
+          "p50_us": 721610,
+          "p95_us": 1023136,
+          "p99_us": 1159689
+        },
+        {
+          "calls": 56,
+          "operation": "financial POST payouts/{id}/reconcile",
+          "p50_us": 333448,
+          "p95_us": 594824,
+          "p99_us": 653900
+        },
+        {
+          "calls": 36,
+          "operation": "financial POST payouts/{id}/sign",
+          "p50_us": 847539,
+          "p95_us": 1140512,
+          "p99_us": 1357244
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST policy",
+          "p50_us": 110532,
+          "p95_us": 123481,
+          "p99_us": 123481
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST treasury",
+          "p50_us": 341485,
+          "p95_us": 726533,
+          "p99_us": 726533
+        },
+        {
+          "calls": 4,
+          "operation": "financial POST treasury/{id}/sweep",
+          "p50_us": 1021797,
+          "p95_us": 1057995,
+          "p99_us": 1057995
+        },
+        {
+          "calls": 8,
+          "operation": "wallet POST wallet-enrollments",
+          "p50_us": 79064,
+          "p95_us": 264086,
+          "p99_us": 264086
+        },
+        {
+          "calls": 12,
+          "operation": "wallet POST wallet-enrollments/{id}/credential",
+          "p50_us": 243993,
+          "p95_us": 415367,
+          "p99_us": 415367
+        },
+        {
+          "calls": 8,
+          "operation": "wallet POST wallets/{id}/ownership",
+          "p50_us": 185757,
+          "p95_us": 219479,
+          "p99_us": 219479
+        },
+        {
+          "calls": 8,
+          "operation": "wallet POST wallets/{id}/ownership-request",
+          "p50_us": 114555,
+          "p95_us": 164306,
+          "p99_us": 164306
+        },
+        {
+          "calls": 4,
+          "operation": "wallet POST wallets/{id}/reconcile",
+          "p50_us": 178471,
+          "p95_us": 284717,
+          "p99_us": 284717
+        }
+      ],
+      "profile": "C_funded",
+      "provider_economic_effects": 48,
+      "scope": "in_process_financial_writes_not_normal_http_or_chain_throughput",
+      "simulated_customer_workspaces": 8,
+      "unauthorized_duplicate_effects": 0,
+      "workflow_completions_per_second": 0.062131766378469504
+    }
+  ],
+  "real_funds_moved": false,
+  "real_provider_requests": 0,
+  "scope": "LOCAL_BOUNDED_FUNDED_FINANCIAL_WRITE_PROFILES",
+  "status": "PASS",
+  "webhook_backlog": {
+    "external_receiver_configured": false,
+    "profiles": [
+      {
+        "attempt_p50_us": 52227,
+        "attempt_p95_us": 123695,
+        "attempt_p99_us": 134066,
+        "backlog_drain_seconds": 13.4330536,
+        "deliveries_per_second": 1.4888647507518322,
+        "delivery_attempts": 40,
+        "endpoints": 1,
+        "events": 20,
+        "final_queue_depth": 0,
+        "financial_fingerprint_unchanged": true,
+        "initial_queue_depth": 20,
+        "lost_acknowledgements": 20,
+        "maximum_event_delivery_delay_seconds": 13.300475,
+        "out_of_order_attempts": 19,
+        "profile": "A_queue",
+        "receiver_deduplication_durable": true,
+        "receiver_deduplication_scope": "organization_and_event_across_endpoints_and_retries",
+        "receiver_delivery_records": 20,
+        "receiver_effects": 20,
+        "receiver_highest_sequence": 19,
+        "receiver_state_never_regressed": true,
+        "transport_scope": "backend_claim_finish_and_raw_HMAC_receiver; real_TLS_is_separately_tested",
+        "workers": 1
+      },
+      {
+        "attempt_p50_us": 144061,
+        "attempt_p95_us": 283459,
+        "attempt_p99_us": 540107,
+        "backlog_drain_seconds": 24.7268393,
+        "deliveries_per_second": 12.132565604533207,
+        "delivery_attempts": 400,
+        "endpoints": 3,
+        "events": 100,
+        "final_queue_depth": 0,
+        "financial_fingerprint_unchanged": true,
+        "initial_queue_depth": 300,
+        "lost_acknowledgements": 100,
+        "maximum_event_delivery_delay_seconds": 24.110117,
+        "out_of_order_attempts": 105,
+        "profile": "B_queue",
+        "receiver_deduplication_durable": true,
+        "receiver_deduplication_scope": "organization_and_event_across_endpoints_and_retries",
+        "receiver_delivery_records": 300,
+        "receiver_effects": 100,
+        "receiver_highest_sequence": 99,
+        "receiver_state_never_regressed": true,
+        "transport_scope": "backend_claim_finish_and_raw_HMAC_receiver; real_TLS_is_separately_tested",
+        "workers": 4
+      },
+      {
+        "attempt_p50_us": 132899,
+        "attempt_p95_us": 327729,
+        "attempt_p99_us": 456526,
+        "backlog_drain_seconds": 67.1952971,
+        "deliveries_per_second": 37.20498469229924,
+        "delivery_attempts": 2600,
+        "disabled_endpoint_rotation_preserves_history": true,
+        "endpoints": 5,
+        "events": 500,
+        "final_queue_depth": 0,
+        "financial_fingerprint_unchanged": true,
+        "initial_queue_depth": 2500,
+        "lost_acknowledgements": 100,
+        "maximum_event_delivery_delay_seconds": 61.334308,
+        "out_of_order_attempts": 199,
+        "profile": "C_queue",
+        "receiver_deduplication_durable": true,
+        "receiver_deduplication_scope": "organization_and_event_across_endpoints_and_retries",
+        "receiver_delivery_records": 2500,
+        "receiver_effects": 500,
+        "receiver_highest_sequence": 499,
+        "receiver_state_never_regressed": true,
+        "transport_scope": "backend_claim_finish_and_raw_HMAC_receiver; real_TLS_is_separately_tested",
+        "workers": 8
+      }
+    ],
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,58 @@
+--- previous-approved-browser
++++ replacement-enrollment-browser
+@@ -2,16 +2,19 @@
+ // provider request. Native customer passkey confirmation remains with the user.
+ const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+ const ROOT='C:/Users/hp/God',BASE=ROOT+'/.local/rsg02/20261121T222247Z-5e023960';
+-const folder=BASE+'/customer-enrollment-ca25da64';
++const folder=BASE+'/preparation-replacement-local/customer-enrollment-9402a069-8dda-4b91-991a-a3f910ab6ee0';
+ const origin='https://staging.getazums.com',owner='163af4f1-ed18-4aad-ba8f-a791e2464c2e',org='ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8';
+-const candidate='ca25da64-0a28-4d4c-91d6-fcd2b32d3670';
++const candidate='9402a069-8dda-4b91-991a-a3f910ab6ee0';
+ const state={phase:'inert',candidate_id:candidate,customer_passkey_requested:false,provider_requests:0,virtual_authenticator_used:false};
+ if(!process.argv.includes('--open')){console.log(JSON.stringify(state));process.exit(0);}
+-const auth=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment-preparation-authorization.json','utf8'));
+-assert.equal(auth.status,'APPROVED_EXACT_ENROLLMENT_PREPARATION_ONLY');
++const auth=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-authorization.json','utf8'));
++assert.equal(auth.status,'APPROVED_EXACT_SCHEMA69_REPLACEMENT_PREPARATION_ONLY');
+ const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+-assert.equal(sha(ROOT+'/docs/rsg02/WALLET-ENROLLMENT-PREPARATION-APPROVAL.md'),auth.request_sha256);
+-assert.equal(sha(ROOT+'/docs/rsg02/wallet-enrollment-preparation-inputs.json'),auth.inputs_manifest_sha256);
++assert.equal(sha(ROOT+'/docs/rsg02/WALLET-ENROLLMENT69-APPROVAL.md'),auth.request_sha256);
++assert.equal(sha(ROOT+'/docs/rsg02/wallet-enrollment69-inputs.json'),auth.inputs_sha256);
++const frozen=JSON.parse(fs.readFileSync(ROOT+'/docs/rsg02/wallet-enrollment69-inputs.json','utf8'));
++for(const [name,digest] of Object.entries(frozen.controls))assert.equal(sha(ROOT+'/'+name),digest);
++assert.equal(frozen.candidate_id,candidate);
+ fs.mkdirSync(folder,{recursive:false});
+ const {chromium}=require(ROOT+'/.local/qa/node_modules/playwright');
+ let context,page,busy=false;
+@@ -35,16 +38,16 @@
+  if(value.action==='capture'){
+   assert.equal(new URL(page.url()).pathname,'/app/wallets');await page.screenshot({path:folder+'/wallet-authenticated.png',fullPage:true});return {authenticated_wallet_capture:true};
+  }
+- const opened=JSON.parse(fs.readFileSync(BASE+'/enrollment-'+candidate+'/open-result.json','utf8'));
+- assert.equal(opened.result.status,'PASS_ONE_CUSTOMER_ENROLLMENT_WINDOW_OPEN');
+- assert(opened.result.expires_epoch*1000>Date.now()+30000);
++ const opened=JSON.parse(fs.readFileSync(BASE+'/preparation-replacement-local/enrollment-'+candidate+'/open-result.json','utf8'));
++ assert.equal(opened.status,'PASS_ONE_CUSTOMER_ENROLLMENT_WINDOW_OPEN');
++ assert(opened.expires_epoch*1000>Date.now()+30000);
+  if(value.action==='begin'){
+   assert(!fs.existsSync(folder+'/begin-once.json'));await page.reload({waitUntil:'networkidle'});
+   const caps=await context.request.get(origin+'/v1/organizations/'+org+'/wallets/capabilities');assert.equal(caps.status(),200);assert.equal((await caps.json()).manual_enrollment_available,true);
+   await page.getByRole('button',{name:'Create wallet',exact:true}).click();
+   const approved=page.getByRole('button',{name:'Start approved wallet setup',exact:true});
+   if(await approved.count())await approved.click();
+-  await page.getByRole('textbox',{name:'Wallet reference',exact:true}).fill('founder_unfunded_ca25da64');
++  await page.getByRole('textbox',{name:'Wallet reference',exact:true}).fill('founder_unfunded_9402a069');
+   fs.writeFileSync(folder+'/begin-once.json',JSON.stringify({candidate_id:candidate,at:new Date().toISOString()}),{flag:'wx'});
+   await page.getByRole('dialog').getByRole('button',{name:'Continue',exact:true}).click();await page.getByRole('button',{name:'Create wallet passkey',exact:true}).waitFor();
+   return {customer_enrollment_admitted:true,provider_submission:false};
+@@ -62,7 +65,7 @@
+  throw new Error('Unsupported bounded customer action');
+ }
+ (async()=>{
+- context=await chromium.launchPersistentContext(ROOT+'/.local/launch/provider-acceptance-private/wallet-visible/profile',{channel:'chrome',headless:false,chromiumSandbox:true,serviceWorkers:'block',acceptDownloads:false,viewport:{width:1440,height:1000},ignoreDefaultArgs:['--password-store=basic','--use-mock-keychain']});
++ context=await chromium.launchPersistentContext(ROOT+'/.local/launch/provider-acceptance-private/wallet-visible/profile',{channel:'chrome',headless:false,chromiumSandbox:true,serviceWorkers:'block',acceptDownloads:false,viewport:null,ignoreDefaultArgs:['--password-store=basic','--use-mock-keychain']});
+  const cdp=await context.browser().newBrowserCDPSession();
+  const processes=await cdp.send('SystemInfo.getProcessInfo');state.browser_pid=processes.processInfo.find(p=>p.type==='browser').id;await cdp.detach();
+  await context.route('**/*',route=>{let url;try{url=new URL(route.request().url())}catch{return route.abort()}return url.origin===origin?route.continue():route.abort()});

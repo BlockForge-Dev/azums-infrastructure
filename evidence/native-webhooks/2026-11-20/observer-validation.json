@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_POSTGRES_NATIVE_OBSERVER",
+  "checks": [
+    "all migrations apply to a fresh isolated PostgreSQL",
+    "new wallets receive durable poll metadata",
+    "concurrent workers claim different accounts",
+    "a failed provider read backs off while peers remain eligible",
+    "active leases exclude duplicate claims",
+    "expired leases can be reclaimed",
+    "expired workers cannot append observations",
+    "completion replay cannot duplicate evidence",
+    "changed customer control quarantines the wallet",
+    "quarantined wallets are excluded from polling",
+    "poll metadata cannot cross tenants"
+  ],
+  "real_provider_requests": 0,
+  "live_databases_touched": false
+}

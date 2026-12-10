@@ -1,0 +1,28 @@
+{
+  "status": "PASS_READ_ONLY_RECONCILIATION",
+  "ssh_sessions_used": 3,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "241623198e81bd442d6e6eeeae519b6f51ac2672ec6d2af016ba92ccdef286bd",
+  "provider_requests": 0,
+  "migrations": 45,
+  "service_states": {
+    "azums-staging-presentation-1": "running",
+    "azums-staging-web-1": "running",
+    "azums-staging-api-1": "exited",
+    "azums-staging-payment-worker-1": "exited",
+    "azums-staging-native-observer-1": "exited",
+    "azums-staging-mailer-1": "exited",
+    "azums-staging-postgres-1": "running"
+  },
+  "markers": [
+    "maintenance-start.json",
+    "quiesced.json"
+  ],
+  "failure": {},
+  "maintenance": {
+    "started_utc": "2026-11-22T20:31:51.929306+00:00",
+    "deadline_utc": "2026-11-22T21:01:51.929306+00:00",
+    "provider_requests": 0
+  }
+}

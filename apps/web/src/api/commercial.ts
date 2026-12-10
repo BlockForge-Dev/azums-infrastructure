@@ -11,8 +11,15 @@ export const planSchema = z.object({
   currency: z.enum(["NGN", "USD", "GHS", "ZAR", "KES", "XOF"]),
   amount_minor: minor,
   interval: z.enum(["monthly", "annually"]),
-  renewal: z.literal("manual"),
+  renewal: z.enum(["manual", "automatic"]),
+  provider_plan_code: z.string().optional(),
   features: z.array(z.string()),
+  provisioned_wallet_limit: z
+    .number()
+    .int()
+    .positive()
+    .max(2147483647)
+    .optional(),
 });
 export const plansSchema = z.object({
   configured: z.boolean(),
@@ -80,7 +87,7 @@ export async function commercial<T>(
 ): Promise<T> {
   if (
     !z.string().uuid().safeParse(org).success ||
-    !/^(plans|status|checkout|checkouts|receipts|currencies|quotes|quotes\/[a-f0-9-]{36}|checkouts\/[a-f0-9-]{36}(\/verify)?)$/.test(
+    !/^(plans|status|checkout|checkouts|receipts|currencies|quotes|subscription-offers|subscription-quotes|subscriptions|subscription-quotes\/[a-f0-9-]{36}|subscriptions\/[a-f0-9-]{36}\/(cancel|reconcile)|quotes\/[a-f0-9-]{36}|checkouts\/[a-f0-9-]{36}(\/verify)?)$/.test(
       path,
     )
   )

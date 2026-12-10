@@ -1,0 +1,15 @@
+{
+  "status": "APPROVED_EXACT_ONE_SESSION_FOUNDATION_RECOVERY",
+  "approval_reference": "call_9e93e00efada41169f6f6b520b2aa668:user_approved_exact_one_session_recovery",
+  "request_sha256": "a51056829568f997397ee90adc9a9eb0e1099d64761c3ab1688f91810672b2b9",
+  "recovery_operator_sha256": "db02d52cb3ca8cd07062d270b2d6639c827544a2fd19c9ae3e1d6f9f3bec29b5",
+  "observed_utc": "2026-11-22T20:36:55.911457+00:00",
+  "limits": {
+    "ssh_sessions": 1,
+    "seconds": 900,
+    "maintenance_deadline_utc": "2026-11-22T21:01:51.929306+00:00",
+    "provider_spend_usd": 0
+  },
+  "provider_calls_authorized": false,
+  "wallet_creation_authorized": false
+}

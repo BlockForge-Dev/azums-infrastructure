@@ -1,0 +1,940 @@
+{
+  "accelerated_fixture_due_schedule": true,
+  "cross_tenant_read_denied": true,
+  "elapsed_seconds": 43.6961606,
+  "new_unique_verified_deposits": 90,
+  "peak_pending_lookups": 84,
+  "production_leases_quotas_admission_finality_unchanged": true,
+  "provider_gap_timeout_injected": true,
+  "queues_drained": true,
+  "real_funds_moved": false,
+  "real_provider_requests": 0,
+  "rounds": [
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 4.3638119,
+      "new_verified_deposits": 2,
+      "pending": 45,
+      "process": {
+        "pids": [
+          36304
+        ],
+        "round": 0,
+        "worker_processes": 1
+      },
+      "round": 0,
+      "verified": 2,
+      "worker_verified_deposits_per_second": 0.4620899659127784
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": "MsdT2MKe7Bu8iEpeerm7NMzvfMvAD2gcBHq1j5PUdkHJNfRoMbxLyQweQXcJ4aJ4rPDNsGE7cWZL9ep4k5RcaYp"
+        }
+      ],
+      "elapsed_seconds": 6.5726328,
+      "new_verified_deposits": 2,
+      "pending": 68,
+      "process": {
+        "pids": [
+          41336,
+          39620
+        ],
+        "round": 1,
+        "worker_processes": 2
+      },
+      "round": 1,
+      "verified": 4,
+      "worker_verified_deposits_per_second": 0.9163818513690035
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 8.337662,
+      "new_verified_deposits": 2,
+      "pending": 84,
+      "process": {
+        "pids": [
+          46008,
+          38016,
+          41240,
+          43140
+        ],
+        "round": 2,
+        "worker_processes": 4
+      },
+      "round": 2,
+      "verified": 6,
+      "worker_verified_deposits_per_second": 1.157315987481313
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 9.8189476,
+      "new_verified_deposits": 4,
+      "pending": 80,
+      "process": {
+        "pids": [
+          45996
+        ],
+        "round": 3,
+        "worker_processes": 1
+      },
+      "round": 3,
+      "verified": 10,
+      "worker_verified_deposits_per_second": 2.7427460538055466
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 11.323345400000001,
+      "new_verified_deposits": 4,
+      "pending": 76,
+      "process": {
+        "pids": [
+          43988,
+          41668
+        ],
+        "round": 4,
+        "worker_processes": 2
+      },
+      "round": 4,
+      "verified": 14,
+      "worker_verified_deposits_per_second": 2.741012613660371
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 13.1721054,
+      "new_verified_deposits": 4,
+      "pending": 72,
+      "process": {
+        "pids": [
+          30332,
+          39728,
+          39656,
+          36680
+        ],
+        "round": 5,
+        "worker_processes": 4
+      },
+      "round": 5,
+      "verified": 18,
+      "worker_verified_deposits_per_second": 2.322401595489896
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 14.3127959,
+      "new_verified_deposits": 4,
+      "pending": 68,
+      "process": {
+        "pids": [
+          24704
+        ],
+        "round": 6,
+        "worker_processes": 1
+      },
+      "round": 6,
+      "verified": 22,
+      "worker_verified_deposits_per_second": 3.5766287341345224
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 15.6665682,
+      "new_verified_deposits": 4,
+      "pending": 64,
+      "process": {
+        "pids": [
+          39216,
+          40832
+        ],
+        "round": 7,
+        "worker_processes": 2
+      },
+      "round": 7,
+      "verified": 26,
+      "worker_verified_deposits_per_second": 3.0049442601620644
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 17.5884644,
+      "new_verified_deposits": 4,
+      "pending": 60,
+      "process": {
+        "pids": [
+          35260,
+          29952,
+          38012,
+          9968
+        ],
+        "round": 8,
+        "worker_processes": 4
+      },
+      "round": 8,
+      "verified": 30,
+      "worker_verified_deposits_per_second": 2.1036389272072564
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 18.7750404,
+      "new_verified_deposits": 4,
+      "pending": 56,
+      "process": {
+        "pids": [
+          39648
+        ],
+        "round": 9,
+        "worker_processes": 1
+      },
+      "round": 9,
+      "verified": 34,
+      "worker_verified_deposits_per_second": 3.4869868266868167
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 19.9016099,
+      "new_verified_deposits": 4,
+      "pending": 52,
+      "process": {
+        "pids": [
+          37240,
+          42464
+        ],
+        "round": 10,
+        "worker_processes": 2
+      },
+      "round": 10,
+      "verified": 38,
+      "worker_verified_deposits_per_second": 3.6122290207382584
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 21.5910875,
+      "new_verified_deposits": 4,
+      "pending": 48,
+      "process": {
+        "pids": [
+          39600,
+          37972,
+          45504,
+          4660
+        ],
+        "round": 11,
+        "worker_processes": 4
+      },
+      "round": 11,
+      "verified": 42,
+      "worker_verified_deposits_per_second": 2.4034337858498436
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 23.130446,
+      "new_verified_deposits": 4,
+      "pending": 44,
+      "process": {
+        "pids": [
+          39176
+        ],
+        "round": 12,
+        "worker_processes": 1
+      },
+      "round": 12,
+      "verified": 46,
+      "worker_verified_deposits_per_second": 2.6690130850368257
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 24.2904584,
+      "new_verified_deposits": 4,
+      "pending": 40,
+      "process": {
+        "pids": [
+          36176,
+          43824
+        ],
+        "round": 13,
+        "worker_processes": 2
+      },
+      "round": 13,
+      "verified": 50,
+      "worker_verified_deposits_per_second": 3.8456664818823922
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 25.6664304,
+      "new_verified_deposits": 4,
+      "pending": 36,
+      "process": {
+        "pids": [
+          45152,
+          42232,
+          17532,
+          36944
+        ],
+        "round": 14,
+        "worker_processes": 4
+      },
+      "round": 14,
+      "verified": 54,
+      "worker_verified_deposits_per_second": 2.949526232348929
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 26.9264405,
+      "new_verified_deposits": 4,
+      "pending": 32,
+      "process": {
+        "pids": [
+          7256
+        ],
+        "round": 15,
+        "worker_processes": 1
+      },
+      "round": 15,
+      "verified": 58,
+      "worker_verified_deposits_per_second": 3.229981463136383
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 28.2944751,
+      "new_verified_deposits": 4,
+      "pending": 28,
+      "process": {
+        "pids": [
+          19876,
+          40456
+        ],
+        "round": 16,
+        "worker_processes": 2
+      },
+      "round": 16,
+      "verified": 62,
+      "worker_verified_deposits_per_second": 3.039873565578661
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 29.7729672,
+      "new_verified_deposits": 4,
+      "pending": 24,
+      "process": {
+        "pids": [
+          38588,
+          22236,
+          45500,
+          26708
+        ],
+        "round": 17,
+        "worker_processes": 4
+      },
+      "round": 17,
+      "verified": 66,
+      "worker_verified_deposits_per_second": 2.827871958482315
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 31.0562509,
+      "new_verified_deposits": 4,
+      "pending": 20,
+      "process": {
+        "pids": [
+          28756
+        ],
+        "round": 18,
+        "worker_processes": 1
+      },
+      "round": 18,
+      "verified": 70,
+      "worker_verified_deposits_per_second": 3.1634369952093704
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 32.3365363,
+      "new_verified_deposits": 4,
+      "pending": 16,
+      "process": {
+        "pids": [
+          40348,
+          43236
+        ],
+        "round": 19,
+        "worker_processes": 2
+      },
+      "round": 19,
+      "verified": 74,
+      "worker_verified_deposits_per_second": 3.1823000471378196
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 34.4371582,
+      "new_verified_deposits": 4,
+      "pending": 12,
+      "process": {
+        "pids": [
+          41820,
+          45716,
+          26772,
+          23240
+        ],
+        "round": 20,
+        "worker_processes": 4
+      },
+      "round": 20,
+      "verified": 78,
+      "worker_verified_deposits_per_second": 1.9222046303122349
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 36.6721654,
+      "new_verified_deposits": 4,
+      "pending": 8,
+      "process": {
+        "pids": [
+          16324
+        ],
+        "round": 21,
+        "worker_processes": 1
+      },
+      "round": 21,
+      "verified": 82,
+      "worker_verified_deposits_per_second": 1.8225038861478176
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "provider_deferred",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 38.8451362,
+      "new_verified_deposits": 4,
+      "pending": 4,
+      "process": {
+        "pids": [
+          31616,
+          11296
+        ],
+        "round": 22,
+        "worker_processes": 2
+      },
+      "round": 22,
+      "verified": 86,
+      "worker_verified_deposits_per_second": 1.8691322390031357
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "observed",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "provider_deferred",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 42.0495794,
+      "new_verified_deposits": 3,
+      "pending": 1,
+      "process": {
+        "pids": [
+          28864,
+          42784,
+          43412,
+          45148
+        ],
+        "round": 23,
+        "worker_processes": 4
+      },
+      "round": 23,
+      "verified": 89,
+      "worker_verified_deposits_per_second": 0.9458530648792146
+    },
+    {
+      "checkpoints": [
+        {
+          "last_position": 147,
+          "last_result": "observed",
+          "last_signature": null,
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "209faa08-61f1-499c-b9e2-095293ba1d5d",
+          "scan_before": null
+        },
+        {
+          "last_position": 100,
+          "last_result": "observed",
+          "last_signature": "qhoP49kVamg48VDrmKuUA2gdAfcrBwiTqHq4zyytbymU9zLRp5iRpWjanLjTdSmzExSymwZC6pfnFA849hyNpHE",
+          "leased": false,
+          "pending_head": null,
+          "receiving_id": "af63f5ab-9c11-47c9-a718-8117a16bbf0c",
+          "scan_before": null
+        }
+      ],
+      "elapsed_seconds": 43.6397797,
+      "new_verified_deposits": 1,
+      "pending": 0,
+      "process": {
+        "pids": [
+          42884
+        ],
+        "round": 24,
+        "worker_processes": 1
+      },
+      "round": 24,
+      "verified": 90,
+      "worker_verified_deposits_per_second": 0.6456532364336957
+    }
+  ],
+  "scope": "LOCAL_INDEPENDENT_RAW_SOLANA_BASE_STREAMS_AND_OS_WORKERS",
+  "simulated_finality_to_observation_delay_seconds": {
+    "basis": "fixture block timestamp to canonical observed_at; not external chain latency",
+    "p50": 23.3433255,
+    "p95": 38.75401415,
+    "p99": 42.22090524
+  },
+  "simulated_stream_events": {
+    "base": 47,
+    "solana": 43
+  },
+  "status": "PASS",
+  "unauthorized_external_effects": 0,
+  "unfinalized_settlement_rejected": true,
+  "worker_scales": [
+    1,
+    2,
+    4
+  ]
+}

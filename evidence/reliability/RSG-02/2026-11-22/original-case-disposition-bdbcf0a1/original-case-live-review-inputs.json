@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "review_id": "bdbcf0a1-c82d-41e8-a764-21cd4643a273",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "foundation_index_sha256": "511ae47e6623cbcc2be1eb2642a5fc9b687a5af273d6499305edbd1557e34aa5",
+  "controls": {
+    "docs/rsg02/proposals/staging-wallet-rollout/review_original.py": "680df2e8ea7d6296a92d53c8b5b15cf16c0c750c8ee048c58fd1f4913a79a808",
+    "docs/rsg02/proposals/staging-wallet-rollout/original_review_remote.py": "25f30890aad6f20d558882751edd0e67ca90056b69ae34419e6328bfbe4b5414",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_original_review.py": "f1a8eef0e184a1280b8029dd0daedac3e3fd7d2377b2fa874bc6af87709b5a17",
+    "docs/rsg02/proposals/staging-wallet-rollout/recovery_install.py": "db02d52cb3ca8cd07062d270b2d6639c827544a2fd19c9ae3e1d6f9f3bec29b5",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_execute.py": "d4cb8dec6646a0292247e2cacbbe9199d6702e8fe0ad9880f34fb6d128b99144",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_run.py": "e84a0ad031dc5ea654e6171b043b139bb32b3f3a20cf2f4af50af70b0bc70b54",
+    "docs/rsg02/proposals/non-submission-closure-v1/dispatcher-bound-proof.json": "319d71b8496dc5197bf8a082657e9108f8c71dd3a79c213d71a333cecd7946cf"
+  },
+  "maximum_provider_queries": 8,
+  "provider_query_deadline_seconds": 20,
+  "maximum_ssh_sessions": 1,
+  "maximum_additional_cost_usd": "0.01",
+  "new_wallet_creation_authorized": false
+}

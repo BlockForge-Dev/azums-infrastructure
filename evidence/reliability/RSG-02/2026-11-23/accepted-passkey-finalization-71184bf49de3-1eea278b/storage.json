@@ -1,0 +1,227 @@
+{
+  "status": "PASS_LOCAL_ACCEPTED_PASSKEY_FINALIZATION_STORAGE",
+  "facts": [
+    {
+      "check": "migration_preserves_original_guard_approval_and_expired_enrollment",
+      "status": "PASS"
+    },
+    {
+      "check": "exact_expired_unsigned_registration_is_eligible",
+      "status": "PASS"
+    },
+    {
+      "check": "two_competing_reopens_commit_exactly_one_without_old_row_mutation",
+      "status": "PASS"
+    },
+    {
+      "check": "second_restart_or_chain_is_forbidden",
+      "status": "PASS"
+    },
+    {
+      "check": "old_candidate_is_retired_after_restart",
+      "status": "PASS"
+    },
+    {
+      "check": "retired_enrollment_cannot_be_modified",
+      "status": "PASS"
+    },
+    {
+      "check": "retained_turnkey_registration_reopens_update",
+      "status": "PASS"
+    },
+    {
+      "check": "retained_turnkey_registration_reopens_delete",
+      "status": "PASS"
+    },
+    {
+      "check": "retained_turnkey_continuation_approvals_update",
+      "status": "PASS"
+    },
+    {
+      "check": "retained_turnkey_continuation_approvals_delete",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_scope_removed",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_workers_paused",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_provider_requests",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_new_creation_authorized",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_candidate_id",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_closure_observed_epoch",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_credential_id",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_attestation_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_dispatch_attempts",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_state",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_provider_suborganization",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_manual_parent",
+      "status": "PASS"
+    },
+    {
+      "check": "unsigned_context_rejects_created_by",
+      "status": "PASS"
+    },
+    {
+      "check": "restart_without_matching_approval_rolls_back",
+      "status": "PASS"
+    },
+    {
+      "check": "failed_deferred_commit_leaves_no_restart",
+      "status": "PASS"
+    },
+    {
+      "check": "disconnect_before_commit_rolls_back_restart_and_preserves_history",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_accepted_registration_finalization",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_intent_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_registration_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_founder_approval_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_candidate_id",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_issued_offset",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_rejects_more_than_15_minutes",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_requires_missing_audit_not_to_be_accepted",
+      "status": "PASS"
+    },
+    {
+      "check": "finalization_requires_late_audit_not_to_be_accepted",
+      "status": "PASS"
+    },
+    {
+      "check": "cancelled_registration_cannot_be_finalized",
+      "status": "PASS"
+    },
+    {
+      "check": "concurrent_finalizations_admit_exactly_one_original_guard_and_preserve_registration",
+      "status": "PASS"
+    },
+    {
+      "check": "duplicate_finalization_cannot_rearm_or_replace_original_guard",
+      "status": "PASS"
+    },
+    {
+      "check": "original_enrollment_expiry_cannot_be_extended",
+      "status": "PASS"
+    },
+    {
+      "check": "accepted_credential_cannot_be_replaced",
+      "status": "PASS"
+    },
+    {
+      "check": "disconnect_before_guard_commit_rolls_back_new_authorization_without_losing_key",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_runtime_cannot_insert_finalization_authorization",
+      "status": "PASS"
+    },
+    {
+      "check": "operator_cannot_fabricate_customer_acceptance_audit",
+      "status": "PASS"
+    },
+    {
+      "check": "operator_reads_only_acceptance_metadata_and_cannot_read_details_or_create_audit",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_production_reservation_sql_consumes_one_allowance_under_concurrency",
+      "status": "PASS"
+    },
+    {
+      "check": "consumed_dispatch_counter_cannot_be_reset",
+      "status": "PASS"
+    },
+    {
+      "check": "expired_new_authorization_does_not_reuse_the_accepted_key_for_dispatch",
+      "status": "PASS"
+    },
+    {
+      "check": "positive_original_resolution_is_append_only_and_preserves_unknown_guard",
+      "status": "PASS"
+    },
+    {
+      "check": "retained_expired_registration_connects_only_after_its_exact_original_resolution",
+      "status": "PASS"
+    },
+    {
+      "check": "expired_registration_cannot_claim_connection_without_resolution",
+      "status": "PASS"
+    },
+    {
+      "check": "successful_connection_preserves_original_expiry_and_accepted_registration_identity",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_runtime_cannot_authorize_registration_restart",
+      "status": "PASS"
+    },
+    {
+      "check": "restricted_operator_can_commit_exact_restart_without_history_changes",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_and_operator_have_no_restart_mutation_or_trigger_authority",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+  "source_unchanged": true,
+  "migration71_sha256": "c61e5ca161f1a2be74a41157ab2104efb0f8f9deb31d9c9d755028c4bf0789b5",
+  "provider_queries": 0,
+  "staging_changed": false,
+  "test_data": "synthetic isolated PostgreSQL; exact already-authorized local public request binding only; no private keys, real audit records or genuine provider acceptance"
+}

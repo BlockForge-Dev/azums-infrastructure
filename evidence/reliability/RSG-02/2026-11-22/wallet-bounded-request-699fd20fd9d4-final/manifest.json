@@ -1,0 +1,89 @@
+{
+  "operation": "RSG02-ORIGINAL-WALLET-LOCAL-RECONCILIATION-20261122",
+  "status": "PASS_EXECUTED_LOCAL_REPAIR_ONLY_NOT_ACTIVATED",
+  "sealed_utc": "2026-11-22T10:44:38.395634+00:00",
+  "git_base": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_sha256": "699fd20fd9d493662aa43841c9f3089e519d0cfb08501d0fbb2ccc3456a86d37",
+  "source_files": 867,
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/bounded-original-source-699fd20fd9d49366.zip",
+  "source_archive_sha256": "90b7a2538242def6b30ecb4e84471d54b9ae30fad42320482680fb7a5a051f90",
+  "changed_since_accepted_continuation": [
+    "crates/identity/fixtures/original-dispatcher-bound.json",
+    "crates/identity/src/provider_oneoff.rs",
+    "crates/identity/src/wallet_continuation.rs",
+    "crates/identity/src/wallet_continuation/request_window.rs",
+    "crates/identity/src/wallet_continuation/tests.rs",
+    "crates/platform/src/lib.rs",
+    "crates/providers/src/turnkey.rs",
+    "migrations/0068_original_request_nonacceptance.sql",
+    "tools/check_rsg02_wallet_reconcile.py",
+    "tools/check_wallet_continuation_storage.py",
+    "tools/rsg02_wallet_reconcile.py",
+    "tools/turnkey-oneoff-device.mjs",
+    "tools/turnkey-oneoff-device.test.mjs"
+  ],
+  "rust_tests_passed": 289,
+  "special_harness_exclusions": [
+    [
+      "local_financial_system::process::action_process",
+      "launched only by the guarded local process controller"
+    ],
+    [
+      "native_observer::tests::durable_polling_isolates_failures_and_fences_expired_workers",
+      "requires a new disposable azums_native_observer_qa PostgreSQL"
+    ],
+    [
+      "paystack::integration_tests::verified_purchase_is_tenant_bound_exact_atomic_and_idempotent",
+      "requires a fresh explicitly named azums_commercial_qa PostgreSQL database"
+    ],
+    [
+      "staff::tests::password_mfa_grants_and_session_audiences_are_enforced",
+      "requires a new disposable azums_staff_qa PostgreSQL"
+    ],
+    [
+      "webhook::tests::isolated_https",
+      "requires the isolated HTTPS receiver"
+    ]
+  ],
+  "storage_checks_passed": 63,
+  "device_helper_tests_passed": 14,
+  "regression_stages_passed": 6,
+  "simulated_financial_validation": {
+    "status": "PASS",
+    "scope": "ISOLATED_LOCAL_FUNDED_WORKFLOW_ACCEPTANCE",
+    "qa_run": "1e5c48ead899",
+    "real_provider_requests": 0,
+    "genuine_provider_acceptance": false,
+    "production_approved": false,
+    "wallet_workspaces": 2,
+    "test_asset": "TEST_USDT",
+    "signed_screening_rejections": 6,
+    "independent_test_token_receipt_verified": true,
+    "ordinary_verifier_rejects_test_asset": true,
+    "financial_journal_and_existing_regression_passed": true,
+    "pushed": false,
+    "vps_used": false
+  },
+  "previous_packets_verified_unchanged": 10,
+  "new_real_provider_requests": 0,
+  "vps_used": false,
+  "live_databases_changed": false,
+  "real_wallets_created": 0,
+  "real_device_prompts_opened": 0,
+  "pushed": false,
+  "deployed": false,
+  "images_rebuilt": false,
+  "actual_original_case": "HELD_NO_LIVE_DISPOSITION_OR_CREATION",
+  "real_activation_authorized": false,
+  "owner_past_nonapproval_asserted": false,
+  "email_path_stopped": true,
+  "external_acceptance": "NOT_EXECUTED",
+  "hosted_production_readiness": "BLOCKED",
+  "limits": [
+    "Windows offline Rust and isolated PostgreSQL; no Linux image rebuild.",
+    "No customer ownership, genuine provider disposition or financial execution.",
+    "Review of provider inventory/dispatcher assumptions and fresh provider budget still required.",
+    "Staging ordinary-service/operator role and SQLx startup privilege separation remain unresolved.",
+    "No new capacity, soak, recovery-drill or production-certification claim."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS_EXECUTED_LOCAL_IMAGE_AND_MIGRATION_CHECKS",
+  "operation": "runtime-7329ee32",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "backend_image_id": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+  "seeded_prefix": 45,
+  "operator_sha256": "54d5df36227815bfa4041a0f2a17869d4637e9344471b8ae74022a81132058bc",
+  "facts": [
+    {
+      "check": "local_prefix_45_to_66",
+      "status": "PASS",
+      "elapsed_seconds": 61.443,
+      "all_candidate_migrations_applied": true,
+      "seeded_prefix": 45,
+      "seeded_prefix_tables": 171,
+      "actual_hosted_data_tested": false
+    },
+    {
+      "check": "accepted_financial_restore_and_candidate_restart",
+      "status": "PASS",
+      "elapsed_seconds": 41.942,
+      "all_214_public_tables_identical_after_controlled_clone_binding": true,
+      "restored_tables_match_original_backup_before_binding": true,
+      "expected_fixture_preparation": "empty azums_environment initialized to staging in disposable clone only; existing bindings cannot change",
+      "backup_sha256": "a1cf8a3227fdf86ea2925034812e154b2cc3086aa6cc34a355110f2e51f9a5bc",
+      "migrations": 66,
+      "older_hosted_binary_rollback_tested": false
+    },
+    {
+      "check": "staging_fixture_startup_rejected_without_network",
+      "status": "PASS",
+      "elapsed_seconds": 11.786,
+      "exit_code": 1
+    }
+  ],
+  "provider_requests": 0,
+  "network": "internal; no published ports",
+  "real_funds_moved": false,
+  "vps_used": false,
+  "limitations": [
+    "Prefix 45 is seeded from source in a disposable local database, not from hosted customer data.",
+    "Candidate restart preserves restored financial records; older hosted application rollback compatibility remains untested.",
+    "Health and row preservation do not verify historical user-record decryption or customer login. Actual hosted identity keys must be preserved independently.",
+    "No off-VPS encrypted backup or production RPO/RTO certification."
+  ]
+}

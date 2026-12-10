@@ -1,0 +1,11 @@
+# Apply after the staging native-wallet and browser-wallet-provisioner
+# overrides. The existing wallet-provisioning profile remains opt-in.
+services:
+  api:
+    environment:
+      AZUMS_BROWSER_WALLET_KEYS_ENABLED: "true"
+      AZUMS_WALLET_SCALE_ENABLED: "true"
+  wallet-provisioner:
+    command: [azums-api, browser-wallet-provisioner, scale-serve]
+    environment:
+      AZUMS_WALLET_SCALE_PROVISIONER_ENABLED: "true"

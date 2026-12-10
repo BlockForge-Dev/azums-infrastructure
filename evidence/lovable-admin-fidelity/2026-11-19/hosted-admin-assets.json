@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "source_commit": "07836cd0f0869ae24d0ed6ff5bbc65c6f942e59d",
+  "scope": "ACTUAL_HOSTED_ADMIN_ASSET_BYTES_AND_ORIGINAL_UI_MARKERS",
+  "exact_assets": [
+    {
+      "path": "/assets/console-DaNDvAjv.js",
+      "sha256": "7a5ccc4147904ccba891768e4dd9adbcd9abb7067bb9a471b4aa6f3181912adc"
+    },
+    {
+      "path": "/assets/content-D-mcYUol.js",
+      "sha256": "5ed1deadf3c07c431b2b55d2b2bc7c5a19d0aa37a8468109868f97e1b577d2de"
+    },
+    {
+      "path": "/assets/index-D6Ri42Q7.js",
+      "sha256": "21b91e6d907f2ab325d47065e09ebe0ff61d0c1a0e1941af0ee277b4fdc9a077"
+    },
+    {
+      "path": "/assets/internal-Bmjchfm2.js",
+      "sha256": "9094ec545b2be3576c20f46efb93303d199f3f2d68e45ff1f157b97cd7e40a9c"
+    },
+    {
+      "path": "/assets/internal._section-Bmjchfm2.js",
+      "sha256": "9094ec545b2be3576c20f46efb93303d199f3f2d68e45ff1f157b97cd7e40a9c"
+    },
+    {
+      "path": "/assets/link-S7LRuTfm.js",
+      "sha256": "6224fe12d0d5aa5ea63c28acaa4a5c49d82b3a137b986781e8821f4541f5fc3d"
+    },
+    {
+      "path": "/assets/matchContext-BXEE_eYU.js",
+      "sha256": "af4efb8dc0eae2b450692d16d15643e64a6c859e885bd9a05a83db51f0da6a81"
+    },
+    {
+      "path": "/assets/meta-C1aW9RFX.js",
+      "sha256": "63dfa9a669821ce3330b8d55d11520e5ce5f4837d6438fb9ceffb199817ca031"
+    },
+    {
+      "path": "/assets/modules-BR_87Lsa.js",
+      "sha256": "5557910bbfd73c9a9baaee960635e956e9c7b79b5f6e340e2e7a8519c1f80a58"
+    },
+    {
+      "path": "/assets/not-found-i5RsCZif.js",
+      "sha256": "57d667bbd7d641de6b5996a24f079c309a620ddba01e59f53cde4a86f16390f0"
+    },
+    {
+      "path": "/assets/preload-helper-BPuYPiQL.js",
+      "sha256": "a26718cfb1bf6930cb59257ac122e9a6de66727f6ecf2d911b93cbd881c6bccc"
+    },
+    {
+      "path": "/assets/root-DLTE-HSj.js",
+      "sha256": "2eb1d17f334d79f5c2b7c68aa45a2b50b46a7b2416a9a0f5e7de6ff7f2430322"
+    },
+    {
+      "path": "/assets/styles-Bw8M8S76.css",
+      "sha256": "3f1891db60735263a3f2b170331aeb2a1c612a2db014cbf024506a7e003ab86d"
+    },
+    {
+      "path": "/assets/useMatch-GpuG7FY3.js",
+      "sha256": "e8d1f6c25a33a698cd14c1b36767e02d028a26a522e2f8ecd387c0e5bae8f5eb"
+    }
+  ],
+  "original_ui_markers": [
+    "Registered orgs",
+    "Search orgs, sections",
+    "Highest-risk organizations",
+    "Organization profile"
+  ],
+  "authenticated_staff_session_exercised": false,
+  "financial_requests": 0
+}

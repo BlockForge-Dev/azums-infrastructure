@@ -1,5 +1,17 @@
 # Provider readiness matrix
 
+Current isolated local acceptance is **PASS**: [source-bound 21 November report](../evidence/local-financial-acceptance/2026-11-21/local-funded-system/README.md), with 266 Rust tests, 147 frontend tests, fifteen backend gates, 53 actual Rust response contracts and a 212-table isolated restore. TEST_USDT and signed simulated screening are confined to the local test harness. These results do not upgrade genuine provider or production approval statuses.
+
+The historical 18 November connectivity table below is not current end-to-end acceptance. This local work has made no new hosted provider requests or privileged changes. See [the current twelve-area acceptance record](local-financial-acceptance.md) and [the local completion worklist](local-completion-worklist.md).
+
+The first accepted browser-enrolled, customer-controlled wallet and fresh possession proof are still pending. The historical operator control exercise is not that acceptance. The expired founder enrollment and consumed creation guard remain closed; neither local cryptographic tests nor existing child metadata creates a new customer wallet.
+
+Native USDC collections, payout/batch state machines, bounded unsigned treasury proposals, signed as-of outcomes, source-backed proposed usage statements and signed webhook infrastructure have local implementation and isolated evidence. Solana company fee sponsorship now has native two-signature messages, durable finite reservations, retained customer proofs, original dispatch checks and actual fee closure. No real fee key, funded account or company allocation is provisioned by this work. A local Solana Devnet to Base Sepolia customer CCTP runtime now passes original-signing, durable-attestation, dispatch-fence and atomic-completion checks; genuine execution is not accepted. Base sponsored payouts have a locally tested original-operation journal and receipt reconciliation, not accepted provider execution. The reverse customer CCTP runtime and genuine USDT processing remain implementation gaps. Accepted financial screening coverage, real funded demonstrations, renewal/tariff/provider approvals, the agreed external webhook receiver and production reliability remain separate acceptance requirements.
+
+The current native financial network set remains Solana Devnet and Base Sepolia with official USDC. Do not invent an official Devnet USDT asset or infer support for a network from historical mainnet fixture records.
+
+## Historical provider observations - 18 November 2026
+
 Statuses are independent: an account can exist while credentials are not configured, connectivity is untested or production approval is absent. Updated from actual provider evidence on 18 November 2026. Local connector checks do not imply hosted product readiness.
 
 | Provider / capability | Account | Azums configuration | Connected | Tested | Production approved |

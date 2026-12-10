@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scope": "STATIC_KNOWN_PREVIEW_CLIENT_IMPORT_GUARD",
+  "runtime_typescript_files_checked": 90,
+  "known_mock_client_imports": [],
+  "arbitrary_mock_data_absence_formally_proven": false,
+  "complementary_hosted_evidence": "hosted-api-key-and-financial-gates.json"
+}

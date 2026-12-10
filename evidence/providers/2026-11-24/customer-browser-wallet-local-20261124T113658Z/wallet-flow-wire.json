@@ -1,0 +1,243 @@
+{
+  "balances": {
+    "environment": "staging",
+    "limit": 200,
+    "wallets": [
+      {
+        "address": "HcnjXtAVZP2bFvSaAAPgx4kMjpuvBeZFgW1x6hEwJr6A",
+        "authorization_method": "browser_key",
+        "browser_public_key": "047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838",
+        "credential_id": "027e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92e",
+        "customer_reference": "browser_customer_qa",
+        "enrollment_id": "2ee3ace8-86a8-4a8a-8880-c440ca04df29",
+        "id": "e56d91dc-8449-4b64-a5a9-eb714f6f01a9",
+        "ledger_credit_created": false,
+        "network": "solana_devnet",
+        "observation": {
+          "address": "HcnjXtAVZP2bFvSaAAPgx4kMjpuvBeZFgW1x6hEwJr6A",
+          "assets": [
+            {
+              "decimal": "1",
+              "decimals": 9,
+              "raw": "1000000000",
+              "spendable_raw": null,
+              "symbol": "SOL",
+              "token_identifier": null
+            },
+            {
+              "decimal": "10",
+              "decimals": 6,
+              "raw": "10000000",
+              "spendable_raw": null,
+              "symbol": "USDC",
+              "token_identifier": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+            },
+            {
+              "decimal": "0",
+              "decimals": 6,
+              "raw": "0",
+              "spendable_raw": null,
+              "symbol": "TEST_USDT",
+              "token_identifier": "C9cmcgqgaD1P1wGjyHpc1SLsHCiD8VHJCKyGciPrGyDe"
+            }
+          ],
+          "atomic_snapshot": false,
+          "finality": "single_provider_reported_finalized",
+          "frozen_token_account_observed": false,
+          "isolated_test_data": true,
+          "ledger_credit_created": false,
+          "native_context": {
+            "slot": 100
+          },
+          "network": "solana_devnet",
+          "network_identity": {
+            "identity": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+            "network": "solana_devnet",
+            "provider": "alchemy",
+            "testnet": true
+          },
+          "provider": "alchemy",
+          "testnet": true,
+          "token_account_count": 1,
+          "token_context": {
+            "slot": 100
+          }
+        },
+        "observed_at": "2026-11-24T11:33:04.847Z",
+        "ownership_verified": true,
+        "state": "connected",
+        "testnet": true
+      }
+    ]
+  },
+  "creation": {
+    "authorization_method": "browser_key",
+    "browser_public_key": "047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838",
+    "creation_options": null,
+    "credential_id": "027e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92e",
+    "customer_reference": "browser_customer_qa",
+    "dispatch_attempts": 1,
+    "expires_at": "2026-11-24T11:43:01.291Z",
+    "id": "2ee3ace8-86a8-4a8a-8880-c440ca04df29",
+    "last_code": "customer_root_and_platform_denials_verified",
+    "mainnet_enabled": false,
+    "provider_suborganization": "a01a1243-f25b-4dc6-8af4-72df0dedcf5f",
+    "provider_wallet": "ba8d0998-daa4-4383-82e7-44bed3c4a5c2",
+    "registration_body": "{\"challenge\":\"JALaU72gAbeJmy80drLqet6j0PXLqH3mgCKU-rKQ5H0\",\"enrollment_id\":\"2ee3ace8-86a8-4a8a-8880-c440ca04df29\",\"org_id\":\"72acf8db-7152-49e5-8ebb-9de6c9bb940b\",\"origin\":\"https://staging.getazums.com\",\"public_key\":\"047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838\",\"purpose\":\"AZUMS_BROWSER_KEY_REGISTRATION_V1\",\"user_id\":\"9d31ea2a-7c30-48e7-906c-973c22aed77a\"}",
+    "state": "connected",
+    "testnet": true,
+    "unexpired": true
+  },
+  "genuine_customer_browser_acceptance": false,
+  "ownership": [
+    {
+      "authorization_method": "browser_key",
+      "authorizes_transactions": false,
+      "browser_public_key": "047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838",
+      "credential_id": "027e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92e",
+      "enrollment_id": "2ee3ace8-86a8-4a8a-8880-c440ca04df29",
+      "organization_id": "72acf8db-7152-49e5-8ebb-9de6c9bb940b",
+      "ownership_verified": true,
+      "request": {
+        "consumed": true,
+        "expires_at_epoch": 1795520284,
+        "id": "7f092566-1fd3-4a11-89c9-9a5065b75566",
+        "original_body": "{\"authorizes_transactions\":false,\"enrollment_id\":\"2ee3ace8-86a8-4a8a-8880-c440ca04df29\",\"nonce\":\"31b743646fc04f4516b15e2021622a9cf703b55a3f9205f380f10aa503606bc6\",\"organization_id\":\"72acf8db-7152-49e5-8ebb-9de6c9bb940b\",\"provider_child\":\"a01a1243-f25b-4dc6-8af4-72df0dedcf5f\",\"provider_wallet\":\"ba8d0998-daa4-4383-82e7-44bed3c4a5c2\",\"public_key\":\"047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838\",\"purpose\":\"AZUMS_BROWSER_KEY_OWNERSHIP_V1\",\"request_id\":\"7f092566-1fd3-4a11-89c9-9a5065b75566\",\"wallet_id\":\"9c38ae42-6d1d-4e3b-91e4-54a55e985efb\"}",
+        "unexpired": true,
+        "wallet_id": "9c38ae42-6d1d-4e3b-91e4-54a55e985efb"
+      },
+      "requires_customer_passkey": false,
+      "rp_id": "staging.getazums.com",
+      "server_now_epoch": 1795519984,
+      "wallet_id": "9c38ae42-6d1d-4e3b-91e4-54a55e985efb"
+    },
+    {
+      "authorization_method": "browser_key",
+      "authorizes_transactions": false,
+      "browser_public_key": "047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838",
+      "credential_id": "027e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92e",
+      "enrollment_id": "2ee3ace8-86a8-4a8a-8880-c440ca04df29",
+      "organization_id": "72acf8db-7152-49e5-8ebb-9de6c9bb940b",
+      "ownership_verified": true,
+      "request": {
+        "consumed": true,
+        "expires_at_epoch": 1795520284,
+        "id": "0acd7583-0896-40a5-a665-83d0431654e8",
+        "original_body": "{\"authorizes_transactions\":false,\"enrollment_id\":\"2ee3ace8-86a8-4a8a-8880-c440ca04df29\",\"nonce\":\"f2d1cb8b0a0e654938ec12910b94978a44b2d0fa833acc1717423381f669f62d\",\"organization_id\":\"72acf8db-7152-49e5-8ebb-9de6c9bb940b\",\"provider_child\":\"a01a1243-f25b-4dc6-8af4-72df0dedcf5f\",\"provider_wallet\":\"ba8d0998-daa4-4383-82e7-44bed3c4a5c2\",\"public_key\":\"047e4b209a27d78941925f6a26d6c3be65cc5425f49634d5dab71fa8e17f80c92ec5d62e1d46c2adc06ba81f832f3a6f790190c591ffdbd5cc1b1b27c11efde838\",\"purpose\":\"AZUMS_BROWSER_KEY_OWNERSHIP_V1\",\"request_id\":\"0acd7583-0896-40a5-a665-83d0431654e8\",\"wallet_id\":\"e56d91dc-8449-4b64-a5a9-eb714f6f01a9\"}",
+        "unexpired": true,
+        "wallet_id": "e56d91dc-8449-4b64-a5a9-eb714f6f01a9"
+      },
+      "requires_customer_passkey": false,
+      "rp_id": "staging.getazums.com",
+      "server_now_epoch": 1795519984,
+      "wallet_id": "e56d91dc-8449-4b64-a5a9-eb714f6f01a9"
+    }
+  ],
+  "private_customer_key_sent_to_backend": false,
+  "provider": {
+    "customer_signatures": 2,
+    "customer_workspaces_created": 1,
+    "duplicate_submissions": 0,
+    "ledger_effects": 2,
+    "platform_signature_denials": 2,
+    "screening_requests": 2,
+    "simulated_provider": true,
+    "submission_calls": 2,
+    "token_totals": {
+      "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": "10000000"
+    }
+  },
+  "real_provider_requests": 0,
+  "scope": "LOCAL_SIMULATED_PROVIDERS_REAL_RUST_HANDLERS_AND_POSTGRESQL",
+  "status": "PASS_ISOLATED_BROWSER_WALLET_WORKFLOW",
+  "transfers": [
+    {
+      "dispatch_enabled": true,
+      "environment": "staging",
+      "limit": 100,
+      "organization_id": "72acf8db-7152-49e5-8ebb-9de6c9bb940b",
+      "real_money_enabled": false,
+      "transfers": [
+        {
+          "amount_raw": "1000001",
+          "asset": "USDC",
+          "created_at": "2026-11-24T11:33:05+00:00",
+          "customer_signature_retained": false,
+          "decimals": 6,
+          "dispatch_attempts": 1,
+          "execution_model": "native_transaction",
+          "execution_outcome": "succeeded",
+          "expires_at": "2026-11-24T11:38:04+00:00",
+          "fee_sponsored": false,
+          "fee_unit": "lamports",
+          "id": "18e2e54e-4f39-418f-8073-30d0bfcb0ed0",
+          "kind": "payout",
+          "ledger_credit_created": false,
+          "max_fee_raw": "5000",
+          "merchant_reference": "browser_0",
+          "network": "solana_devnet",
+          "network_fee": {
+            "complete": true,
+            "execution_raw": "5000",
+            "total_raw": "5000",
+            "unit": "lamports"
+          },
+          "recipient": "DFM1hwbXcgK4GBdvH3EvhVRW1XJVN4jvqzSqW7D5qodQ",
+          "signing_activity_id": "9673dfbc-001c-4505-bb03-202695e34efc",
+          "signing_attempts": 1,
+          "signing_status": "ACTIVITY_STATUS_COMPLETED",
+          "smart_account_id": null,
+          "state": "finalized",
+          "testnet": true,
+          "transaction_id": "4FPfDRmhPtZoo6wBrN9KcZZrQFKjz6qcBkXGCZJDSWeE4AEUczHrsyKusHcCK8r7vNaBPCP7GZwyv1nHaVi863sG",
+          "user_operation_hash": null,
+          "wallet_id": "e56d91dc-8449-4b64-a5a9-eb714f6f01a9"
+        }
+      ]
+    },
+    {
+      "dispatch_enabled": true,
+      "environment": "staging",
+      "limit": 100,
+      "organization_id": "72acf8db-7152-49e5-8ebb-9de6c9bb940b",
+      "real_money_enabled": false,
+      "transfers": [
+        {
+          "amount_raw": "1000001",
+          "asset": "USDC",
+          "created_at": "2026-11-24T11:33:05+00:00",
+          "customer_signature_retained": false,
+          "decimals": 6,
+          "dispatch_attempts": 1,
+          "execution_model": "native_transaction",
+          "execution_outcome": "succeeded",
+          "expires_at": "2026-11-24T11:38:05+00:00",
+          "fee_sponsored": false,
+          "fee_unit": "lamports",
+          "id": "9940ce99-9aa9-48af-89f2-82b058ea8fe6",
+          "kind": "payout",
+          "ledger_credit_created": false,
+          "max_fee_raw": "5000",
+          "merchant_reference": "browser_1",
+          "network": "solana_devnet",
+          "network_fee": {
+            "complete": true,
+            "execution_raw": "5000",
+            "total_raw": "5000",
+            "unit": "lamports"
+          },
+          "recipient": "DFM1hwbXcgK4GBdvH3EvhVRW1XJVN4jvqzSqW7D5qodQ",
+          "signing_activity_id": null,
+          "signing_attempts": 1,
+          "signing_status": null,
+          "smart_account_id": null,
+          "state": "finalized",
+          "testnet": true,
+          "transaction_id": "3YVHHunMu4XM4VwKnc5yEUjzTWiBWmitKCimsXSkHeRUSa7sdQGdeVpFrvVti7wsrxypDTNFB3cugMJSaqAomwaQ",
+          "user_operation_hash": null,
+          "wallet_id": "e56d91dc-8449-4b64-a5a9-eb714f6f01a9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_FINAL_LOCAL_UI_GATE_AND_PREPARED_ACTIONS_ONLY",
+  "frontend_source_sha256": "c78eaf2d3100f9aaf2ee963459291268126a037e96712200f219e87afb186c03",
+  "backend_source_unchanged": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image": {
+    "status": "PASS_LOCAL_ISOLATED_UI_BUILD_AND_IMAGE_STARTUP",
+    "frontend_source_sha256": "c78eaf2d3100f9aaf2ee963459291268126a037e96712200f219e87afb186c03",
+    "backend_source_unchanged": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+    "manifest_digest": "sha256:b5e663f7a6426ac8bb5ede737e2fc862f23a39c50c804b0ce504ea37bd6e82e0",
+    "config_digest": "sha256:5ad25d3965ee33024c2eedf8e78ea6f1eabc038317f9aa859d6617087e73399b",
+    "tag": "azums-wallet-ui:c78eaf2d3100",
+    "archive_sha256": "610b56ed41324c79ee220f0b4c05996fb4872185664d77ace40a7d28c3d7b9e3",
+    "archive_bytes": 82852352,
+    "runtime_user": "node",
+    "local_http_status": 200,
+    "build_environment": "whitelisted public Windows runtime variables; no provider/billing variables",
+    "docker_build_network": "none",
+    "runtime_network": "none",
+    "no_credentials_mounted": true,
+    "compiled_files": 171,
+    "source_unchanged": true,
+    "provider_requests": 0,
+    "uploaded": false,
+    "deployed": false,
+    "pushed": false,
+    "elapsed_seconds": 110.903,
+    "limits": [
+      "Anonymous local presentation startup only; no authenticated customer or real provider acceptance.",
+      "Local content revision is a source digest, not a Git commit."
+    ]
+  },
+  "tests": {
+    "success": true,
+    "numPassedTests": 149,
+    "numFailedTests": 0,
+    "numPendingTests": 15,
+    "numTotalTests": 164,
+    "numPassedTestSuites": 48,
+    "numPendingTestSuites": 0
+  },
+  "control_tests": 44,
+  "ui_request_sha256": "339498bf3d7917e636a63fdc74630c1f7ba3d8f76ebc0cb3141c46cec2aee716",
+  "enrollment_request_sha256": "31e50199d1cc4cc009064c692c820062d5e9734c4934d1496b3d0e95f5120f22",
+  "deployed": false,
+  "provider_queries": 0,
+  "new_enrollment_window_open": false,
+  "new_wallet_created": false,
+  "full_rsg02_complete": false,
+  "retained_failures": [
+    "Earlier isolated runs lacked two original relative test fixtures; exact originals were copied without changing their assertions.",
+    "Concurrent compiler/test load hit one existing 5-second test timeout. Sequential one-worker final regression passed with original timeouts.",
+    "New test typing/Windows line endings were corrected and final lint, TypeScript, full tests and image build repeated.",
+    "Earlier UI build artifacts remain retained and are superseded by this source-bound candidate."
+  ]
+}

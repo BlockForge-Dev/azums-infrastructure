@@ -1,0 +1,14 @@
+test_absent_transport_proof_stops_before_any_binding_or_session (test_wallet_transport_gate.TransportGate.test_absent_transport_proof_stops_before_any_binding_or_session) ... ok
+test_claimed_success_with_browser_security_bypass_is_rejected (test_wallet_transport_gate.TransportGate.test_claimed_success_with_browser_security_bypass_is_rejected) ... ok
+test_csp_only_permission_cannot_be_promoted_to_transport_acceptance (test_wallet_transport_gate.TransportGate.test_csp_only_permission_cannot_be_promoted_to_transport_acceptance) ... ok
+test_dashboard_self_policy_blocks_cross_origin_api (test_wallet_transport_preflight.TransportPolicy.test_dashboard_self_policy_blocks_cross_origin_api) ... ok
+test_default_policy_applies_if_connect_missing (test_wallet_transport_preflight.TransportPolicy.test_default_policy_applies_if_connect_missing) ... ok
+test_empty_none_and_other_scheme_block (test_wallet_transport_preflight.TransportPolicy.test_empty_none_and_other_scheme_block) ... ok
+test_explicit_target_and_https_scheme (test_wallet_transport_preflight.TransportPolicy.test_explicit_target_and_https_scheme) ... ok
+test_ports_paths_and_first_duplicate_are_checked (test_wallet_transport_preflight.TransportPolicy.test_ports_paths_and_first_duplicate_are_checked) ... ok
+test_wildcard_and_host_boundaries (test_wallet_transport_preflight.TransportPolicy.test_wildcard_and_host_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.034s
+
+OK

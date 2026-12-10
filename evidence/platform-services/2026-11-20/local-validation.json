@@ -1,0 +1,107 @@
+{
+  "scope": "CURRENT_SOURCE_LOCAL_CHECKS",
+  "source_base_commit": "fb18d3d1c40cc5c11fa1a0d5e507883526dac3b1",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.41
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 44.75,
+      "tests_passed": 151,
+      "ignored": 3
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 31.54
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_commercial_payments.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 67.06
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_frontend_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.56
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_commercial_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.6
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_provider_frontend.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.36
+    },
+    {
+      "command": [
+        "python",
+        "tools/secret_scan.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 45.46
+    }
+  ],
+  "status": "PASS",
+  "frontend": {
+    "typecheck": "PASS",
+    "vitest_files_passed": 18,
+    "vitest_tests_passed": 89,
+    "production_build": "PASS",
+    "financial_provider_requests": 0
+  },
+  "scope_note": "151 current-source Rust tests, 3 explicitly ignored DB tests in the default suite; the commercial PostgreSQL suite was separately executed. The frozen financial-model demo is separate evidence.",
+  "source_sha256": {
+    "crates/identity/src/services.rs": "94bf514f7b5f89923b8253791f3445370f67955d4c94c3904a1e281e0ab073b9",
+    "crates/identity/src/workflows.rs": "8005b52ce3177a6bfd0c69ddf85c55e7b510cda9ddef6496315a616fdc384789",
+    "crates/identity/src/workflows/tests.rs": "25ea9297d5131ed43ff7a37c34d8d687d8f7f9f6513baae005e5c536162790be",
+    "apps/web/src/api/workflows.ts": "fb5b6b00c7e585beac707c79880ed071ba17512c5d9d3e1ee5ff23c6c9c1d2bf",
+    "apps/web/src/components/connected/workflow-activity.tsx": "0facf1507e085b96e21b7dd0e77489e35805399c55075229ab1ef92eda17d847",
+    "apps/web/src/components/connected/service-guide.tsx": "a17619d35ac313e552aa7988c1558b53b19a8dc7dff0ef02cb683dde4e80f021",
+    "tools/platform_reliability_demo.py": "cd98dceb9cf31a9617bce67ab44308629456d2115e71c959421ff3814b012a63",
+    "tools/workflows_frontend_contract.py": "b48cdba631ea8b7cc4a16e4edb11c705ae3031b749e13cb73235550ff4866f0d",
+    "docs/contracts/real-service.openapi.json": "bd1d241de3263dbe98fb7821358b3dc57de1fff795e8ab629aa1849bc9634204"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "query": "whoami",
+    "request_sha256": "11e8a2437bd1775ec50d6f968cbbe38ee2afe79765ffd06d8cf9aec459a582c9",
+    "wire_response_digest_observed_by_operator": "a8a72a9d550f50c5ec66b0f68201c4aad3e52257547899dc651d994bf35e876f",
+    "canonical_decoded_response_sha256": "a8a72a9d550f50c5ec66b0f68201c4aad3e52257547899dc651d994bf35e876f"
+  },
+  {
+    "query": "get_organization_configs",
+    "request_sha256": "11e8a2437bd1775ec50d6f968cbbe38ee2afe79765ffd06d8cf9aec459a582c9",
+    "wire_response_digest_observed_by_operator": "75f58e9ac22a7ca3ef008376bb6bd42de2c35180e1e0da13aebd5d340eeda50e",
+    "canonical_decoded_response_sha256": "75f58e9ac22a7ca3ef008376bb6bd42de2c35180e1e0da13aebd5d340eeda50e"
+  },
+  {
+    "query": "list_policies",
+    "request_sha256": "11e8a2437bd1775ec50d6f968cbbe38ee2afe79765ffd06d8cf9aec459a582c9",
+    "wire_response_digest_observed_by_operator": "cd59036f92de48974d69907bc470ba06f9a27cbf83dea3582fc895678fca4164",
+    "canonical_decoded_response_sha256": "cd59036f92de48974d69907bc470ba06f9a27cbf83dea3582fc895678fca4164"
+  },
+  {
+    "query": "list_activities",
+    "request_sha256": "cabaa86f811f1791553858c18d36143b7912f986756ed34718f3563bf9586e5e",
+    "wire_response_digest_observed_by_operator": "24203504f7531130aa51d2a0d30ad9190742f65e3d360d532c65f0fafc5b942c",
+    "canonical_decoded_response_sha256": "fc9c7d6a917f0f105a3d291d1725b2306003b182e5c62f06910113d773aa4fd4"
+  },
+  {
+    "query": "list_suborgs",
+    "request_sha256": "cabaa86f811f1791553858c18d36143b7912f986756ed34718f3563bf9586e5e",
+    "wire_response_digest_observed_by_operator": "29fdd87b7db02d2c98c7a10c94bb1422236611c97d5adb582c4b73a15656964e",
+    "canonical_decoded_response_sha256": "29fdd87b7db02d2c98c7a10c94bb1422236611c97d5adb582c4b73a15656964e"
+  },
+  {
+    "query": "list_suborgs",
+    "request_sha256": "2439544cfa82912fc5e11892e055bdefe58c747dd0305254d2ccd84e327f714e",
+    "wire_response_digest_observed_by_operator": "60ec104cf351bd752e02b2da396f70b305f653888ed50b7607d296c90d3e318f",
+    "canonical_decoded_response_sha256": "60ec104cf351bd752e02b2da396f70b305f653888ed50b7607d296c90d3e318f"
+  }
+]

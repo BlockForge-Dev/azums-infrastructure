@@ -1,0 +1,551 @@
+--- schema70/crates/identity/src/manual_reconciliation.rs
++++ schema71/crates/identity/src/manual_reconciliation.rs
+@@ -112,7 +112,7 @@
+         if original!=aid{return Err("original activity cannot be substituted");}
+         println!("{}",json!({"attempt_id":attempt,"activity_id":aid,"provider_child":child,"provider_wallet":wallet,"response_sha256":sha,"retained_resolution":true,"as_of_only":true,"provider_request_submitted":false}));return Ok(());
+     }
+-    let row=db::query("SELECT g.*,e.id AS enrollment_id,e.credential_id,g.before_child_ids::text AS before_document,floor(extract(epoch FROM g.armed_at)*1000)::bigint AS armed_epoch,floor(extract(epoch FROM g.expires_at)*1000)::bigint AS expires_epoch FROM turnkey_oneoff_creations g JOIN native_wallet_enrollments e ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id WHERE g.id=$1 AND g.dispatch_attempts=1 AND g.state IN ('reserved','unknown') AND e.state='awaiting_manual_approval'")
++    let row=db::query("SELECT g.*,e.id AS enrollment_id,e.credential_id,g.before_child_ids::text AS before_document,floor(extract(epoch FROM g.armed_at)*1000)::bigint AS armed_epoch,floor(extract(epoch FROM g.expires_at)*1000)::bigint AS expires_epoch FROM turnkey_oneoff_creations g JOIN native_wallet_enrollments e ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id WHERE g.id=$1 AND g.dispatch_attempts=1 AND g.state IN ('reserved','unknown') AND (e.state='awaiting_manual_approval' OR (e.state='expired' AND EXISTS(SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=g.id AND i.intent_sha256=g.intent_sha256 AND turnkey_finalization_intent_matches(e,i) AND g.armed_at>=to_timestamp(i.issued_epoch) AND g.expires_at<=to_timestamp(i.expires_epoch) AND g.reserved_at>=g.armed_at AND g.reserved_at<g.expires_at)))")
+         .bind(attempt).fetch_optional(pool).await.map_err(|_|"original consumed handoff unavailable")?.ok_or("original consumed handoff required")?;
+     let parent: Uuid = row
+         .try_get("provider_parent")
+--- schema70/crates/identity/src/native_wallets.rs
++++ schema71/crates/identity/src/native_wallets.rs
+@@ -581,7 +581,12 @@
+             ));
+         }
+     }
+-    db::query("UPDATE native_wallet_enrollments SET state='connected',provider_suborganization=$3,provider_wallet=$4,provider_customer_root=$5,last_code=$6,updated_at=now() WHERE organization_id=$1 AND id=$2 AND state IN ('dispatching','unknown_outcome','connected','awaiting_manual_approval')").bind(org).bind(id).bind(child).bind(wallet).bind(root).bind(if manual_resolution.is_some(){"customer_root_and_manual_device_approval_verified"}else{"customer_root_and_platform_denials_verified"}).execute(&mut *tx).await?;
++    let connected=db::query("UPDATE native_wallet_enrollments SET state='connected',provider_suborganization=$3,provider_wallet=$4,provider_customer_root=$5,last_code=$6,updated_at=now() WHERE organization_id=$1 AND id=$2 AND (state IN ('dispatching','unknown_outcome','connected','awaiting_manual_approval') OR (state='expired' AND $7 AND turnkey_finalization_resolution_ready(native_wallet_enrollments)))").bind(org).bind(id).bind(child).bind(wallet).bind(root).bind(if manual_resolution.is_some(){"customer_root_and_manual_device_approval_verified"}else{"customer_root_and_platform_denials_verified"}).bind(manual_resolution.is_some()).execute(&mut *tx).await?.rows_affected();
++    if connected != 1 {
++        return Err(conflict(
++            "original verified wallet connection is unavailable",
++        ));
++    }
+     audit(
+         &mut tx,
+         Some(org),
+--- schema70/crates/identity/src/provider_oneoff.rs
++++ schema71/crates/identity/src/provider_oneoff.rs
+@@ -21,7 +21,7 @@
+     )
+     .map_err(|_| "customer public registration invalid")?;
+     let original = attestation.registration_json()?;
+-    db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND state='awaiting_manual_approval' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND expires_at>clock_timestamp() AND manual_attempt_id=$5 AND manual_parent=$6)")
++    db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments WHERE id=$1 AND organization_id=$2 AND created_by=$3 AND environment='staging' AND dispatch_attempts=0 AND attestation_sha256=$4 AND expected_origin='https://staging.getazums.com' AND manual_attempt_id=$5 AND manual_parent=$6 AND ((state='awaiting_manual_approval' AND expires_at>clock_timestamp()) OR (state IN ('awaiting_manual_approval','expired') AND turnkey_accepted_registration(native_wallet_enrollments) AND provider_suborganization IS NULL AND provider_wallet IS NULL AND provider_customer_root IS NULL AND provider_activity IS NULL)))")
+         .bind(plan.enrollment_id).bind(plan.organization_id).bind(plan.owner_id).bind(crypto::hash(&original)).bind(plan.id).bind(plan.provider_parent)
+         .fetch_one(pool).await.map_err(|_| "customer enrollment verification unavailable")
+ }
+@@ -126,7 +126,7 @@
+         .begin()
+         .await
+         .map_err(|_| "guard storage unavailable")?;
+-    let changed=db::query("UPDATE turnkey_oneoff_creations g SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at AND turnkey_continuation_dispatch_allowed(g.id) AND EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp()) AND EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent AND e.state='awaiting_manual_approval' AND e.dispatch_attempts=0 AND e.expires_at>clock_timestamp())")
++    let changed=db::query("UPDATE turnkey_oneoff_creations g SET state='reserved',dispatch_attempts=1,reserved_at=clock_timestamp() WHERE id=$1 AND intent_sha256=$2 AND state='prepared' AND dispatch_attempts=0 AND closed_at IS NULL AND clock_timestamp()>=armed_at AND clock_timestamp()<expires_at AND turnkey_continuation_dispatch_allowed(g.id) AND EXISTS(SELECT 1 FROM turnkey_oneoff_watchdog_ticks WHERE observed_at>clock_timestamp()-interval '30 seconds' AND observed_at<=clock_timestamp()) AND EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent AND e.dispatch_attempts=0 AND ((e.state='awaiting_manual_approval' AND e.expires_at>clock_timestamp()) OR turnkey_finalization_registration_ready(e)))")
+         .bind(id).bind(sha).execute(&mut *tx).await.map_err(|_|"reservation rejected")?.rows_affected();
+     if changed != 1 {
+         return Err("original allowance consumed, expired or changed; reconcile without retry");
+@@ -254,7 +254,7 @@
+             if let Some(ref approval) = continuation {
+                 approval.persist(&mut tx).await?;
+             }
+-            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at,provider_root) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,LEAST(clock_timestamp()+interval '15 minutes',expires_at,COALESCE(to_timestamp($12::bigint),expires_at)),$11 FROM native_wallet_enrollments WHERE id=$10 AND expires_at>clock_timestamp()").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).bind(plan.enrollment_id).bind(provider_root).bind(continuation.as_ref().map(|a|a.expires_epoch())).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
++            db::query("INSERT INTO turnkey_oneoff_creations(id,organization_id,owner_id,provider_parent,activity_type,child_name,intent_document,intent_sha256,before_child_ids,before_sha256,expires_at,provider_root) SELECT $1,$2,$3,$4,'ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V8',$5,$6,$7,$8::text::jsonb,$9,LEAST(clock_timestamp()+interval '15 minutes',CASE WHEN EXISTS(SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=$1 AND turnkey_finalization_intent_matches(native_wallet_enrollments,i)) THEN to_timestamp($12::bigint) ELSE expires_at END,COALESCE(to_timestamp($12::bigint),expires_at)),$11 FROM native_wallet_enrollments WHERE id=$10 AND (expires_at>clock_timestamp() OR turnkey_finalization_registration_ready(native_wallet_enrollments))").bind(plan.id).bind(plan.organization_id).bind(plan.owner_id).bind(plan.provider_parent).bind(plan.parameters["subOrganizationName"].as_str()).bind(document).bind(&sha).bind(&snapshot).bind(crypto::hash(&snapshot)).bind(plan.enrollment_id).bind(provider_root).bind(continuation.as_ref().map(|a|a.expires_epoch())).execute(&mut *tx).await.map_err(|_|"one-off target already exists or reviewed intent changed")?;
+             db::query("INSERT INTO turnkey_oneoff_events(attempt_id,event,evidence_sha256) VALUES($1,'armed',$2)").bind(plan.id).bind(sha).execute(&mut *tx).await.map_err(|_|"arming audit unavailable")?;
+             tx.commit()
+                 .await
+@@ -391,7 +391,9 @@
+         'disposition_approval_sha256',i.evidence_document::jsonb->>'disposition_approval_sha256',
+         'evidence_sha256',i.evidence_sha256,'registration_sha256',i.registration_sha256,
+         'scope_approval_sha256',a.founder_approval_sha256,'intent_approval_sha256',i.founder_approval_sha256,
+-        'intent_sha256',i.intent_sha256,'scope_expires_epoch',a.expires_epoch,'intent_expires_epoch',i.expires_epoch
++        'intent_sha256',i.intent_sha256,'scope_expires_epoch',a.expires_epoch,'intent_expires_epoch',i.expires_epoch,
++        'accepted_registration_finalization',i.accepted_registration_finalization,'finalization_issued_epoch',i.issued_epoch,
++        'finalization_expires_epoch',i.expires_epoch,'finalization_original_scope_expired',i.issued_epoch>=a.expires_epoch
+       ) FROM turnkey_continuation_approvals a JOIN turnkey_continuation_intents i ON i.continuation_id=a.id
+         JOIN turnkey_oneoff_creations p ON p.id=a.predecessor_id WHERE a.candidate_id=g.id)
+     )::text FROM turnkey_oneoff_creations g WHERE g.id=$1"#).bind(id).fetch_one(pool).await.map_err(|_|"original guard record unavailable")?;
+--- schema70/crates/identity/src/wallet_continuation.rs
++++ schema71/crates/identity/src/wallet_continuation.rs
+@@ -393,6 +393,8 @@
+     founder_approval_sha256: String,
+     issued_epoch: u64,
+     expires_epoch: u64,
++    #[serde(default)]
++    accepted_registration_finalization: bool,
+ }
+ pub(super) struct PreparedIntent {
+     a: IntentApproval,
+@@ -406,8 +408,8 @@
+         &self,
+         conn: &mut PgConnection,
+     ) -> std::result::Result<(), &'static str> {
+-        db::query("INSERT INTO turnkey_continuation_intents(candidate_id,continuation_id,intent_sha256,registration_sha256,founder_approval_sha256,evidence_document,evidence_sha256,issued_epoch,expires_epoch) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)")
+-            .bind(self.a.candidate_id).bind(self.a.continuation_id).bind(&self.a.intent_sha256).bind(&self.a.registration_sha256).bind(&self.a.founder_approval_sha256).bind(&self.proof.document).bind(crypto::hash(&self.proof.document)).bind(self.a.issued_epoch as i64).bind(self.a.expires_epoch as i64).execute(conn).await.map_err(|_|"exact fresh intent approval unavailable")?;
++        db::query("INSERT INTO turnkey_continuation_intents(candidate_id,continuation_id,intent_sha256,registration_sha256,founder_approval_sha256,evidence_document,evidence_sha256,issued_epoch,expires_epoch,accepted_registration_finalization) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)")
++            .bind(self.a.candidate_id).bind(self.a.continuation_id).bind(&self.a.intent_sha256).bind(&self.a.registration_sha256).bind(&self.a.founder_approval_sha256).bind(&self.proof.document).bind(crypto::hash(&self.proof.document)).bind(self.a.issued_epoch as i64).bind(self.a.expires_epoch as i64).bind(self.a.accepted_registration_finalization).execute(conn).await.map_err(|_|"exact fresh intent approval unavailable")?;
+         Ok(())
+     }
+ }
+@@ -460,9 +462,12 @@
+         || a.expires_epoch <= now()
+         || a.expires_epoch <= a.issued_epoch
+         || a.expires_epoch - a.issued_epoch > 900
+-        || a.expires_epoch > expires as u64
++        || (!a.accepted_registration_finalization && a.expires_epoch > expires as u64)
+     {
+         return Err("fresh exact founder intent approval required; no arming");
++    }
++    if a.accepted_registration_finalization {
++        finalization::validate(pool, config, &a, expires as u64).await?;
+     }
+     let reused:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM turnkey_original_case_dispositions WHERE attempt_id=$1 AND founder_approval_sha256=$2)").bind(predecessor).bind(&a.founder_approval_sha256).fetch_one(pool).await.map_err(|_|"original review binding unavailable")?;
+     if reused {
+@@ -474,6 +479,7 @@
+ #[cfg(test)]
+ mod tests;
+ 
++mod finalization;
+ mod preparation_replacement;
+ pub(super) async fn replace_preparation(
+     pool: &PgPool,
+--- schema70/crates/identity/src/wallet_continuation/finalization.rs
++++ schema71/crates/identity/src/wallet_continuation/finalization.rs
+@@ -0,0 +1,88 @@
++//! A fresh creation window for one already accepted, undispatched registration.
++//! No provider request, signing method, credential replacement or audit export.
++use super::*;
++
++pub(super) const CANDIDATE: &str = "314db30e-3943-47f9-9409-8db7f479451b";
++pub(super) const ENROLLMENT: &str = "9742feda-e642-423e-b492-e6fbecb075f3";
++pub(super) const CONTINUATION: &str = "e49d57b6-a3e0-4fba-b438-fbbdabf17b81";
++pub(super) const INTENT: &str = "98ec4471c74dcadf92280429ea4e877bedd7521c4f95d21375f763e7a4dc3f7d";
++
++fn exact(a: &IntentApproval, original_expiry: u64, epoch: u64) -> bool {
++    a.accepted_registration_finalization
++        && a.candidate_id.to_string() == CANDIDATE
++        && a.continuation_id.to_string() == CONTINUATION
++        && a.intent_sha256 == INTENT
++        && original_expiry <= epoch
++        && a.issued_epoch >= original_expiry
++        && a.issued_epoch <= epoch
++        && a.expires_epoch > epoch
++        && a.expires_epoch > a.issued_epoch
++        && a.expires_epoch - a.issued_epoch <= 900
++}
++
++pub(super) async fn validate(
++    pool: &PgPool,
++    config: &Config,
++    a: &IntentApproval,
++    original_expiry: u64,
++) -> std::result::Result<(), &'static str> {
++    if config.environment != "staging"
++        || std::env::var("AZUMS_ACCEPTED_PASSKEY_FINALIZATION_ENABLED").as_deref() != Ok("true")
++        || !exact(a, original_expiry, now())
++    {
++        return Err("fresh separately scoped accepted-registration authorization required");
++    }
++    // Only an aggregate predicate leaves PostgreSQL. Audit and credential rows
++    // remain on the server. The SQL trigger repeats these checks under lock.
++    let valid: bool = db::query_scalar("SELECT EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.id=$1 AND e.manual_attempt_id=$2 AND e.attestation_sha256=$3 AND e.state IN ('awaiting_manual_approval','expired') AND e.provider_suborganization IS NULL AND e.provider_wallet IS NULL AND e.provider_customer_root IS NULL AND e.provider_activity IS NULL AND e.expires_at<=to_timestamp($4::bigint) AND turnkey_accepted_registration(e) AND NOT EXISTS(SELECT 1 FROM turnkey_oneoff_creations g WHERE g.id=e.manual_attempt_id) AND NOT EXISTS(SELECT 1 FROM turnkey_oneoff_resolutions r WHERE r.organization_id=e.organization_id) AND NOT EXISTS(SELECT 1 FROM native_wallet_accounts w WHERE w.organization_id=e.organization_id))")
++        .bind(Uuid::parse_str(ENROLLMENT).map_err(|_| "fixed registration invalid")?)
++        .bind(a.candidate_id).bind(&a.registration_sha256).bind(a.issued_epoch as i64)
++        .fetch_one(pool).await.map_err(|_| "accepted registration verification unavailable")?;
++    if !valid {
++        return Err("original timely accepted registration or undispatched state unavailable");
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn request() -> IntentApproval {
++        serde_json::from_value(json!({"continuation_id":CONTINUATION,"candidate_id":CANDIDATE,
++            "intent_sha256":INTENT,"registration_sha256":"a".repeat(64),"founder_approval_sha256":"b".repeat(64),
++            "issued_epoch":1000,"expires_epoch":1900,"accepted_registration_finalization":true}))
++            .unwrap_or_else(|_| panic!("isolated finalization request"))
++    }
++
++    #[test]
++    fn separate_window_is_exact_and_bounded_without_rewriting_old_expiry() {
++        assert!(exact(&request(), 999, 1000));
++        assert!(!exact(&request(), 1001, 1000));
++        assert!(!exact(&request(), 999, 1900));
++    }
++
++    #[test]
++    fn changed_target_unreviewed_kind_and_extended_window_are_rejected() {
++        let mut a = request();
++        a.candidate_id = Uuid::new_v4();
++        assert!(!exact(&a, 999, 1000));
++        a = request();
++        a.accepted_registration_finalization = false;
++        assert!(!exact(&a, 999, 1000));
++        a = request();
++        a.expires_epoch = 1901;
++        assert!(!exact(&a, 999, 1000));
++        a = request();
++        a.intent_sha256 = "c".repeat(64);
++        assert!(!exact(&a, 999, 1000));
++    }
++
++    #[test]
++    fn legacy_exact_intent_never_opt_in_implicitly() {
++        let a: IntentApproval = serde_json::from_value(json!({"continuation_id":CONTINUATION,"candidate_id":CANDIDATE,
++            "intent_sha256":INTENT,"registration_sha256":"a".repeat(64),"founder_approval_sha256":"b".repeat(64),
++            "issued_epoch":1000,"expires_epoch":1900})).unwrap_or_else(|_| panic!("legacy input"));
++        assert!(!a.accepted_registration_finalization);
++    }
++}
+--- schema70/crates/platform/src/database.rs
++++ schema71/crates/platform/src/database.rs
+@@ -102,6 +102,7 @@
+         "turnkey_continuation_approvals",
+         "turnkey_continuation_intents",
+         "turnkey_preparation_abandonments",
++        "turnkey_registration_reopens",
+     ] {
+         let deny:bool=sqlx::query_scalar("SELECT NOT (pg_catalog.has_table_privilege(current_user,$1,'UPDATE') OR pg_catalog.has_table_privilege(current_user,$1,'DELETE') OR pg_catalog.has_table_privilege(current_user,$1,'TRUNCATE') OR pg_catalog.has_table_privilege(current_user,$1,'TRIGGER') OR ($2 AND pg_catalog.has_table_privilege(current_user,$1,'INSERT')))")
+             .bind(format!("public.{table}")).bind(matches!(access,Access::Runtime)).fetch_one(pool).await.map_err(|_|"operator table authority unavailable")?;
+--- schema70/crates/platform/src/lib.rs
++++ schema71/crates/platform/src/lib.rs
+@@ -619,6 +619,15 @@
+                 MigrationType::Simple,
+                 Cow::Borrowed(include_str!(
+                     "../../../migrations/0070_unsigned_registration_reopen.sql"
++                )),
++                false,
++            ),
++            Migration::new(
++                71,
++                Cow::Borrowed("separate accepted registration finalization window"),
++                MigrationType::Simple,
++                Cow::Borrowed(include_str!(
++                    "../../../migrations/0071_accepted_registration_finalization.sql"
+                 )),
+                 false,
+             ),
+--- schema70/infra/rsg02/staging-database-roles.grants.sql
++++ schema71/infra/rsg02/staging-database-roles.grants.sql
+@@ -1,4 +1,4 @@
+--- Apply after all 70 migrations, as the separate schema owner/admin.
++-- Apply after all 71 migrations, as the separate schema owner/admin.
+ -- Include staging-runtime-tables.sql in the SAME transaction before COMMIT.
+ BEGIN;
+ SET LOCAL lock_timeout='5s';
+@@ -6,7 +6,7 @@
+ DO $$ BEGIN
+  IF current_database()<>'azums_staging' OR NOT EXISTS(SELECT 1 FROM public.azums_environment WHERE singleton AND environment='staging')
+  THEN RAISE EXCEPTION 'exact staging database/environment required'; END IF;
+- IF (SELECT count(*) FROM public._sqlx_migrations WHERE success)<>70 OR (SELECT max(version) FROM public._sqlx_migrations)<>70
++ IF (SELECT count(*) FROM public._sqlx_migrations WHERE success)<>71 OR (SELECT max(version) FROM public._sqlx_migrations)<>71
+  THEN RAISE EXCEPTION 'exact successful migration prefix required'; END IF;
+  IF EXISTS(SELECT 1 FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.prosecdef)
+  THEN RAISE EXCEPTION 'unreviewed security-definer function'; END IF;
+@@ -48,3 +48,6 @@
+ 
+ GRANT SELECT ON public.turnkey_registration_reopens TO azums_staging_runtime,azums_staging_wallet_operator;
+ GRANT INSERT ON public.turnkey_registration_reopens TO azums_staging_wallet_operator;
++
++-- Only the acceptance predicate metadata, never audit details.
++GRANT SELECT(organization_id,actor_id,action,object_id,created_at) ON public.iam_audit TO azums_staging_wallet_operator;
+--- schema70/migrations/0071_accepted_registration_finalization.sql
++++ schema71/migrations/0071_accepted_registration_finalization.sql
+@@ -0,0 +1,182 @@
++-- A previously accepted registration is not a fresh, unapproved credential.
++-- This helper validates identity and the original timely acceptance event only.
++-- It does not authorize a provider request, reset a guard or extend an old date.
++ALTER TABLE turnkey_continuation_intents ADD COLUMN accepted_registration_finalization boolean NOT NULL DEFAULT false;
++
++CREATE FUNCTION turnkey_accepted_registration(e native_wallet_enrollments)
++RETURNS boolean LANGUAGE sql VOLATILE AS $$
++ SELECT e.id='9742feda-e642-423e-b492-e6fbecb075f3'
++ AND e.organization_id='ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8'
++ AND e.created_by='163af4f1-ed18-4aad-ba8f-a791e2464c2e'
++ AND e.manual_attempt_id='314db30e-3943-47f9-9409-8db7f479451b'
++ AND e.manual_parent='60d45888-5f74-48f4-bfcf-104c6ff09050'
++ AND e.environment='staging' AND e.expected_origin='https://staging.getazums.com'
++ AND e.credential_id IS NOT NULL AND e.attestation_sha256 IS NOT NULL AND e.attestation_cipher IS NOT NULL
++ AND e.dispatch_attempts=0 AND e.approval_id IS NULL
++ AND EXISTS(SELECT 1 FROM iam_audit a WHERE a.organization_id=e.organization_id
++   AND a.actor_id=e.created_by AND a.object_id=e.id AND a.action='wallet.manual_passkey_ready'
++   AND a.created_at>=e.created_at AND a.created_at<=e.expires_at);
++$$;
++
++CREATE FUNCTION turnkey_finalization_intent_matches(e native_wallet_enrollments,i turnkey_continuation_intents)
++RETURNS boolean LANGUAGE sql VOLATILE AS $$
++ SELECT i.accepted_registration_finalization
++ AND i.candidate_id=e.manual_attempt_id
++ AND i.continuation_id='e49d57b6-a3e0-4fba-b438-fbbdabf17b81'
++ AND i.intent_sha256='98ec4471c74dcadf92280429ea4e877bedd7521c4f95d21375f763e7a4dc3f7d'
++ AND i.registration_sha256=e.attestation_sha256
++ AND i.expires_epoch>i.issued_epoch AND i.expires_epoch-i.issued_epoch<=900
++ AND turnkey_accepted_registration(e)
++ AND EXISTS(SELECT 1 FROM turnkey_continuation_approvals a WHERE a.id=i.continuation_id
++   AND a.candidate_id=i.candidate_id AND a.organization_id=e.organization_id AND a.owner_id=e.created_by
++   AND a.provider_parent=e.manual_parent AND a.manual_scope_sha256=e.manual_scope_sha256
++   AND i.issued_epoch>=a.expires_epoch AND i.issued_epoch>=floor(extract(epoch FROM e.expires_at))
++   AND a.founder_approval_sha256<>i.founder_approval_sha256);
++$$;
++
++-- Server-side, non-sensitive authorization predicate; audit rows never leave SQL.
++CREATE FUNCTION turnkey_finalization_registration_ready(e native_wallet_enrollments)
++RETURNS boolean LANGUAGE sql VOLATILE AS $$
++ SELECT e.state IN ('awaiting_manual_approval','expired') AND e.provider_suborganization IS NULL
++ AND e.provider_wallet IS NULL AND e.provider_customer_root IS NULL AND e.provider_activity IS NULL
++ AND EXISTS(SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=e.manual_attempt_id
++   AND turnkey_finalization_intent_matches(e,i)
++   AND i.issued_epoch<=floor(extract(epoch FROM clock_timestamp()))
++   AND i.expires_epoch>floor(extract(epoch FROM clock_timestamp())));
++$$;
++
++-- Positive original provider evidence may be reconciled after the window ends.
++-- This never permits another dispatch or replaces the original unknown record.
++CREATE FUNCTION turnkey_finalization_resolution_ready(e native_wallet_enrollments)
++RETURNS boolean LANGUAGE sql VOLATILE AS $$
++ SELECT EXISTS(SELECT 1 FROM turnkey_continuation_intents i
++   JOIN turnkey_oneoff_creations g ON g.id=i.candidate_id
++   JOIN turnkey_oneoff_resolutions r ON r.attempt_id=g.id AND r.enrollment_id=e.id
++   WHERE i.candidate_id=e.manual_attempt_id AND turnkey_finalization_intent_matches(e,i)
++   AND g.dispatch_attempts=1 AND g.intent_sha256=i.intent_sha256
++   AND g.organization_id=e.organization_id AND g.owner_id=e.created_by AND g.provider_parent=e.manual_parent
++   AND g.armed_at>=to_timestamp(i.issued_epoch) AND g.expires_at<=to_timestamp(i.expires_epoch)
++   AND g.reserved_at>=g.armed_at AND g.reserved_at<g.expires_at
++   AND r.organization_id=e.organization_id);
++$$;
++
++
++CREATE OR REPLACE FUNCTION guard_turnkey_continuation_intent() RETURNS trigger LANGUAGE plpgsql AS $$
++DECLARE a turnkey_continuation_approvals; g turnkey_oneoff_creations;
++BEGIN
++ SELECT * INTO STRICT a FROM turnkey_continuation_approvals WHERE id=NEW.continuation_id;
++ PERFORM 1 FROM organizations WHERE id=a.organization_id FOR UPDATE;
++ SELECT * INTO STRICT g FROM turnkey_oneoff_creations WHERE id=a.predecessor_id;
++ IF a.candidate_id<>NEW.candidate_id OR (NOT NEW.accepted_registration_finalization AND NEW.expires_epoch>a.expires_epoch)
++    OR NEW.founder_approval_sha256=a.founder_approval_sha256 OR NEW.issued_epoch<a.issued_epoch
++    OR NEW.issued_epoch>floor(extract(epoch FROM clock_timestamp()))
++    OR NEW.expires_epoch<=floor(extract(epoch FROM clock_timestamp()))
++    OR EXISTS(SELECT 1 FROM turnkey_oneoff_creations WHERE id=a.candidate_id)
++    OR NOT turnkey_continuation_proof_matches(g,NEW.evidence_document::jsonb,a.proof_kind,a.provider_activity)
++    OR NOT EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.organization_id=a.organization_id
++       AND e.manual_attempt_id=a.candidate_id AND e.created_by=a.owner_id
++       AND e.manual_parent=a.provider_parent AND e.manual_scope_sha256=a.manual_scope_sha256
++       AND e.dispatch_attempts=0 AND e.attestation_sha256=NEW.registration_sha256
++       AND ((NOT NEW.accepted_registration_finalization AND e.state='awaiting_manual_approval' AND e.expires_at>clock_timestamp())
++         OR (NEW.accepted_registration_finalization AND e.state IN ('awaiting_manual_approval','expired')
++           AND e.expires_at<=to_timestamp(NEW.issued_epoch) AND e.provider_suborganization IS NULL
++           AND e.provider_wallet IS NULL AND e.provider_customer_root IS NULL AND e.provider_activity IS NULL
++           AND turnkey_finalization_intent_matches(e,NEW))))
++ THEN RAISE EXCEPTION 'fresh exact customer intent approval and reconciliation required'; END IF;
++ RETURN NEW;
++END $$;
++
++CREATE OR REPLACE FUNCTION guard_turnkey_oneoff_insertion() RETURNS trigger LANGUAGE plpgsql AS $$
++DECLARE previous_count bigint; a turnkey_continuation_approvals; i turnkey_continuation_intents; predecessor turnkey_oneoff_creations;
++BEGIN
++ PERFORM 1 FROM organizations WHERE id=NEW.organization_id FOR UPDATE;
++ SELECT count(*) INTO previous_count FROM turnkey_oneoff_creations WHERE organization_id=NEW.organization_id;
++ IF previous_count=0 THEN RETURN NEW; END IF;
++ IF previous_count<>1 THEN RAISE EXCEPTION 'one reviewed continuation only'; END IF;
++ SELECT * INTO STRICT a FROM turnkey_continuation_approvals WHERE candidate_id=NEW.id AND organization_id=NEW.organization_id;
++ SELECT * INTO STRICT i FROM turnkey_continuation_intents WHERE candidate_id=NEW.id AND continuation_id=a.id;
++ SELECT * INTO STRICT predecessor FROM turnkey_oneoff_creations WHERE id=a.predecessor_id;
++ IF NEW.owner_id<>a.owner_id OR NEW.provider_parent<>a.provider_parent
++    OR NEW.intent_sha256<>i.intent_sha256 OR NEW.before_sha256<>predecessor.before_sha256
++    OR NEW.intent_sha256<>encode(sha256(convert_to(NEW.intent_document,'UTF8')),'hex')
++    OR NEW.provider_root IS DISTINCT FROM predecessor.provider_root
++    OR NEW.state<>'prepared' OR NEW.dispatch_attempts<>0 OR NEW.closed_at IS NOT NULL
++    OR NEW.armed_at<to_timestamp(i.issued_epoch)
++    OR NEW.expires_at<=clock_timestamp()
++    OR NEW.expires_at>LEAST(to_timestamp(CASE WHEN i.accepted_registration_finalization THEN i.expires_epoch ELSE a.expires_epoch END),to_timestamp(i.expires_epoch),NEW.armed_at+interval '15 minutes')
++    OR NOT EXISTS(SELECT 1 FROM native_wallet_enrollments e WHERE e.manual_attempt_id=NEW.id
++      AND e.organization_id=NEW.organization_id AND e.created_by=NEW.owner_id
++      AND e.manual_parent=NEW.provider_parent AND e.attestation_sha256=i.registration_sha256
++      AND e.manual_scope_sha256=a.manual_scope_sha256 AND e.dispatch_attempts=0
++      AND ((NOT i.accepted_registration_finalization AND e.state='awaiting_manual_approval' AND e.expires_at>=NEW.expires_at)
++        OR (i.accepted_registration_finalization AND e.state IN ('awaiting_manual_approval','expired')
++          AND e.provider_suborganization IS NULL AND e.provider_wallet IS NULL AND e.provider_customer_root IS NULL
++          AND e.provider_activity IS NULL AND turnkey_finalization_intent_matches(e,i))))
++    OR NOT turnkey_continuation_proof_matches(predecessor,i.evidence_document::jsonb,a.proof_kind,a.provider_activity)
++ THEN RAISE EXCEPTION 'only the exact unconsumed customer continuation may be armed'; END IF;
++ RETURN NEW;
++END $$;
++
++CREATE OR REPLACE FUNCTION turnkey_continuation_dispatch_allowed(candidate uuid)
++RETURNS boolean LANGUAGE sql VOLATILE AS $$
++ SELECT turnkey_preparation_candidate_usable(candidate) AND
++ (turnkey_continuation_dispatch_allowed_before_replacement(candidate) OR EXISTS(
++  SELECT 1 FROM turnkey_continuation_intents i JOIN turnkey_oneoff_creations g ON g.id=i.candidate_id
++  JOIN native_wallet_enrollments e ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id
++  WHERE i.candidate_id=candidate AND i.intent_sha256=g.intent_sha256 AND e.manual_parent=g.provider_parent
++   AND turnkey_finalization_registration_ready(e) AND turnkey_finalization_intent_matches(e,i)
++   AND g.armed_at>=to_timestamp(i.issued_epoch) AND g.expires_at<=to_timestamp(i.expires_epoch)
++   AND g.expires_at>clock_timestamp()
++   AND NOT EXISTS(SELECT 1 FROM turnkey_oneoff_resolutions r WHERE r.organization_id=g.organization_id)
++   AND NOT EXISTS(SELECT 1 FROM native_wallet_accounts w WHERE w.organization_id=g.organization_id)));
++$$;
++
++CREATE OR REPLACE FUNCTION turnkey_oneoff_resolution_binding() RETURNS trigger LANGUAGE plpgsql AS $$
++BEGIN
++ PERFORM 1 FROM turnkey_oneoff_creations WHERE id=NEW.attempt_id FOR UPDATE;
++ IF NOT EXISTS(SELECT 1 FROM turnkey_oneoff_creations g JOIN native_wallet_enrollments e
++   ON e.manual_attempt_id=g.id AND e.organization_id=g.organization_id AND e.created_by=g.owner_id AND e.manual_parent=g.provider_parent
++   WHERE g.id=NEW.attempt_id AND g.organization_id=NEW.organization_id AND g.dispatch_attempts=1
++    AND g.state IN ('reserved','unknown') AND e.id=NEW.enrollment_id
++    AND (e.state='awaiting_manual_approval' OR (e.state='expired' AND EXISTS(
++      SELECT 1 FROM turnkey_continuation_intents i WHERE i.candidate_id=g.id AND i.intent_sha256=g.intent_sha256
++       AND turnkey_finalization_intent_matches(e,i) AND g.armed_at>=to_timestamp(i.issued_epoch)
++       AND g.expires_at<=to_timestamp(i.expires_epoch) AND g.reserved_at>=g.armed_at AND g.reserved_at<g.expires_at))))
++ THEN RAISE EXCEPTION 'resolution must bind the original consumed customer handoff'; END IF;
++ RETURN NEW;
++END; $$;
++
++CREATE OR REPLACE FUNCTION native_enrollment_guard() RETURNS trigger LANGUAGE plpgsql AS $$
++DECLARE k text;
++BEGIN
++ IF TG_OP='DELETE' THEN RAISE EXCEPTION 'native enrollment history is retained'; END IF;
++ IF (to_jsonb(NEW)-ARRAY['state','credential_id','attestation_sha256','attestation_cipher','approval_id','dispatch_attempts','provider_suborganization','provider_wallet','provider_customer_root','provider_activity','last_code','updated_at']) IS DISTINCT FROM
++    (to_jsonb(OLD)-ARRAY['state','credential_id','attestation_sha256','attestation_cipher','approval_id','dispatch_attempts','provider_suborganization','provider_wallet','provider_customer_root','provider_activity','last_code','updated_at'])
++ THEN RAISE EXCEPTION 'original native enrollment context is immutable'; END IF;
++ FOREACH k IN ARRAY ARRAY['credential_id','attestation_sha256','attestation_cipher','approval_id','provider_suborganization','provider_wallet','provider_customer_root','provider_activity'] LOOP
++  IF to_jsonb(OLD)->k <> 'null'::jsonb AND (to_jsonb(NEW)->k) IS DISTINCT FROM (to_jsonb(OLD)->k)
++  THEN RAISE EXCEPTION 'native provider or customer identity cannot be replaced'; END IF;
++ END LOOP;
++ IF NEW.manual_attempt_id IS NOT NULL AND (NEW.dispatch_attempts<>0 OR NEW.approval_id IS NOT NULL OR NEW.state IN ('dispatching','unknown_outcome'))
++ THEN RAISE EXCEPTION 'manual handoff cannot use application provisioning'; END IF;
++ IF NEW.manual_attempt_id IS NULL AND NEW.state='awaiting_manual_approval'
++ THEN RAISE EXCEPTION 'manual handoff requires an immutable original attempt'; END IF;
++ IF NEW.dispatch_attempts<OLD.dispatch_attempts OR NEW.dispatch_attempts>OLD.dispatch_attempts+1
++ THEN RAISE EXCEPTION 'native creation dispatch cannot be reset'; END IF;
++ IF NOT (NEW.state=OLD.state OR
++   OLD.state='awaiting_credential' AND NEW.state IN ('dispatching','awaiting_manual_approval','expired','cancelled_authorization') OR
++   OLD.state='awaiting_manual_approval' AND NEW.state IN ('connected','quarantined','expired','cancelled_authorization') OR
++   OLD.state='dispatching' AND NEW.state IN ('unknown_outcome','connected','quarantined') OR
++   OLD.state='unknown_outcome' AND NEW.state IN ('connected','quarantined') OR
++   OLD.state='connected' AND NEW.state='quarantined' OR
++   OLD.state='expired' AND NEW.state='connected' AND turnkey_finalization_resolution_ready(OLD))
++ THEN RAISE EXCEPTION 'native enrollment transition forbidden'; END IF;
++ IF NEW.manual_attempt_id IS NOT NULL AND NEW.state='connected' AND NOT EXISTS(
++   SELECT 1 FROM turnkey_oneoff_resolutions r WHERE r.attempt_id=NEW.manual_attempt_id
++    AND r.organization_id=NEW.organization_id AND r.enrollment_id=NEW.id
++    AND r.provider_child=NEW.provider_suborganization AND r.provider_wallet=NEW.provider_wallet
++    AND r.provider_activity=NEW.provider_activity)
++ THEN RAISE EXCEPTION 'verified original manual resolution required'; END IF;
++ IF OLD.dispatch_attempts=1 AND NEW.dispatch_attempts<>1 THEN RAISE EXCEPTION 'native creation is never retried'; END IF;
++ RETURN NEW;
++END; $$;
+--- schema70/tools/check_database_authority.py
++++ schema71/tools/check_database_authority.py
+@@ -45,7 +45,7 @@
+             if p.returncode==0:break
+             time.sleep(.3)
+         else:raise RuntimeError('isolated PostgreSQL startup failed')
+-        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==70
++        migrations=sorted((ROOT/'migrations').glob('*.sql'));assert len(migrations)==71
+         journal="CREATE TABLE public._sqlx_migrations(version bigint PRIMARY KEY,description text NOT NULL,installed_on timestamptz NOT NULL DEFAULT now(),success boolean NOT NULL,checksum bytea NOT NULL,execution_time bigint NOT NULL);"
+         sql(journal)
+         for version,path in enumerate(migrations[:45],1):
+@@ -60,7 +60,7 @@
+         assert sql('SELECT count(*) FROM public._sqlx_migrations;').stdout.strip()==b'45'
+         cli('runtime_cannot_be_migrator','azums_staging_runtime',('database-migrate',),False)
+         cli('explicit_restricted_migrator_45_to_68','azums_staging_migrator',('database-migrate',))
+-        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'70' and digest()==before
++        assert sql('SELECT count(*) FROM public._sqlx_migrations WHERE success;').stdout.strip()==b'71' and digest()==before
+         sql((ROOT/'infra/rsg02/staging-database-roles.grants.sql').read_text()+(ROOT/'infra/rsg02/staging-runtime-tables.sql').read_text()+'\nCOMMIT;')
+         for role in [admin,'azums_staging_migrator','azums_staging_wallet_operator']:
+             cli('ordinary_server_rejects_'+role,role,success=False)
+@@ -76,8 +76,8 @@
+         cli('separate_operator_can_read_closed_status_without_provider_calls','azums_staging_wallet_operator',('provider-oneoff','status','00000000-0000-0000-0000-000000009904'))
+         # Same journal mutation is sampled before/after each denied startup.
+         for label,mutate,restore in [
+-            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=70;","UPDATE public._sqlx_migrations SET success=true WHERE version=70;"),
+-            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=70;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=70;"),
++            ('dirty_journal',"UPDATE public._sqlx_migrations SET success=false WHERE version=71;","UPDATE public._sqlx_migrations SET success=true WHERE version=71;"),
++            ('changed_checksum',"UPDATE public._sqlx_migrations SET checksum=decode(repeat('00',48),'hex') WHERE version=71;",f"UPDATE public._sqlx_migrations SET checksum=decode('{hashlib.sha384(migrations[-1].read_bytes()).hexdigest()}','hex') WHERE version=71;"),
+             ('future_revision',"INSERT INTO public._sqlx_migrations(version,description,success,checksum,execution_time) VALUES(999,'isolated future',true,decode(repeat('00',48),'hex'),0);","DELETE FROM public._sqlx_migrations WHERE version=999;"),
+         ]:
+             sql(mutate);snapshot=sql("SELECT encode(sha256(convert_to(jsonb_agg(to_jsonb(m) ORDER BY version)::text,'UTF8')),'hex') FROM public._sqlx_migrations m;").stdout
+--- schema70/tools/turnkey-oneoff-device.mjs
++++ schema71/tools/turnkey-oneoff-device.mjs
+@@ -55,6 +55,23 @@
+   if (await sha(encoder.encode(parameters)) !== reservation.intent_sha256) fail();
+   if (continuing) {
+     const c = continuation, hex = v => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
++    if (c.accepted_registration_finalization !== undefined && typeof c.accepted_registration_finalization !== 'boolean') fail();
++    const finalizing = c.accepted_registration_finalization === true;
++    let creationDeadline = c.scope_expires_epoch;
++    if (finalizing) {
++      if (attempt !== '314db30e-3943-47f9-9409-8db7f479451b' ||
++          c.authorization_id !== 'e49d57b6-a3e0-4fba-b438-fbbdabf17b81' ||
++          c.predecessor_id !== 'f1577464-b68b-43c1-abc2-da162d1b7f17' ||
++          c.proof_kind !== 'bounded_original_request_not_accepted' ||
++          c.finalization_original_scope_expired !== true ||
++          !Number.isSafeInteger(c.finalization_issued_epoch) || !Number.isSafeInteger(c.finalization_expires_epoch) ||
++          c.finalization_issued_epoch < c.scope_expires_epoch || c.finalization_issued_epoch * 1000 > start ||
++          c.finalization_expires_epoch <= c.finalization_issued_epoch ||
++          c.finalization_expires_epoch - c.finalization_issued_epoch > 900 ||
++          c.finalization_expires_epoch !== c.intent_expires_epoch) fail();
++      creationDeadline = c.finalization_expires_epoch;
++    }
++
+     if (!uuid(c.authorization_id) || !uuid(c.predecessor_id) || c.authorization_id === attempt || c.predecessor_id === attempt ||
+         c.authorization_id === c.predecessor_id || c.candidate_id !== attempt || c.organization_id !== org ||
+         c.owner_id !== owner || c.provider_parent !== parent || c.intent_sha256 !== reservation.intent_sha256 ||
+@@ -62,7 +79,7 @@
+         c.scope_approval_sha256 === c.intent_approval_sha256 || c.predecessor_closed !== true ||
+         c.complete_activity_inventory !== true || c.complete_child_inventory !== true || c.credential_lookup_empty !== true ||
+         !Number.isSafeInteger(c.scope_expires_epoch) || !Number.isSafeInteger(c.intent_expires_epoch) ||
+-        end > Math.min(c.scope_expires_epoch,c.intent_expires_epoch) * 1000 ||
++        end > Math.min(creationDeadline,c.intent_expires_epoch) * 1000 ||
+         !((c.proof_kind === 'expired_without_reservation' && c.original_state === 'expired' &&
+             c.original_dispatch_attempts === 0 && c.original_activity_id === null && c.original_activity_status === 'not_submitted') ||
+           (c.proof_kind === 'provider_rejected_before_execution' && ['unknown','failed','expired'].includes(c.original_state) &&
+@@ -108,8 +125,9 @@
+     throw new Error('Original attempt already opened; reconcile without retry');
+   }
+   const approved = window.confirm(
+-    'AZUMS PRIVATE OPERATOR UTILITY — this is not a Turnkey dashboard feature.\n\n' +
++    'AZUMS PRIVATE OPERATOR UTILITY â€” this is not a Turnkey dashboard feature.\n\n' +
+     'Create ONE UNFUNDED customer workspace with Solana and EVM accounts.\n' +
++    (continuation?.accepted_registration_finalization === true ? 'Use the already accepted customer passkey under one fresh creation window; the prior enrollment expiry is retained.\n' : '') +
+     `Customer: ${org}\nParent: ${parent}\nAttempt: ${attempt}\n` +
+     `Exact intent SHA-256: ${reservation.intent_sha256}\nExpires (UTC): ${reservation.expires_at_utc}Z\n\n` +
+     'Your existing Turnkey root passkey approves this exact request directly. The child has one customer passkey only. ' +
+--- schema70/tools/turnkey-oneoff-device.test.mjs
++++ schema71/tools/turnkey-oneoff-device.test.mjs
+@@ -128,3 +128,32 @@
+     const {now,v}=closedWindowReview(),h=harness({now});change(v.reservation.continuation);await assert.rejects(h.run(v));assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);
+   }
+ });
++
++function finalizationReview(){
++  const {now,v}=closedWindowReview(),id='314db30e-3943-47f9-9409-8db7f479451b';
++  v.plan.id=id;v.reservation.id=id;v.plan.parameters.subOrganizationName=`Azums staging control proof ${id}`;
++  v.reservation.intent_sha256=digest(canonical(v.plan.parameters));
++  Object.assign(v.reservation.continuation,{authorization_id:'e49d57b6-a3e0-4fba-b438-fbbdabf17b81',candidate_id:id,
++    intent_sha256:v.reservation.intent_sha256,scope_expires_epoch:(now-120000)/1000,
++    accepted_registration_finalization:true,finalization_issued_epoch:(now-60000)/1000,
++    finalization_expires_epoch:(now+600000)/1000,finalization_original_scope_expired:true});
++  return {now,v};
++}
++test('accepted registration uses a new bounded creation window without rewriting its expired preparation',async()=>{
++  const {now,v}=finalizationReview(),h=harness({now});
++  const old=v.reservation.continuation.scope_expires_epoch;
++  assert(old*1000<now);
++  assert.equal((await h.run(v)).state,'submitted_requires_rust_reconciliation');
++  assert.equal(v.reservation.continuation.scope_expires_epoch,old);
++  assert.equal(h.seen.fetch.length,1);assert.equal(h.seen.get,1);
++  await assert.rejects(h.run(v),/already opened/);assert.equal(h.seen.fetch.length,1);
++});
++test('a stale key alone never extends scope or opens a device without the exact finalization proof',async()=>{
++  for(const change of [c=>{delete c.accepted_registration_finalization;},c=>{c.accepted_registration_finalization=false;},
++    c=>{c.accepted_registration_finalization='true';},c=>{c.authorization_id='33333333-3333-4333-8333-333333333333';},
++    c=>{c.finalization_original_scope_expired=false;},c=>{c.finalization_issued_epoch+=600;},
++    c=>{c.finalization_expires_epoch+=901;},c=>{c.predecessor_id='ff2cd097-f846-4453-b395-a2c944c85771';}]){
++    const {now,v}=finalizationReview(),h=harness({now});change(v.reservation.continuation);
++    await assert.rejects(h.run(v));assert.equal(h.seen.get,0);assert.equal(h.seen.fetch.length,0);
++  }
++});

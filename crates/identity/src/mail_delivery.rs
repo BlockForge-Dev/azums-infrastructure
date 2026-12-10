@@ -149,6 +149,18 @@ fn message(
     origin: &str,
     environment: &str,
 ) -> std::result::Result<Message, &'static str> {
+    if kind == "mfa_enrolled" {
+        if token != "mfa-enrolled-notice-v1" {
+            return Err("invalid authenticator notification");
+        }
+        return Message::builder().from(from.parse().map_err(|_|"invalid sender")?).reply_to("support@getazums.com".parse().map_err(|_|"invalid reply address")?).to(recipient.parse().map_err(|_|"invalid recipient")?).subject("Your Azums authenticator is enabled").message_id(Some(format!("<azums.{id}@getazums.com>"))).header(ContentType::TEXT_PLAIN).body(format!("Your Azums authenticator setup is complete. Your password and an authenticator code are required to sign in. If you lose your device, an unused recovery code can replace the authenticator code after password sign-in. Recovery codes work once. Keep your authenticator setup key and recovery-code download private. We never email either secret. Sign in only at {origin}/app. If you did not enable this authenticator, contact security@getazums.com immediately.\n")).map_err(|_|"message construction failed");
+    }
+    if kind == "billing_payment_failed" {
+        if token != "billing-failure-notice-v1" {
+            return Err("invalid billing notice");
+        }
+        return Message::builder().from(from.parse().map_err(|_|"invalid sender")?).reply_to("support@getazums.com".parse().map_err(|_|"invalid reply address")?).to(recipient.parse().map_err(|_|"invalid recipient")?).subject("Your Azums subscription renewal needs attention").message_id(Some(format!("<azums.{id}@getazums.com>"))).header(ContentType::TEXT_PLAIN).body(format!("We could not verify a successful fixed subscription renewal. Your seven-day grace period starts at the unpaid billing period's start, not when this message arrives. Review the exact deadline and payment status at {origin}/app/billing. After grace, new chargeable operations pause; transaction monitoring, recovery, records and exports remain accessible. Variable usage is not automatically collected. Contact support@getazums.com for help.\n")).map_err(|_|"message construction failed");
+    }
     if token.len() != 64
         || !token
             .bytes()
@@ -241,6 +253,8 @@ async fn tick(
                 .bind(&recipient).bind(crypto::hash(token)).fetch_one(&mut *tx).await.map_err(|_| "mail expiry lookup failed")?,
             "invitation" => db::query_scalar("SELECT EXISTS(SELECT 1 FROM iam_invitations WHERE email=$1 AND token_hash=$2 AND accepted_at IS NULL AND expires_at>now())")
                 .bind(&recipient).bind(crypto::hash(token)).fetch_one(&mut *tx).await.map_err(|_| "mail expiry lookup failed")?,
+            "mfa_enrolled" if token=="mfa-enrolled-notice-v1" => db::query_scalar("SELECT EXISTS(SELECT 1 FROM iam_mfa_setup_notices n JOIN iam_users u ON u.id=n.user_id WHERE n.outbox_id=$1 AND u.email=$2 AND u.email_verified AND u.mfa_cipher IS NOT NULL)").bind(id).bind(&recipient).fetch_one(&mut *tx).await.map_err(|_|"authenticator notification lookup failed")?,
+            "billing_payment_failed" if token=="billing-failure-notice-v1" => db::query_scalar("SELECT EXISTS(SELECT 1 FROM commercial_billing_notifications WHERE mail_outbox_id=$1)").bind(id).fetch_one(&mut *tx).await.map_err(|_|"billing notification lookup failed")?,
             _ => false,
         };
         if !valid {
@@ -320,6 +334,8 @@ pub async fn run(pool: &PgPool, config: &Config) -> std::result::Result<(), &'st
                 let (identity,website)=tokio::join!(tick(pool,config,&settings,&smtp,owner),website_leads::tick(pool,config,&smtp,&settings.from,owner));
                 if identity.is_err(){tracing::warn!(event="identity_mail_worker_degraded",alert=true);}
                 if website.is_err(){tracing::warn!(event="website_mail_worker_degraded",alert=true);}
+                let healthy=identity.is_ok()&&website.is_ok();
+                if super::worker_health::record(pool,config,"mail-worker",owner,healthy,if healthy{"poll_complete"}else{"delivery_deferred"}).await.is_err(){tracing::warn!(event="mail_worker_heartbeat_unavailable");}
             }
         }
     }

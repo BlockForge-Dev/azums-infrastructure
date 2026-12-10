@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFLINE_PREPARATION_NOT_EXECUTED",
+  "offline_tests": 35,
+  "request_sha256": "93a65d20d3cfab3f58564d0c684c04235a81f25e0a74aa8d64bb10f03f695db4",
+  "inputs_sha256": "2f96e64d94c5cd2f2931635582d9ca30372444fa753791fbdcbe60d5e80d04fe",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "wallets_created": 0,
+  "retained_test_harness_corrections": [
+    "Restricted Windows TEMP access required normal owner execution; no ACL was relaxed.",
+    "Offline watchdog mock now supplies its process name, matching the real start function.",
+    "Local pipe-test authorization fixtures now contain the required request digest."
+  ],
+  "prior_incomplete_packet": "evidence/reliability/RSG-02/2026-11-23/enrollment69-9402a069-prepared",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/enrollment69-9402a069-prepared-v2"
+}

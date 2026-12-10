@@ -13,7 +13,7 @@ historical={p:set(v)&methods for p,v in spec['paths'].items()}
 commercial=json.loads((R/'docs/contracts/real-service.openapi.json').read_text(encoding='utf-8'))
 public_catalog_paths={'/v1/pricing','/v1/pricing/currencies'}
 extensions={p:set(v)&methods for p,v in commercial['paths'].items() if p not in historical and p not in public_catalog_paths}
-assert len(extensions)==24
+assert len(extensions)==32 and extensions['/v1/internal/sections/{section}']=={'get'}
 expected=historical|extensions
 assert actual==expected, {'missing':sorted(expected.keys()-actual.keys()),'undocumented':sorted(actual.keys()-expected.keys()),'changed_methods':[p for p in actual.keys()&expected.keys() if actual[p]!=expected[p]]}
 if '/v1/pricing' in commercial['paths']:
@@ -35,14 +35,14 @@ walk(spec)
 for schema in spec['components']['schemas'].values():Draft202012Validator.check_schema(schema)
 for p in ['/v1/organizations/{org}/support/requests/{id}/grants','/v1/organizations/{org}/support/requests/{id}/actions']:
  assert not any('sandboxKey' in s for s in spec['paths'][p]['post']['security'])
-zip_path=R/'apps/developer/azums-sdk.zip';before=hashlib.sha256(zip_path.read_bytes()).hexdigest()
+zip_path=R/'sdk/typescript/azums-sdk.zip';before=hashlib.sha256(zip_path.read_bytes()).hexdigest()
 with zipfile.ZipFile(zip_path) as z:
  assert z.testzip() is None and len(z.namelist())==13
  for name in z.namelist():
   assert name.startswith('azums-sdk/') and '..' not in name.split('/') and 'typecheck_examples' not in name
   path=R/'sdk/typescript'/name.removeprefix('azums-sdk/');assert z.read(name)==path.read_bytes().replace(b'\r\n',b'\n')
 subprocess.run(['python','tools/package_v2_m30_sdk.py'],cwd=R,check=True);assert hashlib.sha256(zip_path.read_bytes()).hexdigest()==before
-for name in ['apps/website/index.html','apps/developer/index.html']:
+for name in ['tests/fixtures/legacy-web/website/index.html','tests/fixtures/legacy-web/developer/index.html']:
  text=(R/name).read_text(encoding='utf-8');assert '<html lang="en">' in text and 'name="viewport"' in text and 'Skip to content' in text
  assert not re.search(r'<script(?![^>]*\bsrc=)',text) and not re.search(r'\bonclick=',text)
-print('PASS M30: 209 historical paths / 255 operations plus 24 separately contracted commercial/provider identity paths and 2 explicitly checked public catalogue routes, 27 scopes and deterministic SDK bindings.')
+print('PASS M30: 209 historical paths / 255 operations plus 32 separately contracted commercial/provider/staff identity paths and 2 explicitly checked public catalogue routes, 27 scopes and deterministic SDK bindings.')

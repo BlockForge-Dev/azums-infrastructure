@@ -1,0 +1,24 @@
+{
+  "id": "RSG-D07",
+  "status": "FAILED_POSITIVE_FIXTURE_WITH_CORRECT_BUDGET_REJECTION",
+  "gate": ".local\\rsg01\\final-c48d08174a82",
+  "source_fingerprint": "72bc2d8550419b53186cf336cdafba0c297868bfa2c27b654c96b9addc5e8302",
+  "qa_run": "c8518097f6e6",
+  "observed_http_status": 403,
+  "failure": "company balance or approved gas budget does not cover reservations",
+  "original_test_approval_raw": "50000",
+  "planned_sponsored_workflows": 8,
+  "observed_fee_per_completed_sponsored_workflow_raw": "10000",
+  "planned_total_fee_raw": "80000",
+  "positive_profiles_completed_before_failure": [
+    1,
+    2
+  ],
+  "financial_limit_removed": false,
+  "application_budget_logic_changed": false,
+  "log_sha256": "aeeb7e82cf714091f8b8bffd80d40b3abf57b2c1a1892da4c36a3de75c271473",
+  "disposition": "Retain this negative result. Declare a QA-only 80000 allowance for the eight-workflow positive cohort, then require extra sponsored requests to fail at that exact boundary. Real budgets remain unchanged.",
+  "pushed": false,
+  "vps_used": false,
+  "real_provider_requests": 0
+}

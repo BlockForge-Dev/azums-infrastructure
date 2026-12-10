@@ -1,0 +1,11 @@
+test_native_authorization_uses_stdin_and_never_arguments_or_repr (__main__.CommandTests.test_native_authorization_uses_stdin_and_never_arguments_or_repr) ... ok
+test_no_generic_sign_export_recovery_broadcast_or_unbounded_stdin (__main__.CommandTests.test_no_generic_sign_export_recovery_broadcast_or_unbounded_stdin) ... ok
+test_only_private_operator_gets_reader_and_operator_database_mounts (__main__.CommandTests.test_only_private_operator_gets_reader_and_operator_database_mounts) ... ok
+test_policy_only_wrong_source_image_and_environment_are_rejected (__main__.CommandTests.test_policy_only_wrong_source_image_and_environment_are_rejected) ... ok
+test_reconcile_targets_only_original_activity_and_has_no_submit (__main__.CommandTests.test_reconcile_targets_only_original_activity_and_has_no_submit) ... ok
+test_wrong_writable_extra_or_traversing_mount_is_rejected (__main__.CommandTests.test_wrong_writable_extra_or_traversing_mount_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

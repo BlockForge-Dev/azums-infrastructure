@@ -1,0 +1,46 @@
+{
+  "ui-rollout.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/ui-enrollment-staging-c78eaf2d3100/result.json",
+    "sha256": "f8037106108c70a8559a3c4c287f9951ea028825bb9ad7307321da90c54cf3b7"
+  },
+  "enrollment-open.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/enrollment-ca25da64-0a28-4d4c-91d6-fcd2b32d3670/open-result.json",
+    "sha256": "7aacf3c5916bd6719f81fc92554ec836315c3bbb77b6cc6e43bd68d845079965"
+  },
+  "enrollment-close-readback.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/enrollment-ca25da64-0a28-4d4c-91d6-fcd2b32d3670/close-result.json",
+    "sha256": "c7450685c668b944ed16c404ff6c693e4b5ac11151b9db6fb76f32bcc334aea4"
+  },
+  "enrollment-execution.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/enrollment-ca25da64-0a28-4d4c-91d6-fcd2b32d3670/execution.json",
+    "sha256": "99ce9537030af2b310a53b465974d33ebc07932109c180e0d44047320be061f5"
+  },
+  "founder-session-observation.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/customer-enrollment-ca25da64-fit/public-state.json",
+    "sha256": "46ed974347c3f8c2e55be2b955afda75dad9aab376abbaf41a55d46d5c13d828"
+  },
+  "founder-foreground-observation.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/customer-enrollment-ca25da64-fit/foreground-proof.json",
+    "sha256": "0bb58d1f7c2bc1ab01f8dfcf8b33bd78b2eaa976caca05b69b4183ecf0674c3e"
+  },
+  "display-adaptation.json": {
+    "workspace_path": ".local/rsg02/20261121T222247Z-5e023960/customer-browser-display-fit/display-adaptation.json",
+    "sha256": "ba36c706ba123e220f570b947a4c445b192e2fa35817b95bd13c5934c7a43b38"
+  },
+  "report.md": {
+    "workspace_path": "docs/rsg02/ENROLLMENT-PREPARATION-FAILURE-20261123.md",
+    "sha256": "2cab38d19e7ac76d129fa2aa60f06422abfe57ac7229e6c723f32efa22df0e03"
+  },
+  "local-repair-proposal.md": {
+    "workspace_path": "docs/rsg02/PREPARATION-REPLACEMENT-LOCAL-REVIEW.md",
+    "sha256": "52871254126fed0994bd24234c78f2afc318ba628f70e6769d49ccaaec350e29"
+  },
+  "network-preflight.py": {
+    "workspace_path": "docs/rsg02/proposals/staging-wallet-rollout/enrollment_preflight_v2.py",
+    "sha256": "e191a32934b2cae7a3245351b1436d1d68aa0cf2f31f14ce891015897666bb4a"
+  },
+  "test-network-preflight.py": {
+    "workspace_path": "docs/rsg02/proposals/staging-wallet-rollout/test_enrollment_preflight_v2.py",
+    "sha256": "7aca23a31027a492446852f44075625962db54b387c919965f71e18949feb14e"
+  }
+}

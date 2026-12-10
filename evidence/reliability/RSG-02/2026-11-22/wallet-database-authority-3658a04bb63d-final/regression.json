@@ -1,0 +1,131 @@
+{
+  "status": "PASS_WALLET_ACTIVATION_LOCAL_PREREQUISITES",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "stages": [
+    {
+      "stage": "rust_tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 157.72,
+      "source_unchanged": true,
+      "log_sha256": "7d09179f0c9b474cd4a15fac79cd58e19e69ba90369772a4b979b5ed2ff7d8d3"
+    },
+    {
+      "stage": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "-j",
+        "1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 367.654,
+      "source_unchanged": true,
+      "log_sha256": "7699b88dd34426988e7bc701047ec5f6df296914d383eac3c00c2351ed00f4cf"
+    },
+    {
+      "stage": "normal_feature_boundary",
+      "command": [
+        "python",
+        "tools/check_local_lab_boundary.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 23.484,
+      "source_unchanged": true,
+      "log_sha256": "0bf0bdb737570c372ce7f8f0cadd01c878757090895e800e3e222a982cb22dd4"
+    },
+    {
+      "stage": "native_route_contract",
+      "command": [
+        "python",
+        "tools/check_native_route_contract.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.185,
+      "source_unchanged": true,
+      "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+    },
+    {
+      "stage": "device_helper",
+      "command": [
+        "node",
+        "tools/turnkey-oneoff-device.test.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.79,
+      "source_unchanged": true,
+      "log_sha256": "5c17fce7a3ee959cc6830b6b2f9c598dff61276594dd785144b5c267f14412c1"
+    },
+    {
+      "stage": "executable",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "azums-api",
+        "--locked",
+        "--offline",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 39.7,
+      "source_unchanged": true,
+      "log_sha256": "56194f437ed38117f959e91c5513466b308a79c19a57be08f740c4d714269895"
+    },
+    {
+      "stage": "split_role_storage",
+      "command": [
+        "python",
+        "tools/check_wallet_continuation_storage.py",
+        "C:\\Users\\hp\\God\\.local\\rsg02\\20261121T222247Z-5e023960",
+        "--split-roles"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 184.048,
+      "source_unchanged": true,
+      "log_sha256": "1f28fbc28695a1dfc442da223c551892610047cf88a3bb0c7215b0f88fe4f276"
+    },
+    {
+      "stage": "actual_database_startup",
+      "command": [
+        "python",
+        "tools/check_database_authority.py",
+        "C:\\Users\\hp\\God\\.local\\rsg02\\20261121T222247Z-5e023960"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 109.31,
+      "source_unchanged": true,
+      "log_sha256": "0db13c1649a8004afd598f739e81d783999412e7060cbf5170fcb2c3e6752ae6"
+    },
+    {
+      "stage": "restricted_financial_workflows",
+      "command": [
+        "python",
+        "tools/check_local_funded_workflows.py",
+        "--restricted-database"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 157.467,
+      "source_unchanged": true,
+      "log_sha256": "93f408be26b13444d0eebac203ef258dec422e23129c9f4aa242df8813a1fe9f"
+    }
+  ],
+  "provider_requests": 0,
+  "vps_used": false
+}

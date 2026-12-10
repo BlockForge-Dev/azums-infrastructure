@@ -1,0 +1,33 @@
+{
+  "status": "APPROVED_EXACT_FOUNDATION_ROLLOUT_ONLY",
+  "approval_reference": "call_5dbaf06bb60449c789442975a2fd4152",
+  "founder_answer": "Approve this exact foundation rollout",
+  "recorded_utc": "2026-11-22T20:04:07.482373+00:00",
+  "client_timezone": "Africa/Lagos",
+  "request": "docs/rsg02/STAGING-WALLET-FOUNDATION-EXECUTION-APPROVAL.md",
+  "request_sha256": "52dd1d5797d73236c859ccb1611c15d4b4b4c792cc4c65b4862307941104984d",
+  "rsg02_request_sha256": "726f2d027244ac7c6ab5ed5f131dc045372e4fe1ef6a06e9e5dfe22522783d30",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "limits": {
+    "pinned_ssh_sessions": 3,
+    "operation_seconds": 2700,
+    "api_maintenance_seconds": 1800,
+    "backup_max_plaintext_bytes": 268435456,
+    "backup_export_seconds": 180,
+    "provider_spend_usd": 0
+  },
+  "authority": {
+    "staging_foundation_changes": true,
+    "encrypted_staging_data_copy_and_private_local_restore": true,
+    "production_changes": false,
+    "provider_calls": false,
+    "financial_worker_restart": false,
+    "wallet_creation": false,
+    "signing": false,
+    "fund_movement": false,
+    "remote_git_push": false
+  },
+  "execution_started": false,
+  "operation_clock": "Starts immediately before first approved external dispatch; local preparation is not execution."
+}

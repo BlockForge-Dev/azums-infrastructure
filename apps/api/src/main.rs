@@ -31,6 +31,24 @@ fn problem(status: StatusCode, code: &'static str, message: &'static str, id: Uu
 
 async fn observe(mut request: Request<Body>, next: Next) -> Response {
     let id = Uuid::new_v4();
+    // Four admitted requests per normal database connection. The former 128
+    // slots allowed read/authentication queues to exceed the local client's
+    // deadline at 100-way load; reject excess work before taking a DB lease.
+    let _capacity = if request.uri().path() == "/health/live" {
+        None
+    } else {
+        match azums_platform::runtime::admit_request() {
+            Ok(permit) => Some(permit),
+            Err(_) => {
+                return problem(
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "capacity_exceeded",
+                    "service is busy; retry the original request later",
+                    id,
+                );
+            }
+        }
+    };
     let started = Instant::now();
     // Generate server-owned IDs; never log raw URI, headers, body or query strings.
     let method = request.method().clone();
@@ -248,41 +266,49 @@ async fn missing(Extension(id): Extension<RequestId>) -> Response {
 }
 
 async fn dashboard() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../dashboard/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/dashboard/index.html"
+    ))
 }
 async fn dashboard_js() -> impl IntoResponse {
     (
         [("content-type", "text/javascript; charset=utf-8")],
-        include_str!("../../dashboard/app.js"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/app.js"),
     )
 }
 async fn dashboard_css() -> impl IntoResponse {
     (
         [("content-type", "text/css; charset=utf-8")],
-        include_str!("../../dashboard/app.css"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/app.css"),
     )
 }
 
 async fn checkout_page() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../dashboard/checkout.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/dashboard/checkout.html"
+    ))
 }
 async fn checkout_js() -> impl IntoResponse {
     (
         [("content-type", "text/javascript; charset=utf-8")],
-        include_str!("../../dashboard/checkout.js"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/checkout.js"),
     )
 }
 async fn checkout_css() -> impl IntoResponse {
     (
         [("content-type", "text/css; charset=utf-8")],
-        include_str!("../../dashboard/checkout.css"),
+        include_str!("../../../tests/fixtures/legacy-web/dashboard/checkout.css"),
     )
 }
 async fn public_site() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../website/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/website/index.html"
+    ))
 }
 async fn developer_site() -> axum::response::Html<&'static str> {
-    axum::response::Html(include_str!("../../developer/index.html"))
+    axum::response::Html(include_str!(
+        "../../../tests/fixtures/legacy-web/developer/index.html"
+    ))
 }
 async fn openapi_document() -> impl IntoResponse {
     (
@@ -317,15 +343,15 @@ async fn public_asset(Path(name): Path<String>) -> Response {
     let (mime, data): (&str, &'static [u8]) = match name.as_str() {
         "public.css" => (
             "text/css; charset=utf-8",
-            include_bytes!("../../website/public.css"),
+            include_bytes!("../../../tests/fixtures/legacy-web/website/public.css"),
         ),
         "website.js" => (
             "text/javascript; charset=utf-8",
-            include_bytes!("../../website/website.js"),
+            include_bytes!("../../../tests/fixtures/legacy-web/website/website.js"),
         ),
         "developer.js" => (
             "text/javascript; charset=utf-8",
-            include_bytes!("../../developer/developer.js"),
+            include_bytes!("../../../tests/fixtures/legacy-web/developer/developer.js"),
         ),
         _ => return StatusCode::NOT_FOUND.into_response(),
     };
@@ -359,7 +385,7 @@ async fn sdk_asset(Path(name): Path<String>) -> Response {
         ),
         "azums-sdk.zip" => (
             "application/zip",
-            include_bytes!("../../developer/azums-sdk.zip"),
+            include_bytes!("../../../sdk/typescript/azums-sdk.zip"),
         ),
         _ => return StatusCode::NOT_FOUND.into_response(),
     };
@@ -430,6 +456,14 @@ async fn main() -> Result<(), &'static str> {
     azums_platform::telemetry("azums_api");
     let config = Config::load()
         .inspect_err(|_| tracing::error!(event = "invalid_configuration", alert = true))?;
+    if std::env::args().nth(1).as_deref() == Some("database-migrate") {
+        if std::env::args().count() != 2 {
+            return Err("database-migrate takes no arguments");
+        }
+        azums_platform::database::migrate(&config).await?;
+        println!("Database migrations verified; no application or provider worker started.");
+        return Ok(());
+    }
     azums_identity::validate_commercial_configuration(&config)?;
     if std::env::args().nth(1).as_deref() == Some("integration-status") {
         if std::env::args().count() != 2 {
@@ -441,9 +475,59 @@ async fn main() -> Result<(), &'static str> {
         );
         return Ok(());
     }
-    let pool = azums_platform::connect(&config)
-        .await
+    if std::env::args().nth(1).as_deref() == Some("browser-wallet-provisioner") {
+        let pool = azums_platform::database::connect_wallet_provisioner(&config).await?;
+        return azums_identity::run_browser_wallet_provisioner(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
+    if std::env::var_os("AZUMS_TURNKEY_WALLET_PROVISIONER_SETTINGS_FILE").is_some()
+        || std::env::var_os("AZUMS_TURNKEY_WALLET_PROVISIONER_APPROVAL_FILE").is_some()
+    {
+        return Err("wallet provisioning authority requires an isolated process");
+    }
+    // The timeout worker retains ordinary runtime authority; it must never
+    // receive a credential that can append owner reviews or arm a creation.
+    let watchdog = std::env::args().nth(1).as_deref() == Some("provider-oneoff")
+        && std::env::args().nth(2).as_deref() == Some("watchdog")
+        && std::env::args().count() == 3;
+    let browser_oneoff = std::env::args().nth(1).as_deref() == Some("browser-wallet-oneoff");
+    let connection = if browser_oneoff
+        || std::env::args().nth(1).as_deref() == Some("provider-oneoff") && !watchdog
+    {
+        azums_platform::database::connect_wallet_operator(&config).await
+    } else {
+        azums_platform::connect(&config).await
+    };
+    let pool = connection
         .inspect_err(|_| tracing::error!(event = "startup_database_error", alert = true))?;
+    if browser_oneoff {
+        return azums_identity::run_browser_oneoff_operator(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
+    if std::env::args().nth(1).as_deref() == Some("provider-oneoff") {
+        return azums_identity::run_provider_oneoff_operator(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
+    if std::env::args().nth(1).as_deref() == Some("subscription-close-unaccepted") {
+        return azums_identity::run_unaccepted_subscription_closure(
+            &pool,
+            &config,
+            std::env::args().skip(2).collect(),
+        )
+        .await;
+    }
     if std::env::args().nth(1).as_deref() == Some("staff-access") {
         let result = azums_identity::run_staff_access_operator(
             &pool,
@@ -460,6 +544,9 @@ async fn main() -> Result<(), &'static str> {
     if std::env::args().nth(1).as_deref() == Some("payment-worker") {
         azums_identity::run_payment_worker(&pool, &config).await?;
         return Ok(());
+    }
+    if std::env::args().nth(1).as_deref() == Some("native-observer") {
+        return azums_identity::run_native_observer(&pool, &config).await;
     }
     if std::env::args().nth(1).as_deref() == Some("mail-worker") {
         azums_identity::run_mail_worker(&pool, &config).await?;
@@ -548,10 +635,15 @@ mod tests {
             ("/v1/public/beta-requests", None, None, true),
             ("/v1/internal/session", None, None, true),
             ("/v1/internal/integrations", None, None, true),
+            ("/v1/internal/sections/organizations", None, None, true),
+            ("/v1/internal/sections/billing", None, None, true),
             ("/v1/internal/auth/login", None, None, true),
         ] {
             let mut req = Request::builder().uri(path).method(
-                if path.ends_with("session") || path.ends_with("integrations") {
+                if path.ends_with("session")
+                    || path.ends_with("integrations")
+                    || path.contains("/internal/sections/")
+                {
                     "GET"
                 } else {
                     "POST"
@@ -848,6 +940,101 @@ mod tests {
         };
         assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
         assert!(response.headers().contains_key("x-request-id"));
+    }
+
+    #[tokio::test]
+    async fn wallet_setup_methods_reach_the_identity_boundary() {
+        for method in ["GET", "POST"] {
+            let request = Request::builder()
+                .method(method)
+                .uri("/v1/organizations/11111111-1111-4111-8111-111111111111/wallet-enrollments")
+                // A mismatched realm is rejected by the real HTTP handler before
+                // any database access. Missing method registration returns 405.
+                .header("x-azums-environment", "production")
+                .body(Body::empty())
+                .unwrap_or_else(|_| panic!("bounded wallet request"));
+            let response = app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet HTTP boundary"));
+            assert_eq!(response.status(), StatusCode::FORBIDDEN, "{method}");
+        }
+        let request = Request::builder()
+            .method("DELETE")
+            .uri("/v1/organizations/11111111-1111-4111-8111-111111111111/wallet-enrollments")
+            .body(Body::empty())
+            .unwrap_or_else(|_| panic!("unsupported wallet method"));
+        assert_eq!(
+            app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet HTTP boundary"))
+                .status(),
+            StatusCode::METHOD_NOT_ALLOWED
+        );
+    }
+
+    #[tokio::test]
+    async fn wallet_control_proof_routes_reach_the_real_identity_boundary() {
+        for (method, suffix) in [
+            ("GET", "ownership"),
+            ("POST", "ownership"),
+            ("POST", "ownership-request"),
+        ] {
+            let path = format!(
+                "/v1/organizations/11111111-1111-4111-8111-111111111111/wallets/22222222-2222-4222-8222-222222222222/{suffix}"
+            );
+            let request = Request::builder()
+                .method(method)
+                .uri(path)
+                .header("x-azums-environment", "production")
+                .body(Body::empty())
+                .unwrap_or_else(|_| panic!("wallet proof route"));
+            let response = app()
+                .oneshot(request)
+                .await
+                .unwrap_or_else(|_| panic!("wallet proof router"));
+            assert_eq!(
+                response.status(),
+                StatusCode::FORBIDDEN,
+                "{method} {suffix}"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn workflow_reads_are_registered_without_mutation_methods() {
+        for suffix in [
+            "services",
+            "workflows",
+            "workflows/page/token",
+            "workflows/wallet_enrollment/11111111-1111-4111-8111-111111111111",
+            "reliability",
+        ] {
+            for method in ["GET", "POST"] {
+                let request = Request::builder()
+                    .method(method)
+                    .uri(format!(
+                        "/v1/organizations/11111111-1111-4111-8111-111111111111/{suffix}"
+                    ))
+                    .header("x-azums-environment", "production")
+                    .body(Body::empty())
+                    .unwrap_or_else(|_| panic!("workflow request"));
+                let response = app()
+                    .oneshot(request)
+                    .await
+                    .unwrap_or_else(|_| panic!("workflow HTTP boundary"));
+                assert_eq!(
+                    response.status(),
+                    if method == "GET" {
+                        StatusCode::FORBIDDEN
+                    } else {
+                        StatusCode::METHOD_NOT_ALLOWED
+                    },
+                    "{method} {suffix}"
+                );
+            }
+        }
     }
 
     #[tokio::test]

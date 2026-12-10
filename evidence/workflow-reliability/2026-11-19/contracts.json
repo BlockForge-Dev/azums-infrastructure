@@ -1,0 +1,56 @@
+{
+  "group": "contracts",
+  "source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+  "started_at": "2026-11-19T21:59:21.181896+00:00",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/generate_frontend_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.12,
+      "status": "PASS",
+      "log": "contracts-0.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_commercial_contract.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.74,
+      "status": "PASS",
+      "log": "contracts-1.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_provider_frontend.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.57,
+      "status": "PASS",
+      "log": "contracts-2.log"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tools/turnkey-oneoff-device.test.mjs",
+        "tools/check_frontend_gateway.test.mjs",
+        "tools/hosted-renderer.test.mjs",
+        "tools/check_website_server.test.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.4,
+      "status": "PASS",
+      "log": "contracts-3.log"
+    }
+  ],
+  "status": "PASS",
+  "finished_at": "2026-11-19T21:59:26.018023+00:00"
+}

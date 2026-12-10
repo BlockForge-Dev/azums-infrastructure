@@ -1,0 +1,164 @@
+{
+  "status": "PASS_ISOLATED_BROWSER_KEY_SQL",
+  "facts": [
+    {
+      "check": "all_original_table_rows_and_enrollment_guard_definition_unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_default_is_explicit_passkey_without_rewriting_old_context",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_transition_still_enforced_by_unchanged_guard",
+      "status": "PASS"
+    },
+    {
+      "check": "missing_browser_key",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_authorization_method",
+      "status": "PASS"
+    },
+    {
+      "check": "passkey_with_browser_key",
+      "status": "PASS"
+    },
+    {
+      "check": "uppercase_browser_key",
+      "status": "PASS"
+    },
+    {
+      "check": "compressed_instead_of_hex65",
+      "status": "PASS"
+    },
+    {
+      "check": "enrollment_browser_key_is_immutable",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_method_is_immutable",
+      "status": "PASS"
+    },
+    {
+      "check": "unproved_public_keys_do_not_reserve_unique_registration",
+      "status": "PASS"
+    },
+    {
+      "check": "registration_requires_original_credential_and_public_envelope",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_registration_creator",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_registration_tenant",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_registration_key",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_public_key_digest",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_registration_digest",
+      "status": "PASS"
+    },
+    {
+      "check": "uppercase_proof_digest",
+      "status": "PASS"
+    },
+    {
+      "check": "verified_registration_accepts_exact_original_public_context",
+      "status": "PASS"
+    },
+    {
+      "check": "only_proved_registration_can_claim_public_key",
+      "status": "PASS"
+    },
+    {
+      "check": "registration_update",
+      "status": "PASS"
+    },
+    {
+      "check": "registration_delete",
+      "status": "PASS"
+    },
+    {
+      "check": "registration_truncate",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_wrong_creator",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_wrong_registration",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_wrong_wallet_enrollment",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_expired_request",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_wrong_tenant",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_wrong_key",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_noncanonical_digest",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_future_time",
+      "status": "PASS"
+    },
+    {
+      "check": "exact_live_wallet_ownership_proof_accepted_without_authenticator_counter",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_duplicate_request_is_not_a_second_proof",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_update",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_delete",
+      "status": "PASS"
+    },
+    {
+      "check": "proof_truncate",
+      "status": "PASS"
+    },
+    {
+      "check": "no_private_key_signature_assertion_or_fake_counter_columns",
+      "status": "PASS"
+    },
+    {
+      "check": "denials_preserve_exactly_one_registration_and_proof",
+      "status": "PASS"
+    }
+  ],
+  "migration_sha256": "6521a1c92179f6fee05bd27c32d47fba79628cc0512d5e482a5298c45611d547",
+  "provider_requests": 0,
+  "vps_sessions": 0,
+  "synthetic_records_only": true,
+  "private_keys_or_raw_signatures_persisted": false,
+  "engine": "native PostgreSQL17 owned loopback fixture",
+  "cleanup_exit_code": 0
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "identity_unit_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 8.459,
+      "log_sha256": "29ee8c29e2ad306c9941eadf6fd1577bc9de4eb47e9f888a6deb9dcc5a0e4366",
+      "passed": 116,
+      "failed": 0,
+      "ignored": 4
+    },
+    {
+      "stage": "normal_service_boundary",
+      "exit_code": 0,
+      "elapsed_seconds": 151.727,
+      "log_sha256": "bbb70968ac873218015b831c6500bc0fd2955894134524bf47206f3ffa2c8ee9"
+    },
+    {
+      "stage": "rust_format",
+      "exit_code": 0,
+      "elapsed_seconds": 8.103,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "rust_openapi_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.433,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "typescript_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.415,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

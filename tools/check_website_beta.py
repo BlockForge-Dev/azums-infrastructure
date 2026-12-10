@@ -1,5 +1,5 @@
 """Real local Rust/API/PostgreSQL/encrypted outbox/TLS SMTP test. No external mail."""
-import asyncio,json,os,uuid,urllib.request,urllib.error
+import asyncio,json,os,time,uuid,urllib.request,urllib.error
 
 async def scenario(origin,sql,start,fixture,folder):
     key=str(uuid.uuid4())
@@ -51,11 +51,26 @@ async def scenario(origin,sql,start,fixture,folder):
     assert (await asyncio.to_thread(request,body))[0]==200
     await asyncio.sleep(3)
     assert len(fixture.messages)==2,'Retry sent a duplicate notification'
-    # Reset only this disposable database's counters; the previous checks can span
-    # a wall-clock minute during slow Windows startup.
+    # Exercise one actual fixed minute, rather than assuming sequential network
+    # calls cannot straddle the application's wall-clock rate-limit buckets.
+    # Wait on the database clock and send a concurrent burst; no rate, clock or
+    # application security control is changed. Other fixture calls can span a
+    # minute during slow Windows startup, so clear only this QA DB's counters.
+    for _ in range(75):
+        stamp=await asyncio.to_thread(sql,"SELECT extract(epoch FROM clock_timestamp())::text")
+        if float(stamp)%60<8:break
+        await asyncio.sleep(.8)
+    else:raise AssertionError('Could not observe an early rate-limit window')
+    window=int(float(stamp)//60)
     await asyncio.to_thread(sql,'DELETE FROM iam_rate_limits')
-    codes=[(await asyncio.to_thread(request,body))[0] for _ in range(6)]
+    burst_start=time.perf_counter()
+    codes=await asyncio.gather(*(asyncio.to_thread(request,body) for _ in range(6)))
+    codes=sorted(code for code,_ in codes)
+    end_stamp=await asyncio.to_thread(sql,"SELECT extract(epoch FROM clock_timestamp())::text")
+    assert int(float(end_stamp)//60)==window,'Local host paused across the measured quota window'
     assert codes==[200]*5+[429],codes
+    rate_proof={'status':'PASS','window':window,'elapsed_seconds':time.perf_counter()-burst_start,'http_statuses':codes,'application_rate_limit_changed':False}
+    (folder/'website-rate-window.json').write_text(json.dumps(rate_proof,indent=2)+'\n')
     # Consume no real provider request: lose the isolated SMTP final ACK.
     await asyncio.to_thread(sql,'DELETE FROM iam_rate_limits')
     fixture.drop_ack=True
@@ -71,7 +86,7 @@ async def scenario(origin,sql,start,fixture,folder):
     assert len(fixture.messages)==4,'Uncertain SMTP result was retried'
     attempts=await asyncio.to_thread(sql,f"SELECT attempts FROM website_beta_requests WHERE id='{uuid.UUID(second['id'])}'")
     assert attempts=='1'
-    return {'status':'PASS','scope':'ISOLATED_REAL_RUST_HTTP_POSTGRES_TLS_SMTP_WEBSITE_FLOW','checks':['wrong Origin and missing CSRF rejected','concurrent original requests create one encrypted record and one receipt','changed intent conflicts','privacy consent enforced','no account or commercial payment created','owned fixed inbox and verified Reply-To','genuine TLS SMTP fixture receives all original form fields','concurrent workers deliver support and applicant emails independently once','applicant name and original reference included without echoing message','accepted replay does not send again','one lost final SMTP acknowledgement remains unknown while the independent email succeeds without duplicate resend'],'smtp_fixture_messages':len(fixture.messages),'real_provider_messages':0,'live_database_touched':False}
+    return {'status':'PASS','rate_limit_window':rate_proof,'scope':'ISOLATED_REAL_RUST_HTTP_POSTGRES_TLS_SMTP_WEBSITE_FLOW','checks':['wrong Origin and missing CSRF rejected','concurrent original requests create one encrypted record and one receipt','changed intent conflicts','privacy consent enforced','no account or commercial payment created','owned fixed inbox and verified Reply-To','genuine TLS SMTP fixture receives all original form fields','concurrent workers deliver support and applicant emails independently once','applicant name and original reference included without echoing message','accepted replay does not send again','one lost final SMTP acknowledgement remains unknown while the independent email succeeds without duplicate resend'],'smtp_fixture_messages':len(fixture.messages),'real_provider_messages':0,'live_database_touched':False}
 
 if __name__=='__main__':
     from check_hosted_mail import main

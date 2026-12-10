@@ -1,0 +1,11 @@
+{
+  "status": "APPROVED_EXACT_STAGING_UI_HANDOFF_ROLLOUT",
+  "approval_reference": "call_336240a4e94640cea17468bc62328dc8:user_approved_both_and_available_for_device_prompts",
+  "request_sha256": "339498bf3d7917e636a63fdc74630c1f7ba3d8f76ebc0cb3141c46cec2aee716",
+  "inputs_manifest_sha256": "c6a18c64f98f3f4e4efb9af0612684953ef92f612768934becdd3475632672f1",
+  "observed_utc": "2026-11-23T00:48:23.726322+00:00",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "wallet_creation_authorized": false,
+  "wallet_signing_authorized": false,
+  "fund_movement_authorized": false
+}

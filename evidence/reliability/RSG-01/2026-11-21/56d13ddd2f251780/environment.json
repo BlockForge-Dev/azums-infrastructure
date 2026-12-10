@@ -1,0 +1,33 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "logical_cpus": 8,
+    "storage": {
+      "total": 1023102939136,
+      "used": 1007457710080,
+      "free": 15645229056
+    },
+    "memory_bytes": {
+      "physical_total": 34195324928,
+      "physical_available": 7348617216
+    },
+    "cpu": "Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz",
+    "docker": {
+      "ServerVersion": "29.7.2",
+      "NCPU": 8,
+      "MemTotal": 16688766976,
+      "OperatingSystem": "Docker Desktop (containerized)",
+      "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+      "ContainersRunning": 5
+    },
+    "versions": {
+      "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)",
+      "cargo": "cargo 1.94.1 (29ea6fb6a 2026-03-24)",
+      "node": "v24.10.0",
+      "python": "Python 3.14.3",
+      "compose": "Docker Compose version v5.3.1"
+    }
+  },
+  "base_commit": "1e011868d8198afb5e3aa5072ab49f6204822e16"
+}

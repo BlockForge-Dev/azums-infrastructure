@@ -1,0 +1,13 @@
+# Local CCTP source recovery and Lovable records
+
+**The full twelve-area list and full local implementation remain incomplete.** No push, VPS, genuine wallet creation or financial provider request occurred.
+
+Source fingerprint: `3e00b7dae04febc3328dcbc6da336c57ea6ea1644cc31f5e4c24986876fd7918`. Base commit: `1e011868d8198afb5e3aa5072ab49f6204822e16` on `engineering/local-financial-acceptance`. The private source archive and checksum are recorded in [validation.json](validation.json).
+
+This fixed source passes 218 regular Rust tests, fourteen backend gates (including four separately exercised infrastructure tests), and four frontend gates with 126 tests. Twenty-five actual Rust response documents validate against the real OpenAPI, including the new cross-chain read response. Cached dependency auditing reports zero vulnerabilities and no ignored advisories; current advisory/yanked metadata was not fetched.
+
+Migration 0056 retains authenticated, tenant/parent/original-bound source archives. The backend reads canonical journal state through a bounded, authorized API; the existing Lovable presentation shows original transactions, exact six-decimal amounts and separate recovery status. Ordinary payout endpoints cannot expose or operate internal CCTP legs. Source fee review does not strand an accepted burn when its independently authorized destination budget covers recovery. Uncertain or exhausted destination fees cannot authorize another attempt. A wrong archive key reports review without erasing completed financial state or exposing ciphertext.
+
+A network-isolated restore preserves 192 tables and sequences, rejects financial/archive tampering, retains uncertain liabilities, independently authenticates 5 restored source archives, and verifies 2 recovered company receipts. One isolated local drill took 89.602 seconds. Database copies still require the appropriate separately preserved private encryption key; no production recovery target is certified.
+
+The records are isolated protocol/storage vectors, never genuine provider acceptance. Customer CCTP creation/preflight, signing, original dispatch, attestation workers and financial actions remain incomplete. Base paymaster, accepted-network external financial screening and genuine USDT processing also remain open. Customer device ownership, funded demonstrations, the agreed external receiver test, pricing/provider approvals and production certification remain separate acceptance gates. See [the integration boundary](../../../../docs/native-cctp-integration.md) and [the twelve-area record](../../../../docs/local-financial-acceptance.md).

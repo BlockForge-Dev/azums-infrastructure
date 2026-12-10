@@ -1,0 +1,15 @@
+test_absence_keeps_unknown_and_never_authorizes (__main__.Tests.test_absence_keeps_unknown_and_never_authorizes) ... ok
+test_allowlist_never_accepts_submit_or_unreviewed_parameters (__main__.Tests.test_allowlist_never_accepts_submit_or_unreviewed_parameters) ... ok
+test_changed_intent_and_unexplained_child_are_visible_and_held (__main__.Tests.test_changed_intent_and_unexplained_child_are_visible_and_held) ... ok
+test_direct_result_disagreement_cannot_certify_resolution (__main__.Tests.test_direct_result_disagreement_cannot_certify_resolution) ... ok
+test_duplicate_or_earlier_case_cannot_be_substituted (__main__.Tests.test_duplicate_or_earlier_case_cannot_be_substituted) ... ok
+test_each_status_is_readback_only_not_ownership_or_retry (__main__.Tests.test_each_status_is_readback_only_not_ownership_or_retry) ... ok
+test_execution_receipt_is_once_and_failure_text_never_reaches_output (__main__.Tests.test_execution_receipt_is_once_and_failure_text_never_reaches_output) ... ok
+test_full_missing_duplicate_and_foreign_inventories_fail_closed (__main__.Tests.test_full_missing_duplicate_and_foreign_inventories_fail_closed) ... ok
+test_real_transport_stamps_only_query_and_bounds_calls_without_network (__main__.Tests.test_real_transport_stamps_only_query_and_bounds_calls_without_network) ... ok
+test_root_changed_parent_or_policy_aborts_before_inventory (__main__.Tests.test_root_changed_parent_or_policy_aborts_before_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.322s
+
+OK

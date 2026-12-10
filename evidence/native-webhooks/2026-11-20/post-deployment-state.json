@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "POST_FRONTEND_ACTIVATION_READ_ONLY_STATE",
+  "release": "real_20261120T113531Z_09c8897a",
+  "backend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "frontend_source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
+  "counts": {
+    "_sqlx_migrations": 45,
+    "native_webhook_endpoints": 0,
+    "native_webhook_deliveries": 0,
+    "native_signing_activities": 0,
+    "native_wallet_accounts": 0,
+    "native_transfers": 0,
+    "native_deposits": 0
+  },
+  "worker_heartbeats": [
+    {
+      "service": "native-observer",
+      "fresh": true,
+      "success": true,
+      "detail": "no_wallets_due"
+    },
+    {
+      "service": "mail-worker",
+      "fresh": true,
+      "success": true,
+      "detail": "poll_complete"
+    },
+    {
+      "service": "payment-worker",
+      "fresh": true,
+      "success": true,
+      "detail": "poll_complete"
+    }
+  ],
+  "active_creation_guards": 0,
+  "external_receiver_configured": false,
+  "native_dispatch_enabled": false,
+  "paystack_recurring_enabled": false,
+  "production_source_commit": "cfa78d1d051a2913829db3483096e748b1b47de7",
+  "observed_at": "2026-11-20T11:39:03.999467+00:00"
+}

@@ -38,7 +38,7 @@ def main():
     shutil.copyfile(ROOT/'infra/website/Dockerfile',renderer/'Dockerfile')
     source = package/'source'
     files = subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
-    prefixes = ('crates/','apps/api/','apps/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','apps/website/','apps/developer/','migrations/','docs/contracts/','sdk/typescript/')
+    prefixes = ('crates/','apps/api/','tests/fixtures/legacy-web/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','tests/fixtures/legacy-web/website/','tests/fixtures/legacy-web/developer/','migrations/','docs/contracts/','sdk/typescript/')
     for relative in sorted(set(files)):
         if relative not in ['Cargo.toml','Cargo.lock','infra/Dockerfile'] and not relative.startswith(prefixes):
             continue

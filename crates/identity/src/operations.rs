@@ -60,6 +60,15 @@ pub(super) struct Principal {
     key: Option<Uuid>,
     scopes: Vec<String>,
 }
+impl Principal {
+    pub(super) fn user_id(&self) -> Uuid {
+        self.user
+    }
+
+    pub(super) fn workflow_owner(&self) -> Option<Uuid> {
+        self.key.is_none().then_some(self.user)
+    }
+}
 pub(super) fn require(principal: &Principal, permission: &str, human: bool) -> Result<()> {
     if human && principal.key.is_some() {
         return Err(denied("this action requires a verified MFA user session"));
@@ -92,7 +101,9 @@ pub(super) async fn authenticate_org(
         if bound != org {
             return Err(missing());
         }
-        paystack::feature(conn, config, org, "api_keys").await?;
+        // Credential validity and tenant scopes remain authoritative after a
+        // subscription expires. Commercial gates belong to new chargeable work;
+        // monitoring, recovery, records and exports must retain scoped access.
         // Persist quota independently of the application transaction: denied/rate-limited calls still count.
         let result = Principal {
             user: row.try_get("created_by")?,
@@ -132,6 +143,19 @@ pub(super) async fn execute(
     }
     if integrations::path(path) {
         return integrations::customer(state, method, path, headers).await;
+    }
+    if workflows::path(path) {
+        return workflows::route(state, method, path, headers).await.map(ok);
+    }
+    if wallet_provisioning::path(path) {
+        return wallet_provisioning::route(state, method, path, headers, body, request)
+            .await
+            .map(ok);
+    }
+    if native_financial::enabled(&state.config) && native_financial::path(path) {
+        return native_financial::route(state, method, path, headers, body, request)
+            .await
+            .map(ok);
     }
     if native_wallets::enabled(&state.config) && native_wallets::path(path) {
         let parts: Vec<_> = path.trim_matches('/').split('/').collect();
@@ -394,8 +418,19 @@ async fn enroll(state: &IdentityState, headers: &HeaderMap) -> Result<Reply> {
     .map_err(|_| internal())?;
     db::query("UPDATE iam_users SET mfa_pending_cipher=$1,mfa_pending_until=now()+interval '10 minutes' WHERE id=$2").bind(cipher).bind(s.user_id).execute(&mut *tx).await?;
     tx.commit().await?;
+    let label: String = s
+        .email
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+                (b as char).to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
+        .collect();
     Ok(ok(
-        json!({"secret":secret,"otpauth_uri":format!("otpauth://totp/Azums:{}?secret={secret}&issuer=Azums&algorithm=SHA1&digits=6&period=30",s.user_id),"shown_once":true,"expires_in_seconds":600}),
+        json!({"secret":secret,"otpauth_uri":format!("otpauth://totp/Azums:{label}?secret={secret}&issuer=Azums&algorithm=SHA1&digits=6&period=30"),"shown_once":true,"expires_in_seconds":600}),
     ))
 }
 async fn confirm(
@@ -450,6 +485,19 @@ async fn confirm(
         json!({"recovery_codes_issued":8}),
     )
     .await?;
+    let notice = mail(
+        &mut tx,
+        &state.config,
+        &s.email,
+        "mfa_enrolled",
+        "mfa-enrolled-notice-v1",
+    )
+    .await?;
+    db::query("INSERT INTO iam_mfa_setup_notices(outbox_id,user_id) VALUES($1,$2)")
+        .bind(notice)
+        .bind(s.user_id)
+        .execute(&mut *tx)
+        .await?;
     tx.commit().await?;
     Ok(with_cookie(
         ok(json!({"mfa_verified":true,"recovery_codes":recovery,"shown_once":true})),
@@ -588,6 +636,7 @@ async fn accept_invite(
         .fetch_one(&mut *tx)
         .await?;
     paystack::feature(&mut tx, &state.config, org, "team_management").await?;
+    paystack::require_team_seat(&mut tx, &state.config, org, false).await?;
     let row=db::query("UPDATE iam_invitations i SET accepted_at=now() WHERE i.token_hash=$1 AND i.email=$2 AND i.accepted_at IS NULL AND i.expires_at>now() AND EXISTS(SELECT 1 FROM iam_memberships m WHERE m.organization_id=i.organization_id AND m.user_id=i.created_by AND m.active AND m.role IN ('owner','admin') AND (i.role<>'admin' OR m.role='owner')) RETURNING i.id,i.role").bind(crypto::hash(&input.token)).bind(&s.email).fetch_optional(&mut *tx).await?.ok_or_else(missing)?;
     let role: String = row.try_get("role")?;
     let invitation: Uuid = row.try_get("id")?;
@@ -1347,6 +1396,16 @@ async fn org_route(
             if principal.role == "admin" && (old == "admin" || input.role == "admin") {
                 return Err(denied("only the owner can manage administrators"));
             }
+            let was_active: bool = db::query_scalar(
+                "SELECT active FROM iam_memberships WHERE organization_id=$1 AND user_id=$2",
+            )
+            .bind(org)
+            .bind(target)
+            .fetch_one(&mut *tx)
+            .await?;
+            if input.active && !was_active {
+                paystack::require_team_seat(&mut tx, &state.config, org, true).await?;
+            }
             db::query("UPDATE iam_memberships SET role=$1,active=$2 WHERE organization_id=$3 AND user_id=$4").bind(&input.role).bind(input.active).bind(org).bind(target).execute(&mut *tx).await?;
             audit(
                 &mut tx,
@@ -1379,6 +1438,17 @@ async fn org_route(
             if input.role == "admin" && principal.role != "owner" {
                 return Err(denied("only the owner can invite administrators"));
             }
+            let member_exists:bool=db::query_scalar("SELECT EXISTS(SELECT 1 FROM iam_memberships m JOIN iam_users u ON u.id=m.user_id WHERE m.organization_id=$1 AND u.email=$2)").bind(org).bind(&recipient).fetch_one(&mut *tx).await?;
+            if member_exists {
+                return Err(conflict(
+                    "this person is already a workspace member; edit their membership",
+                ));
+            }
+            if let Some((id,previous_role,creator))=db::query_as::<_,(Uuid,String,Uuid)>("SELECT id,role,created_by FROM iam_invitations WHERE organization_id=$1 AND email=$2 AND accepted_at IS NULL AND expires_at>now() ORDER BY expires_at DESC,id LIMIT 1").bind(org).bind(&recipient).fetch_optional(&mut *tx).await? {
+                if previous_role!=input.role || creator!=principal.user { return Err(conflict("an invitation for this recipient is already pending")); }
+                return Ok(created(json!({"invitation_id":id,"delivery_mode":state.config.mail_delivery_mode(),"expires_in_seconds":172800})));
+            }
+            paystack::require_team_seat(&mut tx, &state.config, org, true).await?;
             let id = Uuid::new_v4();
             let token = crypto::random_token();
             db::query("INSERT INTO iam_invitations(id,organization_id,email,role,token_hash,created_by) VALUES($1,$2,$3,$4,$5,$6)").bind(id).bind(org).bind(&recipient).bind(&input.role).bind(crypto::hash(&token)).bind(principal.user).execute(&mut *tx).await?;

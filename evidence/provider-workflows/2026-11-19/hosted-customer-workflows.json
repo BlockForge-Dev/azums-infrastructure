@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_HOSTED_CUSTOMER_READS_AND_EPHEMERAL_API_KEY_LIFECYCLE",
+  "api_interception_used": false,
+  "organization_id": "1b8a71b3-9762-4aca-9e13-2946df0a3666",
+  "new_payment_attempted": false,
+  "wallet_creation_attempted": false,
+  "live_money_enabled": false,
+  "reads": [
+    {
+      "route": "integrations",
+      "status": 200
+    },
+    {
+      "route": "access",
+      "status": 200
+    },
+    {
+      "route": "members",
+      "status": 200
+    },
+    {
+      "route": "keys",
+      "status": 200
+    },
+    {
+      "route": "wallets",
+      "status": 200
+    },
+    {
+      "route": "wallets/capabilities",
+      "status": 200
+    },
+    {
+      "route": "billing/checkouts",
+      "status": 200
+    },
+    {
+      "route": "billing/receipts",
+      "status": 200
+    },
+    {
+      "route": "billing/status",
+      "status": 200
+    },
+    {
+      "route": "billing/subscriptions",
+      "status": 200
+    },
+    {
+      "route": "/v1/internal/session",
+      "status": 401
+    },
+    {
+      "route": "/v1/internal/integrations",
+      "status": 401
+    }
+  ],
+  "cross_tenant_rejected": true,
+  "staff_audience_rejected": true,
+  "ephemeral_key_lifecycle": {
+    "created": true,
+    "scope_rejection": true,
+    "rotated": true,
+    "original_revoked": true,
+    "metadata_excludes_secrets": true,
+    "replacement_revoked": true,
+    "all_secrets_omitted": true
+  },
+  "screens": [
+    {
+      "route": "/app",
+      "http_status": 200,
+      "captured": true
+    },
+    {
+      "route": "/app/wallets",
+      "http_status": 200,
+      "captured": true
+    },
+    {
+      "route": "/app/billing",
+      "http_status": 200,
+      "captured": true
+    },
+    {
+      "route": "/app/developers",
+      "http_status": 200,
+      "captured": true
+    },
+    {
+      "route": "/app/team",
+      "http_status": 200,
+      "captured": true
+    }
+  ],
+  "uncaught_browser_errors": 0,
+  "original_paid_term_preserved": true,
+  "recorded_at": "2026-11-19T13:23:40.566Z"
+}

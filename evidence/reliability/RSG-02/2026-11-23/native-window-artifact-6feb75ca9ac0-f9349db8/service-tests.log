@@ -1,0 +1,9 @@
+test_only_image_and_source_label_change (test_native_window_service_spec.ServiceTests.test_only_image_and_source_label_change) ... ok
+test_operator_flags_and_extra_secret_mounts_are_rejected (test_native_window_service_spec.ServiceTests.test_operator_flags_and_extra_secret_mounts_are_rejected) ... ok
+test_positive_resolution_allows_metadata_reader_only (test_native_window_service_spec.ServiceTests.test_positive_resolution_allows_metadata_reader_only) ... ok
+test_wrong_baseline_origin_or_open_gate_is_rejected (test_native_window_service_spec.ServiceTests.test_wrong_baseline_origin_or_open_gate_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

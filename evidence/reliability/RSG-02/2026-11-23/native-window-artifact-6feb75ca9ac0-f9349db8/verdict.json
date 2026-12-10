@@ -1,0 +1,52 @@
+{
+  "status": "PASS_LOCAL_NATIVE_WALLET_REPAIR_ARTIFACT_ONLY",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "checkpoint_commit": "102ff5ea9a8d359e10c30421462feac8a5c0c203",
+  "built_image_id": "sha256:36c56cd91411af03d7bfe6e7d245e9d1d7024433846dad156e1fa7a6a6323de7",
+  "portable_loaded_image_id": "sha256:f5efd2ded0f8b70618db4340409f8132b7b3562df73ce4ea926091ecd8a28eac",
+  "verified_local_image_ids": [
+    "sha256:36c56cd91411af03d7bfe6e7d245e9d1d7024433846dad156e1fa7a6a6323de7",
+    "sha256:f5efd2ded0f8b70618db4340409f8132b7b3562df73ce4ea926091ecd8a28eac"
+  ],
+  "archive_descriptor_ids": {
+    "manifest": "sha256:f5efd2ded0f8b70618db4340409f8132b7b3562df73ce4ea926091ecd8a28eac",
+    "config": "sha256:b1ab7499ffa929cad2239045891fb74e5a804c7b71017bef45467224bd6b6d46"
+  },
+  "archive": ".local/rsg02/20261121T222247Z-5e023960/native-stamp-completion-local/linux-6feb75ca9ac0-1ed876bd/backend-verified-oci.tar",
+  "archive_sha256": "1c44e55478ef6454482f266218f3b53da3c3bee91999d0eed3b0e9cb81d6ad46",
+  "archive_bytes": 41024512,
+  "linux_binary_sha256": "f0cd38fd5b81d9f5d39a4a258a3edac036f990d7d66df0916d6d6ed7142dca26",
+  "actual_linux_runtime_checks": 21,
+  "application_startup_deadline_seconds": 20,
+  "actual_http_deadline_ms": 1000,
+  "runtime_proof": ".local/rsg02/20261121T222247Z-5e023960/linux-authority-8129963dbf/validation.json",
+  "runtime_proof_sha256": "ef51935249d109d8ebbb83efb5546e92c48e82faaa669fd904e81686aac60103",
+  "portable_load_proof_sha256": "0b2a73b051436fd6ea6491108beeb536654634d058526836c4af90ef1bba7740",
+  "inferred_image_id_list_superseded": true,
+  "runtime_user": "10001:10001",
+  "policy_and_method_approved": true,
+  "real_execution_authorized": false,
+  "ssh_sessions": 0,
+  "provider_requests_in_local_checks": 0,
+  "deployed": false,
+  "wallet_created": false,
+  "genuine_wallet_ownership_acceptance": false,
+  "production_ready": false,
+  "sealed_utc": "2026-11-23T17:59:16.810753+00:00",
+  "component_packet": "evidence/reliability/RSG-02/2026-11-23/native-window-components-6feb75ca9ac0-d7ee8e00",
+  "component_index_sha256": "6ac4f5927f8ee99f086b3ef07aeaec3846530d49c20033e167b6fae682fbc1e3",
+  "service_spec_tests": 4,
+  "component_rust_tests": 309,
+  "storage_checks": 34,
+  "handoff_tests": 29,
+  "command_wiring_tests": 6,
+  "superseded_inference": "The old accepted-image.json config digest is not a locally verified runnable image ID. Use portable-load-proof.json.",
+  "runtime_harness": "Terminal schema71 assertions bound to72; added negative runtime dispatch-column leak check. Original harness and binding diff retained.",
+  "limitations": [
+    "This is a local wallet repair artifact gate, not full RSG-02 acceptance.",
+    "No fresh staging database clone or schema72 staging rollout performed.",
+    "No genuine creation, customer possession proof or funded provider workflow performed.",
+    "The Windows Rust run exceeded its configured process timeout; no strict timeout, timing or capacity claim is made.",
+    "Local component tests use isolated simulated provider data; they do not certify provider acceptance."
+  ]
+}

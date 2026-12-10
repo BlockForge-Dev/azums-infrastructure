@@ -1,0 +1,7 @@
+{
+  "run": "continuation-rust-379e2fe29c",
+  "status": "FAIL_COMPILER_ENVIRONMENT_BOOTSTRAP",
+  "timeout_seconds": 30,
+  "test_stage_started": false,
+  "fix": "Bounded bootstrap allowance increased to 120 seconds; no application or financial test coverage change."
+}

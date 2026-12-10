@@ -1,0 +1,29 @@
+--- previous/enrollment69_run.py
++++ corrected/enrollment69_run.py
+@@ -1,13 +1,14 @@
+ """Finite replacement preparation; no provider wallet submission or arming."""
+ import argparse,datetime,hashlib,json,pathlib,queue,shlex,subprocess,sys,threading,time
++sys.path.insert(1,str(pathlib.Path(__file__).resolve().parent.parent))
+ import replacement_rollout as rollout
+ import enrollment69_spec as spec
+ import wallet_foreground
+ from recovery_install import LOADER
+-ROOT=rollout.ROOT;BASE=rollout.BASE;HERE=rollout.HERE
+-AUTH=ROOT/'docs/rsg02/wallet-enrollment69-authorization.json'
+-REQUEST=ROOT/'docs/rsg02/WALLET-ENROLLMENT69-APPROVAL.md'
+-INPUTS=ROOT/'docs/rsg02/wallet-enrollment69-inputs.json'
++ROOT=rollout.ROOT;BASE=rollout.BASE;HERE=pathlib.Path(__file__).resolve().parent
++AUTH=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-authorization.json'
++REQUEST=ROOT/'docs/rsg02/WALLET-ENROLLMENT69-CLIENTFIX-APPROVAL.md'
++INPUTS=ROOT/'docs/rsg02/wallet-enrollment69-clientfix-inputs.json'
+ RUN=BASE/('enrollment-'+spec.CANDIDATE)
+ BROWSER=BASE/('customer-enrollment-'+spec.CANDIDATE)
+ sha=rollout.gate.approved.f.sha
+@@ -115,6 +116,7 @@
+     finally:
+         if process.stdin and not process.stdin.closed:process.stdin.close()
+         t.join(timeout=2);e.join(timeout=2)
++        process.stdout.close();process.stderr.close()
+         result['stderr_sha256']=stderr_hash.hexdigest();save(RUN/(action+'-result.json'),result)
+     print(json.dumps({k:v for k,v in result.items() if k!='plan'}),flush=True)
+     if action=='freeze' and result['status']=='PASS_CUSTOMER_INTENT_FROZEN_NOT_ARMED':save(RUN/'frozen-plan.json',result['plan'])

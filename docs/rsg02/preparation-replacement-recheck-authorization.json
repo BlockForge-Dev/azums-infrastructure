@@ -1,0 +1,16 @@
+{
+  "status": "APPROVED_EXACT_PREPARATION_REPLACEMENT_READONLY_RECHECK",
+  "approval_reference": "call_4cdefb2c47d94c80af73fbf8e228ebaf:user_approved_read-only_staging_recheck",
+  "user_answer": "Approve the read-only staging recheck",
+  "request_sha256": "2d3a5fbbf319f8b50ddeac657386b2680f86ce99e00da2384fc128c4330db997",
+  "controller_sha256": "d46d0cb27f46ec10b3efb530fd49172aaab0b0c55e6fef15cf5639c29ad79864",
+  "remote_sha256": "e31faf49ff4aea993617ee03afd28deeccdfdb840a59a953065f58d959cae1b9",
+  "local_packet_index_sha256": "e0b5720a0855c51501bc6d4b560da3298b028b32a8e9c500ee73022e12f8a3d3",
+  "maximum_ssh_sessions": 1,
+  "maximum_seconds": 180,
+  "provider_requests": 0,
+  "database_writes": false,
+  "deployment": false,
+  "wallet_creation": false,
+  "signing_or_funds": false
+}

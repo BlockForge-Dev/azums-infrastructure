@@ -1,0 +1,9 @@
+{"status": "SEPARATE_ENROLLMENT_APPROVAL_REQUIRED", "provider_requests": 0, "ssh_sessions": 0, "candidate_id": "ca25da64-0a28-4d4c-91d6-fcd2b32d3670"}
+{"status": "SEPARATE_STAGING_UI_APPROVAL_REQUIRED", "ssh_sessions": 0, "provider_requests": 0}
+{"status": "SEPARATE_PROVIDER_AND_APPEND_APPROVAL_REQUIRED", "ssh_sessions": 0, "provider_requests": 0}
+{"status": "SEPARATE_RECOVERY_APPROVAL_REQUIRED", "provider_requests": 0, "ssh_sessions": 0}
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 1.104s
+
+OK

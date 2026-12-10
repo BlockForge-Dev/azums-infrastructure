@@ -1,0 +1,81 @@
+{
+  "status": "FAIL",
+  "facts": [
+    {
+      "check": "bootstrap_preserves_staging_schema45_record",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_startup_does_not_migrate_schema45",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_cannot_be_migrator",
+      "status": "PASS"
+    },
+    {
+      "check": "explicit_restricted_migrator_45_to_68",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_server_rejects_azums_dba_local",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_server_rejects_azums_staging_migrator",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_server_rejects_azums_staging_wallet_operator",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_cannot_use_wallet_operator_command",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_runtime_runs_timeout_watchdog_without_operator_credential",
+      "status": "PASS"
+    },
+    {
+      "check": "operator_credential_cannot_enter_ordinary_timeout_worker",
+      "status": "PASS"
+    },
+    {
+      "check": "operator_has_only_required_resolution_column_permissions",
+      "status": "PASS"
+    },
+    {
+      "check": "operator_cannot_change_customer_enrollment_accounts_transfers_or_identity",
+      "status": "PASS"
+    },
+    {
+      "check": "separate_operator_can_read_closed_status_without_provider_calls",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_rejects_dirty_journal",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_rejects_changed_checksum",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_rejects_future_revision",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_rejects_operator_write_leak",
+      "status": "PASS"
+    }
+  ],
+  "binary_sha256": "9aab32cc94d775586e561b47283a6671de3683d2dc26a71f4b33be8e1601c137",
+  "tool_sha256": "406b0c84313b6aa52fd8c45139efe7564b0223c47e8543746f8eaa502f6403f1",
+  "elapsed_seconds": 409.406,
+  "provider_requests": 0,
+  "vps_used": false,
+  "wallets_created": 0,
+  "live_databases_changed": false,
+  "scope": "isolated synthetic PostgreSQL and loopback API only"
+}

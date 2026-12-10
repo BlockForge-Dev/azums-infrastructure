@@ -1,0 +1,15 @@
+{
+  "status": "LOCAL_TRANSPORT_GUARD_PASS_WALLET_STILL_NOT_ACCEPTED",
+  "tests": 10,
+  "previous_immutable_execution_packet": {
+    "status": "STAGING_REPAIR_PASS_WALLET_CREATION_NOT_ACCEPTED",
+    "packet": "evidence/reliability/RSG-02/2026-11-23/wallet-finalization-held-71184bf49de3-d6da1376",
+    "index_sha256": "c92f9e378661bb039c3b3709d9ccc47b9d11317846822386d39a59bdf8a26315",
+    "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+    "wallet_acceptance": false
+  },
+  "new_provider_calls": 0,
+  "new_device_prompts": 0,
+  "new_creation_attempts": 0,
+  "guard_changes": "CSP source path matching is exact unless the source ends in a slash; missing/CSP-only/bypassed transport proof cannot arm a session."
+}

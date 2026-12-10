@@ -1,8 +1,15 @@
 import { expect, it, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { loadPricing, usdCents, pricingSchema } from "./pricing";
 const proposal = JSON.parse(
-  readFileSync("../../crates/identity/config/pricing-proposed-v1.json", "utf8"),
+  readFileSync(
+    resolve(
+      __dirname,
+      "../../../../crates/identity/config/pricing-proposed-v1.json",
+    ),
+    "utf8",
+  ),
 );
 afterEach(() => vi.unstubAllGlobals());
 it("renders exact cents above the floating-point safe range and distinct token units remain outside the fiat catalog", () => {

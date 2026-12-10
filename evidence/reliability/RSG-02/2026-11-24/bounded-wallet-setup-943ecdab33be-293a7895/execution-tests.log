@@ -1,0 +1,81 @@
+test_disconnected_unarmed_preflight_retains_original_evidence (test_local.Tests.test_disconnected_unarmed_preflight_retains_original_evidence) ... ok
+test_keepalive_retains_pinned_transport_and_destination (test_local.Tests.test_keepalive_retains_pinned_transport_and_destination) ... ok
+test_preparation_or_queued_command_prevents_local_continuation (test_local.Tests.test_preparation_or_queued_command_prevents_local_continuation) ... ok
+test_inbox_queues_once_and_never_retries_a_timeout (test_workflow.Tests.test_inbox_queues_once_and_never_retries_a_timeout) ... ok
+test_inbox_rejects_held_result (test_workflow.Tests.test_inbox_rejects_held_result) ... ok
+test_operator_queues_only_original_activity_and_rejects_hold (test_workflow.Tests.test_operator_queues_only_original_activity_and_rejects_hold) ... ok
+test_progress_keeps_creation_and_ownership_separate (test_workflow.Tests.test_progress_keeps_creation_and_ownership_separate) ... {"status": "VERIFYING_ACTUAL_PROVIDER_RESULT", "creation_submitted": true}
+ok
+test_uncertainty_is_durable_before_submission_ipc (test_workflow.Tests.test_uncertainty_is_durable_before_submission_ipc) ... {"status": "AWAITING_ORIGINAL_SUBMISSION_RESULT", "creation_submitted": null, "submission_state": "possibly_submitted"}
+ok
+test_complete_simulated_sequence_runs_once_in_dependency_order (test_coordinator_scenarios.Scenarios.test_complete_simulated_sequence_runs_once_in_dependency_order) ... {"status": "WAITING_FOR_REAL_DEVICE_READINESS"}
+{"status": "CHECKING_FOUNDER_SESSION_NO_WINDOW"}
+{"status": "FRESH_PROVIDER_RECONCILIATION_AND_WINDOW_PREPARATION", "window_issued": null}
+{"status": "SERVER_WINDOW_PREPARED_CHECKING_FROZEN_REVIEW", "window_issued": true, "creation_submitted": false}
+{"status": "WINDOW_ISSUED_WAITING_NATIVE_APPROVAL", "window_issued": true, "expires_epoch": 1795503851}
+{"status": "AWAITING_ORIGINAL_SUBMISSION_RESULT", "creation_submitted": null, "submission_state": "possibly_submitted"}
+{"status": "VERIFYING_ACTUAL_PROVIDER_RESULT", "creation_submitted": true, "provider_activity": "00000000-0000-0000-0000-000000000123"}
+{"status": "WAITING_FOR_CUSTOMER_SAVED_PASSKEY_PROOF"}
+{"status": "PASS_GENUINE_WALLET_CREATION_AND_OWNERSHIP", "ownership_verified": true, "accounts": 2, "funds_moved": false}
+ok
+test_failed_prepare_never_dispatches_or_claims_ownership (test_coordinator_scenarios.Scenarios.test_failed_prepare_never_dispatches_or_claims_ownership) ... {"status": "WAITING_FOR_REAL_DEVICE_READINESS"}
+{"status": "CHECKING_FOUNDER_SESSION_NO_WINDOW"}
+{"status": "FRESH_PROVIDER_RECONCILIATION_AND_WINDOW_PREPARATION", "window_issued": null}
+ok
+test_lost_submission_result_retains_uncertainty_without_repeat (test_coordinator_scenarios.Scenarios.test_lost_submission_result_retains_uncertainty_without_repeat) ... {"status": "WAITING_FOR_REAL_DEVICE_READINESS"}
+{"status": "CHECKING_FOUNDER_SESSION_NO_WINDOW"}
+{"status": "FRESH_PROVIDER_RECONCILIATION_AND_WINDOW_PREPARATION", "window_issued": null}
+{"status": "SERVER_WINDOW_PREPARED_CHECKING_FROZEN_REVIEW", "window_issued": true, "creation_submitted": false}
+{"status": "WINDOW_ISSUED_WAITING_NATIVE_APPROVAL", "window_issued": true, "expires_epoch": 1795503851}
+{"status": "AWAITING_ORIGINAL_SUBMISSION_RESULT", "creation_submitted": null, "submission_state": "possibly_submitted"}
+ok
+test_actual_capsule_module_is_loaded_from_exact_case_root (test_controls.Controls.test_actual_capsule_module_is_loaded_from_exact_case_root) ... ok
+test_actual_frozen_review_activation_loads_correct_clock_module (test_controls.Controls.test_actual_frozen_review_activation_loads_correct_clock_module) ... {"review_ready": true, "expires_lagos": "2026-11-24T08:04:10+01:00", "request_sha256": "03c3f385b2cb39f4bba656ec6f68a89c0da09eed0ccf9b4afc592e4cff5bb80c"}
+ok
+test_actual_local_prepare_builds_only_an_unarmed_bound_card (test_controls.Controls.test_actual_local_prepare_builds_only_an_unarmed_bound_card) ... {"status": "PREPARED_NO_TIMER_OR_DEVICE_REQUEST", "case": "C:\\Users\\hp\\God\\.local\\rsg02\\20261121T222247Z-5e023960\\setup-session-local\\native-create-local-prepare-proof-088ba724fd", "provider_requests": 0}
+ok
+test_api_spec_preserves_everything_except_image_and_source (test_controls.Controls.test_api_spec_preserves_everything_except_image_and_source) ... ok
+test_complete_acceptance_manifest_required_before_any_authority (test_controls.Controls.test_complete_acceptance_manifest_required_before_any_authority) ... ok
+test_each_inert_cli_plan_uses_exact_new_module_before_any_action (test_controls.Controls.test_each_inert_cli_plan_uses_exact_new_module_before_any_action) ... ok
+test_invalid_customer_mfa_does_not_start_wallet_authority (test_controls.Controls.test_invalid_customer_mfa_does_not_start_wallet_authority) ... ok
+test_invalid_framing_never_enters_reservation_callback (test_controls.Controls.test_invalid_framing_never_enters_reservation_callback) ... ok
+test_later_preparation_cannot_extend_or_recreate_the_session (test_controls.Controls.test_later_preparation_cannot_extend_or_recreate_the_session) ... ok
+test_new_policy_rejects_wrong_source_and_plan_before_any_io (test_controls.Controls.test_new_policy_rejects_wrong_source_and_plan_before_any_io) ... ok
+test_no_submit_when_financial_reservation_is_uncertain (test_controls.Controls.test_no_submit_when_financial_reservation_is_uncertain) ... ok
+test_no_submit_when_reservation_not_acknowledged (test_controls.Controls.test_no_submit_when_reservation_not_acknowledged) ... ok
+test_node_device_surface_parses_without_launching_chrome (test_controls.Controls.test_node_device_surface_parses_without_launching_chrome) ... ok
+test_old_or_policy_only_approval_cannot_authorize_third_window (test_controls.Controls.test_old_or_policy_only_approval_cannot_authorize_third_window) ... ok
+test_original_history_and_new_columns_are_projected_explicitly (test_controls.Controls.test_original_history_and_new_columns_are_projected_explicitly) ... ok
+test_reservation_precedes_the_single_submit_in_production_callback (test_controls.Controls.test_reservation_precedes_the_single_submit_in_production_callback) ... ok
+test_rollout_does_not_contain_provider_or_creation_commands (test_controls.Controls.test_rollout_does_not_contain_provider_or_creation_commands) ... ok
+test_session_admission_claim_is_recorded_before_sql_and_never_retried (test_controls.Controls.test_session_admission_claim_is_recorded_before_sql_and_never_retried) ... ok
+test_still_authenticated_customer_context_is_reused (test_controls.Controls.test_still_authenticated_customer_context_is_reused) ... ok
+test_transported_api_spec_executes_without_imports (test_controls.Controls.test_transported_api_spec_executes_without_imports) ... ok
+test_ahead_client_does_not_change_body_or_expiry (test_clock_alignment.Tests.test_ahead_client_does_not_change_body_or_expiry) ... ok
+test_expired_dispatch_margin_is_not_relaxed (test_clock_alignment.Tests.test_expired_dispatch_margin_is_not_relaxed) ... ok
+test_large_offset_stops_before_waiting (test_clock_alignment.Tests.test_large_offset_stops_before_waiting) ... ok
+test_recorded_seven_second_lag_waits_without_extending_expiry (test_clock_alignment.Tests.test_recorded_seven_second_lag_waits_without_extending_expiry) ... ok
+test_stalled_or_backward_clock_cannot_keep_window_alive (test_clock_alignment.Tests.test_stalled_or_backward_clock_cannot_keep_window_alive) ... ok
+test_sql_cannot_mutate (retained_remote_tests.Tests.test_sql_cannot_mutate) ... ok
+test_library_hash_mismatch_rejected (retained_remote_tests.Tests.test_library_hash_mismatch_rejected) ... ok
+test_creation_command_is_claimed_before_call_and_cannot_repeat (retained_remote_tests.Tests.test_creation_command_is_claimed_before_call_and_cannot_repeat) ... ok
+test_provider_read_ceiling_rejects_before_call (retained_remote_tests.Tests.test_provider_read_ceiling_rejects_before_call) ... ok
+test_empty_close_response_records_closure (retained_remote_tests.Tests.test_empty_close_response_records_closure) ... ok
+test_uncertain_cleanup_keeps_independent_watchdog (retained_remote_tests.Tests.test_uncertain_cleanup_keeps_independent_watchdog) ... ok
+test_finish_uses_runtime_readonly_proof_and_preserves_acceptance (retained_remote_tests.Tests.test_finish_uses_runtime_readonly_proof_and_preserves_acceptance) ... ok
+test_no_acceptance_when_proof_missing (retained_remote_tests.Tests.test_no_acceptance_when_proof_missing) ... ok
+test_cleanup_worker_handles_timeout_without_provider_or_rust_callbacks (retained_capsule_tests.CapsuleTests.test_cleanup_worker_handles_timeout_without_provider_or_rust_callbacks) ... ok
+test_competing_relays_cannot_submit_twice_or_remove_winner_key (retained_capsule_tests.CapsuleTests.test_competing_relays_cannot_submit_twice_or_remove_winner_key) ... ok
+test_exact_payload_decrypts_only_to_bounded_rust_stdin (retained_capsule_tests.CapsuleTests.test_exact_payload_decrypts_only_to_bounded_rust_stdin) ... ok
+test_expired_future_overlong_unapproved_and_wrong_environment_fail (retained_capsule_tests.CapsuleTests.test_expired_future_overlong_unapproved_and_wrong_environment_fail) ... ok
+test_forged_origin_uv_challenge_and_credential_fail (retained_capsule_tests.CapsuleTests.test_forged_origin_uv_challenge_and_credential_fail) ... ok
+test_independent_expiry_removes_only_the_matching_temporary_key (retained_capsule_tests.CapsuleTests.test_independent_expiry_removes_only_the_matching_temporary_key) ... ok
+test_invalid_capsule_never_reaches_transport (retained_capsule_tests.CapsuleTests.test_invalid_capsule_never_reaches_transport) ... ok
+test_read_only_aad_wrong_key_tampering_and_other_scope_fail (retained_capsule_tests.CapsuleTests.test_read_only_aad_wrong_key_tampering_and_other_scope_fail) ... ok
+test_single_callback_key_removal_and_no_plaintext_file (retained_capsule_tests.CapsuleTests.test_single_callback_key_removal_and_no_plaintext_file) ... ok
+test_uncertain_transport_never_retries_and_removes_key (retained_capsule_tests.CapsuleTests.test_uncertain_transport_never_retries_and_removes_key) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 9.123s
+
+OK

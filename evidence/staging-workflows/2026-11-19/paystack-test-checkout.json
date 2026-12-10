@@ -1,0 +1,12 @@
+{
+  "scope": "GENUINE_PROVIDER_TEST_CHECKOUT_PENDING_USER_COMPLETION",
+  "provider_status": "abandoned",
+  "amount_matches": true,
+  "currency_matches": true,
+  "application_entitlement_created": false,
+  "checkout_initialized": true,
+  "live_money_enabled": false,
+  "browser_security_check_requires_user": true,
+  "subscription_created": false,
+  "test_purchases_enabled": false
+}

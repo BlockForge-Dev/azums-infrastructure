@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_ORIGINAL_LOVABLE_ADMIN_UI_RESTORATION",
+  "release": "real_20261119T115702Z_07836cd0",
+  "source_commit": "07836cd0f0869ae24d0ed6ff5bbc65c6f942e59d",
+  "frontend_source_commit": "07836cd0f0869ae24d0ed6ff5bbc65c6f942e59d",
+  "backend_source_commit": "51573ef35c79ae6b0fa623fb32b891bc6603723e",
+  "backend_image": "sha256:83221d1cf07eefdb923dd90d7f787e437073dd1598bebb51ea280e7e25ca1cc5",
+  "renderer_image": "sha256:62d6e2c072d7d74182e45b0d519759bba0d391227b241107beb4675b419256e4",
+  "backend_inputs_match_frontend_commit": true,
+  "backend_containers_unchanged": true,
+  "production_unchanged": true,
+  "schema_unchanged": true,
+  "migration_count": 37,
+  "staff_grants_unchanged": true,
+  "financial_values_and_states_unchanged": true,
+  "provider_flags_unchanged": true,
+  "real_money_enabled": false,
+  "mock_data_deployed": false,
+  "admin_pages": 13,
+  "previous_release": "real_20261119T111120Z_2d07419a",
+  "updated_at": "2026-11-19T12:01:46.298832+00:00"
+}

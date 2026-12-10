@@ -16,6 +16,8 @@ pub(super) struct Plan {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provider_plan_code: Option<String>,
     pub features: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provisioned_wallet_limit: Option<i32>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -24,6 +26,17 @@ pub(super) struct Catalog {
     pub version: String,
     pub approved: bool,
     pub plans: Vec<Plan>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub settlement_reference: Option<SettlementReference>,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct SettlementReference {
+    pub currency: String,
+    pub rate_numerator: String,
+    pub rate_denominator: String,
+    pub source_epoch: u64,
 }
 
 pub(super) fn identifier(value: &str, max: usize) -> bool {
@@ -77,6 +90,9 @@ impl Catalog {
                     .features
                     .iter()
                     .any(|f| !matches!(f.as_str(), "api_keys" | "team_management"))
+                || plan
+                    .provisioned_wallet_limit
+                    .is_some_and(|limit| limit <= 0 || !self.approved)
             {
                 return Err(
                     "invalid commercial plan; exact prices, supported currency and explicit manual renewal are required",
@@ -97,6 +113,9 @@ pub(super) struct VerifiedPayment {
     pub metadata: Value,
     pub fees: Option<u64>,
     pub status: String,
+    pub customer_code: Option<String>,
+    pub authorization_code: Option<String>,
+    pub paid_at: Option<String>,
 }
 
 #[cfg(test)]
@@ -189,6 +208,28 @@ pub(super) fn verified_payment_for(
         metadata,
         fees,
         status,
+        customer_code: data
+            .pointer("/customer/customer_code")
+            .and_then(Value::as_str)
+            .filter(|s| s.starts_with("CUS_") && identifier(s, 80))
+            .map(str::to_owned),
+        authorization_code: data
+            .pointer("/authorization/authorization_code")
+            .and_then(Value::as_str)
+            .filter(|s| {
+                s.starts_with("AUTH_")
+                    && identifier(s, 128)
+                    && data
+                        .pointer("/authorization/reusable")
+                        .and_then(Value::as_bool)
+                        == Some(true)
+            })
+            .map(str::to_owned),
+        paid_at: data
+            .get("paid_at")
+            .and_then(Value::as_str)
+            .filter(|s| super::subscription_model::timestamp(s))
+            .map(str::to_owned),
     })
 }
 
@@ -290,6 +331,37 @@ pub(super) fn webhook_valid(
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn wallet_capacity_is_explicitly_approved_and_preserves_legacy_plan_bytes() {
+        let legacy = r#"{"id":"example","name":"Example","currency":"NGN","amount_minor":"1000","interval":"monthly","renewal":"manual","features":["api_keys"]}"#;
+        let Ok(plan) = serde_json::from_str::<Plan>(legacy) else {
+            panic!("legacy plan must decode");
+        };
+        assert_eq!(plan.provisioned_wallet_limit, None);
+        assert_eq!(serde_json::to_string(&plan).ok().as_deref(), Some(legacy));
+        let mut catalog = Catalog {
+            version: "isolated_wallet_capacity".into(),
+            approved: false,
+            plans: vec![plan],
+            settlement_reference: None,
+        };
+        assert!(catalog.validate_for(true).is_ok());
+        catalog.plans[0].provisioned_wallet_limit = Some(7);
+        assert!(catalog.validate_for(true).is_err());
+        catalog.approved = true;
+        assert!(catalog.validate_for(true).is_ok());
+        for invalid in [0, -1] {
+            catalog.plans[0].provisioned_wallet_limit = Some(invalid);
+            assert!(catalog.validate_for(true).is_err());
+        }
+        let Ok(mut out_of_range) = serde_json::from_str::<Value>(legacy) else {
+            panic!("legacy plan must decode to JSON");
+        };
+        out_of_range["provisioned_wallet_limit"] = json!(i64::from(i32::MAX) + 1);
+        assert!(serde_json::from_value::<Plan>(out_of_range).is_err());
+    }
+
     fn mac(key: &str, raw: &[u8]) -> String {
         let mut mac = Hmac::<Sha512>::new_from_slice(key.as_bytes())
             .unwrap_or_else(|_| panic!("fixture key"));

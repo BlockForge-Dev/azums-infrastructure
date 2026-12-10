@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ORIGINAL_CASE_DISPOSITION_PERSISTED",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "review_id": "bdbcf0a1-c82d-41e8-a764-21cd4643a273",
+  "evidence_sha256": "e2845401584bbf06477e9320138c8020d6a35cf52c0b9eab5a8135f1b29e4756",
+  "provider_date_header": "Sun, 22 Nov 2026 20:44:46 GMT",
+  "old_unknown_guard_enrollment_and_events_unchanged": true,
+  "reservation_count_unchanged": true,
+  "private_review_container_removed": true,
+  "ordinary_api_unchanged": true,
+  "maximum_provider_queries": 8,
+  "actual_provider_query_count": "not independently instrumented; eight-request Rust call-graph ceiling",
+  "ssh_sessions_consumed": 1,
+  "new_creation_authorized": false,
+  "new_wallet_created": false,
+  "financial_execution_authorized": false,
+  "full_rsg02_complete": false,
+  "observed_utc": "2026-11-22T20:47:38.500829+00:00",
+  "limitations": [
+    "Disposition relies on the explicitly reviewed dispatcher-time and complete provider-inventory policy.",
+    "It does not establish that no human prompt was approved, manufacture a provider rejection, or cover arbitrary out-of-band root requests.",
+    "Fresh continuation consent, enrollment, exact-intent approval, native device approval and ownership proof are still required."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_LOCAL_API_POSTGRES_TLS_SMTP",
+  "checks": [
+    "TLS with explicit fixture CA and authenticated SMTP",
+    "two concurrent mail workers dispatch each original message once",
+    "encrypted outbox token accepted by real email-verification handler",
+    "consumed token cannot verify twice",
+    "email verification does not bypass MFA",
+    "expired and superseded challenges produce no SMTP message",
+    "recipient allowlist prevents unrelated mail",
+    "lost SMTP acknowledgement remains unknown without retry",
+    "expired dispatch lease remains unknown without retry",
+    "duplicate registration cannot create another delivery",
+    "all current migration versions and SHA384 checksums match fresh isolated database",
+    "credentials and verification tokens absent from runtime logs"
+  ],
+  "original_database_touched": false,
+  "real_money_enabled": false
+}

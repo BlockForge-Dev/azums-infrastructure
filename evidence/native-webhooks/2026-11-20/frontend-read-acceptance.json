@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_WEBHOOK_SUMMARY_AND_LOVABLE_UI",
+  "frontend_source_commit": "09c8897a2a699423b96f06d295fda4746ae26e6f",
+  "backend_source_commit": "0b3cf3f158c65d879f945cac605dc59b345fe396",
+  "checks": [
+    "actual typed webhook metadata remains unconfigured",
+    "zero endpoints and empty history are genuine records",
+    "summary no longer claims delivery infrastructure is unavailable",
+    "approved-host dialog behaves correctly",
+    "Lovable desktop and mobile render without runtime errors",
+    "served OpenAPI unchanged"
+  ],
+  "external_delivery_configured": false,
+  "provider_financial_execution": false,
+  "observed_at": "2026-11-20T11:38:26.239Z"
+}

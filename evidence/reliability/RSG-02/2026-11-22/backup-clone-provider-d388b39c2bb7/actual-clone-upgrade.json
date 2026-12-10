@@ -1,0 +1,28 @@
+{
+  "status": "PASS_LOCAL_UPGRADE_OF_APPROVED_STAGING_COPY",
+  "source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "backend_image_id": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+  "operator_sha256": "2956fdc552b6e145102a79e8fccb938a043c5403a405b4919e816897ff1d8732",
+  "encrypted_backup_sha256": "d388b39c2bb795860688c2c976e895de8b685790e3c68edc3a59bc2cb45173f0",
+  "elapsed_seconds": 90.647,
+  "facts": {
+    "migrations_before": 45,
+    "migrations_after": 66,
+    "original_tables_verified": 171,
+    "original_columns_rows_and_prior_migration_journal_unchanged": true,
+    "public_tables_after": 214,
+    "database_ready_only": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "shared_network_namespace": "network-disabled PostgreSQL clone",
+    "identity_key": "new disposable clone key; historical decryption not attempted"
+  },
+  "vps_used_by_this_test": false,
+  "provider_requests": 0,
+  "live_records_modified": false,
+  "limitations": [
+    "Source archive contains actual staging records copied under the specific backup approval; all processing here is local.",
+    "This does not test historical identity decryption, customer login, older hosted binary compatibility or genuine providers.",
+    "New migration scheduling rows may be initialized locally; no observers, payment workers, mailers or provider settings are started."
+  ]
+}

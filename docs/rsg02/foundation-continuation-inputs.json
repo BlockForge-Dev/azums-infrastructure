@@ -1,0 +1,31 @@
+{
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "foundation_packet_index_sha256": "ef61cfc86456335163446d1964e379abbee1936b50fd7fc783b0ac998dc999c5",
+  "controls": {
+    "docs/rsg02/proposals/staging-wallet-rollout/backup_adapter.py": "3776926aaff420ae69dfe238907fa1c9162f32ed6513c7e963d17567f694ce31",
+    "docs/rsg02/proposals/staging-wallet-rollout/clone_acceptance.py": "242e344ae16e1c86ecd7b0eab3d5e166274dec0c64efaadec5b0a2d760a2d53d",
+    "docs/rsg02/proposals/staging-wallet-rollout/encrypted_transport.py": "9203cbe724ae4aed0ee838effe11e4a4218a191aece39316945789d2e944404e",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_continue.py": "f6bb512f275eb980132f8afc84f039c93e1303651e758c0992d3f1ea9f099472",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_execute.py": "d4cb8dec6646a0292247e2cacbbe9199d6702e8fe0ad9880f34fb6d128b99144",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_reconcile.py": "bc8c01d77645a9e7a10731d59a0552ad9068e5eb062bb30a752f0b9f4edae339",
+    "docs/rsg02/proposals/staging-wallet-rollout/foundation_run.py": "e84a0ad031dc5ea654e6171b043b139bb32b3f3a20cf2f4af50af70b0bc70b54",
+    "docs/rsg02/proposals/staging-wallet-rollout/inspect-staging.py": "89828c766bf5249ed32d3f067b57cd81d6b6ee7356c5e8336f75fec98ed1813b",
+    "docs/rsg02/proposals/staging-wallet-rollout/remote_install.py": "51d04bcc68e0a2a7c408ead52ae83b703403d900dc77b95e22ec4b74494bee24",
+    "docs/rsg02/proposals/staging-wallet-rollout/remote_quiesce.py": "c272ef1aea19e6daf5afc1bbdf28790b02b27a866bd3facb17eb3c8847d20e86",
+    "docs/rsg02/proposals/staging-wallet-rollout/seal_transport_review.py": "548a45e4808991a8902f2d63cf7d02418312fe331caaeb33224219732fd7e82c",
+    "docs/rsg02/proposals/staging-wallet-rollout/service_spec.py": "fca9e0ffdc51c3bb962c45a075f53109708ff075dbc022a3561adcf2c967cecf",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_backup_adapter.py": "4099806a99cf4f8ef1b7f655e36a84d0aa88b14c19a2f52cdeeef5ad9a62d268",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_encrypted_transport.py": "c60ff3dbbda07905fd870378af5249d34a5a7153b39287ea2a435cfef0aff7b0",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_foundation_continue.py": "1d81d1408d0c46d09732de82df0ac68b9b63afab45612bcc0d8d8ccdd511f9b5",
+    "docs/rsg02/proposals/staging-wallet-rollout/test_service_spec.py": "3d088a39e926a86a84ecc144e33cbaf5c3bc9b529b6605b3315f4366b30757ac",
+    "docs/rsg02/proposals/staging-wallet-rollout/transport-helper.py": "3ddd06ae7399274e81f68243da776f0ec9a43b2c4cccaedb07f855fa56807ec1",
+    "infra/rsg02/staging-database-roles.bootstrap.sql": "acbebbb0f62ecacbd6ec84160ccdc6c50396e5aba666f8031d33f0ff99c7e284",
+    "infra/rsg02/staging-database-roles.grants.sql": "13d0093bb9d60c33ce0fd2f6fe8bfc59401588b5a5d8d51f3aecdcad6402843e",
+    "infra/rsg02/staging-runtime-tables.sql": "2130b11a970deac591ced1a88a44dcc595239e4bcf885ec5786102cebf9420c7",
+    "tools/check_local_native_restore.py": "5e3f91f2b9664dd0efe157bb2d653f4f34724540de8afd9eec8a26659f8a6b13",
+    "tools/rsg02_encrypted_backup.py": "8c28c9f0d0839975fce018453a891fe9236318ed98e85a06d59c97b67e2abe36"
+  },
+  "external_actions_authorized": false,
+  "provider_requests": 0
+}

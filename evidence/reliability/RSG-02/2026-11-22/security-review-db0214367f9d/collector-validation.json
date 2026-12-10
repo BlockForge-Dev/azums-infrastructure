@@ -1,0 +1,10 @@
+{
+  "status": "PASS_ISOLATED_METADATA_REDACTION_AND_BOUNDS",
+  "provider_cases": 6,
+  "synthetic_secret_returned": false,
+  "gateway_ssh_log_filter_redaction": true,
+  "file_read_bound": true,
+  "external_commands_executed": 0,
+  "provider_requests": 0,
+  "collector_sha256": "d281b0c0cecf43ed477bcb8e36639f3e8adc1f39029abce799595b2f43e1ce8d"
+}

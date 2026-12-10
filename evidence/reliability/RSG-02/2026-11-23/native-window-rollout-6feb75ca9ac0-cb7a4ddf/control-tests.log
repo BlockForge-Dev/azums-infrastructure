@@ -1,0 +1,19 @@
+test_budgets_markers_encryption_and_no_standing_authority (test_native_window_rollout.Controls.test_budgets_markers_encryption_and_no_standing_authority) ... ok
+test_clone_preserves_original_column_values_and_sequences (test_native_window_rollout.Controls.test_clone_preserves_original_column_values_and_sequences) ... ok
+test_forged_or_stale_request_digest_cannot_execute (test_native_window_rollout.Controls.test_forged_or_stale_request_digest_cannot_execute) ... ok
+test_historical_resolution_projection_ignores_only_new_nullable_link (test_native_window_rollout.Controls.test_historical_resolution_projection_ignores_only_new_nullable_link) ... ok
+test_no_provider_or_creation_commands_in_remote (test_native_window_rollout.Controls.test_no_provider_or_creation_commands_in_remote) ... ok
+test_old_and_new_compose_and_schema_are_separate (test_native_window_rollout.Controls.test_old_and_new_compose_and_schema_are_separate) ... ok
+test_original_closed_unknown_and_retained_registration_are_required (test_native_window_rollout.Controls.test_original_closed_unknown_and_retained_registration_are_required) ... ok
+test_policy_only_cannot_execute_and_no_network_attempted (test_native_window_rollout.Controls.test_policy_only_cannot_execute_and_no_network_attempted) ... ok
+test_transported_spec_executes_without_local_module_imports (test_native_window_rollout.Controls.test_transported_spec_executes_without_local_module_imports) ... ok
+test_wrong_source_refused_before_transport (test_native_window_rollout.Controls.test_wrong_source_refused_before_transport) ... ok
+test_only_image_and_source_label_change (test_native_window_service_spec.ServiceTests.test_only_image_and_source_label_change) ... ok
+test_operator_flags_and_extra_secret_mounts_are_rejected (test_native_window_service_spec.ServiceTests.test_operator_flags_and_extra_secret_mounts_are_rejected) ... ok
+test_positive_resolution_allows_metadata_reader_only (test_native_window_service_spec.ServiceTests.test_positive_resolution_allows_metadata_reader_only) ... ok
+test_wrong_baseline_origin_or_open_gate_is_rejected (test_native_window_service_spec.ServiceTests.test_wrong_baseline_origin_or_open_gate_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.189s
+
+OK

@@ -1,0 +1,44 @@
+test_disconnected_unarmed_preflight_retains_original_evidence (test_local.Tests.test_disconnected_unarmed_preflight_retains_original_evidence) ... ok
+test_keepalive_retains_pinned_transport_and_destination (test_local.Tests.test_keepalive_retains_pinned_transport_and_destination) ... ok
+test_preparation_or_queued_command_prevents_local_continuation (test_local.Tests.test_preparation_or_queued_command_prevents_local_continuation) ... ok
+test_armed_preparation_cannot_continue (test_remote.Tests.test_armed_preparation_cannot_continue) ... ok
+test_creation_command_is_claimed_before_call_and_cannot_repeat (test_remote.Tests.test_creation_command_is_claimed_before_call_and_cannot_repeat) ... ok
+test_different_decision_cannot_continue (test_remote.Tests.test_different_decision_cannot_continue) ... ok
+test_empty_close_response_records_closure (test_remote.Tests.test_empty_close_response_records_closure) ... ok
+test_existing_window_cannot_continue (test_remote.Tests.test_existing_window_cannot_continue) ... ok
+test_finish_uses_runtime_readonly_proof_and_preserves_acceptance (test_remote.Tests.test_finish_uses_runtime_readonly_proof_and_preserves_acceptance) ... ok
+test_library_hash_mismatch_rejected (test_remote.Tests.test_library_hash_mismatch_rejected) ... ok
+test_no_acceptance_when_proof_missing (test_remote.Tests.test_no_acceptance_when_proof_missing) ... ok
+test_only_unarmed_preflight_can_continue_once (test_remote.Tests.test_only_unarmed_preflight_can_continue_once) ... ok
+test_provider_read_ceiling_rejects_before_call (test_remote.Tests.test_provider_read_ceiling_rejects_before_call) ... ok
+test_review_file_ownership_precedes_private_operator (test_remote.Tests.test_review_file_ownership_precedes_private_operator) ... ok
+test_sql_cannot_mutate (test_remote.Tests.test_sql_cannot_mutate) ... ok
+test_uncertain_cleanup_keeps_independent_watchdog (test_remote.Tests.test_uncertain_cleanup_keeps_independent_watchdog) ... ok
+test_wrong_source_rejected_before_io (test_remote.Tests.test_wrong_source_rejected_before_io) ... ok
+test_inbox_queues_once_and_never_retries_a_timeout (test_workflow.Tests.test_inbox_queues_once_and_never_retries_a_timeout) ... ok
+test_inbox_rejects_held_result (test_workflow.Tests.test_inbox_rejects_held_result) ... ok
+test_operator_queues_only_original_activity_and_rejects_hold (test_workflow.Tests.test_operator_queues_only_original_activity_and_rejects_hold) ... ok
+test_progress_keeps_creation_and_ownership_separate (test_workflow.Tests.test_progress_keeps_creation_and_ownership_separate) ... ok
+test_uncertainty_is_durable_before_submission_ipc (test_workflow.Tests.test_uncertainty_is_durable_before_submission_ipc) ... ok
+test_complete_simulated_sequence_runs_once_in_dependency_order (test_coordinator_scenarios.Scenarios.test_complete_simulated_sequence_runs_once_in_dependency_order) ... ok
+test_failed_prepare_never_dispatches_or_claims_ownership (test_coordinator_scenarios.Scenarios.test_failed_prepare_never_dispatches_or_claims_ownership) ... ok
+test_lost_submission_result_retains_uncertainty_without_repeat (test_coordinator_scenarios.Scenarios.test_lost_submission_result_retains_uncertainty_without_repeat) ... ok
+test_append_review_is_claimed_before_sql_and_not_retried (test_execution.Controls.test_append_review_is_claimed_before_sql_and_not_retried) ... ok
+test_old_or_policy_only_decision_cannot_run (test_execution.Controls.test_old_or_policy_only_decision_cannot_run) ... ok
+test_review_rejects_unbounded_expiry_or_injectable_digests_before_sql (test_execution.Controls.test_review_rejects_unbounded_expiry_or_injectable_digests_before_sql) ... ok
+test_rollout_has_no_provider_or_financial_activation (test_execution.Controls.test_rollout_has_no_provider_or_financial_activation) ... ok
+test_rollout_keeps_finite_encrypted_backup_and_session_claims (test_execution.Controls.test_rollout_keeps_finite_encrypted_backup_and_session_claims) ... ok
+test_rollout_retains_old_window_and_complete_column_projection (test_execution.Controls.test_rollout_retains_old_window_and_complete_column_projection) ... ok
+test_service_changes_only_image_and_source (test_execution.Controls.test_service_changes_only_image_and_source) ... ok
+test_service_rejects_unexpected_baseline_and_authority (test_execution.Controls.test_service_rejects_unexpected_baseline_and_authority) ... ok
+test_transported_service_has_same_validation_and_no_local_import (test_execution.Controls.test_transported_service_has_same_validation_and_no_local_import) ... ok
+test_ahead_client_does_not_change_body_or_expiry (test_clock_alignment.Tests.test_ahead_client_does_not_change_body_or_expiry) ... ok
+test_expired_dispatch_margin_is_not_relaxed (test_clock_alignment.Tests.test_expired_dispatch_margin_is_not_relaxed) ... ok
+test_large_offset_stops_before_waiting (test_clock_alignment.Tests.test_large_offset_stops_before_waiting) ... ok
+test_recorded_seven_second_lag_waits_without_extending_expiry (test_clock_alignment.Tests.test_recorded_seven_second_lag_waits_without_extending_expiry) ... ok
+test_stalled_or_backward_clock_cannot_keep_window_alive (test_clock_alignment.Tests.test_stalled_or_backward_clock_cannot_keep_window_alive) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.666s
+
+OK

@@ -1,0 +1,98 @@
+{
+  ".local/rsg02/20261121T222247Z-5e023960/preparation-replacement-local/validation-1131aaf770/progress.json": {
+    "status": "FAIL",
+    "source_sha256": "f00ac5a00e44b8c0966b115970d06b01bc45ff2855d4add3e44aa2943cb0670b",
+    "stages": [
+      {
+        "stage": "rust_tests",
+        "exit_code": 101,
+        "seconds": 225.967,
+        "log_sha256": "c2845e441d3cd4774c5dd21eabeff182e7d44820b5637e10508d8fc8b14b0af6",
+        "source_unchanged": false
+      }
+    ],
+    "provider_requests": 0,
+    "ssh_sessions": 0,
+    "deployed": false,
+    "accepted_root_unchanged": true
+  },
+  ".local/rsg02/20261121T222247Z-5e023960/preparation-replacement-local/validation-4c1ecc828a/progress.json": {
+    "status": "FAIL",
+    "source_sha256": "93ca70a38a2f61c0f17c420f4265738161b52a85de1b512daf7868f2e0669fb8",
+    "stages": [
+      {
+        "stage": "rust_tests",
+        "exit_code": 101,
+        "seconds": 325.723,
+        "log_sha256": "af765730ad532aea20c5f82965f539b6e4e5c89ffe88ec30f1e9e9f8e8cdb380",
+        "source_unchanged": true
+      }
+    ],
+    "provider_requests": 0,
+    "ssh_sessions": 0,
+    "deployed": false,
+    "accepted_root_unchanged": true
+  },
+  ".local/rsg02/20261121T222247Z-5e023960/preparation-replacement-local/storage-26aec734ae/result.json": {
+    "status": "FAIL",
+    "facts": [
+      {
+        "check": "migration_preserves_original_guard_and_approval_byte_values",
+        "status": "PASS"
+      },
+      {
+        "check": "two_concurrent_distinct_replacements_admit_exactly_one_without_rewriting_history",
+        "status": "PASS"
+      },
+      {
+        "check": "no_replacement_chain_or_second_replacement",
+        "status": "PASS"
+      },
+      {
+        "check": "abandoned_scope_is_denied_for_enrollment_and_dispatch",
+        "status": "PASS"
+      },
+      {
+        "check": "new_bound_scope_is_eligible_without_arming_or_provider_creation",
+        "status": "PASS"
+      },
+      {
+        "check": "immutable_turnkey_preparation_abandonments",
+        "status": "PASS"
+      },
+      {
+        "check": "immutable_turnkey_continuation_approvals",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_scope_removed",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_workers_paused",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_provider_requests",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_new_creation_authorized",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_receipt_sha256",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid_closure_observed_epoch",
+        "status": "PASS"
+      }
+    ],
+    "provider_requests": 0,
+    "network": "none",
+    "vps_used": false,
+    "real_customer_data": false,
+    "migration69_sha256": "7f372c9bdb1130d67e66045b17a55fb09c3ef0119184b2fdbd8373f5da06b8ce"
+  }
+}

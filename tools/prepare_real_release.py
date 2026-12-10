@@ -25,7 +25,7 @@ def main():
             public=output/'public';public.mkdir(exist_ok=True)
             shutil.copyfile(ROOT/'docs/contracts/real-service.openapi.json',public/'openapi.json')
             (public/'sdk').mkdir(exist_ok=True)
-            shutil.copyfile(ROOT/'apps/developer/azums-sdk.zip',public/'sdk/azums-sdk.zip')
+            shutil.copyfile(ROOT/'sdk/typescript/azums-sdk.zip',public/'sdk/azums-sdk.zip')
         target=package/kind;target.mkdir();shutil.copytree(output,target/'output');(target/'tools').mkdir()
         for tool in ['frontend-html-policy.mjs','hosted-renderer.mjs' if kind=='renderer' else 'website-server.mjs']:
             shutil.copyfile(ROOT/'tools'/tool,target/'tools'/tool)
@@ -33,7 +33,7 @@ def main():
         if kind=='website':
             for item in ['compose.yaml','Caddyfile']:shutil.copyfile(ROOT/'infra/website'/item,target/item)
             (target/'.env').write_text(f'AZUMS_DOMAIN=getazums.com\nAZUMS_ACME_EMAIL=support@getazums.com\nAZUMS_WEBSITE_IMAGE=azums-website:{name}\n')
-    prefixes=('crates/','apps/api/','apps/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','apps/website/','apps/developer/','migrations/','docs/contracts/','sdk/typescript/')
+    prefixes=('crates/','apps/api/','tests/fixtures/legacy-web/dashboard/','apps/worker/','apps/simulator/','apps/lab/','apps/indexer/','apps/signer-fixture/','tests/fixtures/legacy-web/website/','tests/fixtures/legacy-web/developer/','migrations/','docs/contracts/','sdk/typescript/')
     paths=['Cargo.toml','Cargo.lock','infra/Dockerfile',*[p.rstrip('/') for p in prefixes]]
     archive=subprocess.check_output(['git','archive','--format=tar',commit,*paths],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as source:
@@ -43,7 +43,7 @@ def main():
             target=(package/'source'/item.name).resolve();assert target.is_relative_to(package/'source')
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.extractfile(item).read())
-    for item in ['compose.yaml','Caddyfile','paystack.override.yaml','providers.staging.override.yaml','native-wallets.staging.override.yaml']:shutil.copyfile(ROOT/'infra/real'/item,package/item)
+    for item in ['compose.yaml','Caddyfile','paystack.override.yaml','providers.staging.override.yaml','native-wallets.staging.override.yaml','workflows.staging.override.yaml','anchain.staging.override.yaml','observability.staging.override.yaml','manual-wallet.staging.override.yaml','oneoff-watchdog.py','azums-staging-oneoff-watchdog.service','azums-staging-oneoff-watchdog.timer']:shutil.copyfile(ROOT/'infra/real'/item,package/item)
     manifest={p.relative_to(package).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(package.rglob('*')) if p.is_file()}
     report={'release':name,'source_commit':commit,'images':{'backend':'azums-real:'+name,'renderer':'azums-app:'+name,'website':'azums-website:'+name},'files_sha256':manifest,'paystack_enabled':False,'fixture_services':False}
     (package/'release.json').write_text(json.dumps(report,indent=2)+'\n')

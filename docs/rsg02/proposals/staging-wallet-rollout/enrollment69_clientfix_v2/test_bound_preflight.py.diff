@@ -1,0 +1,11 @@
+--- reviewed-v1/test_clientfix_preflight.py
++++ bound-v2/test_bound_preflight.py
+@@ -1,7 +1,7 @@
+ """Retain the network and authority regression checks for the corrected flow."""
+ import copy
+ import unittest
+-from enrollment_preflight_v2 import BACKEND, before_provider_dispatch, watchdog_network, replacement_preflight
++from enrollment_clientfix_preflight import BACKEND, before_provider_dispatch, watchdog_network, replacement_preflight
+ 
+ 
+ class EnrollmentPreflight(unittest.TestCase):

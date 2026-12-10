@@ -1,0 +1,110 @@
+{
+  "status": "PASS_EXECUTED_APPROVED_STAGING_FOUNDATION_ONLY",
+  "observed_utc": "2026-11-22T20:39:28.134480+00:00",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "foundation": {
+    "status": "PASS_APPROVED_STAGING_FOUNDATION",
+    "image_manifest": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+    "host_image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+    "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+    "migrations": 68,
+    "runtime_role": "azums_staging_runtime",
+    "original_tables_preserved_before_api_open": 171,
+    "old_guard_unchanged": true,
+    "old_guard_state": "unknown",
+    "old_reservation_count": 1,
+    "runtime_review_and_journal_writes_denied": true,
+    "frontend_and_postgres_containers_preserved": true,
+    "gateway_ips_preserved": true,
+    "financial_observer_mail_workers_paused": true,
+    "provider_credentials_mounted": false,
+    "provider_requests": 0,
+    "real_wallets_created": 0,
+    "financial_execution_enabled": false,
+    "ready_http_status": 200,
+    "completed_utc": "2026-11-22T20:38:09.661478+00:00"
+  },
+  "fresh_encrypted_backup_sha256": "f1a0ee7feb9c0466b39be7c8f055184bd994a6c5c2ea103bf115a1c00b5cf8ef",
+  "fresh_backup_clone_acceptance": {
+    "migrations_before": 45,
+    "migrations_after": 68,
+    "original_tables_verified": 171,
+    "original_column_values_unchanged": true,
+    "prior_migration_journal_unchanged": true,
+    "actual_runtime": "azums_staging_runtime",
+    "actual_readiness_http_status": 200,
+    "runtime_mounts_exclude_migrator_operator": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "host_ports_published": false,
+    "network": "network-disabled PostgreSQL clone namespace"
+  },
+  "previous_packets_verified": [
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/backup-clone-provider-d388b39c2bb7/index.json",
+      "sha256": "751c2b2689c966041069381974ce73eb04d602ebef75c838fc51e394b653f615",
+      "artifacts": 21
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/foundation-rollout-transport-held-3658a04bb63d/index.json",
+      "sha256": "a4f42725c54c19f767a2e78d31514d1087ba0eb156137250183f0472cc9a4cf2",
+      "artifacts": 14
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/host-inventory-6f3be43a13b9/index.json",
+      "sha256": "4b099f7ee115d24bd20c4d08a19964fce0ae377a47bb4b01fec689edb9ca2a01",
+      "artifacts": 10
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/security-review-db0214367f9d/index.json",
+      "sha256": "43acdc8d3d57996a411ea89a8c0d8a1ffbd645680c4131b6628687ab1305e9fa",
+      "artifacts": 9
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/wallet-bounded-request-699fd20fd9d4-final/index.json",
+      "sha256": "0f40df761677050b428346d6c10a5eceaab1fbc63a9a39d9630779b15c54de36",
+      "artifacts": 42
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/wallet-continuation-84134c397c81/index.json",
+      "sha256": "f9183215ad5a35858576a7d771f09364ab021fc92e7327616366903a247ac7a7",
+      "artifacts": 27
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/wallet-database-authority-3658a04bb63d-final/index.json",
+      "sha256": "ef61cfc86456335163446d1964e379abbee1936b50fd7fc783b0ac998dc999c5",
+      "artifacts": 87
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/wallet-original-readback-c177d5d493/index.json",
+      "sha256": "1a1970f162ef8e62dcf9594a538812bacbc9353ceaf5b5e998cafaba5f4b869b",
+      "artifacts": 11
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-22/wallet-readback-preflight-0d30a1b295a2/index.json",
+      "sha256": "5d1807b24f4017fa06d37131665ed7a623d95ae1e1543388a2e973c57d206b6c",
+      "artifacts": 7
+    },
+    {
+      "index": "evidence/reliability/RSG-02/2026-11-21/40eb75a2baa1-234719Z/index.json",
+      "sha256": "3259fd09be14ef04b7b33ac94af0ca9c02c80b5097d449d36b82c456561bbd7a",
+      "artifacts": 70
+    }
+  ],
+  "all_prior_evidence_retained": true,
+  "ssh_sessions_consumed_this_foundation_series": 7,
+  "approved_recovery_additional_ssh_sessions": 1,
+  "provider_requests": 0,
+  "wallet_creation_accepted": false,
+  "full_rsg02_complete": false,
+  "production_ready": false,
+  "limitations": [
+    "Historical user login/decryption was not exercised by readiness. The original identity key mount is preserved.",
+    "The old wallet guard remains unknown, closed and reserved once; this is not provider reconciliation.",
+    "Provider credentials are absent from the new ordinary API; financial/indexer/mailer workers are intentionally paused.",
+    "No customer ownership, provider signing, funded execution, billing lifecycle or external screening acceptance is claimed.",
+    "Transport failures and their read-only reconciliation are preserved; no diagnosis of their exact cause is claimed.",
+    "Evidence is locally hash-indexed, not independently audited or externally immutable."
+  ]
+}

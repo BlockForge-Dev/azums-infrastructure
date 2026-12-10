@@ -1,0 +1,9 @@
+# Time-limited Paystack test checkout acceptance
+
+Production collections remain disabled and the founder-proposed tariff catalog remains unapproved. To exercise genuine hosted checkout before general staging acceptance, operators can name one ordinary customer organization and an absolute Unix deadline with `AZUMS_PAYSTACK_TEST_ACCEPTANCE_ORGANIZATION_ID` and `AZUMS_PAYSTACK_TEST_ACCEPTANCE_EXPIRES_EPOCH`. Both values are required together. Blank values mean no cohort. An invalid value fails closed.
+
+This restriction takes precedence even if the general readiness flag is true. Only that organization's new fixed offers and payment initializations are admitted before the deadline. Plans and offers are unavailable to other organizations. Normal tenant membership, verified email, MFA, `billing:write`, active-organization checks, exact quote and explicit renewal/currency consent still apply. The original idempotency and unknown-result rules remain authoritative. No alternate database or provider is introduced.
+
+The full transport remains restricted to staging and genuine test credentials. Expiry closes new purchases without preventing reconciliation, payment-status observation or cancellation of an existing authorized subscription. Removing a cohort without setting general recurring readiness closes purchases; it does not silently open them. The platform-wide capability view describes this limited acceptance state rather than advertising general availability.
+
+The task-created support account completed actual hosted email verification, authenticator enrollment, secret download and ordinary organization creation. Its acceptance organization is recorded in the sanitized hosted-signup evidence. Founder credentials and roles were not changed. An acceptance window must be explicitly set during deployment and its effective deadline recorded before the one test checkout. No real card or live collection is authorized.

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_AUTHENTICATED_READS_AND_LOVABLE_RENDERING",
+  "source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+  "checks": [
+    "Authenticated twelve-product catalogue and separate connection states",
+    "Genuine actor-scoped operation projection with no inferred customer credit",
+    "All ten unmeasured metrics remain null",
+    "Wrong tenant, invalid continuation and unsupported mutation rejected",
+    "All new reads reject anonymous access",
+    "Served OpenAPI matches the committed contract bytes",
+    "Lovable Overview, activity, service guide and local Geist font render without runtime errors"
+  ],
+  "visible_source_records": 2,
+  "observed_at": "2026-11-20T08:50:58.232Z",
+  "financial_mutations_performed": false,
+  "provider_workflow_acceptance": false,
+  "production_pilot_passed": false
+}

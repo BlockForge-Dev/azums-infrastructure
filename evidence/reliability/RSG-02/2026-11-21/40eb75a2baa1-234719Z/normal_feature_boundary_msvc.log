@@ -1,0 +1,25 @@
+    Checking ring v0.17.14
+    Checking secp256k1-sys v0.11.0
+    Checking secp256k1 v0.31.1
+    Checking rustls-webpki v0.103.16
+    Checking rustls v0.23.46
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking tungstenite v0.30.0
+    Checking hyper-rustls v0.27.10
+    Checking lettre v0.11.24
+    Checking reqwest v0.12.28
+    Checking tokio-tungstenite v0.30.0
+    Checking azums-fixtures v0.1.0 (C:\Users\hp\God\crates\fixtures)
+    Checking sqlx-postgres v0.8.6
+    Checking azums-platform v0.1.0 (C:\Users\hp\God\crates\platform)
+    Checking azums-registry v0.1.0 (C:\Users\hp\God\crates\registry)
+    Checking azums-solana v0.1.0 (C:\Users\hp\God\crates\solana)
+    Checking azums-base v0.1.0 (C:\Users\hp\God\crates\base)
+    Checking azums-signer v0.1.0 (C:\Users\hp\God\crates\signer)
+    Checking azums-providers v0.1.0 (C:\Users\hp\God\crates\providers)
+    Checking azums-identity v0.1.0 (C:\Users\hp\God\crates\identity)
+    Checking azums-worker v0.1.0 (C:\Users\hp\God\apps\worker)
+    Checking azums-api v0.1.0 (C:\Users\hp\God\apps\api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 27s
+PASS: normal API/worker builds exclude the local provider feature and identity test harness

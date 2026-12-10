@@ -5,6 +5,10 @@ from provider_frontend_contract import paths as provider_paths
 from staff_frontend_contract import paths as staff_paths
 from integrations_frontend_contract import paths as integration_paths
 from website_frontend_contract import paths as website_paths
+from identity_frontend_contract import paths as identity_paths
+from workflows_frontend_contract import paths as workflow_paths
+from native_financial_contract import paths as native_paths
+from wallet_provisioning_contract import paths as wallet_provisioning_paths
 ROOT = Path(__file__).resolve().parents[1]
 
 def generate():
@@ -17,7 +21,9 @@ def generate():
     string={'type':'string'}
     uuid={'type':'string','format':'uuid'}
     minor={'type':'string','pattern':'^[1-9][0-9]*$','description':'Exact positive unsigned 64-bit minor units; never JSON floating point'}
-    plan=obj({'id':string,'name':string,'currency':{'type':'string','enum':['NGN','USD','GHS','ZAR','KES','XOF']},'amount_minor':minor,'interval':{'type':'string','enum':['monthly','annually']},'renewal':{'const':'manual'},'features':array({'type':'string','enum':['api_keys','team_management']})})
+    plan=obj({'id':string,'name':string,'currency':{'type':'string','enum':['NGN','USD','GHS','ZAR','KES','XOF']},'amount_minor':minor,'interval':{'type':'string','enum':['monthly','annually']},'renewal':{'enum':['manual','automatic']},'features':array({'type':'string','enum':['api_keys','team_management']})})
+    plan['properties']['provider_plan_code']=string
+    plan['properties']['provisioned_wallet_limit']={'type':'integer','minimum':1,'maximum':2147483647,'description':'Approved logical wallet capacity, separate from metered monthly active wallets'}
     checkout=obj({'id':uuid,'plan':plan,'amount_minor':minor,'currency':string,'state':{'enum':['initializing','ready','initialization_unknown','pending','paid','failed','reversed']},'reference':string,'authorization_url':{'type':['string','null'],'format':'uri'},'created_at':string})
     schemas={
         'plans':obj({'configured':{'type':'boolean'},'catalog_version':string,'plans':array(plan),'environment':{'enum':['staging','production']},'reason':string},['configured','plans','environment']),
@@ -48,7 +54,11 @@ def generate():
     paths.update(staff_paths())
     paths.update(integration_paths())
     paths.update(website_paths())
-    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.6.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Automatic recurring charges remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
+    paths.update(identity_paths())
+    paths.update(workflow_paths())
+    paths.update(native_paths())
+    paths.update(wallet_provisioning_paths())
+    result={'openapi':'3.1.0','info':{'title':'Azums real service: identity, customer-controlled testnet wallets and commercial payments','version':'1.12.0','description':'Wallet enrollment and genuine observations require staging feature/provider configuration. Reference FX quotes do not authorize checkout. Membership purchases never authorize custody or signing. Staging test recurring checkout requires explicit consent and provider reconciliation; production collections remain disabled.'},'servers':[{'url':'https://app.getazums.com'},{'url':'https://staging.getazums.com'}],'paths':paths,'components':old['components']}
     # Identity endpoint shapes remain unchanged; environment is now deployment-specific.
     def update(value):
         if isinstance(value,dict):

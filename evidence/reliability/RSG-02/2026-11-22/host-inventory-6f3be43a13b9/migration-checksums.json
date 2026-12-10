@@ -1,0 +1,329 @@
+{
+  "operation": "RSG02-HOST-MIGRATION-CHECKSUM-AUDIT",
+  "host_migrations": 45,
+  "candidate_migrations": 66,
+  "all_successful": true,
+  "raw_matches": 45,
+  "lf_matches": 38,
+  "mismatches_even_after_line_endings": [],
+  "results": [
+    {
+      "version": 1,
+      "file": "migrations/0001_m06_foundation.sql",
+      "host_checksum": "353719034a1d43807f861fa20bcb2fb4d50c55b39d50fcd4dd1a15247df50f70fa09def1b75a8aee97b155148c6f4819",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 2,
+      "file": "migrations/0002_m07_identity.sql",
+      "host_checksum": "88637e60692595bb64b6abea867b5b63c47a23371051f0beb5af22b283800c1358f266b3ccace5526e310e8f3660b4ee",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 3,
+      "file": "migrations/0003_v2_m08_fixtures.sql",
+      "host_checksum": "cb0b1cb6b0af59d973b5865428af0162e715461c0751c9bc498f5db2168b000aff2427cd377057c4fea578e1745ab941",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 4,
+      "file": "migrations/0004_v2_m09_onboarding.sql",
+      "host_checksum": "25b03667022b464c6c82c667d86f58ef1d44b5aac7bbd48762a3eda20f0e11787227966c6b443e95f11aff27a7f5e9ba",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 5,
+      "file": "migrations/0005_v2_m10_registry.sql",
+      "host_checksum": "5dc8d5053eba188e3a210cd22a0e877eedf566938ac1e7f429802e802d3e5cc9a2afdad8abf7986f13f15dad15279455",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 6,
+      "file": "migrations/0006_v2_m11_signers.sql",
+      "host_checksum": "7d08e77d94c379d379396fa239e124fa99a6e2cbe6dda0a18b7d98b8f22ab086a95923af2f836cf5222d49fe74d3936b",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 7,
+      "file": "migrations/0007_v2_m12_wallets.sql",
+      "host_checksum": "222efb78f4799455d2330bcd8645d9c549d0dfa6d2cbd1c34327398ed61d62dca69a9181dc471200b3a22a1eac1a7832",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 8,
+      "file": "migrations/0008_v2_m13_destinations.sql",
+      "host_checksum": "39c5d409159e14e9cbc5b0a83063035be507c6e5db893fea098db6572efb93a99fca27797409f96fc5c6b339c4b2a46d",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 9,
+      "file": "migrations/0009_v2_m14_solana.sql",
+      "host_checksum": "7c4c2a0a070f09c37a7e6873c2aed3a21ff9c9052730066c482de46c2e9af1b0a1fdf50d9177efdc392cdfa8576e57f0",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 10,
+      "file": "migrations/0010_v2_m15_base.sql",
+      "host_checksum": "36c32221d7228c1183df7b946476effd852533abd52e437906002d8e0cfabbe3b32b258d0a6822f0f9c27a1d474c00ea",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 11,
+      "file": "migrations/0011_v2_m16_collections.sql",
+      "host_checksum": "d1bd94eed4e5fdeea6f6338127021a0307fb2675e3f038061c91aa7306764acf67496a47c9c4a3554c54e644fbb203da",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 12,
+      "file": "migrations/0012_v2_m17_checkout.sql",
+      "host_checksum": "717b9b4905c16e0b9f75dbf455ab7f4d333db03b814632843ae1d93353042e9983f2a9fb8c1f211894aaf8fbeec3be20",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 13,
+      "file": "migrations/0013_v2_m18_payouts.sql",
+      "host_checksum": "884d86018598ea1b64a5e6f5000887629db3bc75865dbd8e8c81afd26378c10206f2b930d0f78fd2afd1b76afe150e4d",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 14,
+      "file": "migrations/0014_v2_m19_batches.sql",
+      "host_checksum": "192e13a94cb00e844253aa2033df3dadf29a6ac0ca044d2cbdaf9aff617ee3aeae8c4e7d895dfc42916224b7ab1322d3",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 15,
+      "file": "migrations/0015_v2_m20_financial_authorization.sql",
+      "host_checksum": "c2b09442c9a3e88b58a552358e9099597edc745e1b3570e8b327417f425befe248cc389be810b6ab45d3e9830d3f28ec",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 16,
+      "file": "migrations/0016_v2_m21_solana_sponsorship.sql",
+      "host_checksum": "a5aec8eb0a70d6871318f9024d81591b240499c790fe51ea39e10c4c6adbf80cddbc7a707ac964e2dd04994f55de0f0e",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 17,
+      "file": "migrations/0017_v2_m22_base_sponsorship.sql",
+      "host_checksum": "be19e5471f46459ac3528027de8546921212b54c5c83c27c261ce364028d89e998d15b3f8f786f819b45977af22968ac",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 18,
+      "file": "migrations/0018_v2_m23_treasury.sql",
+      "host_checksum": "97dffd270c6867c869d842cb2df01f0cfe196604e7d96bc1baae261ec03833beb6c6c48477a9503197a2fa57e3024afd",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 19,
+      "file": "migrations/0019_v2_m24_risk.sql",
+      "host_checksum": "663791f488a847def7cb401ef427fe683f4e043bc829d8a55d4a3b8882117a60e41b40092558ca690e5fb0a193595d8e",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 20,
+      "file": "migrations/0020_v2_m25_cctp.sql",
+      "host_checksum": "d0fbbfc82a68b57932585c21c28939d51a14c8035a3bf9b7f8d04b45f5bbb3705071d07033b4e81aad1a31c84b517f41",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 21,
+      "file": "migrations/0021_v2_m26_outcomes.sql",
+      "host_checksum": "b35b5612faada7187bf5a3cce2079f6e0c7a7c0937702f3cb04e4e33a5c9ae4f500a0a335f5d6f89cbb37965b70c4cbe",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 22,
+      "file": "migrations/0022_v2_m27_evidence.sql",
+      "host_checksum": "85fffde6bf7cb6636c98e664d71062848b96cdb6d1b1be11c2bbd955c3ffa9869d590e7d9e38223502c7003d1ac065ed",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 23,
+      "file": "migrations/0023_v2_m28_recovery.sql",
+      "host_checksum": "f16c7b68b871af625a4fea54b331ee91c6255c0b86c5f2935c1b930ea612074a8b9dd68017654b45d372f17f844bd45c",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 24,
+      "file": "migrations/0024_v2_m29_billing.sql",
+      "host_checksum": "2cd844dcc25ff96072d580efb3a18811c3e553b021067e6f0620ba81fdda1a6a34917cb55cf18958a1a7cbe7a4f005ba",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 25,
+      "file": "migrations/0025_v2_m30_developer_support.sql",
+      "host_checksum": "227751afde7ce9ac785fb02ae1cfbf29cb63145eea13ab1e935542c0e0285b6089d678928a75c916a6128894aa63a0d0",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 26,
+      "file": "migrations/0026_hosted_mail_delivery.sql",
+      "host_checksum": "61d24f601d230e7aacf1a34918c6b9cdfe54f38312b68fdf02ff6b415093a2e58b689d600fa987d92eda31733ad79fc9",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 27,
+      "file": "migrations/0027_real_deployment_environments.sql",
+      "host_checksum": "219deb4da3971bfb5e5a55383e039659af60eda2fc030e19aca3b1d3f5168264c03ca0848da10c934287156390a178b7",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 28,
+      "file": "migrations/0028_commercial_plan_payments.sql",
+      "host_checksum": "98964c71c3b38d0ddbd686100cce6e1e4a7e2c71c79ba76e6300c491301198573b05d48321177971b3fb45d82723898b",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 29,
+      "file": "migrations/0029_native_customer_wallets.sql",
+      "host_checksum": "30f79237c16541651c1b9adab56ec0a0bb27e3b622c9b31efdee10ff7c4e1a90b97e4f7b8fb827a961b1f0e8017f3e36",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 30,
+      "file": "migrations/0030_billing_currency_quotes.sql",
+      "host_checksum": "da58c6edb1fb41918104fbb91d25d45664f16b50df55a41cabf0fe8b23bc48744aa2f37849afd868893e3b3ea75a57c8",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 31,
+      "file": "migrations/0031_recurring_subscription_lifecycle.sql",
+      "host_checksum": "8495a984e05468d7fddbfa3bedfaa261096890df23125e40835dd26628d6533c47b72fc1942c6b44f1fa7a902314d84e",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 32,
+      "file": "migrations/0032_staff_access.sql",
+      "host_checksum": "d75973efae7f82936287efc642f5b83a2f588aa650e95577c1750c74e19a823b503afede748f0b5d1c7bba30a021cee9",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 33,
+      "file": "migrations/0033_website_beta_requests.sql",
+      "host_checksum": "3bcb5ed5bc4738063a8f2809640a121d06a779c5388fb1d40278a9e5fb091f0ba7b38d091df3f1808eccdf1cc501d1f4",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 34,
+      "file": "migrations/0034_website_beta_confirmations.sql",
+      "host_checksum": "e4b6f6cc157cf81c669960361e9caad9a230519ebf46f82a2568313c5c4427b4db1088c23491e81021ef28e87d67107f",
+      "raw_matches": true,
+      "lf_matches": false
+    },
+    {
+      "version": 35,
+      "file": "migrations/0035_turnkey_oneoff_creation_guard.sql",
+      "host_checksum": "0b2db502af384833734ffeddb8f08ad54d9c868784fd13b06f328d203e1cf05e16f184fdf63a4ac708b25c67390491c2",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 36,
+      "file": "migrations/0036_mfa_setup_notices.sql",
+      "host_checksum": "2443f936da21a3742cdcec85c29a43a9d644921f2cdc2b32bca8e3f474a6d148e460b4d69b5c7515a113ec83b04adc4e",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 37,
+      "file": "migrations/0037_staff_platform_reads.sql",
+      "host_checksum": "0c76ee226b46f5419baa712858c434efeba201b83245d62eea076b7b5b1181d446e2faf82a592358a446adc6f2410d59",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 38,
+      "file": "migrations/0038_unaccepted_subscription_closure.sql",
+      "host_checksum": "e923bdf3a2aa909cf481686a1e06223cfd57aac81e51145f9f20aeb36ec3f59a533906f150361c6746b49c553ca75411",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 39,
+      "file": "migrations/0039_manual_wallet_handoff.sql",
+      "host_checksum": "02880ef64b2a465a6cc2781fd9c8a996a90fc3826a41e84970cdcec736c7149d34d8faf6bf7a103e5ad034eed412197f",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 40,
+      "file": "migrations/0040_worker_observability.sql",
+      "host_checksum": "be96d85ce54971d657084458ba5009b5db3eb0675f78825a469ca85b43dc7bf0d4a0596926fd4841cb88bc0cd3dfd7cd",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 41,
+      "file": "migrations/0041_native_observer_scheduling.sql",
+      "host_checksum": "329c252e46721322a0d978819ad09896354dfb356bd01e7b7b97d116d4ee848073369af8073f825afb3491c2969fc5e7",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 42,
+      "file": "migrations/0042_native_receiving_and_orders.sql",
+      "host_checksum": "38e2ee2fea15735999abc83c4dea814793c57cd2ac152b74f8198520cb4f32c856bcf1e329001a4eb58579db215b99f3",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 43,
+      "file": "migrations/0043_native_transfer_admission.sql",
+      "host_checksum": "9dc9a9689766d5ac111bdd6f6e173812ce69d6d4924c0453088c5ecf17b4bdd40931d7359a2541e31f5247facae2c5ad",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 44,
+      "file": "migrations/0044_native_webhooks.sql",
+      "host_checksum": "1de87de4d321cb771632702df9b87d69bf59cad7090b4a5e83ee841b3b4fd61c73bef2e2ddc7b6522ca15b6961c6df01",
+      "raw_matches": true,
+      "lf_matches": true
+    },
+    {
+      "version": 45,
+      "file": "migrations/0045_native_signing_observations.sql",
+      "host_checksum": "72529855723c48732eab9babecfa25a3bbece70dd79484fb8b8302d35ee03878fb22ba32630ad1bced6293585cc09457",
+      "raw_matches": true,
+      "lf_matches": true
+    }
+  ],
+  "host_inventory_sha256": "6f3be43a13b911d776fb7a249370681661accf3b35c4b799dc47623aabe81bd6",
+  "hosted_changes": false,
+  "provider_requests": 0
+}

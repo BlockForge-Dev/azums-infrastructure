@@ -1,0 +1,23 @@
+{
+  "status": "PASS_LOCAL_ACCEPTED_PASSKEY_FINALIZATION_REPAIR_ONLY",
+  "source_sha256": "71184bf49de35d9848dc709ca88c544716ef8335a8188abb034ab59557b07637",
+  "source_files": 891,
+  "rust_tests_passed": 301,
+  "storage_checks_passed": 54,
+  "runtime_schema": 71,
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false,
+  "wallet_created_by_repair_tests": false,
+  "genuine_provider_acceptance": false,
+  "financial_regression": "PASS_ISOLATED_SIMULATED_ONLY",
+  "frontend_and_public_contract_source_unchanged": true,
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/accepted-passkey-finalization-local/source-71184bf49de35d98.zip",
+  "source_archive_sha256": "5efbdb1eb11613a5951651e3cb1f795fe04db2dc8dac3a56ee7eb63331a5b79e",
+  "limitations": [
+    "Linux artifact/startup, actual staging upgrade and real device/provider execution are separate gates.",
+    "Synthetic storage and financial results are not real wallet ownership or funded acceptance."
+  ],
+  "packet": "evidence/reliability/RSG-02/2026-11-23/accepted-passkey-finalization-71184bf49de3-1eea278b",
+  "index_sha256": "d42804fdc85853faab64e99eaa16c3bab77b392835829116bef23f1ac3203b0a"
+}

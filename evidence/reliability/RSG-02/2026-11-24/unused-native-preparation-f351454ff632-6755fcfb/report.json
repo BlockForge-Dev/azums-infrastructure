@@ -1,0 +1,50 @@
+{
+  "status": "PASS_LOCAL_UNUSED_NATIVE_PREPARATION_REPAIR_ONLY",
+  "sealed_utc": "20261124T043752Z",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "rust_tests": 309,
+  "sql_checks": 52,
+  "offline_controller_tests": 39,
+  "clock_cases_included_in_controller_total": 5,
+  "actual_linux_runtime_checks": 22,
+  "runtime_image_id": "sha256:0bc1c214e106021325430f492c457e66a41a61f1e0c72f9570be6bcd4579ec9e",
+  "verified_local_image_ids": [
+    "sha256:0bc1c214e106021325430f492c457e66a41a61f1e0c72f9570be6bcd4579ec9e",
+    "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6"
+  ],
+  "archive": ".local/rsg02/20261121T222247Z-5e023960/unused-native-preparation-local/linux-f351454ff632-01a93c32/backend-verified-oci.tar",
+  "archive_sha256": "3e52d35680ac681a6c529771cb8a6aec1199a11e21a58081499bab744a1267b0",
+  "source_inputs": 895,
+  "resource_measurements": {
+    "minimum_free_bytes": 4597301248,
+    "reserve_bytes": 3758096384,
+    "stop_reason": null,
+    "only_candidate_build_canceled": false,
+    "network": "none",
+    "provider_requests": 0,
+    "source_deleted": false,
+    "other_programs_stopped": false
+  },
+  "approval_required_for_changed_one_window_policy": true,
+  "source_binding_limitation": "SQL gate ran before rustfmt-only migration-registration line wrapping; SQL/admission inputs are byte-identical and explicitly bound to final source.",
+  "provider_read_budget_note": "The old operator declaration is not an HTTP counter. The proposed execution request discloses the source-derived 125-read worst case, 26-read expected small-inventory path.",
+  "no_new_provider_requests_during_local_gates": true,
+  "schema73_deployed": false,
+  "wallet_created": false,
+  "ownership_accepted": false,
+  "rsg02_complete": false,
+  "production_ready": false,
+  "remaining": [
+    "Exact changed policy and execution approval",
+    "Fresh encrypted staging backup and actual-data schema73 restore proof",
+    "Approved API-only staging rollout",
+    "Fresh original/unused request reconciliation",
+    "Genuine native one-wallet approval and provider creation",
+    "Customer-only provider roots/accounts evidence",
+    "Saved customer passkey ownership proof"
+  ],
+  "preserved_prior_evidence": [
+    "storage-369234792f: test fixture expiry mismatch rejected by guard",
+    "execution-tests-85d2738ee4: test module alias binding errors; no external execution"
+  ]
+}

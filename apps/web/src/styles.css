@@ -222,6 +222,13 @@
   font-size: 12px;
   font-weight: 600;
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-select > span:not(.workspace-avatar) {
+  min-width: 0;
+  flex: 1;
 }
 .workspace-select small {
   color: var(--muted-foreground);
@@ -231,6 +238,7 @@
 }
 .workspace-select > svg {
   margin-left: auto;
+  flex-shrink: 0;
 }
 .sidebar-nav {
   padding: 0 13px;
@@ -1335,11 +1343,13 @@ a.bg-primary:hover {
 }
 @media (max-width: 850px) {
   .sidebar {
+    visibility: hidden;
     transform: translateX(-100%);
     transition: transform 0.2s;
     width: 232px;
   }
   .sidebar.open {
+    visibility: visible;
     transform: translateX(0);
   }
   .sidebar-shade {
@@ -1859,6 +1869,74 @@ a.bg-primary:hover {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+.lovable-billing .billing-notice {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  background: var(--card);
+}
+.lovable-billing .billing-notice > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.lovable-billing .billing-attention {
+  border-color: color-mix(in oklab, var(--warning) 40%, var(--border));
+}
+.lovable-billing .billing-notice > span {
+  flex: 1;
+}
+.billing-section-actions,
+.billing-interval {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lovable-billing > .billing-section-actions {
+  margin: 20px 0;
+}
+.billing-panel-note {
+  padding: 0.8rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+}
+.billing-current-plan {
+  border-color: var(--primary);
+}
+.billing-dialog {
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+.billing-reference {
+  max-width: 24rem;
+  overflow-wrap: anywhere;
+}
+.lovable-billing .metric-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container page (max-width: 560px) {
+  .lovable-billing .rail-row {
+    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .lovable-billing .rail-meter-wrap {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+  .lovable-billing .billing-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
 }
 @container page (max-width: 560px) {
   .policy-grid {

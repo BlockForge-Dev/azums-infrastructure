@@ -1,0 +1,16 @@
+{
+  "artifact-packet.json": "95e3c7d6a126a4456b9a910ffcd5557f120b728465dba00d19ccf04d43cc3a10",
+  "control-tests.log": "91b34cd5dfaaffac254499c31f1cb52f8f8896a74855d43476af24961cc5b3ab",
+  "controls/native_window_clone.py": "4c2f3f7670cf69df6476b06d0648a99ed53651034f5faf7416a07d510de728a8",
+  "controls/native_window_grants_delta.sql": "58e1183d1834c26b6b3428dcfa2cf97e4a3407a8359301e1697fbbc96cf73fde",
+  "controls/native_window_rollout.py": "8b51b91e3aa6b3bac4554f50b30b1da863f14861de9d8014a92a6ae1d0054c81",
+  "controls/native_window_service_spec.py": "ec1714397cced87a703058ef8b343dab72dd726f4216ceed8c85b8a6fad4a9c2",
+  "controls/run_native_rollout_gate.py": "de518fb5196326649fa18d5a598a11aa54065051f73870aaf090c652be5add39",
+  "controls/test_native_window_rollout.py": "9ecc1e5ea5947f0fa990ae71e9f890c388c2a670bc109d0072cb91c819d28a73",
+  "controls-result.json": "cd4c8e2e3975d56c161b2d2b36e5a3c617578c2b00ba3c1ff812c60574de9671",
+  "generated-controller.py": "54457b95699634ebe11405de37a26ae3872ef32788ae08b4074b7f2221d4bc4e",
+  "generated-remote.py": "7c56239bba39a31b820bc1e96206154f206bd8d0dd38e91d219989add127be5b",
+  "policy-decision.json": "ecaa97ed539e257755a76a564f0d53ad5164036c29d5fac88f9214780a895769",
+  "request.md": "cbb92953224ed83ef1ee1ec6bea4d91fa865a734370a05215c714d8429027b5d",
+  "verdict.json": "00e37a8940a9663433ad08f362286f3f43a2f81513fca55117bfbd2f75f774e6"
+}

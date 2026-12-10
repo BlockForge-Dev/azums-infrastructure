@@ -1,0 +1,25 @@
+{
+  "actual_candidate_id": "314db30e-3943-47f9-9409-8db7f479451b",
+  "actual_intent_sha256": "98ec4471c74dcadf92280429ea4e877bedd7521c4f95d21375f763e7a4dc3f7d",
+  "original_result": {
+    "status": "READBACK_COMPLETE_UNKNOWN_REMAINS_HELD",
+    "database_state_changed": false,
+    "new_creation_authorized": false,
+    "observed_utc": "2026-11-23T13:28:46.824919+00:00",
+    "activities_scanned": 5,
+    "children_scanned": 1,
+    "child_inventory_unchanged": true,
+    "credential_binding_count": 0,
+    "matching_activity_count": 0,
+    "activity_inventory_complete_within_bound": true,
+    "child_inventory_complete_within_bound": true,
+    "continuation_authorized": false,
+    "database_state_reconciled": false,
+    "original_live_database_rechecked": false,
+    "customer_ownership_proven": false,
+    "case_source": "retained 20 November original guard/intent; no live database access",
+    "matching_activity": null,
+    "provider_requests": 6
+  },
+  "case_source_correction": "Actual frozen plan is 23 November candidate314; inherited read_case label incorrectly mentions 20 November. No provider result or old unknown record was changed."
+}

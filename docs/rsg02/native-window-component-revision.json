@@ -1,0 +1,12 @@
+{
+  "status": "LOCAL_COMPONENT_PACKET_REVISED_BEFORE_ANY_EXTERNAL_ACTION",
+  "prior_packet": "evidence/reliability/RSG-02/2026-11-23/native-window-components-6feb75ca9ac0-580b5ceb",
+  "prior_packet_index_sha256": "95c884e47d2633ded834ca725059b5a368da1a91aff4d58a9ea45a95da1a400d",
+  "current_packet": "evidence/reliability/RSG-02/2026-11-23/native-window-components-6feb75ca9ac0-d7ee8e00",
+  "current_packet_index_sha256": "6ac4f5927f8ee99f086b3ef07aeaec3846530d49c20033e167b6fae682fbc1e3",
+  "reason": "Private command adapter now uses the actual Rust AZUMS_ENV contract and verifies the ordinary service origin, source label and restricted process metadata. Earlier evidence is preserved.",
+  "backend_source_unchanged": true,
+  "provider_queries": 0,
+  "deployed": false,
+  "wallet_created": false
+}

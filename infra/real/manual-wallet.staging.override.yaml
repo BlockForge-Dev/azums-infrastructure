@@ -1,0 +1,10 @@
+# Optional exact-owner PUBLIC credential preparation. This file grants no
+# provider permission and must never accompany the retired provisioning policy.
+services:
+  api:
+    environment:
+      AZUMS_MANUAL_WALLET_ENROLLMENT_FILE: /run/secrets/manual_enrollment_scope
+    secrets: [manual_enrollment_scope]
+secrets:
+  manual_enrollment_scope:
+    file: ${AZUMS_PROVIDER_SECRET_DIRECTORY}/manual-enrollment-scope.json

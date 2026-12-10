@@ -1,0 +1,293 @@
+{
+  "status": "PASS_ACTUAL_LINUX_IMAGE_DATABASE_AUTHORITY_AND_STARTUP",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+  "linux_binary_sha256": "d991975ef259c70ae6c61bd9a7ded57ff07b8d4c315fc6ee201bebe2a52990c5",
+  "runtime_user": "10001:10001",
+  "underlying_check": {
+    "status": "PASS_LOCAL_DATABASE_AUTHORITY_AND_ACTUAL_STARTUP",
+    "facts": [
+      {
+        "check": "bootstrap_preserves_staging_schema45_record",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_startup_does_not_migrate_schema45",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_cannot_be_migrator",
+        "status": "PASS"
+      },
+      {
+        "check": "explicit_restricted_migrator_45_to_73",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_dba_local",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_staging_migrator",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_server_rejects_azums_staging_wallet_operator",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_cannot_use_wallet_operator_command",
+        "status": "PASS"
+      },
+      {
+        "check": "ordinary_runtime_runs_timeout_watchdog_without_operator_credential",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_credential_cannot_enter_ordinary_timeout_worker",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_has_only_required_resolution_column_permissions",
+        "status": "PASS"
+      },
+      {
+        "check": "operator_cannot_change_customer_enrollment_accounts_transfers_or_identity",
+        "status": "PASS"
+      },
+      {
+        "check": "separate_operator_can_read_closed_status_without_provider_calls",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_dirty_journal",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_changed_checksum",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_future_revision",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_operator_write_leak",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_native_dispatch_column_leak",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_rejects_unused_review_insert_leak",
+        "status": "PASS"
+      },
+      {
+        "check": "actual_api_starts_and_serves_with_separate_runtime_identity",
+        "status": "PASS"
+      },
+      {
+        "check": "startup_and_failures_preserve_original_record",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime_operator_have_no_superuser_or_inherited_authority",
+        "status": "PASS"
+      }
+    ],
+    "binary_sha256": "d991975ef259c70ae6c61bd9a7ded57ff07b8d4c315fc6ee201bebe2a52990c5",
+    "tool_sha256": "aac6c1c9d76b27625087d9a3c7b82373e06d7323a2a36cb32f545ab67372f884",
+    "elapsed_seconds": 459.992,
+    "provider_requests": 0,
+    "vps_used": false,
+    "wallets_created": 0,
+    "live_databases_changed": false,
+    "scope": "isolated synthetic PostgreSQL and loopback API only"
+  },
+  "actual_container_invocations": [
+    {
+      "name": "azums-linux-proof-api-94051d352b",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-618bbe209d",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "database-migrate"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-e97cdff6d3",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "database-migrate"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-15e895a08c",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-8da9e1abfb",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-1c6fc5ef66",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-0cd7b98122",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "provider-oneoff",
+        "status",
+        "f1577464-b68b-43c1-abc2-da162d1b7f17"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-b6523b0ff8",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "provider-oneoff",
+        "watchdog"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-ef5d58a52d",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "provider-oneoff",
+        "watchdog"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-1f4d92d90e",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [
+        "provider-oneoff",
+        "status",
+        "00000000-0000-0000-0000-000000009904"
+      ],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-39a16a7035",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-4e8706bd0a",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-339f8b8c63",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-2b2da3e376",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-23fa962747",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-b26aeb8a8b",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "cli",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    },
+    {
+      "name": "azums-linux-proof-api-d966836ade",
+      "image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+      "mode": "server",
+      "arguments": [],
+      "secret_sources": "generated isolated DB/identity/sandbox only; individually mounted",
+      "provider_settings_mounted": false
+    }
+  ],
+  "version_bound_harness_sha256": "aac6c1c9d76b27625087d9a3c7b82373e06d7323a2a36cb32f545ab67372f884",
+  "adapter_sha256": "807c0170f6338855b75da612abe732efe257cbcc2f3715a1aa192c7c3f5e14ab",
+  "probe_client_setup_seconds": 2.41,
+  "http_probe_measurements": [
+    {
+      "nonce": "e183e498ec8c4615b7c3e72fdad99480",
+      "status": 0,
+      "error": "http_unavailable",
+      "http_elapsed_ms": 322
+    },
+    {
+      "nonce": "1889187c0c6d46f0bec9d1d127b865e7",
+      "status": 0,
+      "error": "http_unavailable",
+      "http_elapsed_ms": 9
+    },
+    {
+      "nonce": "a021f344784044f38485c8778c53b91c",
+      "status": 200,
+      "http_elapsed_ms": 79
+    }
+  ],
+  "application_startup_deadline_seconds": 20,
+  "actual_http_deadline_ms": 1000,
+  "network_internal": true,
+  "provider_requests": 0,
+  "vps_used": false,
+  "uploaded": false,
+  "deployed": false
+}

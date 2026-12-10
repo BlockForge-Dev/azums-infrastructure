@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "HOSTED_NATIVE_READS_AND_LOVABLE_RENDERING",
+  "source_commit": "090646a05bc95bed132d4e9969d503182fd0badf",
+  "checks": [
+    "Authenticated twelve-product catalogue and separate connection states",
+    "Genuine actor-scoped operation projection with no inferred customer credit",
+    "All ten unmeasured metrics remain null",
+    "Seven native reads are genuine empty QA records; no simulated success or destination",
+    "Foreign native reads denied and unknown public payment link remains unavailable",
+    "Wrong tenant, invalid continuation and unsupported mutation rejected",
+    "All new reads reject anonymous access",
+    "Served OpenAPI matches the committed contract bytes",
+    "All native Lovable pages render real empty QA states without API errors",
+    "Lovable Overview, activity, service guide and local Geist font render without runtime errors"
+  ],
+  "visible_source_records": 2,
+  "observed_at": "2026-11-20T10:47:33.448Z",
+  "financial_mutations_performed": false,
+  "provider_workflow_acceptance": false,
+  "production_pilot_passed": false
+}

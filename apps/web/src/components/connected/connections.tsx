@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PlugZap, ArrowUpRight } from "lucide-react";
 import { customerIntegrations, type Integrations } from "@/api/integrations";
 import { useSession } from "./session";
+import { displayError } from "@/api/display-error";
 
 const labels = {
   available: "Available",
@@ -85,7 +86,7 @@ export function WorkspaceConnections() {
         )}
         {query.error && (
           <p role="alert" className="text-sm text-destructive">
-            {query.error.message}
+            {displayError(query.error)}
           </p>
         )}
         {query.data && !query.isError && <ConnectionsView data={query.data} />}

@@ -4,6 +4,8 @@ use futures_util::{SinkExt, StreamExt};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{path::Path, time::Duration};
+#[cfg(all(test, feature = "local-lab"))]
+mod lab_tests;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -17,6 +19,8 @@ struct Secrets {
 pub struct Alchemy {
     http: reqwest::Client,
     key: String,
+    #[cfg(feature = "local-lab")]
+    lab: Option<crate::local_lab::LocalEndpoint>,
 }
 impl Alchemy {
     pub fn load(environment: &str, path: &Path) -> Result<Self> {
@@ -43,9 +47,49 @@ impl Alchemy {
         Ok(Self {
             http: client()?,
             key: secret.api_key,
+            #[cfg(feature = "local-lab")]
+            lab: None,
         })
     }
-    async fn rpc(&self, network: Network, method: &str, params: Value) -> Result<Value> {
+    #[cfg(feature = "local-lab")]
+    pub fn isolated_lab(endpoint: crate::local_lab::LocalEndpoint) -> Self {
+        Self {
+            http: endpoint.client(),
+            key: String::new(),
+            lab: Some(endpoint),
+        }
+    }
+    pub(crate) fn is_local_lab(&self) -> bool {
+        #[cfg(feature = "local-lab")]
+        {
+            self.lab.is_some()
+        }
+        #[cfg(not(feature = "local-lab"))]
+        {
+            false
+        }
+    }
+    pub(crate) async fn rpc(&self, network: Network, method: &str, params: Value) -> Result<Value> {
+        #[cfg(feature = "local-lab")]
+        if let Some(lab) = &self.lab {
+            let body = lab
+                .request(
+                    "/rpc",
+                    Some(network),
+                    json!({"jsonrpc":"2.0","id":1,"method":method,"params":params}),
+                )
+                .await?;
+            if body["jsonrpc"] != "2.0"
+                || body["id"] != 1
+                || body.get("error").is_some_and(|v| !v.is_null())
+            {
+                return Err("isolated RPC result rejected");
+            }
+            return body
+                .get("result")
+                .cloned()
+                .ok_or("isolated RPC result missing");
+        }
         let response = self
             .http
             .post(format!("https://{}/v2/{}", network.rpc_host(), self.key))
@@ -81,6 +125,7 @@ impl Alchemy {
             Network::SolanaDevnet => matches!(
                 method,
                 "getGenesisHash"
+                    | "getFeeForMessage"
                     | "getHealth"
                     | "getVersion"
                     | "getSlot"
@@ -89,6 +134,7 @@ impl Alchemy {
                     | "getBlockTime"
                     | "getLatestBlockhash"
                     | "getAccountInfo"
+                    | "getMultipleAccounts"
                     | "getBalance"
                     | "getTokenAccountsByOwner"
                     | "getTokenSupply"
@@ -110,6 +156,8 @@ impl Alchemy {
                     | "eth_gasPrice"
                     | "eth_estimateGas"
                     | "eth_call"
+                    | "eth_getCode"
+                    | "eth_getStorageAt"
                     | "eth_getLogs"
             ),
         };
@@ -130,6 +178,9 @@ impl Alchemy {
         network: Network,
         transaction: &crate::native::VerifiedTransaction,
     ) -> Result<Value> {
+        if transaction.is_local_only() && !self.is_local_lab() {
+            return Err("local test funds cannot be submitted to a real provider");
+        }
         if transaction.network() != network {
             return Err("signed transaction network mismatch");
         }
@@ -150,6 +201,9 @@ impl Alchemy {
         .await
     }
     pub async fn subscription_probe(&self, network: Network) -> Result<Value> {
+        if self.is_local_lab() {
+            return Err("isolated local provider does not open external subscriptions");
+        }
         use tokio_tungstenite::tungstenite::Message;
         self.verify_network(network).await?;
         let url = format!("wss://{}/v2/{}", network.ws_host(), self.key);

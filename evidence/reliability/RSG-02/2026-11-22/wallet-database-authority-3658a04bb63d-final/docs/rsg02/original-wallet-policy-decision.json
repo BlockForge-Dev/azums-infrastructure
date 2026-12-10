@@ -1,0 +1,20 @@
+{
+  "decision": "APPROVED_EVIDENCE_POLICY_ONLY",
+  "client_date": "2026-11-22",
+  "client_timezone": "Africa/Lagos",
+  "reply_reference": "call_80448b253be4471d8c4aedeb576ed47d",
+  "user_answer": "Approve the evidence policy only",
+  "reviewed_document": "docs/rsg02/ORIGINAL-WALLET-ACTIVATION-REVIEW.md",
+  "reviewed_document_sha256": "886f5033dd2cdd3ca35a5e2dfa9ac1b5eea2e65c322f89287f95e8722f56c7af",
+  "retained_review_copy": "docs/rsg02/approvals/original-wallet-policy-2026-11-22.md",
+  "original_case": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+  "past_nonapproval_asserted": false,
+  "external_action_authority": {
+    "deployment": false,
+    "vps_access": false,
+    "provider_calls": false,
+    "live_database_changes": false,
+    "wallet_creation": false,
+    "signing_or_funds": false
+  }
+}

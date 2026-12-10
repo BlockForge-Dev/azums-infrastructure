@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "frontend_tests": 75,
+  "frontend_test_files": 15,
+  "typecheck": "PASS",
+  "rust_clippy": "PASS",
+  "financial_mutations_during_layout_qa": 0,
+  "api_security_tests": 8,
+  "rust_clippy_crates": [
+    "azums-identity",
+    "azums-api"
+  ],
+  "contract_generators": "PASS",
+  "cargo_format": "PASS",
+  "plain_sign_in_errors": "PASS",
+  "raw_schema_diagnostics_hidden": "PASS"
+}

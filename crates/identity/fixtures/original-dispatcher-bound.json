@@ -1,0 +1,22 @@
+{
+  "schema": "AZUMS_ORIGINAL_DISPATCHER_BOUND_V1",
+  "attempt_id": "f1577464-b68b-43c1-abc2-da162d1b7f17",
+  "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+  "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+  "intent_sha256": "72fc761e535710e6f9316a6314679702633328e0f556d708ba5390465ab98ff7",
+  "historical_helper_sha256": "bef03b2794d62fde4f30e24a00d2d82f175810bc0752c7289db5f15065685c12",
+  "prepared_artifact_sha256": "00b43a5261eecdcead771e44c955dc7e6eda483fda6da287729a592885d07202",
+  "typed_artifact_sha256": "eff5e145b90e7cfa3ce8593bd4d911279e06caa7c3da4dd0d81eefcd414e7f19",
+  "normalized_program_sha256": "ec6f8c729f74fea11695d2fce184ca70b6211150a9fd4fd30c447431dcfeb031",
+  "normalized_helper_body_sha256": "4bb475eb878f99e3f9d83d11433eb076514bf11a9ae4713671e20924e67d3878",
+  "prepared_and_typed_code_and_inputs_equivalent": true,
+  "original_armed_at_utc": "2026-11-20T06:51:06.029349Z",
+  "original_expires_at_utc": "2026-11-20T06:58:42.213413Z",
+  "request_timestamp_upper_bound_ms": 1795157922213,
+  "bound_basis": "Reviewed helper generates timestamp in the frozen window and checks expiry before requesting a device signature and immediately before submit.",
+  "trusted_scope": "Requests produced by the reviewed Azums dispatcher only; no assertion about arbitrary out-of-band root actions.",
+  "does_not_assert_prompt_was_never_approved": true,
+  "programs_executed": false,
+  "provider_requests": 0,
+  "negative_controls_passed": 2
+}

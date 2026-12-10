@@ -1,0 +1,84 @@
+{
+  "operation": "RSG02-APPROVED-LOCAL-WALLET-CONTINUATION-20261122",
+  "sealed_utc": "2026-11-22T09:02:31.431139+00:00",
+  "approval_reply": "call_7d096d0a135a47a9b50e228d52b06df3",
+  "status": "PASS_EXECUTED_LOCAL_CONTINUATION_REPAIR_ONLY",
+  "git_base": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_sha256": "84134c397c811ff55ec634c9628db0b70f0d5963868030e4fc10d857e757d54c",
+  "source_files": 862,
+  "source_archive": ".local/rsg02/20261121T222247Z-5e023960/continuation-source-84134c397c811ff5.zip",
+  "source_archive_sha256": "2b8d1099cbbb0bbc423ba9757d2b0c4ca4dd038aa7ce1ecc572307ab72276b00",
+  "changed_previously_accepted_files": [
+    "crates/identity/src/lib.rs",
+    "crates/identity/src/manual_wallets.rs",
+    "crates/identity/src/native_wallets.rs",
+    "crates/identity/src/provider_oneoff.rs",
+    "crates/platform/src/lib.rs",
+    "crates/providers/src/turnkey.rs",
+    "tools/turnkey-oneoff-device.mjs",
+    "tools/turnkey-oneoff-device.test.mjs"
+  ],
+  "rust_tests_passed": 284,
+  "default_suite_special_harness_tests_ignored": [
+    [
+      "local_financial_system::process::action_process",
+      "launched only by the guarded local process controller"
+    ],
+    [
+      "native_observer::tests::durable_polling_isolates_failures_and_fences_expired_workers",
+      "requires a new disposable azums_native_observer_qa PostgreSQL"
+    ],
+    [
+      "paystack::integration_tests::verified_purchase_is_tenant_bound_exact_atomic_and_idempotent",
+      "requires a fresh explicitly named azums_commercial_qa PostgreSQL database"
+    ],
+    [
+      "staff::tests::password_mfa_grants_and_session_audiences_are_enforced",
+      "requires a new disposable azums_staff_qa PostgreSQL"
+    ],
+    [
+      "webhook::tests::isolated_https",
+      "requires the isolated HTTPS receiver"
+    ]
+  ],
+  "storage_checks_passed": 38,
+  "device_helper_tests_passed": 12,
+  "regression_stages_passed": 6,
+  "simulated_financial_workflows": {
+    "status": "PASS",
+    "scope": "ISOLATED_LOCAL_FUNDED_WORKFLOW_ACCEPTANCE",
+    "qa_run": "f5ab36b5749e",
+    "real_provider_requests": 0,
+    "genuine_provider_acceptance": false,
+    "production_approved": false,
+    "wallet_workspaces": 2,
+    "test_asset": "TEST_USDT",
+    "signed_screening_rejections": 6,
+    "independent_test_token_receipt_verified": true,
+    "ordinary_verifier_rejects_test_asset": true,
+    "financial_journal_and_existing_regression_passed": true,
+    "pushed": false,
+    "vps_used": false
+  },
+  "previous_packets_verified_unchanged": 7,
+  "provider_requests": 0,
+  "vps_used": false,
+  "live_databases_changed": false,
+  "real_wallets_created": 0,
+  "real_device_prompts_opened": 0,
+  "provider_spend": 0,
+  "pushed": false,
+  "deployed": false,
+  "images_rebuilt": false,
+  "actual_old_unknown_guard_continuation": "BLOCKED_ABSENCE_IS_NOT_CONCLUSIVE_NO_EFFECT",
+  "full_rsg02_acceptance": "IN_PROGRESS",
+  "production_ready": false,
+  "limits": [
+    "Local Windows Rust and isolated PostgreSQL; not a Linux release rebuild.",
+    "No genuine provider reconciliation, customer ownership, signing or funded network acceptance.",
+    "Current hosted superuser role and runtime SQLx CREATE dependency remain unresolved.",
+    "Prior capacity/soak results remain historical; not rerun or attributed to this revision."
+  ],
+  "evidence_packet": "evidence/reliability/RSG-02/2026-11-22/wallet-continuation-84134c397c81",
+  "index_sha256": "f9183215ad5a35858576a7d771f09364ab021fc92e7327616366903a247ac7a7"
+}

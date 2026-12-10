@@ -1,0 +1,49 @@
+{
+  "customer-scope-20261120.json": {
+    "scope": {
+      "attempt_id": "ff2cd097-f846-4453-b395-a2c944c85771",
+      "organization_id": "ecf48dc3-0ae8-4f64-b59a-14350d0b6dd8",
+      "owner_id": "163af4f1-ed18-4aad-ba8f-a791e2464c2e",
+      "provider_parent": "60d45888-5f74-48f4-bfcf-104c6ff09050",
+      "issued_epoch": 1795152428,
+      "expires_epoch": 1795153328
+    },
+    "source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+    "provider_permission_granted": false,
+    "operator_method_approved_by": "founder request to finish wallet creation and subsequent device-readiness confirmation",
+    "provider_creation_attempted": false
+  },
+  "digest-diagnostic-20261120.json": {
+    "stored_matches_typed_registration": true,
+    "stored_matches_sorted_object": false,
+    "same_public_fields": true,
+    "private_credential_read": false,
+    "provider_submission_attempted": false,
+    "diagnosis": "PUBLIC_ATTESTATION_JSON_FIELD_ORDER_MISMATCH"
+  },
+  "closure-20261120.json": {
+    "status": "CLOSED_BEFORE_PROVIDER_DISPATCH",
+    "reason": "public_attestation_serialization_mismatch",
+    "scope_unmounted": true,
+    "scope_file_removed": true,
+    "customer_registration_retained": true,
+    "provider_creation_attempts": 0,
+    "new_provider_permission_granted": false,
+    "native_accounts": 0,
+    "recorded_at": "2026-11-20T05:37:47.121780+00:00"
+  },
+  "retained_state": {
+    "enrollments": [
+      {
+        "id": "340c19dd-5185-40a3-b455-74f10a744513",
+        "state": "expired",
+        "expires_at": "2026-11-20T05:39:43.585325+00:00",
+        "dispatch_attempts": 0,
+        "public_registration_retained": true
+      }
+    ],
+    "provider_guards": 0,
+    "native_accounts": 0,
+    "watchdog_fresh": true
+  }
+}

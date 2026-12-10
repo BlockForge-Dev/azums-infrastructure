@@ -1,0 +1,17 @@
+{
+  "status": "PASS_CORRECTED_LOCAL_PREPARATION_NOT_EXECUTED",
+  "offline_tests": 27,
+  "request_sha256": "03ca30107e5c7ce59b765d7d20f7aea6ecd593c881b89327c3de1d4a72aa2212",
+  "inputs_sha256": "8d3cdfc146dfbf7b1ca56374bf67f201823f4d14dc4ed31d0e3dcc5448df0c03",
+  "previous_ssh_sessions": 2,
+  "previous_provider_queries": 0,
+  "previous_wallets_created": 0,
+  "corrected_ssh_sessions": 0,
+  "corrected_provider_queries": 0,
+  "rsg02": "IN_PROGRESS",
+  "packet": "evidence/reliability/RSG-02/2026-11-23/enrollment69-clientfix-17ef648e",
+  "local_test_harness_corrections": [
+    "Unique discovery names prevent parent/child module collision.",
+    "Subprocess streams close after joined readers; ResourceWarnings resolved."
+  ]
+}

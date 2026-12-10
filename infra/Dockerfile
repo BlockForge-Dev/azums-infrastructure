@@ -4,7 +4,7 @@ WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 COPY apps/api ./apps/api
-COPY apps/dashboard ./apps/dashboard
+COPY tests/fixtures/legacy-web/dashboard ./tests/fixtures/legacy-web/dashboard
 COPY apps/worker ./apps/worker
 COPY apps/simulator ./apps/simulator
 COPY apps/lab ./apps/lab
@@ -13,8 +13,8 @@ COPY apps/signer-fixture ./apps/signer-fixture
 COPY migrations ./migrations
 COPY docs/contracts ./docs/contracts
 COPY sdk/typescript ./sdk/typescript
-COPY apps/website ./apps/website
-COPY apps/developer ./apps/developer
+COPY tests/fixtures/legacy-web/website ./tests/fixtures/legacy-web/website
+COPY tests/fixtures/legacy-web/developer ./tests/fixtures/legacy-web/developer
 RUN cargo build --locked --release --workspace
 
 FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 AS runtime

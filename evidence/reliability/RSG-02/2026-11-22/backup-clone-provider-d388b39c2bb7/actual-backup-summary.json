@@ -1,0 +1,59 @@
+{
+  "status": "PASS_EXECUTED_STAGING_DATABASE_EXPORT_AND_LOCAL_RESTORE_ONLY",
+  "failure_type": null,
+  "operation": "staging-backup-f708bb0be9",
+  "observed_utc": "2026-11-22T05:55:21.019709+00:00",
+  "source_sha256": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "operator_sha256": "8c28c9f0d0839975fce018453a891fe9236318ed98e85a06d59c97b67e2abe36",
+  "operator_unchanged_during_run": true,
+  "scope": {
+    "operation": "one guarded read-only staging pg_dump to encrypted local archive; isolated local PostgreSQL restore",
+    "remote_script_sha256": "721c4a6188cb5aa2e035baa3f41ab1c7aa55b27e3fa6e004a81b8686ceb3d8f3",
+    "max_plaintext_bytes": 268435456,
+    "ssh_deadline_seconds": 180,
+    "restore_deadline_seconds": 900,
+    "provider_requests": 0,
+    "host_mutations": false,
+    "real_staging_data_export_requires_explicit_approval": true,
+    "expected_additional_cost": "0 beyond existing hosting",
+    "historical_record_decryption_tested": false
+  },
+  "approval_reference": "User 2026-11-22: use the recommended; response to explicit encrypted staging export and local restore approval call_32c115d7f8c84b5b9feb0da48942ced5",
+  "vps_used": true,
+  "provider_requests": 0,
+  "host_changes": false,
+  "actual_staging_records_copied": true,
+  "crypto_checks": {
+    "current_user_dpapi_roundtrip": true,
+    "authenticated_roundtrip": true,
+    "corruption_truncation_wrong_key_denied_before_restore": 3,
+    "size_limit_enforced": true
+  },
+  "key_protection": "Windows DPAPI CurrentUser, UI forbidden; separate private vault directory",
+  "encrypted_archive_sha256": "d388b39c2bb795860688c2c976e895de8b685790e3c68edc3a59bc2cb45173f0",
+  "export": {
+    "plaintext_bytes": 1180436,
+    "plaintext_sha256": "18ec86d20a3b34e3bbb671c62416d8608e03f895d258f142814a443c1794e020",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_seconds": 73.765,
+  "limitations": [
+    "No application/worker, identity-key export, login/decryption or older-binary rollback test.",
+    "No production RPO/RTO or independent/offline key-custody claim.",
+    "A pg_dump-consistent archive is restored; no simultaneous source row-digest snapshot was captured for live staging.",
+    "Current-user DPAPI cannot protect against compromise of that logged-in Windows profile."
+  ],
+  "restore": {
+    "sequences_sha256": "110a65d80ad456827bda6f7d20b3ae4b03e51615b624d1623bbfdc895bf33190",
+    "database_bytes": 19076787,
+    "network": "none",
+    "published_ports": false,
+    "memory_limit_bytes": 1073741824,
+    "data_tmpfs_limit_bytes": 2147483648,
+    "cpu_limit": 1,
+    "application_or_workers_started": false,
+    "post_restore_probe": null,
+    "table_count": 171,
+    "all_table_facts_sha256": "cb9d8b03dbcb6514183486afe5881e12e1a52fe159f5e13e40175bf563386550"
+  }
+}

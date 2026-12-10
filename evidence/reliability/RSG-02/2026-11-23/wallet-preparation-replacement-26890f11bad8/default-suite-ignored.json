@@ -1,0 +1,22 @@
+[
+  [
+    "local_financial_system::process::action_process",
+    "launched only by the guarded local process controller"
+  ],
+  [
+    "native_observer::tests::durable_polling_isolates_failures_and_fences_expired_workers",
+    "requires a new disposable azums_native_observer_qa PostgreSQL"
+  ],
+  [
+    "paystack::integration_tests::verified_purchase_is_tenant_bound_exact_atomic_and_idempotent",
+    "requires a fresh explicitly named azums_commercial_qa PostgreSQL database"
+  ],
+  [
+    "staff::tests::password_mfa_grants_and_session_audiences_are_enforced",
+    "requires a new disposable azums_staff_qa PostgreSQL"
+  ],
+  [
+    "webhook::tests::isolated_https",
+    "requires the isolated HTTPS receiver"
+  ]
+]

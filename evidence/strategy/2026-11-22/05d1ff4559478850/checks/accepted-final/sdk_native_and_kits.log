@@ -1,0 +1,8 @@
+PASS existing sandbox defaults and native read-only mode are explicitly separated
+PASS all seven native reads validate actual contract schemas and bind the authorized tenant
+PASS financial mutations and unknown operations cannot enter the native read surface
+PASS cross-tenant, cross-environment and malformed successful responses fail closed
+PASS twenty concurrent reads across two tenants retain independent contexts
+PASS provider errors retain sanitized status without retries or raw-body/key exposure
+PASS both solution observation recipes use only existing GET routes
+PASS marketplace sandbox order preserves exact amount, obligation reference and one stable identity

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_LOCAL_FUNDED_WORKFLOW_ACCEPTANCE",
+  "qa_run": "f5ab36b5749e",
+  "real_provider_requests": 0,
+  "genuine_provider_acceptance": false,
+  "production_approved": false,
+  "wallet_workspaces": 2,
+  "test_asset": "TEST_USDT",
+  "signed_screening_rejections": 6,
+  "independent_test_token_receipt_verified": true,
+  "ordinary_verifier_rejects_test_asset": true,
+  "financial_journal_and_existing_regression_passed": true,
+  "pushed": false,
+  "vps_used": false
+}

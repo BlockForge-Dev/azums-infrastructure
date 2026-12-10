@@ -1,4 +1,30 @@
 //! Deployment identity and the boundary between real services and local fixtures.
+pub const MAX_IN_FLIGHT_REQUESTS: usize = 32;
+/// Shared nonqueued ingress bound. It grants no financial authority.
+pub fn admit_request() -> Result<tokio::sync::SemaphorePermit<'static>, tokio::sync::TryAcquireError>
+{
+    static REQUESTS: tokio::sync::Semaphore =
+        tokio::sync::Semaphore::const_new(MAX_IN_FLIGHT_REQUESTS);
+    REQUESTS.try_acquire()
+}
+#[cfg(test)]
+mod admission_tests {
+    #[test]
+    fn ingress_rejects_the_33rd_request_and_releases_after_cancellation() {
+        let mut held = Vec::new();
+        for _ in 0..super::MAX_IN_FLIGHT_REQUESTS {
+            held.push(super::admit_request().unwrap_or_else(|e| panic!("{e}")));
+        }
+        assert!(super::admit_request().is_err());
+        drop(held.pop());
+        assert!(super::admit_request().is_ok());
+        drop(held);
+        let permits: Vec<_> = (0..super::MAX_IN_FLIGHT_REQUESTS)
+            .map(|_| super::admit_request().unwrap_or_else(|e| panic!("{e}")))
+            .collect();
+        assert_eq!(permits.len(), 32);
+    }
+}
 pub fn real_service(environment: &str) -> bool {
     matches!(environment, "staging" | "production")
 }

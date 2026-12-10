@@ -1,0 +1,207 @@
+{
+  "status": "PASS_EXECUTED_LOCAL_CHECKS",
+  "scope": "RSG01_LOCAL_REVIEW_NOT_PRODUCTION_CERTIFICATION",
+  "gate_folder": ".local\\rsg01\\final-ad8bd16d4fb7",
+  "qa_run": "6a632b7d9a48",
+  "base_commit": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_files": 818,
+  "source_fingerprint": "8d04c13f112c7f8f0127f962b17d912f197468cb3bedf17d2afb11d0fb5aab8d",
+  "stages": [
+    {
+      "stage": "format",
+      "exit_code": 0,
+      "elapsed_seconds": 6.528,
+      "source_unchanged": true
+    },
+    {
+      "stage": "native_route_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.434,
+      "source_unchanged": true
+    },
+    {
+      "stage": "rust",
+      "exit_code": 0,
+      "elapsed_seconds": 60.032,
+      "source_unchanged": true
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "elapsed_seconds": 6.097,
+      "source_unchanged": true
+    },
+    {
+      "stage": "normal_build",
+      "exit_code": 0,
+      "elapsed_seconds": 4.347,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial",
+      "exit_code": 0,
+      "elapsed_seconds": 215.007,
+      "source_unchanged": true
+    },
+    {
+      "stage": "staff",
+      "exit_code": 0,
+      "elapsed_seconds": 30.45,
+      "source_unchanged": true
+    },
+    {
+      "stage": "observer",
+      "exit_code": 0,
+      "elapsed_seconds": 25.471,
+      "source_unchanged": true
+    },
+    {
+      "stage": "webhook_tls",
+      "exit_code": 0,
+      "elapsed_seconds": 7.852,
+      "source_unchanged": true
+    },
+    {
+      "stage": "smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 49.203,
+      "source_unchanged": true
+    },
+    {
+      "stage": "mfa_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 38.442,
+      "source_unchanged": true
+    },
+    {
+      "stage": "website_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 61.319,
+      "source_unchanged": true
+    },
+    {
+      "stage": "audit",
+      "exit_code": 0,
+      "elapsed_seconds": 2.685,
+      "source_unchanged": true
+    },
+    {
+      "stage": "commercial_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.371,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.541,
+      "source_unchanged": true
+    },
+    {
+      "stage": "default_feature_boundary",
+      "exit_code": 0,
+      "elapsed_seconds": 9.318,
+      "source_unchanged": true
+    },
+    {
+      "stage": "typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 44.982,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 173.264,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_lint",
+      "exit_code": 0,
+      "elapsed_seconds": 19.289,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_build",
+      "exit_code": 0,
+      "elapsed_seconds": 16.831,
+      "source_unchanged": true
+    },
+    {
+      "stage": "sdk_typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 1.561,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_restore",
+      "exit_code": 0,
+      "elapsed_seconds": 83.556,
+      "source_unchanged": true
+    },
+    {
+      "stage": "durability",
+      "exit_code": 0,
+      "elapsed_seconds": 47.978,
+      "source_unchanged": true
+    },
+    {
+      "stage": "runtime_capacity_soak",
+      "exit_code": 0,
+      "elapsed_seconds": 158.924,
+      "source_unchanged": true
+    },
+    {
+      "stage": "credential_scan",
+      "exit_code": 0,
+      "elapsed_seconds": 47.658,
+      "source_unchanged": true
+    }
+  ],
+  "durability_folder": ".local\\rsg01\\durability-b4108212affe",
+  "runtime_folder": ".local\\rsg01\\runtime-81760c02d349",
+  "restore_validation": ".local\\commercial-qa\\6a632b7d9a48\\restore-64bde038aa63\\validation.json",
+  "real_provider_requests": 0,
+  "real_funds_moved": false,
+  "pushed": false,
+  "vps_used": false,
+  "full_RSG01_certified": false,
+  "production_approved": false,
+  "evidence_reused": false,
+  "rust_tests_passed": 273,
+  "frontend_tests_passed": 164,
+  "source_archive_sha256": "bcc69ed73f53db1d07222527435b726daf163003d79717f29ccdde2599840409",
+  "source_archive": ".local\\rsg01-checkpoints\\8d04c13f112c7f8f0127f962b17d912f197468cb3bedf17d2afb11d0fb5aab8d.zip",
+  "remaining_local_gaps": [
+    {
+      "id": "RSG-G02",
+      "phase": 3,
+      "requirement": "OS process kill at every funded signing/submission boundary",
+      "finding": "Financial futures are cancelled deterministically after a committed dispatch/provider effect; actual API and observer OS kills are separate drills. A funded kill with an independently surviving provider process is not certified."
+    },
+    {
+      "id": "RSG-G03",
+      "phase": 9,
+      "requirement": "Capacity metrics for every financial write workload and provider/indexer/webhook backlog",
+      "finding": "Normal HTTP reads, synthetic history, bounded soak and in-process financial races are measured. These do not establish sustained funded throughput or every module write capacity/backlog-drain limit."
+    },
+    {
+      "id": "RSG-G04",
+      "phase": 10,
+      "requirement": "Full memory exhaustion and PGDATA-volume exhaustion",
+      "finding": "PostgreSQL ENOSPC is injected in an 8 MiB RAM-backed tablespace, with CPU/memory bounds on the database. Whole host/PGDATA exhaustion and OOM are not exercised."
+    },
+    {
+      "id": "RSG-G05",
+      "phase": 11,
+      "requirement": "Long-horizon growth, archival and leak certification",
+      "finding": "A bounded two-minute soak and explicitly synthetic historical rows are recorded. This cannot establish long-run leak freedom, production retention or hosted capacity."
+    },
+    {
+      "id": "RSG-G06",
+      "phase": 5,
+      "requirement": "Every provider failure permutation and supported failover/jitter behavior",
+      "finding": "Executed RPC, signing, screening and payment verification cases are listed. Automatic multi-provider failover and universal jitter/circuit-breaker behavior are not asserted."
+    }
+  ]
+}

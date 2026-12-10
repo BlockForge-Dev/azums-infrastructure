@@ -1,0 +1,19 @@
+{
+  "state": "expired_fixture",
+  "created_at": "2026-11-19T23:14:07.274791+00:00",
+  "updated_at": "2026-11-19T23:14:25.225984+00:00",
+  "result_code": "unsigned_fixture_approval_expired",
+  "expires_epoch": 1795130059,
+  "dispatch_attempts": 0,
+  "signed_envelope_absent": true,
+  "scope": "RETAINED_ISOLATED_BASE_EXPIRY_FAILURE",
+  "expiry_utc": "2026-11-19T23:14:19+00:00",
+  "recorded_at": "2026-11-19T23:21:00.642269+00:00",
+  "original_test_ttl_seconds": 12,
+  "fix": "Stop workers before creating the short-lived authorization; assert accepted-but-undispatched state before waiting for expiry.",
+  "backend_deadline_relaxed": false,
+  "retest_pending": false,
+  "retest_status": "FULL_SOLANA_AND_BASE_SUITES_AND_SCHEMAS_PASSED",
+  "classification": "TEST_SETUP_CLOCK_RACE",
+  "financial_backend_changed": false
+}

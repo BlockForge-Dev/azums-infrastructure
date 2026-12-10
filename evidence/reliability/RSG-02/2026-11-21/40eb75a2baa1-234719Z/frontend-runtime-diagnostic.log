@@ -1,0 +1,9 @@
+file:///app/rsg02-runtime.mjs:22
+    if(response.status!==200 || !html.toLowerCase().includes('azums'))throw Error('Candidate route unavailable: '+JSON.stringify({path,status:response.status,location:response.headers.get('location'),body:html.slice(0,100)}));
+                                                                            ^
+
+Error: Candidate route unavailable: {"path":"/site","status":400,"location":null,"body":"Request unavailable"}
+    at file:///app/rsg02-runtime.mjs:22:77
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v24.10.0

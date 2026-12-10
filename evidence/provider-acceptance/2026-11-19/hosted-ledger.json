@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_STAGING_POSTGRES_READ_ONLY_ACCOUNTING",
+  "counts": {
+    "commercial_checkouts": 1,
+    "commercial_payment_receipts": 1,
+    "commercial_access_grants": 1,
+    "commercial_subscription_dispatches": 1,
+    "commercial_subscriptions": 0
+  },
+  "journals": [
+    {
+      "journal_id": "c53e8a20-a8b9-4a52-8f33-48d9068224ad",
+      "currency": "NGN",
+      "imbalance": "0",
+      "entries": 3
+    }
+  ],
+  "turnkey_oneoff_attempts": 0,
+  "native_wallets": 0,
+  "native_enrollments": 0,
+  "financial_records_modified_by_this_check": false
+}

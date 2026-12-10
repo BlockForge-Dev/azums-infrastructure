@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "scope": "SOURCE_UI_CLEANUP_NO_DEPLOYMENT",
+  "active_frontend": "apps/web",
+  "removed_unreachable_source_and_test_files": 51,
+  "removed_inactive_application_folders": [
+    "apps/dashboard",
+    "apps/website",
+    "apps/developer"
+  ],
+  "relocated_required_fixtures": [
+    {
+      "old": "apps/dashboard/app.css",
+      "fixture": "tests/fixtures/legacy-web/dashboard/app.css",
+      "canonical_sha256": "30022b83cf796596d97766d9df38c487ca11821e9277c877ea8e3af946216f97"
+    },
+    {
+      "old": "apps/dashboard/app.js",
+      "fixture": "tests/fixtures/legacy-web/dashboard/app.js",
+      "canonical_sha256": "7e1e5e82f16878da71cc63a3a690308567d87da4f7b2e61f4a2b3afe646ef711"
+    },
+    {
+      "old": "apps/dashboard/checkout.css",
+      "fixture": "tests/fixtures/legacy-web/dashboard/checkout.css",
+      "canonical_sha256": "f3f599c54d9c65a309d76513b300781e219b2b8040edb8278dbbb09eb4e4deb4"
+    },
+    {
+      "old": "apps/dashboard/checkout.html",
+      "fixture": "tests/fixtures/legacy-web/dashboard/checkout.html",
+      "canonical_sha256": "e531cbf9c56c85b8f6163bec01ac40989726933932da5b6ea8da3f727dd18235"
+    },
+    {
+      "old": "apps/dashboard/checkout.js",
+      "fixture": "tests/fixtures/legacy-web/dashboard/checkout.js",
+      "canonical_sha256": "206838c8d37e4c4bb8c4472b04e7711f9df0ccd1e9ea796b285fdc71933d78f7"
+    },
+    {
+      "old": "apps/dashboard/index.html",
+      "fixture": "tests/fixtures/legacy-web/dashboard/index.html",
+      "canonical_sha256": "97b69c3b333044c5d1249d0adfe2b12272121ebdac5bf17e6d49e4a9b6e41061"
+    },
+    {
+      "old": "apps/website/index.html",
+      "fixture": "tests/fixtures/legacy-web/website/index.html",
+      "canonical_sha256": "84faedaa0e0a6f136ba602276c30103e5aa1c57bcb95ea53666834509bb4566b"
+    },
+    {
+      "old": "apps/website/public.css",
+      "fixture": "tests/fixtures/legacy-web/website/public.css",
+      "canonical_sha256": "4627828aa809b11fb8912fb24e8f610b0b816aa864633c4bd093ddb9a4986004"
+    },
+    {
+      "old": "apps/website/website.js",
+      "fixture": "tests/fixtures/legacy-web/website/website.js",
+      "canonical_sha256": "6b532ed9b90a2237933dddde1aa9d763b43ee98f3c2316717e8c7c6501a7c19b"
+    },
+    {
+      "old": "apps/developer/developer.js",
+      "fixture": "tests/fixtures/legacy-web/developer/developer.js",
+      "canonical_sha256": "ab2e9b20490d29eb366154753d29d2787331042c96968c647bc9e4698057343f"
+    },
+    {
+      "old": "apps/developer/index.html",
+      "fixture": "tests/fixtures/legacy-web/developer/index.html",
+      "canonical_sha256": "5b688bc07eecf34fdfb8a9ba47ac2bbf5c2e2ddbf44b7e5c2011a22ba231862a"
+    }
+  ],
+  "sdk_zip_sha256": "c43003b0b6344592772622e09441ba04c9263760e19ef1f0109faca58915f7dd",
+  "fixture_asset_bytes_preserved": true,
+  "sdk_zip_bytes_preserved": true,
+  "financial_api_or_database_changes": false,
+  "validation": {
+    "typescript": "PASS",
+    "frontend_tests": 76,
+    "api_security_tests": 8,
+    "gateway_and_renderer_tests": 6,
+    "openapi_and_sdk_contracts": "PASS",
+    "frontend_production_build": "PASS",
+    "runtime_import_graph_unreachable_sources": 0,
+    "rust_format": "PASS",
+    "preexisting_stale_contract_counter_corrected": "31 to 32, requiring the existing staff-record GET explicitly"
+  }
+}

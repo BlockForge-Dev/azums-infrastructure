@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { verifyWebhook } from '../sdk/typescript/dist/webhooks.js';
+const secret='whsec_'+Buffer.alloc(32,7).toString('base64'),eventId='11111111-1111-4111-8111-111111111111';
+const body=new TextEncoder().encode('{"amount_raw":"9007199254740993","decimals":6}\n');
+const timestamp='100',signature='v1,'+createHmac('sha256',Buffer.alloc(32,7)).update(`${eventId}.${timestamp}.`).update(body).digest('base64');
+const valid={secret,eventId,timestamp,signature,body,now:100};
+assert.equal(await verifyWebhook(valid),true);
+for(const changed of [{secret:'whsec_'+Buffer.alloc(32,8).toString('base64')},{eventId:'22222222-2222-4222-8222-222222222222'},{timestamp:'0100'},{now:401},{body:body.slice(0,-1)},{signature:signature+',second'}])assert.equal(await verifyWebhook({...valid,...changed}),false);
+console.log('Webhook SDK PASS: independent Node signing, raw bytes, time, identity and key checks');

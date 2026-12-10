@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "operation": "runtime-aeca9187",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "backend_image_id": "sha256:7c803a0eeef07b0313a3ed7c2da932dc3d40993ed32a672ec29bfdcc749626e2",
+  "facts": [],
+  "provider_requests": 0,
+  "network": "internal; no published ports",
+  "real_funds_moved": false,
+  "vps_used": false,
+  "limitations": [
+    "Prefix 40 is a representative local baseline, not verified hosted state.",
+    "Candidate restart preserves restored financial records; older hosted application rollback compatibility remains untested.",
+    "Health and row preservation do not verify historical user-record decryption or customer login. Actual hosted identity keys must be preserved independently.",
+    "No off-VPS encrypted backup or production RPO/RTO certification."
+  ]
+}

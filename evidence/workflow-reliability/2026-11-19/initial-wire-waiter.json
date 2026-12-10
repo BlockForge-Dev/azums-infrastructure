@@ -1,0 +1,74 @@
+{
+  "scope": "ACTUAL_LOCAL_FIXTURE_WIRE_SCHEMA_VALIDATION",
+  "schema_validator": "jsonschema 4.26.0",
+  "provider_requests": 0,
+  "checks": [
+    {
+      "milestone": 17,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "milestone": 18,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "milestone": 19,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "milestone": 20,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "milestone": 21,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "milestone": 22,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 23,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 24,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 25,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 26,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 27,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 28,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    },
+    {
+      "milestone": 29,
+      "status": "SKIPPED",
+      "reason": "workflow prerequisite did not pass"
+    }
+  ],
+  "status": "FAIL_OR_INCOMPLETE",
+  "finished_at": "2026-11-19T23:19:07.687274+00:00"
+}

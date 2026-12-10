@@ -1,0 +1,28 @@
+    Checking ring v0.17.14
+    Checking rustls-webpki v0.103.16
+    Checking rustls v0.23.46
+    Checking tokio-rustls v0.26.6
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.12.28
+    Checking sqlx-core v0.8.6
+    Checking sqlx-postgres v0.8.6
+    Checking azums-platform v0.1.0 (C:\Users\hp\God\crates\platform)
+    Checking azums-fixtures v0.1.0 (C:\Users\hp\God\crates\fixtures)
+    Checking azums-registry v0.1.0 (C:\Users\hp\God\crates\registry)
+    Checking tungstenite v0.30.0
+    Checking secp256k1-sys v0.11.0
+    Checking secp256k1 v0.31.1
+    Checking tokio-tungstenite v0.30.0
+    Checking azums-signer v0.1.0 (C:\Users\hp\God\crates\signer)
+    Checking azums-solana v0.1.0 (C:\Users\hp\God\crates\solana)
+    Checking azums-base v0.1.0 (C:\Users\hp\God\crates\base)
+    Checking lettre v0.11.24
+    Checking azums-providers v0.1.0 (C:\Users\hp\God\crates\providers)
+    Checking azums-identity v0.1.0 (C:\Users\hp\God\crates\identity)
+    Checking azums-lab v0.1.0 (C:\Users\hp\God\apps\lab)
+    Checking azums-worker v0.1.0 (C:\Users\hp\God\apps\worker)
+    Checking azums-indexer v0.1.0 (C:\Users\hp\God\apps\indexer)
+    Checking azums-api v0.1.0 (C:\Users\hp\God\apps\api)
+    Checking azums-signer-fixture v0.1.0 (C:\Users\hp\God\apps\signer-fixture)
+    Checking azums-simulator v0.1.0 (C:\Users\hp\God\apps\simulator)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6m 06s

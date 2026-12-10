@@ -1,0 +1,22 @@
+{
+  "status": "HELD_NO_RETRY",
+  "action": "open",
+  "failure_type": "AssertionError",
+  "provider_creation_submitted": false,
+  "remote_observation": {
+    "status": "HELD_NO_RETRY",
+    "phase": "watchdog_started_before_scope",
+    "failure_type": "RuntimeError",
+    "provider_creation_submitted": false,
+    "cleanup": {
+      "status": "PASS_ENROLLMENT_SCOPE_REMOVED",
+      "candidate_id": "9402a069-8dda-4b91-991a-a3f910ab6ee0",
+      "scope_removed": true,
+      "workers_paused": true,
+      "provider_requests": 0,
+      "new_creation_authorized": false
+    },
+    "exit_code": 1
+  },
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

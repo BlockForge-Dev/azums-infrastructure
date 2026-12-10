@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_TEST_CHECKOUT_ADMISSION",
+  "checks": [
+    "exact acceptance tenant only",
+    "deadline denies at expiry even when global readiness is true",
+    "production denied",
+    "partial or invalid cohort rejected",
+    "absence of cohort requires global readiness"
+  ],
+  "rust_unit_tests": 2,
+  "clippy": "PASS",
+  "real_provider_requests": 0
+}

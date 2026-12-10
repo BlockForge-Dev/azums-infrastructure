@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "command": [
+    "node",
+    "apps/web/node_modules/typescript/bin/tsc",
+    "-p",
+    ".local\\rsg02\\20261121T222247Z-5e023960\\checkpoint\\sdk\\typescript\\tsconfig.json",
+    "--noEmit"
+  ],
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "execution_timestamp_not_sampled": true,
+  "provider_requests": 0
+}

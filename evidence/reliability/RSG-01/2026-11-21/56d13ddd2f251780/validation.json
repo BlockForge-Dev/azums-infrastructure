@@ -1,0 +1,258 @@
+{
+  "status": "PASS_SCOPED_LOCAL_CLOSURE",
+  "scope": "RSG01_LOCAL_REVIEW_NOT_PRODUCTION_CERTIFICATION",
+  "gate_folder": ".local\\rsg01\\final-557f3ef64005",
+  "qa_run": "f77c920fb9bf",
+  "base_commit": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_files": 829,
+  "source_fingerprint": "56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0",
+  "stages": [
+    {
+      "stage": "format",
+      "exit_code": 0,
+      "elapsed_seconds": 11.319,
+      "source_unchanged": true
+    },
+    {
+      "stage": "native_route_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.796,
+      "source_unchanged": true
+    },
+    {
+      "stage": "rust",
+      "exit_code": 0,
+      "elapsed_seconds": 61.863,
+      "source_unchanged": true
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "elapsed_seconds": 7.481,
+      "source_unchanged": true
+    },
+    {
+      "stage": "normal_build",
+      "exit_code": 0,
+      "elapsed_seconds": 17.25,
+      "source_unchanged": true
+    },
+    {
+      "stage": "sdk_build",
+      "exit_code": 0,
+      "elapsed_seconds": 4.588,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial",
+      "exit_code": 0,
+      "elapsed_seconds": 346.407,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_process",
+      "exit_code": 0,
+      "elapsed_seconds": 116.2,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_writes",
+      "exit_code": 0,
+      "elapsed_seconds": 730.586,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_streams",
+      "exit_code": 0,
+      "elapsed_seconds": 138.866,
+      "source_unchanged": true
+    },
+    {
+      "stage": "staff",
+      "exit_code": 0,
+      "elapsed_seconds": 38.231,
+      "source_unchanged": true
+    },
+    {
+      "stage": "observer",
+      "exit_code": 0,
+      "elapsed_seconds": 31.098,
+      "source_unchanged": true
+    },
+    {
+      "stage": "webhook_tls",
+      "exit_code": 0,
+      "elapsed_seconds": 39.294,
+      "source_unchanged": true
+    },
+    {
+      "stage": "smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 70.626,
+      "source_unchanged": true
+    },
+    {
+      "stage": "mfa_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 57.683,
+      "source_unchanged": true
+    },
+    {
+      "stage": "website_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 58.158,
+      "source_unchanged": true
+    },
+    {
+      "stage": "audit",
+      "exit_code": 0,
+      "elapsed_seconds": 2.921,
+      "source_unchanged": true
+    },
+    {
+      "stage": "commercial_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.309,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.464,
+      "source_unchanged": true
+    },
+    {
+      "stage": "default_feature_boundary",
+      "exit_code": 0,
+      "elapsed_seconds": 58.051,
+      "source_unchanged": true
+    },
+    {
+      "stage": "typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 49.657,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 253.66,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_lint",
+      "exit_code": 0,
+      "elapsed_seconds": 34.891,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_build",
+      "exit_code": 0,
+      "elapsed_seconds": 33.203,
+      "source_unchanged": true
+    },
+    {
+      "stage": "sdk_typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 5.652,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_restore",
+      "exit_code": 0,
+      "elapsed_seconds": 126.884,
+      "source_unchanged": true
+    },
+    {
+      "stage": "durability",
+      "exit_code": 0,
+      "elapsed_seconds": 89.785,
+      "source_unchanged": true
+    },
+    {
+      "stage": "resource_exhaustion",
+      "exit_code": 0,
+      "elapsed_seconds": 139.255,
+      "source_unchanged": true
+    },
+    {
+      "stage": "runtime_capacity_soak",
+      "exit_code": 0,
+      "elapsed_seconds": 3700.638,
+      "source_unchanged": true
+    },
+    {
+      "stage": "credential_scan",
+      "exit_code": 0,
+      "elapsed_seconds": 61.755,
+      "source_unchanged": true
+    }
+  ],
+  "durability_folder": ".local\\rsg01\\durability-3073fe5644b2",
+  "runtime_folder": ".local\\rsg01\\runtime-c124ddb6ffae",
+  "restore_validation": ".local\\commercial-qa\\f77c920fb9bf\\restore-2dc2c1a92bba\\validation.json",
+  "real_provider_requests": 0,
+  "real_funds_moved": false,
+  "pushed": false,
+  "vps_used": false,
+  "full_RSG01_certified": false,
+  "production_approved": false,
+  "evidence_reused": false,
+  "supplemental_qa_folders": {
+    "process": ".local\\commercial-qa\\36208b31fded",
+    "writes": ".local\\commercial-qa\\ab407d62c1fb",
+    "streams": ".local\\commercial-qa\\885fc765599e"
+  },
+  "resource_fault_folder": ".local\\rsg01\\resources-b7a792333285",
+  "local_acceptance": "PASS",
+  "rust_tests_passed": 275,
+  "frontend_tests_passed": 165,
+  "frontend_lint_warnings": 19,
+  "source_archive": ".local\\rsg01-checkpoints\\56d13ddd2f251780e6374ea4fcada4b8ed8bcdab08aff2f04d57a30ce980faa0.zip",
+  "source_archive_sha256": "125d5030a459cc4703f85fb1577f78f84d31421d3d941b6cf69d43fe58218e54",
+  "prior_packet": "evidence\\reliability\\RSG-01\\2026-11-21\\0075290cde58d052",
+  "prior_packet_artifacts_reverified": 34,
+  "verdicts": [
+    {
+      "area": "Executed local functional acceptance",
+      "verdict": "PASS",
+      "scope": "All final stages and named local workflows passed."
+    },
+    {
+      "area": "Financial correctness",
+      "verdict": "PASS",
+      "scope": "Executed local exact-amount, uniqueness, conservation, finality, canonical usage and invoice cases."
+    },
+    {
+      "area": "Financial concurrency safety",
+      "verdict": "PASS",
+      "scope": "1/2/4/8/16/32 cohorts, bounded admission, shared-budget denials, concurrent crash/recovery proofs."
+    },
+    {
+      "area": "Locally measured scalability",
+      "verdict": "PASS",
+      "scope": "Resource-bounded measured profiles only; regression signals and bottlenecks explicitly retained."
+    },
+    {
+      "area": "Long-run stability",
+      "verdict": "PASS",
+      "scope": "Executed 60-minute read/history-growth soak only; not indefinite leak freedom or 60-minute funded throughput."
+    },
+    {
+      "area": "Local reliability gate completion",
+      "verdict": "PASS",
+      "scope": "Mandatory locally executable closure criteria satisfied for this packet."
+    },
+    {
+      "area": "External-provider acceptance",
+      "verdict": "NOT TESTED",
+      "scope": "No provider access; customer device, vendor, official asset and funded acceptance remain mandatory."
+    },
+    {
+      "area": "Hosted/production readiness",
+      "verdict": "NOT TESTED",
+      "scope": "No push, deployment, VPS, hosted capacity, operational acceptance or real funds."
+    }
+  ],
+  "performance_regression_flags": 7
+}

@@ -1,0 +1,909 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_CURRENT_SOURCE_FINANCIAL_BACKUP_RESTORE",
+  "all_public_tables_and_sequences_identical": true,
+  "table_count": 214,
+  "restored_network_mode": "none",
+  "published_restore_ports": false,
+  "restored_ownership_proofs": 3,
+  "financial_and_creation_guards_retained": true,
+  "backup_sha256": "96a84e85df491820ab3ed7026adb77c9ca71950c0e2f9424d0ebddc48d0e801d",
+  "restored_company_receipts_independently_verified": 4,
+  "restored_unsigned_sweep_and_proposed_billing_guards": true,
+  "provider_requests": 0,
+  "vps_used": false,
+  "production_recovery_certified": false,
+  "rto_or_rpo_certified": false,
+  "snapshot": {
+    "tables": {
+      "_sqlx_migrations": {
+        "rows": 66,
+        "sha256": "e16e82f9aadab1419f90a099e7610572dce2d825bffcf2bfdd5b610defd7f86a"
+      },
+      "asset_registry_versions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "azums_environment": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_fixture_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_fixture_inclusions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_fixture_pages": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_fixture_streams": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_fixture_transactions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_accounts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_policies": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_requests": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "base_sponsor_reservations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_accounts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_admissions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_collection_attempts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_cost_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_credit_notes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_fixture_receipts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_invoice_usage": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_invoices": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_journals": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_ledger_entries": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_provider_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_subscriptions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "billing_usage_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collection_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collection_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collection_movements": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collection_registrations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commercial_access_grants": {
+        "rows": 3,
+        "sha256": "ca84323fb71f30638721f77e9854ca7107592e6ac175c9bba55c81b4b2c3860f"
+      },
+      "commercial_access_revocations": {
+        "rows": 2,
+        "sha256": "782212657f7da9b12ee079e7f7f777ec98290282a2dd0af3a70d15e56257932e"
+      },
+      "commercial_billing_notifications": {
+        "rows": 1,
+        "sha256": "d63b856897ead5020d2920bcc1215406bfadb84d08027dc8bf1f261b31a2c659"
+      },
+      "commercial_catalogs": {
+        "rows": 2,
+        "sha256": "c4346d65b7b153830d4549d8cef71c9207dfd9861364c566387d5a4e3ec5ccc2"
+      },
+      "commercial_checkouts": {
+        "rows": 5,
+        "sha256": "57cd8494b5c22c3d428236309772f82ae51a7a54f077bb73ebe251c6c5ece77d"
+      },
+      "commercial_currency_quotes": {
+        "rows": 1,
+        "sha256": "951b792ca735e7814ac658c3b3f1f4b6ffbe9e086c0f3e380ee9e5e63dca99f8"
+      },
+      "commercial_fx_observations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commercial_native_usage_invoices": {
+        "rows": 4,
+        "sha256": "6e08ff0d3e325d830f9b5d35c3ed03283cd437a89bd8dc9eb28d39ce3408709f"
+      },
+      "commercial_payment_entries": {
+        "rows": 13,
+        "sha256": "a8ea37de562bc1c80efb41293d84dd4ce583e3080f76835d20f98b514ffcc306"
+      },
+      "commercial_payment_journals": {
+        "rows": 5,
+        "sha256": "bba0f7075ef89949355fb0de91414611096cf980b3eb5bd730a43e3a692b8edd"
+      },
+      "commercial_payment_receipts": {
+        "rows": 3,
+        "sha256": "5fecba55c2a0deed12b71268eff540c06e181a1a9360f350c69aa6aee07394ca"
+      },
+      "commercial_renewal_consents": {
+        "rows": 2,
+        "sha256": "d7abc526312c0aeac1b45a95f1f75ed143ddeb2bac57ddcda764e5228e502675"
+      },
+      "commercial_subscription_cancellations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commercial_subscription_dispatches": {
+        "rows": 2,
+        "sha256": "f0b17c21953ecc9bf0b5d72a0ef0cb44e4b57118040fdd10eb09b8bee109f68d"
+      },
+      "commercial_subscription_invoices": {
+        "rows": 1,
+        "sha256": "36184c651d44a3eef0a653f736bca18781242d44f334cae27288a919cf2d061c"
+      },
+      "commercial_subscription_observations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commercial_subscription_offers": {
+        "rows": 2,
+        "sha256": "58eab8ae8bff8ea1f0aa0b6e6fbd3e9372c2bf7c1bf58580124a706b7709fc87"
+      },
+      "commercial_subscriptions": {
+        "rows": 1,
+        "sha256": "81d9de260d901031c350ace6abbc27ee9f210f1623c7d53644b6f98b4bc0dda0"
+      },
+      "commercial_unaccepted_subscription_closures": {
+        "rows": 1,
+        "sha256": "d39b66d93025eb8050716a945add0457c8383ff77017e901675ce50b3256025a"
+      },
+      "commercial_webhook_inbox": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "customer_wallets": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "deployment_promotions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "diagnostic_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "diagnostic_jobs": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "financial_authorizations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "financial_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "financial_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "financial_policies": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_mint_dispatches": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_network_mints": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_quotes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_cctp_transfers": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_deposit_destinations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_deposit_observations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_indexer_cursors": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_observations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_payout_chain": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_risk_authorizations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_risk_cases": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_risk_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_risk_reviews": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_sweep_allocations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_sweep_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_sweep_proposals": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_sweep_rules": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_transactions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_treasuries": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_webhook_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iam_api_keys": {
+        "rows": 9,
+        "sha256": "4886c05e81d8ba415d15081ef74df50b82235003feeff7a450fb7288ef32bc9e"
+      },
+      "iam_audit": {
+        "rows": 92,
+        "sha256": "cb559b7d8dfd5e97c7cc5fc9e01d07750b5e1dc803a1ad0f8540bf526e9137f7"
+      },
+      "iam_email_challenges": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iam_invitations": {
+        "rows": 1,
+        "sha256": "4d85b818d8a11f45f7f2b3f4ace5599ae045498a2f13de77856aa871c1c09ade"
+      },
+      "iam_kyb_submissions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iam_mail_delivery": {
+        "rows": 2,
+        "sha256": "483ebe9fa9c120e8ff59de35e4be5198f28dbc41457f7fab7e50ed1be0786f6d"
+      },
+      "iam_mail_outbox": {
+        "rows": 2,
+        "sha256": "1c8d8fe773dd7cdf2a7043a681650a0d7d04f3a2c5224d8e66f7be11c6824e13"
+      },
+      "iam_memberships": {
+        "rows": 34,
+        "sha256": "8c23a66a663b26ad6f38899b8cdc8730178568c078f72c63637aee612f9a5802"
+      },
+      "iam_mfa_setup_notices": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iam_rate_limits": {
+        "rows": 28,
+        "sha256": "779b183bdcd39c19107a10d7f1f10c0e64d46da211817cb5ffe9ea6595d4530b"
+      },
+      "iam_recovery_codes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "iam_sessions": {
+        "rows": 12,
+        "sha256": "4fe10828c47d1852c20fbd780a5e6072beb022b80703e8509bc3cdc818925e01"
+      },
+      "iam_staff_access": {
+        "rows": 2,
+        "sha256": "a5f9ca3bf9ab3297c66d892cbf1999b880f9c399a4c7734a88a9e758f6f904b5"
+      },
+      "iam_staff_restriction_grants": {
+        "rows": 5,
+        "sha256": "ffbf1f78b8b97415b666898c42f87bcb12519d7bc5a63fc6d3a8b600657fa724"
+      },
+      "iam_users": {
+        "rows": 30,
+        "sha256": "95ec38d52f99dd7d13627a7ba8f217ad336f8705617526c69ac4f08e6c9a1a9b"
+      },
+      "merchant_checkout_settings": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_base_account_observations": {
+        "rows": 3,
+        "sha256": "be9f26f4f568caeb88b15da3d49cb6d248aba9b4baa640f37dd010a59d7a6b4b"
+      },
+      "native_base_code_reviews": {
+        "rows": 3,
+        "sha256": "9912db51e0df5e2e0de271ef45d3bbf3a6bbcccf426b1eb50665ee0316aa15a8"
+      },
+      "native_base_gas_approvals": {
+        "rows": 2,
+        "sha256": "21665a2e2049e4fd00525f55125784569e2ce0d2decbb2e63334fbac28303a59"
+      },
+      "native_base_gas_policies": {
+        "rows": 2,
+        "sha256": "b3ffa9f4905758a55627656b8a79a42ca20a1b4c958a0a7c53e4a6faed741c2e"
+      },
+      "native_base_paymaster_archives": {
+        "rows": 2,
+        "sha256": "d7c05ee1711227b715ff4a5243df4f51cd1a0796a833e41e195431d4d9028c37"
+      },
+      "native_base_paymaster_costs": {
+        "rows": 2,
+        "sha256": "b9c8e3db39af58140ae3a57cdf6c46dfaff74b3e5d38c9bee651d0300010527d"
+      },
+      "native_base_paymaster_quotes": {
+        "rows": 2,
+        "sha256": "9bfc33694dc6b2d89a0f62a869f9b45c6976008d6f75adab8546f8a88af2e297"
+      },
+      "native_base_paymaster_requests": {
+        "rows": 2,
+        "sha256": "99c656e27be581d94fe06c2e10b11b209310b8dd6e53a4fb3f37d589b1df2044"
+      },
+      "native_base_smart_accounts": {
+        "rows": 3,
+        "sha256": "208c41af2fa9f49137be10c45d090b944005e45f631abd369c5eb39b3ae4004c"
+      },
+      "native_batch_items": {
+        "rows": 4,
+        "sha256": "259dbffc1fcbed81989e7770ff13e0e5ade0ca4e5744bda94b4061630e550633"
+      },
+      "native_business_assertions": {
+        "rows": 6,
+        "sha256": "82e2e076e6b9c25e0f1d8dea8be5cf6cb627d21990effe32105903a0e87e7006"
+      },
+      "native_cctp_attestation_attempts": {
+        "rows": 8,
+        "sha256": "5f431c0819f716d3fa89ea167fe1bfb0f56a71e4039af3821083e31f2ab965c5"
+      },
+      "native_cctp_attestation_messages": {
+        "rows": 1,
+        "sha256": "a43e37c17ca470c8c6cbac739504c9800880edd592b58c948046841f2d2c2280"
+      },
+      "native_cctp_attestation_polling": {
+        "rows": 1,
+        "sha256": "9618a800ec818abedfdc688ab0efc2f601a7816f2754c7f050a89ce9c5ad2485"
+      },
+      "native_cctp_attestations": {
+        "rows": 1,
+        "sha256": "415b5a290b2197fe9ce78db45ca147170e86fcbebaf69acd3c47a934495719e9"
+      },
+      "native_cctp_closures": {
+        "rows": 4,
+        "sha256": "93e756a6392eec6eaaf07639bbd440700ea7dd4c6f249a349dd85bc8f692dfaa"
+      },
+      "native_cctp_completions": {
+        "rows": 4,
+        "sha256": "4ec27f50805f1fc19c1980847e5678d2b5ee25762180a56dfdcb56f0e9e1a511"
+      },
+      "native_cctp_customer_proofs": {
+        "rows": 3,
+        "sha256": "a7b96108f353b2696f011354c0b3c31cdfeb57d627a5a16d8362a8a8e47c6f9b"
+      },
+      "native_cctp_event_archives": {
+        "rows": 6,
+        "sha256": "5d5e0a2d63793590414e3c10c24bce18465af3eb7ff358a13221e68eb5421676"
+      },
+      "native_cctp_mint_preparations": {
+        "rows": 1,
+        "sha256": "88f7403fe5622a2040a069e6a14ab9cf525732606874b2c296d8f717b2935e5a"
+      },
+      "native_cctp_preparations": {
+        "rows": 2,
+        "sha256": "e653d6a2e06e877460d3f5b5aaba2c1db315abc0e5da224e53074176f54c8862"
+      },
+      "native_cctp_source_archives": {
+        "rows": 6,
+        "sha256": "ce8770ce733c832475eda1c8bb65d6971fa08da18ff8875eea4c5299ac7b9ab7"
+      },
+      "native_cctp_workflows": {
+        "rows": 16,
+        "sha256": "9a873f727f683a8ef803594eceb8716e17d0814ac4e7717ebba2d22b92c843de"
+      },
+      "native_company_fee_approvals": {
+        "rows": 2,
+        "sha256": "b727ac2bc83452090774e51fb0310f2de6b9a54395f75b7c47c464a13ea680c9"
+      },
+      "native_company_fee_customer_proofs": {
+        "rows": 2,
+        "sha256": "2c721b777fbb429a0e5b14014a70143b2d1cdb573adaeb0e8bd8ece026308c2b"
+      },
+      "native_company_fee_days": {
+        "rows": 2,
+        "sha256": "afb57d277eb1df7ddcec6380f06a7623bd6ffeaac1877e8b359ed1d286d880d9"
+      },
+      "native_company_fee_reservations": {
+        "rows": 4,
+        "sha256": "84e9d6d83d5b7c611aceea725f91697c1087858ba833a2d5e56a08025f283e44"
+      },
+      "native_compliance_cases": {
+        "rows": 1,
+        "sha256": "6e5d5e2c345cb51bb02732a01079b22ef7c3154a2a43ff973b16940a2537c22c"
+      },
+      "native_compliance_reviews": {
+        "rows": 1,
+        "sha256": "e456a64f3269e9cc500d15b750f06b2484f068e7582fb8371db0c59726416fe8"
+      },
+      "native_deposit_lookups": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_deposits": {
+        "rows": 8,
+        "sha256": "b9d6d33562a5ca94346de996462a3082e1ecfea944acee667c3155c36d8b747f"
+      },
+      "native_financial_events": {
+        "rows": 99,
+        "sha256": "e2556e3c1dd4a03b70d0d8769bab32d0976e907ec8b722d48d6d6846b405062f"
+      },
+      "native_gas_policies": {
+        "rows": 3,
+        "sha256": "cffa119c7cc3ebed5b6f9bb36e6d014cde2973b193727cd0463c374894668717"
+      },
+      "native_local_screen_requests": {
+        "rows": 33,
+        "sha256": "53f163462810f40b978ada852b0cc50a67189fc5bdb2cd750c8bb843ed91362a"
+      },
+      "native_local_screen_results": {
+        "rows": 33,
+        "sha256": "8e5b8e86623c366dafae46120f5c8666f5c81a0e16e694f0fade5f0f0a8d5d00"
+      },
+      "native_local_test_asset_profiles": {
+        "rows": 1,
+        "sha256": "a930eddd9cadc00c0db9c3aa7b13c63da2f685e3ace3713a52e008ec5e2a3278"
+      },
+      "native_outcome_receipts": {
+        "rows": 7,
+        "sha256": "65f8db55516cceffb5b6114d824c2bd5f111d4db39263abc59356c1caecc30a1"
+      },
+      "native_payment_orders": {
+        "rows": 4,
+        "sha256": "ffe31d170949080980dc14f67625818085c5c45adb641b38aa3c89da5930f5d4"
+      },
+      "native_provisioning_approvals": {
+        "rows": 3,
+        "sha256": "689df5127b9fdb652095f0953a3c4bfd18964d05bcfae44297f793f6ace5f11a"
+      },
+      "native_receiving_accounts": {
+        "rows": 5,
+        "sha256": "6faffe059b42b9bdc6f024658563078c26b6a6614efc5cc7285d6f8ea14179c4"
+      },
+      "native_receiving_polling": {
+        "rows": 5,
+        "sha256": "f259f6d4510ab65cc651118ad8e6d8a26e712763248cc6b25aed781ad1f32a9a"
+      },
+      "native_signing_activities": {
+        "rows": 11,
+        "sha256": "258fafaac4d6505f61f1bdcca73a8302a1e804551c8c996bc35e1aaf185abe6e"
+      },
+      "native_signing_observations": {
+        "rows": 11,
+        "sha256": "933bc0453774381efe0982dc5f914ef4fa0cfa2ae09e35eb598637629cc0bd2c"
+      },
+      "native_sweep_policies": {
+        "rows": 2,
+        "sha256": "a15ca7dd4aff9d195cd6ee41b21df4b790e8cacad39dd02593599c5974ab4dc4"
+      },
+      "native_sweep_proposals": {
+        "rows": 1,
+        "sha256": "2c279d53186aa2129bd7420271eb0e147b01c9448a51a2a9514d5ee50082a38b"
+      },
+      "native_sweep_scheduling": {
+        "rows": 2,
+        "sha256": "65f6db5434722691f8c989ae9b2bb2269a3b179bb54205808f27b034bcc51fb4"
+      },
+      "native_transfer_batches": {
+        "rows": 2,
+        "sha256": "43e9e3a4cf87f78af6ddd68f25aeb3c28d7d54ebf3c5c4e7c92685c4c3354dca"
+      },
+      "native_transfer_fee_observations": {
+        "rows": 2,
+        "sha256": "58e4e87ad6fdba66585ce8f4658d29174c84d0ea44b3cb8ae73226dd8e2b6b7a"
+      },
+      "native_transfer_fee_scheduling": {
+        "rows": 8,
+        "sha256": "f32745d5051e6a8f5e29d63150cca6bde20345f264d85bf5764f56097cb54a1c"
+      },
+      "native_transfer_policies": {
+        "rows": 24,
+        "sha256": "9cde513e6b7185fbff34fe7769c35b6c27cd5b56b87aaaa5df71eb48150e55ae"
+      },
+      "native_transfers": {
+        "rows": 40,
+        "sha256": "e6371082fb05b447c6561d81f9e52ecaa639370ec271545b0f6c94104f42f2c2"
+      },
+      "native_treasury_destinations": {
+        "rows": 3,
+        "sha256": "2c2bdc5ab4387154b8a71592aed305febaaa1698957f87e2d7f9b7400584589b"
+      },
+      "native_usage_events": {
+        "rows": 16,
+        "sha256": "9bdad1abe05723f846dca42f391acc539d849ed2ab5b586e7f1a22d788d5008e"
+      },
+      "native_wallet_accounts": {
+        "rows": 47,
+        "sha256": "1531b0f530bf03a5f6bb9322f27ba01613f63b608fb6f31446fa252697ec495b"
+      },
+      "native_wallet_enrollments": {
+        "rows": 133,
+        "sha256": "e36358f44770555419e98ceef1473d9b832d456ea25959800725ab95e90ae89c"
+      },
+      "native_wallet_observations": {
+        "rows": 3,
+        "sha256": "a15832e9fb6536d765474516d3bdb5a27ad4ab546bd2f40313c54da6d40a05d8"
+      },
+      "native_wallet_ownership_proofs": {
+        "rows": 3,
+        "sha256": "03a4aa00ddf2a586160af7d1d6f8c6615a434c6e2b0a24fc4d0a66a766a416dc"
+      },
+      "native_wallet_ownership_requests": {
+        "rows": 5,
+        "sha256": "0743442e2c4ed9b44ea0215dc77b55d9d4ac7f3fbaca033a228d840be44891ac"
+      },
+      "native_wallet_polling": {
+        "rows": 47,
+        "sha256": "7015b5638e140711866e01b91ba3e7aedbf61bb77cd0b33948a0e0aad7f6473d"
+      },
+      "native_webhook_attempts": {
+        "rows": 29,
+        "sha256": "964feef2abf264cbb1833d3707d9f0f27d1d57f929861397c41b5894256c9089"
+      },
+      "native_webhook_deliveries": {
+        "rows": 4,
+        "sha256": "390677339844d61cc4c865d2d6ec01e9017fde4903c1da61d5d5f6c72880b4fe"
+      },
+      "native_webhook_endpoints": {
+        "rows": 1,
+        "sha256": "462ce00dc5d2de460efa757a0785911d8cfd2c96c37ac1ddde4f479c0b86e2b2"
+      },
+      "order_allocations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "organization_onboarding": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "organization_restriction_history": {
+        "rows": 6,
+        "sha256": "05b6304f2d9f8461605edcb84e87ac2aa89cccab2aab59343feb43e105038436"
+      },
+      "organizations": {
+        "rows": 38,
+        "sha256": "2ebd07abfbac6e156bbed145f64c4a78f62fe1e8b35d7a8d0a686ea07f6a327e"
+      },
+      "outcome_acknowledgements": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome_allocations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome_disputes": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome_obligations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payment_order_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payment_orders": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_batch_actions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_batch_attempts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_batch_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_batch_items": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_batches": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_dispatches": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payout_sequences": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "payouts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proof_receipt_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proof_receipt_facts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proof_receipts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "recovery_case_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "recovery_cases": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "registry_source_checks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "service_heartbeats": {
+        "rows": 1,
+        "sha256": "a0f60cc6b0ef6c8a4fe2ba5b582f77b26535126731a1350e5235e96a9aac24db"
+      },
+      "signer_bindings": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "signer_operations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "solana_fixture_blocks": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "solana_fixture_inclusions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "solana_fixture_pages": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "solana_fixture_streams": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sponsor_controls": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sponsor_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sponsor_policies": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sponsor_requests": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sponsor_reservations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "support_events": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "support_grants": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "support_requests": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "turnkey_oneoff_creations": {
+        "rows": 4,
+        "sha256": "a8f335bad5eef940c08ebcbcdaa110b87fd83c892696679a64e4a0175a2951b1"
+      },
+      "turnkey_oneoff_events": {
+        "rows": 5,
+        "sha256": "f5bf208e535bbb123a222f5500b242c27f587a529a6c16a2988e7a73e0628363"
+      },
+      "turnkey_oneoff_resolutions": {
+        "rows": 1,
+        "sha256": "3f7b1d07824a5c7633dbb9752c07945cc8195caff57e2587b2fbf306ce2b824a"
+      },
+      "turnkey_oneoff_watchdog_ticks": {
+        "rows": 4,
+        "sha256": "7d73d7950b45d1c40004918b1f8266fd08008286f9f4a9555b210cf2cc16cbb7"
+      },
+      "webhook_deliveries": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "webhook_delivery_attempts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "webhook_endpoints": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "webhook_fixture_receipts": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "website_beta_confirmations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "website_beta_requests": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "worker_heartbeats": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sequences_sha256": "2f109d9db0bafaec53f6e32bf54e25e4625c7b92521c11cc78883a0232e61f1f"
+  },
+  "local_drill_elapsed_seconds": 69.638,
+  "restored_cross_chain_parent_guards": true,
+  "restored_approved_staff_restrictions_and_revocation_history": true,
+  "restored_smart_account_metadata_guards": true,
+  "restored_authenticated_source_archives": 6,
+  "restored_original_cctp_signing_guards": true,
+  "restored_cctp_source_destination_preparation_guards": true,
+  "restored_cctp_attestation_original_and_attempt_history_guards": true,
+  "restored_cctp_mint_preparation_guards": true,
+  "genuine_circle_attestation_or_funded_mint_certified": false,
+  "restored_cctp_signing_verification": {
+    "status": "PASS",
+    "recovered_original_event_archives": 6,
+    "recovered_customer_proofs_verified": 3,
+    "recovered_complete_burn_signatures_verified": 3,
+    "wrong_key_and_tenant_parent_leg_rejected": true,
+    "authorization_renewed": false,
+    "provider_requests": 0,
+    "signing_requests": 0,
+    "production_recovery_certified": false
+  },
+  "restored_base_sponsorship_journal_guards": true,
+  "restored_base_archive_authentication": {
+    "status": "PASS",
+    "authenticated_original_archives": 2,
+    "preserved_customer_proofs": 2,
+    "independent_ecdsa_verification": false,
+    "financial_provider_requests": 0,
+    "genuine_provider_acceptance": false
+  },
+  "measurement_scope": "one_isolated_local_restore_not_a_production_reliability_claim"
+}

@@ -1,0 +1,92 @@
+﻿{
+    "Status":  "PASS_SCOPED_REGENERABLE_CACHE_CLEANUP",
+    "Deleted":  [
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_api-20cd1268addae60a.pdb",
+                        "Bytes":  188493824,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_base-1fc5f8991d94d0dd.pdb",
+                        "Bytes":  68022272,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_domain-8881a87c0a130ae4.pdb",
+                        "Bytes":  3584000,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_fixtures-ce136568166965eb.pdb",
+                        "Bytes":  41218048,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_identity-12e67369a308e658.pdb",
+                        "Bytes":  218918912,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_indexer-733cd2470ada4b23.pdb",
+                        "Bytes":  4198400,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_lab-e19da97be2e95bff.pdb",
+                        "Bytes":  4198400,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_platform-e2566c1e8b1e68c9.pdb",
+                        "Bytes":  53489664,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_providers-a3f3013ab1a80f00.pdb",
+                        "Bytes":  112316416,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_registry-b5d717b5b59c4b03.pdb",
+                        "Bytes":  65622016,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_signer-751e294382de2a4b.pdb",
+                        "Bytes":  69603328,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_signer_fixture-22ed2530f8b1647b.pdb",
+                        "Bytes":  3100672,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_simulator-5d37c684125d5433.pdb",
+                        "Bytes":  3100672,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_solana-371b3e8e348fa810.pdb",
+                        "Bytes":  70029312,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\deps\\azums_worker-c0dea5984e028117.pdb",
+                        "Bytes":  4198400,
+                        "Kind":  "regenerable Windows debug symbols"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\incremental\\azums_identity-01eywpc9979pz\\s-hoc5hm2516-0kqffka-working",
+                        "Bytes":  156569583,
+                        "Kind":  "incomplete incremental compiler cache"
+                    },
+                    {
+                        "Path":  "C:\\Users\\hp\\God\\target\\debug\\incremental\\azums_identity-2p17je5t5s9tv\\s-hod291e5fg-1gzh6bn-working",
+                        "Bytes":  45910337,
+                        "Kind":  "incomplete incremental compiler cache"
+                    }
+                ],
+    "SourceEvidenceBackupsAndDatabasesTouched":  false,
+    "CompilerProcessesActive":  false
+}

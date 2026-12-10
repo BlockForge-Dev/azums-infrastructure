@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_MANUAL_WALLET_AND_WORKER_OBSERVABILITY",
+  "rust_tests": 131,
+  "ignored_database_tests_run_separately": 2,
+  "frontend_tests": 80,
+  "typescript": "PASS",
+  "gateway_renderer_website_tests": 6,
+  "hosted_wallet_creation_accepted": false,
+  "provider_creation_or_signing_attempted": false,
+  "operator_device_tests": 6,
+  "wallet_recovery_scenarios": 2,
+  "rust_source_unchanged_since_workspace_validation": true,
+  "updated_at": "2026-11-19T14:48:54.484329+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_MFA_UI_CONTRACT_RESPONSES_NOT_HOSTED_SIGNUP",
+  "checks": [
+    "signup and email verification precede MFA",
+    "real locally encoded QR appears",
+    "setup key hidden by default with reveal and hide",
+    "explicit setup-key download works",
+    "confirmation removes QR and setup key",
+    "real response recovery values reveal and hide",
+    "explicit recovery download works",
+    "no secrets placed in browser storage",
+    "360px layout fits",
+    "requested footer removed",
+    "no JavaScript errors"
+  ],
+  "api_interception_used": true,
+  "live_accounts_created": 0,
+  "real_provider_emails_sent": 0
+}

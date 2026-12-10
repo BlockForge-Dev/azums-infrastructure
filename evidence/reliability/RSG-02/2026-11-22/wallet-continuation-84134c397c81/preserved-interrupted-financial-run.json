@@ -1,0 +1,96 @@
+{
+  "validation": {
+    "status": "FAIL",
+    "source_sha256": "84134c397c811ff55ec634c9628db0b70f0d5963868030e4fc10d857e757d54c",
+    "operator_sha256": "25a5294e356721a11bf7a3817773a1ce4792b921ad24490e6f7ccaa5024ccf2b",
+    "stages": [
+      {
+        "stage": "rust_tests",
+        "command": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline",
+          "-j",
+          "1"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 91.018,
+        "source_unchanged": true,
+        "log_sha256": "ac5900d9830b4e9dbe0b34e14b55c6838b687377a4b70d86ac85819dc0e27720"
+      },
+      {
+        "stage": "clippy",
+        "command": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--offline",
+          "-j",
+          "1",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 588.511,
+        "source_unchanged": true,
+        "log_sha256": "fa3145783a551f72b71e2b1a219c845a6765ed15337d948b58d612ca0153e429"
+      },
+      {
+        "stage": "normal_feature_boundary",
+        "command": [
+          "python",
+          "tools/check_local_lab_boundary.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 109.645,
+        "source_unchanged": true,
+        "log_sha256": "c023f707e0d22098f9e207b520d2c85f485e9e91eab09fc8eb25573934f30ac0"
+      },
+      {
+        "stage": "native_route_contract",
+        "command": [
+          "python",
+          "tools/check_native_route_contract.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.336,
+        "source_unchanged": true,
+        "log_sha256": "a7e0887b5984a564111c8800564855570a0862d12a1d2963604e93e1baa84a97"
+      },
+      {
+        "stage": "device_helper",
+        "command": [
+          "node",
+          "tools/turnkey-oneoff-device.test.mjs"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.345,
+        "source_unchanged": true,
+        "log_sha256": "a0737d8bf150991fc02a6c081eb5fdb896b20d3197e3bb3d19981b4c3b7937d9"
+      },
+      {
+        "stage": "local_financial_workflows",
+        "command": [
+          "python",
+          "tools/check_local_funded_workflows.py"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 4810.941,
+        "source_unchanged": true,
+        "log_sha256": "6d18987cc298145770dd7dfc16b431653741f740f5be897fb8137ba5b23fa8e6"
+      }
+    ],
+    "provider_requests": 0,
+    "vps_used": false
+  },
+  "qa_run": "200e6eac4654",
+  "observed_failure": "Manual Scope::load rejected the expired fixture at manual_wallets.rs:151 after a long local environment interruption.",
+  "rust_test_elapsed_seconds": 4697.23,
+  "fixture_scope_extended": false,
+  "limit": "Configured subprocess deadline did not prevent wall-time overshoot during the interruption; no bounded wall-time performance claim."
+}

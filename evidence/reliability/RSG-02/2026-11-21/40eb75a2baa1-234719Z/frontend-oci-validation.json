@@ -1,0 +1,13 @@
+{
+  "status": "PASS_OCI_DESCRIPTOR_AND_BLOB_READBACK",
+  "archive_sha256": "125becaff5ce82b392e1e7ce5ba17e126c819431a53426985d402771bfb866b1",
+  "archive_bytes": 82852864,
+  "oci_manifest_digest": "sha256:6774e80e8e2f084c3703156d55ba2f471c6682a76458e40c8627905f2585459d",
+  "oci_config_digest": "sha256:87bdb00162c5a5e89d208eed07dfd68c510877925458b383dcd14aed1fbf3a85",
+  "blobs_verified": 10,
+  "all_layer_digests_verified": true,
+  "source_commit": "40eb75a2baa12bc120183fe64ec5bfcccf0f6a28",
+  "network": "no provider accounts; local cached build output",
+  "limit": "OCI artifact omits optional BuildKit attestation index; compiled config/layers verified. Original loaded Docker index identity is recorded separately, not claimed equal.",
+  "runtime_tested_platform_manifest_matches_oci_archive": true
+}

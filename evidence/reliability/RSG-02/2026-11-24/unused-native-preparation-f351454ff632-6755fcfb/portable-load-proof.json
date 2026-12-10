@@ -1,0 +1,22 @@
+{
+  "status": "PASS_LOCAL_NATIVE_PORTABLE_IMAGE_LOAD",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "built_image_id": "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6",
+  "portable_loaded_image_id": "sha256:0bc1c214e106021325430f492c457e66a41a61f1e0c72f9570be6bcd4579ec9e",
+  "rootfs_layers_identical": true,
+  "entire_runtime_configuration_identical": true,
+  "verified_local_image_ids": [
+    "sha256:0bc1c214e106021325430f492c457e66a41a61f1e0c72f9570be6bcd4579ec9e",
+    "sha256:4dc8cb0c6ad3d7a7ccf632236522bb6ee447ac60e5b06b2753697b00f4c031c6"
+  ],
+  "archive_descriptor_ids": {
+    "manifest": "sha256:0bc1c214e106021325430f492c457e66a41a61f1e0c72f9570be6bcd4579ec9e",
+    "config": "sha256:45c0f5fe51a9e0d1ca83776ce78ab4202950cb08f05b60f0c4c4ffcaf6787115"
+  },
+  "image_id_basis": "actual Docker load/tag inspection; descriptor IDs are not assumed runnable",
+  "archive_sha256": "3e52d35680ac681a6c529771cb8a6aec1199a11e21a58081499bab744a1267b0",
+  "load_log_sha256": "26b800071b39d45b26fb92ff9799627bf251c02399a3d4709c19b9a593424638",
+  "provider_requests": 0,
+  "ssh_sessions": 0,
+  "deployed": false
+}

@@ -30,6 +30,22 @@ const value = {
 };
 afterEach(() => vi.unstubAllGlobals());
 describe("shared connection boundary", () => {
+  it("keeps mainnet intelligence distinct from testnet financial readiness", () => {
+    const data = integrationsSchema.parse({
+      ...value,
+      providers: [
+        {
+          ...value.providers[0],
+          id: "anchain",
+          mode: "read_only_intelligence",
+          networks: ["solana_mainnet", "ethereum_mainnet"],
+        },
+      ],
+    });
+    expect(data.providers[0]?.connection).toBe("not_checked");
+    expect(data.providers[0]?.production_approved).toBe(false);
+    expect(data.modules[0]?.status).toBe("limited");
+  });
   it("keeps configured separate from connected and production approval", () => {
     const data = integrationsSchema.parse(value);
     expect(data.providers[0]?.connection).toBe("not_checked");
@@ -85,7 +101,7 @@ describe("shared connection boundary", () => {
     await expect(customerIntegrations(org)).rejects.toThrow("authorization");
     await expect(
       staffRequest("integrations", integrationsSchema),
-    ).rejects.toThrow("expired");
+    ).rejects.toMatchObject({ status: 401 });
   });
   it("validates the staff response using the same contract", async () => {
     const fetch = vi

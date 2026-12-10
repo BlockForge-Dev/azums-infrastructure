@@ -1,0 +1,49 @@
+--- accepted/src/components/connected/native-wallets.tsx
++++ candidate/src/components/connected/native-wallets.tsx
+@@ -156,6 +156,20 @@
+       await cache.invalidateQueries({ queryKey: root });
+       setBusy(false);
+     }
++  }
++  function startApprovedSetup() {
++    void action(async () => {
++      const latest = await capabilities.refetch();
++      if (latest.error || latest.data?.manual_enrollment_available !== true) {
++        throw new Error("Wallet setup is unavailable. Please refresh.");
++      }
++      // Change the current view only. Retain original idempotency keys and
++      // device fences so an old result can never become a fresh retry.
++      sessionStorage.removeItem(storage);
++      setEnrollmentId(undefined);
++      setReference("");
++      setSavedCredential(false);
++    });
+   }
+   function begin(originalReference = reference) {
+     void action(async () => {
+@@ -624,7 +638,9 @@
+               {!enrollmentId &&
+                 !pendingReference &&
+                 pending.isSuccess &&
+-                pending.data.enrollments.length === 0 && (
++                (pending.data.enrollments.length === 0 ||
++                  (capabilities.data?.manual_enrollment_available === true &&
++                    !capabilities.isError)) && (
+                   <form
+                     onSubmit={(e) => {
+                       e.preventDefault();
+@@ -679,6 +695,14 @@
+                       )[enrollment.data.state]
+                     }
+                   </p>
++                  {enrollment.data.state === "awaiting_manual_approval" &&
++                    !enrollment.data.unexpired &&
++                    capabilities.data?.manual_enrollment_available === true &&
++                    !capabilities.isError && (
++                      <Button disabled={busy} onClick={startApprovedSetup}>
++                        Start approved wallet setup
++                      </Button>
++                    )}
+                   {enrollment.data.state === "awaiting_credential" &&
+                     enrollment.data.unexpired && (
+                       <>

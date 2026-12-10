@@ -1,0 +1,1719 @@
+{
+  "status": "PASS_AFTER_TEST_HARNESS_CORRECTIONS",
+  "scope": "ISOLATED_LOCAL_PRODUCT_WORKFLOW_AND_FAILURE_TESTS",
+  "base_source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+  "runtime_image_id": "sha256:82aadb55594cb6db7e92ff2d5e65fc5cc2719c6e533d096356c0a105d2feeed3",
+  "runtime_same_in_both_phases": true,
+  "native_financial_execution_accepted": false,
+  "provider_requests": 0,
+  "hosted_databases_touched": false,
+  "financial_application_changed": false,
+  "suite_count": 21,
+  "check_groups": 356,
+  "initial_frontend_failures_retained": true,
+  "initial_base_expiry_failure_retained": true,
+  "checks": [
+    {
+      "milestone": 9,
+      "module": "check_v2_m09",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "new and existing organizations have sandbox-only defaults, explicit blockers and unpriced non-production plans",
+          "status": "PASS"
+        },
+        {
+          "name": "strict declarations and current sandbox notice required; invalid inputs cannot change state",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles enforce onboarding permissions; finance selects a sandbox plan without KYB write authority",
+          "status": "PASS"
+        },
+        {
+          "name": "two tenants isolate actual profiles, submissions, IAM, audit and jobs; service keys cannot manage onboarding",
+          "status": "PASS"
+        },
+        {
+          "name": "operator-only simulated KYB follows exact review transitions and remains distinct from real approval",
+          "status": "PASS"
+        },
+        {
+          "name": "editing declarations invalidates current review; old snapshots persist and stale decisions cannot apply",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent profile changes use revision fencing instead of silently overwriting declarations",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture approvals, plan selections and direct DB edits cannot enable production; denials and changes audited",
+          "status": "PASS"
+        },
+        {
+          "name": "role changes, disabled membership and key revocation immediately affect onboarding access",
+          "status": "PASS"
+        },
+        {
+          "name": "complete onboarding works in isolated sandbox; physical environments select distinct browser session cookies",
+          "status": "PASS"
+        },
+        {
+          "name": "onboarding and fixture operations retain credential-free application logs",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 11,
+      "elapsed_seconds": 43.8,
+      "script_sha256": "9c849eb3cb0be9fd3accbf9508c2f99ed34932f256ad63ecd7ef1998972e7fae",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 10,
+      "module": "check_v2_m10",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "versioned manifest matches embedded digest and exact three-asset allowlist; all live operations disabled",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown versions, wrong chain, same-symbol lookalikes, decimals and Base USDT rejected; SPL identity is case-sensitive",
+          "status": "PASS"
+        },
+        {
+          "name": "independent Python integer oracle matches raw/decimal conversion across full u64/u256 limits and rejects floats/rounding",
+          "status": "PASS"
+        },
+        {
+          "name": "39 real HTTP fixture reads classify agreement, timeout/fallback, dual outage, invalid identity/metadata/envelope and lag",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven MFA roles can inspect registry; only owners/admins/developers/operators may run source checks",
+          "status": "PASS"
+        },
+        {
+          "name": "actual source-check records are tenant-scoped; read/write key scopes, attribution and immediate revocation enforced",
+          "status": "PASS"
+        },
+        {
+          "name": "registry versions and source evidence reject UPDATE/DELETE and remain auditable with immutable asset versions",
+          "status": "PASS"
+        },
+        {
+          "name": "all three source connections run in physically isolated sandbox without leaking local check identities",
+          "status": "PASS"
+        },
+        {
+          "name": "tenant URLs/private keys/unknown methods rejected and source checks cannot enable production",
+          "status": "PASS"
+        },
+        {
+          "name": "credential-free API/lab logs and generated browser fixtures remain outside Git",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 10,
+      "elapsed_seconds": 36.98,
+      "script_sha256": "4393ed4734ee77700f2174c359f3ecc19f958f3085eca7d8cbbba3c30be48426",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 11,
+      "module": "check_v2_m11",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "API/worker/lab lack provider and customer protocol private keys; separate signer has no DB credentials; environment keys differ",
+          "status": "PASS"
+        },
+        {
+          "name": "signed capability negotiation exposes fixture/observe-only modes without policy, sweep, custody or live claims",
+          "status": "PASS"
+        },
+        {
+          "name": "connection requires possession of a separate customer protocol key; both signatures independently verified; receipt replay is idempotent",
+          "status": "PASS"
+        },
+        {
+          "name": "15 approval mutations fail at the signer; original customer approval yields only a non-transaction protocol result",
+          "status": "PASS"
+        },
+        {
+          "name": "TTL expiry, real wallet addresses, zero/floating amounts, wrong network and unsupported assets rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "observe-only connections cannot obtain signing results even with a valid customer proof",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles enforce connection/request permissions; scoped keys cannot manage control bindings and revoke immediately",
+          "status": "PASS"
+        },
+        {
+          "name": "real binding, approval and receipt IDs cannot be read or submitted under another tenant",
+          "status": "PASS"
+        },
+        {
+          "name": "local disable voids pending packages; externally approved revocation blocks signer requests without fabricating provider success",
+          "status": "PASS"
+        },
+        {
+          "name": "signer restart retains revocation/idempotency journal; database approval context and completed evidence are immutable",
+          "status": "PASS"
+        },
+        {
+          "name": "separate sandbox completes Base protocol approval and cannot replay its proof into local signer",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture protocol results never enable production and credential-free audit/logs retain actor and operation metadata",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 12,
+      "elapsed_seconds": 92.35,
+      "script_sha256": "8deeee1d780dfb61aeb92ad2d8b2ea7bfd94bf15e4dfc713a1f3c38af63901bd",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 12,
+      "module": "check_v2_m12",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "Solana/Base fixture capabilities are explicit; provisioning uses independently customer-approved M11 bindings",
+          "status": "PASS"
+        },
+        {
+          "name": "100 simulated customer wallets map without collisions: 50 Solana and 50 Base; no generated deposit addresses",
+          "status": "PASS"
+        },
+        {
+          "name": "independent Node/OpenSSL implementation verifies both-chain Rust receipts and rejects changed customer mapping",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent admission retries bind one operation; changed idempotency payload and duplicate customer mapping conflict",
+          "status": "PASS"
+        },
+        {
+          "name": "actual HTTP timeout after provider commit stays unknown until signed lookup, with exactly one create dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "absent provider record never becomes definite failure or success and reconciliation never retries wallet creation",
+          "status": "PASS"
+        },
+        {
+          "name": "real worker crash after durable dispatch is fenced; provider restart retains wallet identities and unresolved absence",
+          "status": "PASS"
+        },
+        {
+          "name": "strict inputs reject secrets, real addresses, unsupported networks and observe-only; actual wallet IDs are tenant-isolated",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles and explicit wallet read/write API scopes enforced, including recovery actions",
+          "status": "PASS"
+        },
+        {
+          "name": "key revocation and signer disable cancel queued authority; historical provider result remains truthful and unusable",
+          "status": "PASS"
+        },
+        {
+          "name": "standard-library customer SDK sample creates, inspects and replays the original operation without key generation",
+          "status": "PASS"
+        },
+        {
+          "name": "independent sandbox provisions Base fixture without sharing local wallet journal, credentials or tenant objects",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable wallet context/final evidence, credential-free telemetry and production denial survive the full provisioning suite",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 13,
+      "elapsed_seconds": 102.09,
+      "script_sha256": "5341f02783095023c7aec9695badeced50cacadaf1da461fec7d23f098f497db",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 13,
+      "module": "check_v2_m13",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "capabilities expose fixture-only destinations with no derivation, address, token account, rent quote, credit or live mode",
+          "status": "PASS"
+        },
+        {
+          "name": "100 independently mapped fixture wallets provision through M12 before destination assignment",
+          "status": "PASS"
+        },
+        {
+          "name": "100 immutable wallet/token assignments preserve exact customer and three-asset identity without fake receiving addresses",
+          "status": "PASS"
+        },
+        {
+          "name": "100 synthetic deposits map to correct customers across Solana USDC/USDT and Base USDC with exact above-JavaScript-safe raw units",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent duplicate events retain one attribution; changed event/key reuse and wallet/customer reassignment fail",
+          "status": "PASS"
+        },
+        {
+          "name": "unsupported address/ATA derivation, raw addresses, chain/signature claims, spoofed mint/version, wrong network and malformed amounts are rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "unfunded and Solana rent-required fixtures stay blocked with unknown rent; Base cannot claim Solana account rent",
+          "status": "PASS"
+        },
+        {
+          "name": "actual wallet, destination and observation IDs cannot be read, assigned or attributed under a foreign tenant",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles enforce destination permissions; explicit key scopes and immediate revocation apply to attribution",
+          "status": "PASS"
+        },
+        {
+          "name": "destination/event evidence cannot be edited or deleted; binding disable preserves historical customer attribution without live authority",
+          "status": "PASS"
+        },
+        {
+          "name": "separate sandbox completes Base mapping and attribution while isolating actual destination/event records from local",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture attribution never enables production or credits funds; audit attribution and credential-free logs remain intact",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 12,
+      "elapsed_seconds": 74.36,
+      "script_sha256": "4c3cec6b3ad518339b365efb16ce5f52f3187837f9c36f2e98cbbca31f2abc95",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 14,
+      "module": "check_v2_m14",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "six supported SPL fixture formats and both exact assets expose no signature, provider, ownership, credit or live certification",
+          "status": "PASS"
+        },
+        {
+          "name": "eight streamed blocks decode all 100 transfers exactly against the independent Python sender/recipient/mint/raw-unit oracle",
+          "status": "PASS"
+        },
+        {
+          "name": "backfill converges to identical 100 canonical events; exact retry, changed idempotency reuse and stale revision cannot duplicate observations",
+          "status": "PASS"
+        },
+        {
+          "name": "queued page survives an indexer disconnect and two competing indexers commit one checkpoint with no missing or duplicate events",
+          "status": "PASS"
+        },
+        {
+          "name": "pause retains durable queued work; independent control revisions preserve data revisions and resume applies the page once",
+          "status": "PASS"
+        },
+        {
+          "name": "20-case API matrix rejects spoofed mints, programs, amounts and inconsistent peers; failed/stale-unlanded transactions emit zero while historical landed transfers remain valid",
+          "status": "PASS"
+        },
+        {
+          "name": "missing parents, false skipped-slot coverage and a later invalid block reject the entire page without partial events or cursor advancement",
+          "status": "PASS"
+        },
+        {
+          "name": "fork replacement retains orphaned facts, keeps one canonical instruction identity and reactivates old history without inserting duplicate inclusions",
+          "status": "PASS"
+        },
+        {
+          "name": "matching finalized fixture roots upgrade canonical ancestry; finalized rewinds and changed finality content leave revision, head and 100 events unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "actual stream/page/event identifiers and mutation routes remain tenant-scoped under a foreign organization",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles enforce reader/writer boundaries; scoped API keys and revoked queued authority are rechecked before replay",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain stream configuration, page input/outcomes, immutable transfer facts and finalized canonical ancestry",
+          "status": "PASS"
+        },
+        {
+          "name": "the separate sandbox independently replays 100 exact observations and isolates real stream identifiers from local storage",
+          "status": "PASS"
+        },
+        {
+          "name": "16 concurrent exact submissions return one durable page and one set of 13 canonical inclusions",
+          "status": "PASS"
+        },
+        {
+          "name": "page outcomes remain auditable with no live activation, customer financial credit or credentials in API/indexer logs",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 15,
+      "elapsed_seconds": 83.43,
+      "script_sha256": "080f6a879b5aef778b516565a547613b63b19bfeb15e1bfc63b804ef5aa07774",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 15,
+      "module": "check_v2_m15",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "Base USDC receipt/log decoding and nonce-history formats expose no signature, provider, ownership, credit or live certification",
+          "status": "PASS"
+        },
+        {
+          "name": "eight streamed blocks decode all 100 transfers exactly against the independent Python sender/recipient/contract/uint256 oracle",
+          "status": "PASS"
+        },
+        {
+          "name": "backfill converges to identical 100 canonical events; exact retry, changed idempotency reuse and stale revision cannot duplicate observations",
+          "status": "PASS"
+        },
+        {
+          "name": "queued page survives an indexer disconnect and two competing indexers commit one checkpoint with no missing or duplicate events",
+          "status": "PASS"
+        },
+        {
+          "name": "pause retains durable queued work; independent control revisions preserve data revisions and resume applies the page once",
+          "status": "PASS"
+        },
+        {
+          "name": "20-case API matrix rejects wrong chain, spoofed contracts, mismatched receipt/log recipient or amount, malformed topics and provider disagreement; failed and zero transfers emit no deposits",
+          "status": "PASS"
+        },
+        {
+          "name": "missing parents, noncanonical block quantities and a later invalid block reject the entire page without partial events or cursor advancement",
+          "status": "PASS"
+        },
+        {
+          "name": "replacement by the same sender/nonce retains 32 branch inclusions, 16 canonical transfers and explicit orphan-to-canonical transaction history",
+          "status": "PASS"
+        },
+        {
+          "name": "unsafe, safe and finalized stay distinct; matching promotions advance watermarks while finalized rewind and downgrade attempts preserve all 100 events",
+          "status": "PASS"
+        },
+        {
+          "name": "actual stream/page/event identifiers and mutation routes remain tenant-scoped under a foreign organization",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles enforce reader/writer boundaries; scoped API keys and revoked queued authority are rechecked before replay",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain stream configuration, page input/outcomes, immutable transfer facts and finalized canonical ancestry",
+          "status": "PASS"
+        },
+        {
+          "name": "a second canonical transaction for an already included sender/nonce rolls back its entire block; transaction evidence is immutable",
+          "status": "PASS"
+        },
+        {
+          "name": "the separate sandbox independently replays 100 exact observations and isolates real stream identifiers from local storage",
+          "status": "PASS"
+        },
+        {
+          "name": "16 concurrent exact submissions return one durable page and one set of 16 canonical inclusions",
+          "status": "PASS"
+        },
+        {
+          "name": "page outcomes remain auditable with no live activation, customer financial credit or credentials in API/indexer logs",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 16,
+      "elapsed_seconds": 132.78,
+      "script_sha256": "08e65a7b414ba6cda6188a81e7d536834e40d1078fd2959f162118a2542dda38",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 16,
+      "module": "check_v2_m16",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "three-asset capabilities and four immutable customer/destination mappings retain fixture and no-credit boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "simulated one-hour matching gap recovers all 200 retained observations without a timestamp cursor; unknown customers remain unmatched",
+          "status": "PASS"
+        },
+        {
+          "name": "late registration preserves customer identity; pending finality emits no event; exact retry deduplicates and changed/reused mappings fail",
+          "status": "PASS"
+        },
+        {
+          "name": "200 finality-gated events match independent Solana USDC/USDT and Base USDC raw-unit/customer/asset oracles exactly",
+          "status": "PASS"
+        },
+        {
+          "name": "a second retained source stream converges to one logical event per movement and preserves exact signed payload bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "durable outbox survives an actual worker crash after dispatch; expired claim becomes unknown and two workers deliver 200 unique events",
+          "status": "PASS"
+        },
+        {
+          "name": "independent Python HMAC-SHA256 verifies every Rust receiver signature against exact event ID, timestamp and raw payload",
+          "status": "PASS"
+        },
+        {
+          "name": "100 concurrent repeated HTTP deliveries retain one inbox effect, one immutable event and zero financial credits",
+          "status": "PASS"
+        },
+        {
+          "name": "changed bytes, stale/future timestamps, forged ID/MAC, changed duplicate payload, wrong environment and arbitrary URLs fail before effects",
+          "status": "PASS"
+        },
+        {
+          "name": "actual receiver outage uses bounded retry and dead-letter history; revision-checked replay recovers the same event and body",
+          "status": "PASS"
+        },
+        {
+          "name": "permanent 4xx stops after one attempt and disabled endpoints cannot be replayed; explicit recovery retains identity",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles, explicit collection/webhook key scopes and immediate revocation enforce the new authority boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "actual foreign destination, stream, event, endpoint and delivery identifiers cannot cross tenant boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "separate sandbox commits the inbox before an actual acknowledgement timeout; retry produces two requests and one effect with environment isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "revoked endpoint creator authority blocks already queued deliveries before dispatch and retains explicit operator holds",
+          "status": "PASS"
+        },
+        {
+          "name": "conflicting economic evidence across retained streams enters the review queue without rewriting an emitted event or creating another effect",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain customer bindings, immutable event/attempt/delivery identities and exactly one fixture inbox effect",
+          "status": "PASS"
+        },
+        {
+          "name": "collections create no real deposit verification or production access; replay audit and secret-free service logs remain intact",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 18,
+      "elapsed_seconds": 277.34,
+      "script_sha256": "7558bd3a23300a8c9b45f39a82361240b729411830f8e4d7023556ba7487e6d6",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 17,
+      "module": "check_v2_m17",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "exact three-asset checkout capabilities, unverified merchant identity and revision-fenced branding expose no real address, wallet, credit or FX",
+          "status": "PASS"
+        },
+        {
+          "name": "three fresh immutable customer collection claims create read-only public checkout links with minimal payer data",
+          "status": "PASS"
+        },
+        {
+          "name": "existing orders retain merchant and complete asset metadata snapshots after branding changes",
+          "status": "PASS"
+        },
+        {
+          "name": "Solana USDC/USDT and Base USDC move from observed/pending to paid_fixture only after exact registered fixture finality; Base safe is insufficient",
+          "status": "PASS"
+        },
+        {
+          "name": "two distinct partial transfers add exactly once; a pending second part never prematurely completes the order",
+          "status": "PASS"
+        },
+        {
+          "name": "overpayment exposes the exact excess and requires review without automatic refund or invoice settlement",
+          "status": "PASS"
+        },
+        {
+          "name": "Base checkout preserves uint256-scale requested amounts and a cumulative sum above uint256 without floating-point conversion",
+          "status": "PASS"
+        },
+        {
+          "name": "actual link expiry remains distinct from late retained funds; late amounts remain visible and never silently mark an order paid",
+          "status": "PASS"
+        },
+        {
+          "name": "a transfer first retained before expiry may finalize afterward under the explicit timing policy, with expiry still visible as a separate fact",
+          "status": "PASS"
+        },
+        {
+          "name": "an allowlisted wrong Solana token enters its own review state and is never converted into requested USDC",
+          "status": "PASS"
+        },
+        {
+          "name": "already indexed history cannot be claimed even while matching is paused; dedicated accounts and references remain reserved after use",
+          "status": "PASS"
+        },
+        {
+          "name": "100 concurrent exact admissions return one order/link/deadline; changed economics, reused accounts, floats, precision loss and address/key injection fail",
+          "status": "PASS"
+        },
+        {
+          "name": "retained chain history survives an actual collection/checkout worker disconnect and resumes into one exact allocation",
+          "status": "PASS"
+        },
+        {
+          "name": "independent Python HMAC and snapshot SHA-256 verify signed order events; M16 envelopes migrate byte-for-byte without changing old IDs or payloads",
+          "status": "PASS"
+        },
+        {
+          "name": "100 actual duplicate order-webhook requests keep one inbox effect and unchanged order totals/revision; a real checkout.paid claim is rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "signed checkout notification outages retain bounded retries/dead-letter history and recover the same immutable event on replay",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles, explicit orders scopes and immediate API-key revocation protect merchant configuration, order creation and rescan",
+          "status": "PASS"
+        },
+        {
+          "name": "foreign order/collection/evidence identifiers remain tenant-isolated; a public link grants only its minimal read view and cannot cross physical environments",
+          "status": "PASS"
+        },
+        {
+          "name": "the independently isolated sandbox completes its own order/collection/checkout flow without sharing local public links or tenant records",
+          "status": "PASS"
+        },
+        {
+          "name": "conflicting later source evidence moves the checkout to review while preserving earlier immutable signed state and allocation snapshots",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain order economics, asset/merchant snapshots, public link identity and signed history; even direct credit/production claims remain blocked",
+          "status": "PASS"
+        },
+        {
+          "name": "attributable state audit and credential-free telemetry cover the complete fixture checkout flow without enabling real payments or settlement",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 22,
+      "elapsed_seconds": 190.58,
+      "script_sha256": "15d10127dfc4291af29e6b5e629ebe1ea75c66137198ec36bf56af263f4de3da",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 18,
+      "module": "check_v2_m18",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "exact three-asset scope, paused-by-default revisioned controls and separate customer-approved provisioned source wallets",
+          "status": "PASS"
+        },
+        {
+          "name": "strict integer amounts, native fee caps, token versions, wallet/network matches and fixture-only references reject ambiguous or live inputs",
+          "status": "PASS"
+        },
+        {
+          "name": "100 simultaneous actual HTTP admissions retain one immutable economic instruction and conflicting economics/reference reuse fail",
+          "status": "PASS"
+        },
+        {
+          "name": "revision-locked operator approval prepares an expiring immutable template and holds one source wallet without signing or submission",
+          "status": "PASS"
+        },
+        {
+          "name": "independent Node/OpenSSL verifies customer/provider signatures and byte identity; economic, fee, sequence, environment and authority mutations fail",
+          "status": "PASS"
+        },
+        {
+          "name": "all three eligible assets reach modeled fixture finality with full u64/uint256 precision and explicit Solana blockhash versus Base sequence context",
+          "status": "PASS"
+        },
+        {
+          "name": "insufficient native fee cap remains a distinct non-signable instruction without silently reducing principal or sponsoring gas",
+          "status": "PASS"
+        },
+        {
+          "name": "actual short approval expiry blocks external protocol signing and releases only an undispatched fixture reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "actual HTTP timeout after fixture network commit stays unknown with reservation held until original-identity lookup resolves one submission",
+          "status": "PASS"
+        },
+        {
+          "name": "missing network record never proves failure or authorizes another submission; unresolved outcome keeps source reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "pending, confirmed failure and unfinalized reorg remain distinct with truthful reservation and recovery behavior",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker exit after durable dispatch is fenced; lease recovery keeps one dispatch identity and never blindly submits again",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles, separate human approval authority, scoped keys and immediate key revocation protect the payout flow",
+          "status": "PASS"
+        },
+        {
+          "name": "revoked creator API key is rechecked before durable dispatch and queued authority cannot become a network submission",
+          "status": "PASS"
+        },
+        {
+          "name": "actual payout, wallet and event identifiers remain tenant-scoped; isolated sandbox completes its own customer-signed fixture flow",
+          "status": "PASS"
+        },
+        {
+          "name": "pause/control revisions invalidate prepared authority even after resuming; a stale signed envelope cannot bypass the new control revision",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable economics, approved templates, signed bytes, dispatches and event digests survive negative retention and production-bypass checks",
+          "status": "PASS"
+        },
+        {
+          "name": "separate operator/signature audit attribution and credential-free service telemetry retain explicit fixture-only financial boundaries",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 18,
+      "elapsed_seconds": 212.81,
+      "script_sha256": "7412aeb81d4cfd2165ba18602fc5b726666a5331c08dae1cb6c338e733ed3251",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 19,
+      "module": "check_v2_m19",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "bounded three-asset batch capabilities reuse separate M18 customer approval with no combined transaction, live broadcast or billing",
+          "status": "PASS"
+        },
+        {
+          "name": "strict envelope bounds, unique references and nested types reject secrets, real addresses and oversized payloads before retaining a batch",
+          "status": "PASS"
+        },
+        {
+          "name": "per-item business validation preserves valid children while denied wallet, token, amount and network items retain distinct immutable identities",
+          "status": "PASS"
+        },
+        {
+          "name": "100 simultaneous actual batch admissions produce one envelope and the same stable child/payout IDs; changed economics and reference reuse conflict",
+          "status": "PASS"
+        },
+        {
+          "name": "an actual database fault on the second child rolls back the entire envelope and all prior child admissions; exact retry commits one complete batch",
+          "status": "PASS"
+        },
+        {
+          "name": "each eligible asset requires its own human/customer approval and reaches modeled fixture success without a parent signature or combined transaction",
+          "status": "PASS"
+        },
+        {
+          "name": "successful, failed, denied, unknown and pending buckets exactly partition a genuinely mixed seven-item fixture batch",
+          "status": "PASS"
+        },
+        {
+          "name": "a real fifty-item body above the single-payout limit preserves exact cumulative amounts above uint256 without truncation or floating point",
+          "status": "PASS"
+        },
+        {
+          "name": "shared-wallet children serialize approval and sequence ownership while distinct assets retain separate logical identities and exact native fee accounting",
+          "status": "PASS"
+        },
+        {
+          "name": "safe unsigned expiry re-preparation keeps the logical item ID and old attempt, requires a new approval and never adds another logical instruction unit",
+          "status": "PASS"
+        },
+        {
+          "name": "100 simultaneous safe-retry requests record one immutable retry receipt and one new unsigned attempt while successful/unknown payout IDs and dispatches stay unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after child dispatch preserves successful/uncertain children and permits only an independent expired unsigned item to be re-prepared",
+          "status": "PASS"
+        },
+        {
+          "name": "an expired signed envelope is never treated as an unsigned retry even when no network dispatch occurred",
+          "status": "PASS"
+        },
+        {
+          "name": "unadmitted provisioning-dependent items can be revalidated later with the same item/economics and exactly one first payout admission",
+          "status": "PASS"
+        },
+        {
+          "name": "a later operator cannot use batch retry to replace revoked original creator-key authority with their own authority",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles and reused payout read/write scopes enforce batch visibility, mutation and immediate revocation without granting a bulk signing authority",
+          "status": "PASS"
+        },
+        {
+          "name": "actual batch/event/wallet identities stay tenant-scoped and a physically isolated sandbox independently completes a Base batch child",
+          "status": "PASS"
+        },
+        {
+          "name": "delayed batch projection cannot hide canonical child success; earlier complete snapshots remain byte-identical while a fresh snapshot is appended",
+          "status": "PASS"
+        },
+        {
+          "name": "database retention guards preserve envelope economics, successful child links, all attempts, retry receipts and immutable snapshot digests",
+          "status": "PASS"
+        },
+        {
+          "name": "batch/retry audit attribution and credential-free service telemetry retain explicit zero real-payment, fee-verification and billing boundaries",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 20,
+      "elapsed_seconds": 352.86,
+      "script_sha256": "64d47a92f55daeb235ba2cda36666f3083605d07835cada3114047b5a69963e1",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 20,
+      "module": "check_v2_m20",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "all three asset paths retain monitor-only external signer disclosure and 53 independently provisioned fixture sources",
+          "status": "PASS"
+        },
+        {
+          "name": "strict typed policy input and irreversible gate activation reject keys, real recipients, invalid limits and foreign sources",
+          "status": "PASS"
+        },
+        {
+          "name": "missing policy, denied asset or beneficiary and above-limit approval fail before any template, reservation or signer submission",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable policy digests bind tenant, absolute expiry and normalized rules; revision fencing rejects stale updates",
+          "status": "PASS"
+        },
+        {
+          "name": "50 actual simultaneous approved requests reserve exactly seven ten-token items against a seventy-token cap with 43 atomic denials",
+          "status": "PASS"
+        },
+        {
+          "name": "independent signatures bind every authorization field and repeated signed requests consume one reservation and one dispatch only",
+          "status": "PASS"
+        },
+        {
+          "name": "Base budget arithmetic retains two full uint256 principals exactly and denies the next raw unit without float conversion",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown outcomes retain canonical budget after lookup and never become permission to consume or dispatch again",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after durable dispatch retains one consumed authorization and holds its budget through lease recovery",
+          "status": "PASS"
+        },
+        {
+          "name": "unsigned undispatched expiry releases its exact reservation while retaining the immutable authorization history",
+          "status": "PASS"
+        },
+        {
+          "name": "expired signed authority with zero dispatch remains held for review instead of automatically recycling its budget",
+          "status": "PASS"
+        },
+        {
+          "name": "policy replacement invalidates old signed proposals and lowering or replacing a policy cannot reset retained daily usage",
+          "status": "PASS"
+        },
+        {
+          "name": "halt immediately fences queued dispatch and resuming cannot restore an older one-use authorization",
+          "status": "PASS"
+        },
+        {
+          "name": "per-asset authorization rate includes released attempts and survives policy revisions instead of refunding an abuse allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles can inspect policies while only owner/admin MFA changes them; service keys and excluded approver roles cannot substitute authority",
+          "status": "PASS"
+        },
+        {
+          "name": "policy, budget, authorization and immutable event identities remain isolated from actual foreign tenants",
+          "status": "PASS"
+        },
+        {
+          "name": "physically isolated sandbox completes its own policy-bound Base child without sharing local controls, keys or budget ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "batch parents grant no spending authority and each child passes the same allowlist, budget and independent approval gate",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain policy economics, consumed identities, complete event digests and irreversible enabled control",
+          "status": "PASS"
+        },
+        {
+          "name": "audit and credential-free telemetry preserve explicit monitor-only, zero verified funds, zero billing and disabled production boundaries",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 20,
+      "elapsed_seconds": 487.39,
+      "script_sha256": "a93a029547a3a85bfedd658eea263142f3c3ea14b304e3b6daa683014dd5d07f",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 21,
+      "module": "check_v2_m21",
+      "status": "PASS",
+      "run": "2026-11-20-expiry-retest",
+      "checks": [
+        {
+          "name": "Solana-only capabilities require customer and separate company signatures; 100 mapped fixture sources are provisioned with no funded SOL claim",
+          "status": "PASS"
+        },
+        {
+          "name": "three distinct keys and container mounts separate company protocol signing from API/worker/lab; Base and malformed fee policies fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+          "status": "PASS"
+        },
+        {
+          "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+          "status": "PASS"
+        },
+        {
+          "name": "100 actual malicious competing approvals across USDC/USDT reserve seven 5000-lamport liabilities under one 35000-lamport tenant/day cap and atomically deny 93",
+          "status": "PASS"
+        },
+        {
+          "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "USDT and USDC share native SOL fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with separate rent zero",
+          "status": "PASS"
+        },
+        {
+          "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+          "status": "PASS"
+        },
+        {
+          "name": "fee spikes, unverified token-account rent and unavailable quotes cannot create a signable sponsored template or invented rent spend",
+          "status": "PASS"
+        },
+        {
+          "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+          "status": "PASS"
+        },
+        {
+          "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+          "status": "PASS"
+        },
+        {
+          "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+          "status": "PASS"
+        },
+        {
+          "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors USDT with a different company protocol key and independent ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real SOL or billing claims",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 20,
+      "elapsed_seconds": 701.46,
+      "script_sha256": "a54e684f076e347cbc243bfc1d2a16280977b3ddb9e8cbf5a177ce33dc59808b",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 22,
+      "module": "check_v2_m22",
+      "status": "PASS",
+      "run": "2026-11-20-expiry-retest",
+      "checks": [
+        {
+          "name": "100 provisioned Base source mappings explicitly register fixture smart accounts with customer binding and no deployed/certified or funded ETH claim",
+          "status": "PASS"
+        },
+        {
+          "name": "distinct customer, provider, Solana-company and Base-company keys preserve isolated mounts and canonical bounded Base gas policy inputs",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinary EOA gasless, relay, unregistered wallets and forged certification fail explicitly; exact registration replay retains one account identity",
+          "status": "PASS"
+        },
+        {
+          "name": "request selection grants no signature or funds; financial policy and sponsor halt gates both precede approval",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable normalized policy digest binds tenant and expiry; repeated sponsorship request recovers one identity and changed quote conflicts",
+          "status": "PASS"
+        },
+        {
+          "name": "denied principal authorization and a real later database fault roll back the sponsor reservation, principal grant, template and wallet lock together",
+          "status": "PASS"
+        },
+        {
+          "name": "100 competing approvals across 50 eligible Base sources admit seven bounded fee liabilities, deny 86 at the daily fee cap and fence seven conflicting source-wallet proposals",
+          "status": "PASS"
+        },
+        {
+          "name": "independent customer/provider/company signatures bind the exact fee obligation; sponsor-only substitution fails and repeated signed replay consumes one fee reservation",
+          "status": "PASS"
+        },
+        {
+          "name": "Base USDC preserves separate ETH fee accounting while token principal remains exact and unused fee ceiling is excluded from modeled spend",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed modeled token failure releases principal but retains the modeled company network fee with no principal gas deduction",
+          "status": "PASS"
+        },
+        {
+          "name": "low water threshold and modeled allowance fail before signing without resetting earlier company liabilities",
+          "status": "PASS"
+        },
+        {
+          "name": "fee spikes, rejected paymaster, validation reentry, unsupported calls and unavailable quotes cannot create a signable sponsored template or an invented UserOperation",
+          "status": "PASS"
+        },
+        {
+          "name": "only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review",
+          "status": "PASS"
+        },
+        {
+          "name": "lost acknowledgements reconcile one original fee obligation while absent network evidence retains its entire ceiling without blind replay",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker crash after durable dispatch consumes one company fee reservation and preserves its unknown liability",
+          "status": "PASS"
+        },
+        {
+          "name": "halt fences queued fee dispatch and policy replacement invalidates prepared grants without releasing signed liability or restoring it on resume",
+          "status": "PASS"
+        },
+        {
+          "name": "disabling and reenabling a registered account invalidates old signed authority without freeing a possibly signed fee liability",
+          "status": "PASS"
+        },
+        {
+          "name": "fee authorization rate counts released attempts across policy revisions and cannot be reset to refund an abuse allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles preserve read/write boundaries and revoked sponsorship-requester key authority is checked again before dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "real reservation identities are tenant-scoped and isolated sandbox sponsors Base USDC with a different company protocol key and independent ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "a batch child uses the identical separate sponsor and financial approval gates without a parent fee signature or duplicate billing unit",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical independent fee sums, immutable obligation snapshots, negative retention guards and secret-free telemetry reconcile only modeled costs with zero real ETH or billing claims",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 22,
+      "elapsed_seconds": 838.73,
+      "script_sha256": "f4a88310e98750acfffe932da9c3be453fc5abdaca4b95a436adff2de639e2f8",
+      "supersedes_initial_failure": true
+    },
+    {
+      "milestone": 23,
+      "module": "check_v2_m23",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "three assets and explicit manual-only capability boundary with independently verified treasury protocol possession",
+          "status": "PASS"
+        },
+        {
+          "name": "forged, replayed, cross-tenant, wrong-environment, substituted and expired treasury proofs cannot change registered destinations",
+          "status": "PASS"
+        },
+        {
+          "name": "unfinalized Solana and Base observations produce explicit action-required decisions and no sweep or payout",
+          "status": "PASS"
+        },
+        {
+          "name": "stopped-matcher finality creates exact deposit allocations and current fingerprints still fan out 200 immutable collection events after restart",
+          "status": "PASS"
+        },
+        {
+          "name": "fee thresholds, modeled native gas and rent reserve, token residuals, exact numbers, immutable destinations and unsupported automatic execution fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "a real later allocation-insert fault rolls back the proposal, daily-cap hold, allocation rows and decision transaction together",
+          "status": "PASS"
+        },
+        {
+          "name": "100 simultaneous evaluations under two workers reserve one source; ordinary competing payouts, destination edits and changed attachment replay are denied",
+          "status": "PASS"
+        },
+        {
+          "name": "reviewed USDC and USDT Solana and USDC Base sweeps use external customer/provider signatures and reconcile one payout to retained deposits",
+          "status": "PASS"
+        },
+        {
+          "name": "new rules and policy versions cannot reset the canonical daily sweep spend ledger; exact remaining cap supports a partial final unit",
+          "status": "PASS"
+        },
+        {
+          "name": "uint256-wide Base caps and above-uint256 retained deposit aggregates remain exact decimal strings with precise cross-source daily deductions",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinary finalized payouts conservatively reduce sweepable source funds instead of reusing deposits as a fictitious balance",
+          "status": "PASS"
+        },
+        {
+          "name": "strict principal authorization rejects the treasury until explicitly allowlisted, rolling back template and financial reservation atomically",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed modeled failure releases the deposit allocation while retaining the attempted payout and modeled native fee cost",
+          "status": "PASS"
+        },
+        {
+          "name": "unattached proposal expiry releases only safe unsigned allocations and records why; expired proposals cannot become payouts",
+          "status": "PASS"
+        },
+        {
+          "name": "network commit followed by HTTP timeout holds original deposit and cap liabilities until original-identity lookup confirms one dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "modeled orphaned finality remains action-required with source and deposit allocations held, instead of creating another sweep",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker exit after durable dispatch preserves one unknown sweep and blocks new source proposals or manual release",
+          "status": "PASS"
+        },
+        {
+          "name": "conflicting retained RPC evidence blocks even a previously prepared sweep and rolls back its attempted payout attachment",
+          "status": "PASS"
+        },
+        {
+          "name": "rule revision and treasury disabling fence pending plans permanently without permitting destination substitution",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles preserve treasury reading and owner/admin MFA management; API keys cannot register or authorize treasury sweeps",
+          "status": "PASS"
+        },
+        {
+          "name": "foreign resource identities fail tenant checks and the isolated sandbox performs its own separately signed USDT treasury sweep",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards preserve treasury destination, immutable rule/plan economics, original deposit allocations and retained decision history",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 22,
+      "elapsed_seconds": 432.07,
+      "script_sha256": "a2aeaa56799b004e736333eab39dcac9bf8f004d655d1e5ec457d661bd507516",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 24,
+      "module": "check_v2_m24",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "monitor-only defaults, permanent opt-in, revision fencing and missing screenings deny admission",
+          "status": "PASS"
+        },
+        {
+          "name": "current M09 fixture KYB plus four fresh subjects permits independently signed payouts for all three assets",
+          "status": "PASS"
+        },
+        {
+          "name": "provider outage, timeout and malformed fixture responses hold payments and cannot be manually cleared",
+          "status": "PASS"
+        },
+        {
+          "name": "ambiguous cases need a separate MFA reviewer; self-review and duplicate disposition are rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "changed evidence invalidates exact approval bindings even after a later clear result; reservations remain held",
+          "status": "PASS"
+        },
+        {
+          "name": "stopped workers prove queued signed payouts retain reservations and wallet provisioning cancels before any dispatch after risk changes",
+          "status": "PASS"
+        },
+        {
+          "name": "risk changes do not prevent original-identity reconciliation or authorize duplicate dispatch after an unknown outcome",
+          "status": "PASS"
+        },
+        {
+          "name": "database-clock freshness expiry denies new payments without rewriting retained evidence",
+          "status": "PASS"
+        },
+        {
+          "name": "profile changes, missing current KYB approval and disallowed jurisdictions fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "sticky sanctions signals block payout and wallet entry, including twenty concurrent submissions and later low-risk fixtures",
+          "status": "PASS"
+        },
+        {
+          "name": "batch child admission uses the same risk gate and cannot create a payout for a blocked signer",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles retain read access; only authorized MFA humans mutate; keys, foreign tenants and the separate sandbox cannot bypass authority",
+          "status": "PASS"
+        },
+        {
+          "name": "risk denial rolls back principal-policy reservations atomically; fresh screening permits a jointly bound signed payout",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain immutable case, review and exact template/snapshot evidence with independently recomputed digests",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 14,
+      "elapsed_seconds": 331.65,
+      "script_sha256": "977a5437d6afe0340028b8e73c320e4b50e9ab8d3d68ad43a510026818a72656",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 25,
+      "module": "check_v2_m25",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "two exact USDC domain routes, standard-only internal fee assumptions and explicit Circle/native/forwarder boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "same-chain, USDT, fast/forwarder-style inputs, wrong fee bounds, native keys and units above Solana u64 fail before a source payout",
+          "status": "PASS"
+        },
+        {
+          "name": "both directions require source customer/provider and separate destination customer signatures before independently verified fixture completion",
+          "status": "PASS"
+        },
+        {
+          "name": "twenty concurrent exact retries retain one intent/source instruction; changed input conflicts and cancelled unsigned source cannot be approved",
+          "status": "PASS"
+        },
+        {
+          "name": "a finalized source remains IN_TRANSIT during delayed attestation, then completes using the same single source burn",
+          "status": "PASS"
+        },
+        {
+          "name": "missing, malformed and wrong-context attestations cannot mint or create another source payout and remain IN_TRANSIT",
+          "status": "PASS"
+        },
+        {
+          "name": "attestation substitution and mint amount tampering are denied, while exact proof replay retains one nonce and one destination dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "pending, failed, lost-ack and absent mint outcomes preserve one source burn; only original identity evidence can resolve completion",
+          "status": "PASS"
+        },
+        {
+          "name": "CCTP halt, principal halt and changed destination risk invalidate old mint approvals even after resuming; a fresh unsigned approval is required",
+          "status": "PASS"
+        },
+        {
+          "name": "actual worker exit after durable mint dispatch leaves an unknown single-attempt liability; absence never authorizes source or mint replay",
+          "status": "PASS"
+        },
+        {
+          "name": "expired pre-burn quotes cannot sign; unsigned destination approval expiry can renew only against the same retained burn and attestation",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown source burn recovers through M18 original-identity lookup without replacing the source instruction",
+          "status": "PASS"
+        },
+        {
+          "name": "conflicting retained source finality immediately withdraws completion while preserving original mint evidence and both dispatch identities",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed source failure stays explicit, releases the source reservation and cannot attest, mint or automatically retry the source",
+          "status": "PASS"
+        },
+        {
+          "name": "all roles retain tenant-scoped reads, MFA controls and approvals exclude keys, and the separate sandbox independently completes the reverse direction",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain quotes, original source links, signed approvals, nonce effects and immutable decisions with exact digests",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 16,
+      "elapsed_seconds": 699.81,
+      "script_sha256": "95f677d65e3fe3baf78966f6843da572a0ded054981d8d211ecc7aa0acacaea3",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 26,
+      "module": "check_v2_m26",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "explicit fixture scope, exact asset limits, deadlines and strict DTOs reject numeric amounts, forged fulfillment/native proof and private fields",
+          "status": "PASS"
+        },
+        {
+          "name": "all three payout asset paths keep finalized movement pending until the exact customer-ledger assertion is recorded and labeled",
+          "status": "PASS"
+        },
+        {
+          "name": "one obligation matches two distinct finalized payouts exactly without premature fulfillment after its first partial allocation",
+          "status": "PASS"
+        },
+        {
+          "name": "many obligations share one payment conservatively; fifty competing real HTTP allocations consume its last 100 units once with 49 atomic denials",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent exact obligation admission and allocation replays retain one immutable contract and reject changed economics",
+          "status": "PASS"
+        },
+        {
+          "name": "wrong recipient, token and direction retain finalized source facts but contribute no eligible business amount and require review",
+          "status": "PASS"
+        },
+        {
+          "name": "partial and overpayment policies are immutable explicit choices with exact remaining/excess units and no automatic refund or credit",
+          "status": "PASS"
+        },
+        {
+          "name": "first-retained source timestamps enforce late/deadline policy without inventing native settlement times or silently accepting late money",
+          "status": "PASS"
+        },
+        {
+          "name": "an authenticated customer assertion cannot finalize a pending source and becomes stale when later chain evidence changes",
+          "status": "PASS"
+        },
+        {
+          "name": "failed and unknown payouts remain distinct; original-identity recovery needs a fresh customer assertion and creates no second dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "conflicting source finality immediately withdraws fulfillment and restoring source state cannot resurrect the old customer assertion",
+          "status": "PASS"
+        },
+        {
+          "name": "invoice disputes override fulfillment; resolution cannot override a rejected assertion, and corrections append immutable assertion revisions",
+          "status": "PASS"
+        },
+        {
+          "name": "checkout-linked incoming obligations on all three assets require exact destination/asset/amount and retained registered finality before ledger acknowledgement",
+          "status": "PASS"
+        },
+        {
+          "name": "collection source holds withdraw business completion immediately and resuming requires a new assertion over the current retained assessment",
+          "status": "PASS"
+        },
+        {
+          "name": "Base uint256-scale obligations and allocations preserve exact decimal strings through matching, assertions and serialized evidence",
+          "status": "PASS"
+        },
+        {
+          "name": "all roles retain isolated reads, finance acknowledgements require permitted MFA humans, scoped keys cannot assert/dispute, and sandbox truth stays separate",
+          "status": "PASS"
+        },
+        {
+          "name": "a retained CCTP source burn cannot masquerade as a recipient payout or satisfy a business obligation",
+          "status": "PASS"
+        },
+        {
+          "name": "immutable contracts, allocations, customer assertions and decision digests retain source attribution without manufacturing independent or settled claims",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 18,
+      "elapsed_seconds": 651.02,
+      "script_sha256": "8a4f8b31275dde9979efe29af716126706da76f902b6439dea71e5255af1875c",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 27,
+      "module": "check_v2_m27",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "separate issuer key, explicit as-of trust boundary, revision checks and strict receipt requests",
+          "status": "PASS"
+        },
+        {
+          "name": "all three asset paths issue signatures, independently check customer/provider proofs and export exact uint256 and formula-safe CSV",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent request replay keeps one immutable receipt; explicit later statements do not create payment dispatches",
+          "status": "PASS"
+        },
+        {
+          "name": "offline verifier rejects amount, chain, transaction, signer evidence, trust, CSV, context and anchor tampering, including a re-signed invalid source",
+          "status": "PASS"
+        },
+        {
+          "name": "later disputes mark prior receipts stale without changing their signed bytes; fresh statements retain the disputed outcome",
+          "status": "PASS"
+        },
+        {
+          "name": "lost signing acknowledgement recovers the original signature; unissued and actual worker-crash outcomes remain unknown with lookup only",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles can inspect exports, auditors cannot issue, tenants are isolated and revoked queued integration authority blocks signing",
+          "status": "PASS"
+        },
+        {
+          "name": "unallocated, expired, partial, excess, late, wrong-recipient and unsigned pending evidence remains incomplete or reviewable in independently checked receipts",
+          "status": "PASS"
+        },
+        {
+          "name": "complete evidence over the history bound fails atomically without signing a silently truncated bundle",
+          "status": "PASS"
+        },
+        {
+          "name": "enabled risk snapshots retain original digests and internal simulation provenance without becoming vendor or compliance attestations",
+          "status": "PASS"
+        },
+        {
+          "name": "a regular auditor reconstructs thirty signed order, payout and sweep outcomes with original source traces, exact money and three distinct business states",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards preserve signed statements, source facts and decision events; each retained event digest matches its bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "sandbox issuer, environment, tenant and externally pinned key remain separate",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 13,
+      "elapsed_seconds": 375.53,
+      "script_sha256": "b97304ca8573fc30d3f2a7251a472d8f4df65f85ef1cd79b8a17be4d48972fef",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 28,
+      "module": "check_v2_m28",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "strict case scope, no financial overrides, revision fencing and concurrent immutable case admission",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_ack_loss",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_absent",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_worker_crash",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_pending",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_failed",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab payout_reorg",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab signer_rejection",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab sponsor_denial",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab cctp_delayed_attestation",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab sweep_unknown",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab webhook_ack_loss",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab outbox_replay",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab indexer_gap",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab rpc_outage",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab receipt_ack_loss",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab receipt_absent",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab manual_exception",
+          "status": "PASS"
+        },
+        {
+          "name": "Failure Lab resolved_source_changes",
+          "status": "PASS"
+        },
+        {
+          "name": "all roles retain isolated evidence reads, writes require MFA humans, assignment is authorized and original evidence is immutable",
+          "status": "PASS"
+        },
+        {
+          "name": "separate sandbox recovers its own USDT intent without local tenant crossover",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 21,
+      "elapsed_seconds": 325.45,
+      "script_sha256": "c88cbaa21cbd72c8254d6370affcb3c9c394e6610198e4404c28dcdff9a8642e",
+      "supersedes_initial_failure": false
+    },
+    {
+      "milestone": 29,
+      "module": "check_v2_m29",
+      "status": "PASS",
+      "run": "2026-11-19",
+      "checks": [
+        {
+          "name": "free sandbox, explicit illustrative versions, isolated receivable ledger and strict production/price boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical finalized payouts receive unique source IDs, exact policy snapshots and one shared monthly meter allowance",
+          "status": "PASS"
+        },
+        {
+          "name": "mid-cycle price/tax change affects future recognition only and does not reset earlier included units",
+          "status": "PASS"
+        },
+        {
+          "name": "10000 retained canonical event replays preserve identical usage, source prices and eligible charge count",
+          "status": "PASS"
+        },
+        {
+          "name": "incoming deposits, checkout, destinations, wallets and issuer evidence meter canonically while an unknown payout stays unbilled",
+          "status": "PASS"
+        },
+        {
+          "name": "invoice close freezes original line/source/price evidence, replays the same identity and independently recomputes each smallest currency unit",
+          "status": "PASS"
+        },
+        {
+          "name": "double-entry invoice journals balance exactly and usage/ledger CSV exports match their raw-byte commitments",
+          "status": "PASS"
+        },
+        {
+          "name": "credit notes and dispute decisions append history without rewriting issued invoices, token principal or prior tax",
+          "status": "PASS"
+        },
+        {
+          "name": "overdue pauses new intents even after downgrade, while original payout recovery, receipts, disputes and exports remain available",
+          "status": "PASS"
+        },
+        {
+          "name": "lost collection acknowledgement retains one original attempt and blocks recollection or credit races without marking the invoice paid",
+          "status": "PASS"
+        },
+        {
+          "name": "forged, stale, cross-environment, mismatched-amount and false-live callbacks fail, and an unpaid invoice cannot become paid without verified provider evidence",
+          "status": "PASS"
+        },
+        {
+          "name": "lookup redelivers the original authenticated provider event; replay and late contradictory events cannot duplicate cash entries or rewrite paid history",
+          "status": "PASS"
+        },
+        {
+          "name": "a recovered late completion appears once on a supplemental invoice; cumulative base proration and HTTP success without callback never duplicate or invent payment",
+          "status": "PASS"
+        },
+        {
+          "name": "authoritative decline permits a new collection attempt while retaining both attempts and exactly one successful fixture effect",
+          "status": "PASS"
+        },
+        {
+          "name": "revoked queued finance authority blocks provider dispatch; an authorized replacement request retains the blocked attempt and one successful collection",
+          "status": "PASS"
+        },
+        {
+          "name": "absent, pending and crashed provider dispatch stays unknown without a paid invoice, blind retry or new economic collection",
+          "status": "PASS"
+        },
+        {
+          "name": "canonical admission atomically enforces quota under concurrent distinct requests and 100 exact retries, with no plan-change reset",
+          "status": "PASS"
+        },
+        {
+          "name": "a settled treasury sweep meters its logical proposal once and excludes its underlying ordinary payout charge",
+          "status": "PASS"
+        },
+        {
+          "name": "completed CCTP meters the logical transfer once and excludes its original source burn from ordinary payout fees",
+          "status": "PASS"
+        },
+        {
+          "name": "sponsorship keeps exact modeled native cost units separate from contracted fixture fees and never invents FX or principal deductions",
+          "status": "PASS"
+        },
+        {
+          "name": "all seven roles and scoped read-only keys retain tenant-isolated billing reads; mutation requires owner/admin/finance MFA and revocation is immediate",
+          "status": "PASS"
+        },
+        {
+          "name": "database guards retain issued history, paid state and balanced journals and reject unbalanced or rewritten accounting evidence",
+          "status": "PASS"
+        },
+        {
+          "name": "separate sandbox authenticates its own fixture PSP payment and rejects local invoice access and the local provider MAC key",
+          "status": "PASS"
+        }
+      ],
+      "check_groups": 23,
+      "elapsed_seconds": 475.02,
+      "script_sha256": "6f5136c7cf489a5e7f060d701e7fd697e2b327065f0c9a2de8a2c6dff9883958",
+      "supersedes_initial_failure": false
+    }
+  ],
+  "cleanup": [
+    {
+      "project": "azums-reliability-2026-11-19-local",
+      "containers_stopped": true,
+      "volumes_retained": true
+    },
+    {
+      "project": "azums-reliability-2026-11-19-sandbox",
+      "containers_stopped": true,
+      "volumes_retained": true
+    },
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-local",
+      "containers_stopped": true,
+      "volumes_retained": true
+    },
+    {
+      "project": "azums-reliability-2026-11-20-expiry-retest-sandbox",
+      "containers_stopped": true,
+      "volumes_retained": true
+    }
+  ],
+  "started_at_utc": "2026-11-19T22:25:43.664622+00:00",
+  "finished_at_utc": "2026-11-20T00:09:26.084023+00:00",
+  "started_at_lagos": "2026-11-19T23:25:43.664622+01:00",
+  "finished_at_lagos": "2026-11-20T01:09:26.084023+01:00"
+}

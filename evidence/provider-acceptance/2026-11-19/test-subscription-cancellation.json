@@ -1,0 +1,14 @@
+{
+  "scope": "AUTHORIZED_EXTERNAL_TEST_ARTIFACT_CANCELLATION_NOT_BACKEND_ENTITLEMENT_WRITE",
+  "test_only": true,
+  "checkout_id": "7e8342b5-f518-4933-a15a-0c9266b6896a",
+  "provider_status": "non-renewing",
+  "cancellation_confirmed": true,
+  "expected_minor": "13392111",
+  "observed_renewal_minor": "13392100",
+  "currency": "NGN",
+  "new_subscription_created": false,
+  "backend_financial_records_written": false,
+  "provider_authorization_secrets_disclosed": false,
+  "recorded_at": "2026-11-19T09:43:14.932373+00:00"
+}

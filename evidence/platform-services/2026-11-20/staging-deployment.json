@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_DEPLOYMENT_AND_PRESERVATION",
+  "source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+  "deployment": {
+    "status": "PASS",
+    "scope": "STAGING_SERVICE_CATALOGUE_AND_AUTHENTICATED_READ_VIEWS",
+    "release": "real_20261120T083817Z_f0da82f4",
+    "source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+    "frontend_source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+    "backend_source_commit": "f0da82f4e400a3a95c61eced3df23cda8cdf95c8",
+    "backend_image": "sha256:ccbe361aa6409bba23482bc4b1d95ca914699fe29c31119b0b17d0cb179cab28",
+    "renderer_image": "sha256:a1e4d6f1e4bd9d014f2e90926b480c683f9ece18b4d4f92467c6f0f124e26d59",
+    "previous_release": "real_20261120T055703Z_436b5aa1",
+    "production_unchanged": true,
+    "migration_count": 41,
+    "old_migration_checksums_preserved": true,
+    "original_financial_values_and_states_unchanged": true,
+    "verification_scheduler_timestamps_excluded_from_fingerprint": true,
+    "billing_and_provider_flags_preserved": true,
+    "manual_enrollment_scope_armed": false,
+    "turnkey_oneoff_armed": false,
+    "worker_heartbeats": [
+      {
+        "fresh": true,
+        "detail": "poll_complete",
+        "service": "payment-worker",
+        "success": true
+      },
+      {
+        "fresh": true,
+        "detail": "poll_complete",
+        "service": "mail-worker",
+        "success": true
+      },
+      {
+        "fresh": true,
+        "detail": "no_wallets_due",
+        "service": "native-observer",
+        "success": true
+      }
+    ],
+    "independent_watchdog_active": true,
+    "backup_sha256": "145e1100613cf0f672fc37125bb088ea9bea99ef3da5fba76dbc51808f9bf65b",
+    "backup_restored_in_network_isolated_disposable_container": true,
+    "backup_comparison_tables": {
+      "native_wallet_accounts": true,
+      "native_wallet_enrollments": true,
+      "native_wallet_observations": true,
+      "turnkey_oneoff_creations": true,
+      "turnkey_oneoff_events": true,
+      "turnkey_oneoff_resolutions": true,
+      "commercial_checkouts": true,
+      "commercial_payment_receipts": true,
+      "commercial_access_grants": true,
+      "commercial_access_revocations": true,
+      "commercial_payment_journals": true,
+      "commercial_payment_entries": true,
+      "commercial_subscriptions": true,
+      "commercial_subscription_dispatches": true,
+      "commercial_subscription_invoices": true,
+      "commercial_unaccepted_subscription_closures": true,
+      "payouts": true,
+      "payment_orders": true,
+      "iam_staff_access": true
+    },
+    "backup_verifier_removed": true,
+    "full_disaster_recovery_drill_performed": false,
+    "initial_health_check_correction": "Public ingress intentionally hides /health; verified internal readiness without changing ingress.",
+    "updated_at": "2026-11-20T08:51:58.413804+00:00"
+  },
+  "final_counts": {
+    "native_wallet_accounts": 0,
+    "native_wallet_enrollments": 2,
+    "turnkey_oneoff_creations": 1,
+    "turnkey_oneoff_resolutions": 0,
+    "commercial_payment_receipts": 1,
+    "commercial_subscriptions": 0,
+    "commercial_subscription_invoices": 0
+  },
+  "closed_original_guard_preserved": true,
+  "read_only_checks": true,
+  "recorded_at": "2026-11-20T08:53:04.560234+00:00",
+  "public_production_contract_unchanged": true,
+  "public_production_contract_sha256": "9ed92bc7b01fd252bc78fe16ad3e4116c7843c39b3c187c68ce1f0af8c73de49"
+}

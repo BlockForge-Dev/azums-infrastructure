@@ -1,0 +1,15 @@
+# Local cross-chain parent outcomes and Base original-operation boundaries
+
+**Full local implementation and the full twelve-area acceptance list remain incomplete.** No push, VPS, wallet creation, account deployment, funding or financial provider request occurred.
+
+Source fingerprint: `2e85b0c5d25698c42594e3f54eedcb3051e0af8ca4e62c1b59d0d1fe396c7684`. Base commit: `1e011868d8198afb5e3aa5072ab49f6204822e16` on `engineering/local-financial-acceptance`. [Validation](validation.json) binds the exact private source archive and its checksum.
+
+This source passes 241 regular Rust tests, fourteen backend gates with four separately exercised infrastructure tests, and four frontend gates with 133 frontend tests. Thirty actual Rust response documents validate against OpenAPI. Cached dependency auditing reports zero vulnerabilities and no ignored advisories; registry/advisory metadata were not refreshed.
+
+Migration 0058 adds cross-chain parent snapshots to the existing evidence issuer and attributed assertion journal. Receipts compare the net destination result with the minimum net obligation after the approved protocol-fee allowance. Both original observations, conserved principal, route, transaction identities, source archives and digest bindings are required for a completed receipt. Internal legs and foreign-tenant sources cannot become ordinary payment receipts. Previously signed snapshots survive later assertions and unavailable recovery keys. Customer activity, outcomes and recovery retain one economic parent and exclude zero-amount internal legs from payment counts. The existing Lovable dialog consumes actual Rust response data.
+
+Base provider protocols now retain an authenticated original customer-signed UserOperation under its exact tenant/transfer/hash context. Read-only reconciliation decodes the original canonical v0.7 bundle and checks ordered EntryPoint events, inclusion code/finality, exact token effects and paymaster costs. Shared bundle identities, reverted operations, exhausted prefund, changed signatures, malformed ABI and archive tampering are tested. These vectors do not activate Base signing, sponsorship or financial execution.
+
+A network-isolated restore of financial QA `6dcb97b6ce95` preserves 195 tables/sequences, immutable financial/source guards, 5 authenticated source archives and 3 independently verified company receipts. This uses the same migration/implementation increment as the final financial regression, with separate disposable test identities. The one isolated drill took 175.955 seconds; it establishes no production recovery target.
+
+Remaining software work includes Base financial admission/budgets/customer signing/bundler execution, CCTP customer admission/preflight/signing/dispatch/attestation orchestration, accepted-network financial screening and native USDT. Genuine customer/device/funded/provider/commercial/production acceptance remains separate. See [Base integration](../../../../docs/native-base-paymaster.md), [CCTP integration](../../../../docs/native-cctp-integration.md) and [the full matrix](../../../../docs/local-financial-acceptance.md).

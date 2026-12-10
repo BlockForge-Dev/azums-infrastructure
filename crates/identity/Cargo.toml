@@ -30,5 +30,11 @@ sha1 = "=0.10.6"
 data-encoding = "=2.11.1"
 tracing.workspace = true
 
+[dev-dependencies]
+azums-providers = { workspace = true, features = ["local-lab"] }
+secp256k1.workspace = true
+ring.workspace = true
+ciborium.workspace = true
+
 [lints]
 workspace = true

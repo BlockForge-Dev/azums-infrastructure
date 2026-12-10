@@ -1,0 +1,17 @@
+{
+  "files_sha256": {
+    "README.md": "f34cb4127e8b5d53e96ece11b952995d4cce160e079eafe9e3308dd81414dc48",
+    "chrome-persistence-result.json": "ede1cc133b4ad073ae44e5c7d090c6a45915969e1a211c9df9aeaac595cda397",
+    "database-authority.json": "c25871c35eebdf979e86696a7dd6d418bcd7dbe1db053b3c23f9014c7bc6811e",
+    "frontend-gates.json": "5de4ea4e9e11e44c604dd1e1f11a1f78d9625cc51dd528b1e21bdbd0e783bba2",
+    "migration-storage-result.json": "e721ac985e58ac625d86e3c0ec59dc5bb2cb83aac7eb610dba47bd09feca5342",
+    "provider-unit-result.json": "42d29103d548b5164bcd8d1bb20667cc470e3c9734ce3ac0b13f8c850a4e7ecc",
+    "rust-gates.json": "00e54c94c81362a76efe110955f2754712356770f52c47fa8a5d862a2d55abb3",
+    "source-hashes.json": "a0a1fee3266721e08e97a71c7259e1361f2313358fe773516ae232fdfc9da9d6",
+    "validation-summary.json": "99ebec03038c0b867885209c1b12c7b4cf736d7e310b07da96f7ec1d1c86b056",
+    "wallet-flow-result.json": "f6c430bbc812072978e119d6fc0941d87cbd955384369c548af6a9ff8b4872d7",
+    "wallet-flow-wire.json": "dc1e1e2ca7ab499e281ceb17fea026abd5c313f0b13636cac5717c041e956172"
+  },
+  "scope": "LOCAL_CUSTOMER_BROWSER_KEY_WALLET_SOFTWARE_ACCEPTANCE",
+  "status": "PASS_LOCAL_ONLY"
+}

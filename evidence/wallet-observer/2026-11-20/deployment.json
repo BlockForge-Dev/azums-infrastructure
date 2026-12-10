@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_NATIVE_OBSERVER_SCHEDULING",
+  "release": "real_20261120T022330Z_021a7f5a",
+  "source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "infrastructure_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "frontend_source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "backend_source_commit": "021a7f5a289a52390fbd4f4bdf48c6910148de8d",
+  "backend_image": "sha256:36fa3224fb823e1c116169a9e03c49baf7930c21a54b6d6e1cd5e0738c706879",
+  "renderer_image": "sha256:58e1252aee867bf85b64a64a6832f2cc461d37a97c2a98f33d3fdcc4eae52870",
+  "previous_release": "real_20261119T160314Z_0ec34928",
+  "production_unchanged": true,
+  "staging_postgres_container_unchanged": true,
+  "old_migration_checksums_preserved": true,
+  "migration_count": 41,
+  "migration_versions_added": [
+    41
+  ],
+  "original_financial_values_and_states_unchanged": true,
+  "verification_scheduler_timestamps_excluded_from_fingerprint": true,
+  "staff_grants_and_authentication_unchanged": true,
+  "paystack_test_checkout_enabled": false,
+  "billing_flags_preserved": true,
+  "turnkey_oneoff_armed": false,
+  "worker_heartbeats": [
+    {
+      "code": "no_wallets_due",
+      "fresh": true,
+      "service": "native-observer",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "payment-worker",
+      "success": true
+    },
+    {
+      "code": "poll_complete",
+      "fresh": true,
+      "service": "mail-worker",
+      "success": true
+    }
+  ],
+  "independent_watchdog_active": true,
+  "manual_enrollment_scope_armed": false,
+  "native_observer_readonly": true,
+  "anchain_secret_mounted_readonly": true,
+  "automatic_anchain_queries": false,
+  "backup_sha256": "0f4c014c727da09fed9579dabbae445cd79036591576975e9b717dbb16a5b85a",
+  "backup_archive_listing_verified": true,
+  "full_backup_restore_drill_performed": false,
+  "updated_at": "2026-11-20T02:36:21.835795+00:00"
+}

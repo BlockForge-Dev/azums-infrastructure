@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
-import { resolve as pathResolve } from "node:path";
+import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import { contract, validate } from "./contract";
 it("decodes the retained actual M30 HTTP wires using the same browser validator", () => {
-  const file = pathResolve("../../evidence/v2/m30/developer-scenarios.json");
+  const file = resolve(
+    __dirname,
+    "../../../../evidence/v2/m30/developer-scenarios.json",
+  );
   const data = JSON.parse(readFileSync(file, "utf8")) as {
     wires: {
       path: string;

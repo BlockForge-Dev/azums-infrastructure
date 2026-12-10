@@ -1,0 +1,271 @@
+{
+  "status": "PASS_EXECUTED_LOCAL_CHECKS",
+  "scope": "RSG01_LOCAL_REVIEW_NOT_PRODUCTION_CERTIFICATION",
+  "gate_folder": ".local\\rsg01\\final-642483388ca1",
+  "qa_run": "aa6a98723565",
+  "base_commit": "1e011868d8198afb5e3aa5072ab49f6204822e16",
+  "source_files": 825,
+  "source_fingerprint": "0075290cde58d052c1196bf2b6ccc36a5476c0fa1888a93df0e9c946a0ad90b4",
+  "stages": [
+    {
+      "stage": "format",
+      "exit_code": 0,
+      "elapsed_seconds": 7.342,
+      "source_unchanged": true
+    },
+    {
+      "stage": "native_route_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 0.981,
+      "source_unchanged": true
+    },
+    {
+      "stage": "rust",
+      "exit_code": 0,
+      "elapsed_seconds": 160.422,
+      "source_unchanged": true
+    },
+    {
+      "stage": "clippy",
+      "exit_code": 0,
+      "elapsed_seconds": 5.881,
+      "source_unchanged": true
+    },
+    {
+      "stage": "normal_build",
+      "exit_code": 0,
+      "elapsed_seconds": 23.275,
+      "source_unchanged": true
+    },
+    {
+      "stage": "sdk_build",
+      "exit_code": 0,
+      "elapsed_seconds": 5.706,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial",
+      "exit_code": 0,
+      "elapsed_seconds": 203.159,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_process",
+      "exit_code": 0,
+      "elapsed_seconds": 108.262,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_writes",
+      "exit_code": 0,
+      "elapsed_seconds": 396.024,
+      "source_unchanged": true
+    },
+    {
+      "stage": "staff",
+      "exit_code": 0,
+      "elapsed_seconds": 32.831,
+      "source_unchanged": true
+    },
+    {
+      "stage": "observer",
+      "exit_code": 0,
+      "elapsed_seconds": 19.642,
+      "source_unchanged": true
+    },
+    {
+      "stage": "webhook_tls",
+      "exit_code": 0,
+      "elapsed_seconds": 43.55,
+      "source_unchanged": true
+    },
+    {
+      "stage": "smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 70.901,
+      "source_unchanged": true
+    },
+    {
+      "stage": "mfa_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 52.316,
+      "source_unchanged": true
+    },
+    {
+      "stage": "website_smtp",
+      "exit_code": 0,
+      "elapsed_seconds": 97.342,
+      "source_unchanged": true
+    },
+    {
+      "stage": "audit",
+      "exit_code": 0,
+      "elapsed_seconds": 3.83,
+      "source_unchanged": true
+    },
+    {
+      "stage": "commercial_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 1.641,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_contract",
+      "exit_code": 0,
+      "elapsed_seconds": 2.045,
+      "source_unchanged": true
+    },
+    {
+      "stage": "default_feature_boundary",
+      "exit_code": 0,
+      "elapsed_seconds": 58.234,
+      "source_unchanged": true
+    },
+    {
+      "stage": "typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 41.031,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_tests",
+      "exit_code": 0,
+      "elapsed_seconds": 199.767,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_lint",
+      "exit_code": 0,
+      "elapsed_seconds": 22.228,
+      "source_unchanged": true
+    },
+    {
+      "stage": "frontend_build",
+      "exit_code": 0,
+      "elapsed_seconds": 32.306,
+      "source_unchanged": true
+    },
+    {
+      "stage": "sdk_typescript",
+      "exit_code": 0,
+      "elapsed_seconds": 4.415,
+      "source_unchanged": true
+    },
+    {
+      "stage": "financial_restore",
+      "exit_code": 0,
+      "elapsed_seconds": 73.17,
+      "source_unchanged": true
+    },
+    {
+      "stage": "durability",
+      "exit_code": 0,
+      "elapsed_seconds": 53.117,
+      "source_unchanged": true
+    },
+    {
+      "stage": "resource_exhaustion",
+      "exit_code": 0,
+      "elapsed_seconds": 66.55,
+      "source_unchanged": true
+    },
+    {
+      "stage": "runtime_capacity_soak",
+      "exit_code": 0,
+      "elapsed_seconds": 655.437,
+      "source_unchanged": true
+    },
+    {
+      "stage": "credential_scan",
+      "exit_code": 0,
+      "elapsed_seconds": 56.878,
+      "source_unchanged": true
+    }
+  ],
+  "durability_folder": ".local\\rsg01\\durability-7e807f1905a5",
+  "runtime_folder": ".local\\rsg01\\runtime-bbbaec95a6f6",
+  "restore_validation": ".local\\commercial-qa\\aa6a98723565\\restore-0cf1cc12fbb1\\validation.json",
+  "real_provider_requests": 0,
+  "real_funds_moved": false,
+  "pushed": false,
+  "vps_used": false,
+  "full_RSG01_certified": false,
+  "production_approved": false,
+  "evidence_reused": false,
+  "supplemental_qa_folders": {
+    "process": ".local\\commercial-qa\\6f3bb0662582",
+    "writes": ".local\\commercial-qa\\a7655cb82423"
+  },
+  "resource_fault_folder": ".local\\rsg01\\resources-ba1c66a08851",
+  "rust_tests_passed": 274,
+  "frontend_tests_passed": 164,
+  "source_archive_sha256": "bbc67e80724511dda7b39dd21633fd26f63ed3ef45abcadce7720929db4909cd",
+  "source_archive": ".local\\rsg01-checkpoints\\0075290cde58d052c1196bf2b6ccc36a5476c0fa1888a93df0e9c946a0ad90b4.zip",
+  "remaining_local_gaps": [
+    {
+      "id": "RSG-G03",
+      "phase": 9,
+      "requirement": "Production workload saturation and every module/indexer backlog",
+      "finding": "Financial write profiles at 1/2/4 concurrent complete workflows retain per-module latency; signed queues drain 20/300/2500 deliveries with durable lost-ack deduplication. These bounded local profiles do not establish sustained hosted financial TPS or every independent indexer/provider backlog limit."
+    },
+    {
+      "id": "RSG-G05",
+      "phase": 11,
+      "requirement": "Long-horizon growth, archival and leak certification",
+      "finding": "A ten-minute soak grows synthetic history from 10000 toward 50000 events and samples resource/connection/WAL behavior. Long-run leak freedom, production retention and archival policy are not certified by this bounded observation."
+    }
+  ],
+  "frontend_lint_warning_count": 20,
+  "verdicts": [
+    {
+      "area": "Functional correctness",
+      "verdict": "PASS",
+      "scope": "Recorded positive/negative workflows and final Rust/frontend/contract checks."
+    },
+    {
+      "area": "Financial correctness",
+      "verdict": "PASS",
+      "scope": "Exact amounts, source conservation, original effects and canonical usage in executed local scenarios."
+    },
+    {
+      "area": "Concurrency and idempotency",
+      "verdict": "PASS",
+      "scope": "Recorded duplicate/conflict/lease races and durable receiver deduplication."
+    },
+    {
+      "area": "Failure resilience",
+      "verdict": "CONDITIONAL PASS",
+      "scope": "OS crash, provider faults and resource failures passed at named boundaries; not exhaustive state-space certification."
+    },
+    {
+      "area": "Data durability and recovery",
+      "verdict": "PASS",
+      "scope": "All current public tables/sequences and independently verified receipts restored; resource-fault fingerprints preserved."
+    },
+    {
+      "area": "Security and tenant isolation",
+      "verdict": "PASS",
+      "scope": "Recorded tenant/audience/grant/MFA/revocation, malicious-input and credential/default-build checks."
+    },
+    {
+      "area": "Scalability under measured local workloads",
+      "verdict": "CONDITIONAL PASS",
+      "scope": "Read bursts, concurrent funded handler workflows and queue profiles measured; no production TPS claim."
+    },
+    {
+      "area": "Operational observability",
+      "verdict": "CONDITIONAL PASS",
+      "scope": "Local records, process samples and incident runbooks; hosted alerts/on-call not tested."
+    },
+    {
+      "area": "Local acceptance readiness",
+      "verdict": "CONDITIONAL PASS",
+      "scope": "All executed final stages pass; bounded workload and unexecuted-case limitations remain explicit."
+    },
+    {
+      "area": "External integration and production readiness",
+      "verdict": "NOT TESTED",
+      "scope": "Local simulation cannot accept real wallets, vendors, official USDT or production operation."
+    }
+  ]
+}

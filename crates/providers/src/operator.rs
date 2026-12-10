@@ -6,6 +6,72 @@ use std::path::Path;
 
 pub async fn run(args: Vec<String>) -> Result<()> {
     match args.first().map(String::as_str) {
+        Some("receipt-keygen") if args.len() == 2 => {
+            let key = crate::native_receipts::Issuer::generate(Path::new(&args[1]))?;
+            println!(
+                "Company staging receipt issuer public key: {key}. No wallet authority granted."
+            );
+            Ok(())
+        }
+        Some("inspect-passkey-plan") if args.len() == 3 => {
+            use std::io::Write;
+            let raw = std::fs::read(&args[1]).map_err(|_| "retained public plan unavailable")?;
+            if raw.len() > 32768 {
+                return Err("bounded public plan required");
+            }
+            let plan: serde_json::Value =
+                serde_json::from_slice(&raw).map_err(|_| "invalid public plan")?;
+            let auth = &plan["parameters"]["rootUsers"][0]["authenticators"][0];
+            let attestation: crate::passkey::Attestation =
+                serde_json::from_value(auth["attestation"].clone())
+                    .map_err(|_| "public registration missing")?;
+            let challenge = crate::native::unhex(
+                auth["challenge"]
+                    .as_str()
+                    .ok_or("registration challenge missing")?,
+            )?;
+            let key = attestation.public_credential(
+                &data_encoding::BASE64URL_NOPAD.encode(&challenge),
+                "https://staging.getazums.com",
+            )?;
+            let report = json!({"status":"PASS","scope":"RETAINED_PUBLIC_REGISTRATION_VALIDATION_ONLY","public_key_sha256":crate::digest(&key.public_key),"registration_sha256":crate::digest(attestation.registration_json()?.as_bytes()),"authenticator_counter":key.counter,"backup_eligible":key.backup_eligible,"customer_possession_proven":false,"provider_wallet_created":false,"provider_requests":0,"wallet_acceptance_complete":false});
+            let mut options = std::fs::OpenOptions::new();
+            options.create_new(true).write(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                options.mode(0o600);
+            }
+            let mut file = options
+                .open(&args[2])
+                .map_err(|_| "new private report path required")?;
+            file.write_all(
+                &serde_json::to_vec_pretty(&report).map_err(|_| "report encoding failed")?,
+            )
+            .map_err(|_| "report write failed")?;
+            println!(
+                "Retained public registration passed; no device, provider or financial operation performed."
+            );
+            Ok(())
+        }
+        Some("anchain-score") if args.len() == 5 => {
+            let provider = crate::anchain::Anchain::load("staging", Path::new(&args[1]))?;
+            let protocol: crate::anchain::Protocol = serde_json::from_value(json!(args[2]))
+                .map_err(|_| "explicit supported mainnet intelligence protocol required")?;
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_err(|_| "system clock unavailable")?
+                .as_secs();
+            let value = provider.score(protocol, &args[3], now).await?;
+            save_report(
+                Path::new(&args[4]),
+                &serde_json::to_value(value).map_err(|_| "intelligence encoding unavailable")?,
+            )?;
+            println!(
+                "Provider intelligence saved privately. No financial clearance, signing, transfer or testnet substitution."
+            );
+            Ok(())
+        }
         Some("wallet-balances") if args.len() == 5 => {
             let provider = Alchemy::load("staging", Path::new(&args[1]))?;
             let sol = provider

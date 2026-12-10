@@ -56,7 +56,7 @@ def validate(policy, finance):
 
 def public_observation():
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    files = {'/site': 'apps/website/index.html', '/assets/website.js': 'apps/website/website.js', '/developers': 'apps/developer/index.html'}
+    files = {'/site': 'tests/fixtures/legacy-web/website/index.html', '/assets/website.js': 'tests/fixtures/legacy-web/website/website.js', '/developers': 'tests/fixtures/legacy-web/developer/index.html'}
     hashes = {}
     for url, name in files.items():
         with opener.open('http://127.0.0.1:18080' + url, timeout=10) as response:
@@ -64,8 +64,8 @@ def public_observation():
             raw = response.read()
         require(raw == (ROOT / name).read_bytes(), 'Served public bytes differ from checked local source')
         hashes[url] = sha(raw)
-    site = (ROOT / 'apps/website/index.html').read_text(encoding='utf-8')
-    routes = (ROOT / 'apps/website/website.js').read_text(encoding='utf-8')
+    site = (ROOT / 'tests/fixtures/legacy-web/website/index.html').read_text(encoding='utf-8')
+    routes = (ROOT / 'tests/fixtures/legacy-web/website/website.js').read_text(encoding='utf-8')
     require('live financial paths are not enabled' in site and 'USDT never uses CCTP' in routes and 'EOA gasless transfers are not assumed' in routes, 'Expected sandbox/route disclosures missing')
     return {'served_local_sha256': hashes, 'scope': 'EXACT_LOCAL_COPY_AND_SELECTED_EXPLICIT_DISCLOSURES', 'comprehensive_legal_or_marketing_approval': False, 'hosted_status_page_verified': False}
 

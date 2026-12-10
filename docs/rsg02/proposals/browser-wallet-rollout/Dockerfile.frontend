@@ -1,0 +1,17 @@
+# Only verified, credential-free compiled presentation enters this context.
+ARG NODE_BASE=node:24.10.0-bookworm-slim@sha256:b8d2197aff9129d16c801a3e3e1b2a873c4946480f5a310f38056df2268c38d9
+FROM ${NODE_BASE}
+ARG SOURCE_FINGERPRINT
+ARG SCHEMA_VERSION
+LABEL org.opencontainers.image.title="Azums Lovable browser-wallet staging presentation" \
+      org.opencontainers.image.revision="source-sha256:${SOURCE_FINGERPRINT}" \
+      com.azums.accepted-source="${SOURCE_FINGERPRINT}" \
+      com.azums.source-sha256="${SOURCE_FINGERPRINT}" \
+      com.azums.schema-version="${SCHEMA_VERSION}"
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 NITRO_HOST=0.0.0.0 NITRO_PORT=3000
+COPY --chown=node:node output/ .output/
+COPY --chown=node:node tools/ tools/
+USER node
+EXPOSE 3000
+CMD ["node", ".output/server/index.mjs"]

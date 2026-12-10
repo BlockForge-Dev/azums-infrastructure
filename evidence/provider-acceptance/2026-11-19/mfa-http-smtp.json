@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_REAL_AUTH_ENROLLMENT_AND_ONE_TIME_RECOVERY",
+  "checks": [
+    "real emailed verification precedes enrollment",
+    "server OTP URI matches account and actual seed",
+    "invalid OTP cannot activate MFA",
+    "valid OTP activates MFA and rotates session",
+    "confirmation replay cannot issue new codes or duplicate mail",
+    "setup confirmation email contains no seed URI or recovery code",
+    "active encrypted seed replaces pending enrollment",
+    "two concurrent uses of one recovery code succeed exactly once",
+    "recovery requires a password-authenticated session",
+    "used recovery code cannot be reused",
+    "another unused recovery code restores MFA access",
+    "runtime logs contain no enrollment or recovery secrets"
+  ],
+  "local_smtp_messages": 2,
+  "real_provider_messages": 0,
+  "live_databases_touched": false
+}

@@ -1,0 +1,29 @@
+{
+  "group": "mail",
+  "source_commit": "116f9bf3a138799858cfdee68bc960da617c4acc",
+  "started_at": "2026-11-19T22:10:19.333731+00:00",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/check_hosted_mail.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 134.51,
+      "status": "PASS",
+      "log": "mail-0.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_website_beta.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 52.99,
+      "status": "PASS",
+      "log": "mail-1.log"
+    }
+  ],
+  "status": "PASS",
+  "finished_at": "2026-11-19T22:13:26.829578+00:00"
+}

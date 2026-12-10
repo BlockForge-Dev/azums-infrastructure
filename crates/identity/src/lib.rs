@@ -7,9 +7,14 @@ mod paystack;
 mod paystack_client;
 mod paystack_model;
 mod paystack_operator;
+mod paystack_probe;
 pub mod pricing;
+mod subscription_closure;
+mod subscription_model;
+mod subscriptions;
 pub use paystack::run_worker as run_payment_worker;
 pub use paystack_operator::run as run_paystack_test_operator;
+pub use subscription_closure::run as run_unaccepted_subscription_closure;
 pub fn validate_commercial_configuration(config: &Config) -> std::result::Result<(), &'static str> {
     paystack_client::Paystack::load(config).map(|_| ())
 }
@@ -58,7 +63,14 @@ mod onboarding;
 mod payouts;
 pub use payouts::{fixture_network as payout_fixture_network, tick as payout_tick};
 mod integrations;
+mod provider_oneoff;
+mod services;
+mod staff_sections;
+mod wallet_continuation;
 mod website_leads;
+mod workflows;
+mod workspace_access;
+pub use provider_oneoff::run as run_provider_oneoff_operator;
 pub async fn integration_diagnostics(config: &Config) -> std::result::Result<Value, &'static str> {
     if config.environment != "staging" {
         return Err("integration diagnostics are staging-only");
@@ -75,7 +87,28 @@ mod signers;
 mod solana;
 pub use base::tick as base_tick;
 pub use solana::tick as solana_tick;
+mod capacity;
+mod manual_reconciliation;
+mod native_device_window;
+#[cfg(test)]
+mod reliability_properties;
+mod worker_health;
+pub use worker_health::run_native_observer;
+mod browser_oneoff;
+mod browser_wallet_provisioner;
+mod browser_wallets;
+pub use browser_oneoff::run as run_browser_oneoff_operator;
+pub use browser_wallet_provisioner::run as run_browser_wallet_provisioner;
+#[cfg(test)]
+mod local_financial_system;
+mod manual_wallets;
+mod native_financial;
+mod native_observer;
 mod native_wallets;
+#[cfg(test)]
+mod test_passkeys;
+mod wallet_ownership;
+mod wallet_provisioning;
 mod wallets;
 use axum::{
     Extension, Router,
@@ -105,7 +138,7 @@ pub struct IdentityState {
     pub pool: PgPool,
     pub config: Arc<Config>,
 }
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) struct Error(StatusCode, &'static str);
 type Result<T> = std::result::Result<T, Error>;
 impl From<db::Error> for Error {
@@ -428,7 +461,7 @@ async fn mail(
     recipient: &str,
     kind: &str,
     token: &str,
-) -> Result<()> {
+) -> Result<Uuid> {
     let id = Uuid::new_v4();
     let cipher = crypto::seal(
         &config.identity_key,
@@ -449,7 +482,24 @@ async fn mail(
             .execute(conn)
             .await?;
     }
-    Ok(())
+    Ok(id)
+}
+async fn billing_notice(conn: &mut PgConnection, config: &Config, recipient: &str) -> Result<Uuid> {
+    let id = Uuid::new_v4();
+    let cipher = crypto::seal(
+        &config.identity_key,
+        &format!("mail:{id}"),
+        b"billing-failure-notice-v1",
+    )
+    .map_err(|_| internal())?;
+    db::query("INSERT INTO iam_mail_outbox(id,recipient,kind,token_cipher) VALUES($1,$2,'billing_payment_failed',$3)").bind(id).bind(recipient).bind(cipher).execute(&mut *conn).await?;
+    if config.smtp_delivery {
+        db::query("INSERT INTO iam_mail_delivery(outbox_id) VALUES($1)")
+            .bind(id)
+            .execute(conn)
+            .await?;
+    }
+    Ok(id)
 }
 pub async fn local_mailbox(
     pool: &PgPool,
@@ -502,7 +552,26 @@ async fn password_work<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'sta
 
 pub fn router(state: IdentityState) -> Router {
     Router::new()
-        .route("/v1/organizations/{org}/wallet-enrollments", post(handle))
+        .route(
+            "/v1/organizations/{org}/wallet-provisioning/batches",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-provisioning/batches/{batch}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-provisioning/jobs/{job}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-provisioning/jobs/{job}/credential",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallet-enrollments",
+            get(handle).post(handle),
+        )
         .route(
             "/v1/organizations/{org}/wallet-enrollments/{enrollment}",
             get(handle),
@@ -616,10 +685,24 @@ pub fn router(state: IdentityState) -> Router {
         .route("/v1/internal/auth/mfa", post(handle))
         .route("/v1/internal/auth/logout", post(handle))
         .route("/v1/internal/session", get(handle))
+        .route(
+            "/v1/internal/organizations/{org}/restrictions",
+            get(handle).post(handle),
+        )
         .route("/v1/internal/overview", get(handle))
+        .route("/v1/internal/sections/{section}", get(handle))
         .route("/v1/public/beta-requests", post(handle))
         .route("/v1/internal/integrations", get(handle))
         .route("/v1/organizations/{org}/integrations", get(handle))
+        .route("/v1/organizations/{org}/services", get(handle))
+        .route("/v1/organizations/{org}/workflows", get(handle))
+        .route(
+            "/v1/organizations/{org}/workflows/page/{cursor}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/workflows/{kind}/{id}", get(handle))
+        .route("/v1/organizations/{org}/reliability", get(handle))
+        .route("/v1/organizations/{org}/access", get(handle))
         .route("/v1/auth/logout", post(handle))
         .route("/v1/auth/me", get(handle))
         .route("/v1/auth/verify-email", post(handle))
@@ -1000,6 +1083,236 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/treasury/events", get(handle))
         .route("/v1/checkout/{token}", get(handle))
+        .route("/v1/native-checkout/{token}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/fees",
+            post(handle),
+        )
+        .route(
+            "/v1/native-checkout/{token}/solana-pay",
+            get(handle).post(handle).options(solana_pay_options),
+        )
+        .route(
+            "/v1/organizations/{org}/native/policy",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/payouts/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signing-request",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/sign",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signature",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/dispatch",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/collections/{id}/observe",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/orders",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/orders/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/cross-chain",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/signing-request",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/attestation",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/attestation/retry",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/sign",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/signature",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/signing-reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/source/dispatch",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/signing-request",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/sign",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/signature",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/signing-reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/fees",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/cross-chain/{id}/destination/dispatch",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/native/gas", get(handle))
+        .route("/v1/organizations/{org}/native/gas/policy", post(handle))
+        .route(
+            "/v1/organizations/{org}/native/gas/base-accounts",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/gas/base", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/gas/base/policy",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/gas/base/payouts",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/gas/base/requests/{id}/close",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/compliance",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/compliance/{id}/reviews",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/native/records", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/treasury/policies",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/treasury/proposals/{id}/prepare",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/native/outcomes", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/outcomes/receipts/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/outcomes/{kind}/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/outcomes/{kind}/{id}/issue",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/outcomes/{kind}/{id}/assertions",
+            post(handle),
+        )
+        .route("/v1/organizations/{org}/native/billing", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/billing/invoices/{id}",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/billing/invoices",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/payouts/{id}/signing-reconcile",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks/{id}/replay",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/webhooks/{id}/disable",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/batches",
+            get(handle).post(handle),
+        )
+        .route("/v1/organizations/{org}/native/batches/{id}", get(handle))
+        .route(
+            "/v1/organizations/{org}/native/batches/{id}/items/{index}/prepare",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/treasury",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/native/treasury/{id}/sweep",
+            post(handle),
+        )
         .route(
             "/v1/organizations/{org}/obligations",
             get(handle).post(handle),
@@ -1129,8 +1442,37 @@ pub fn router(state: IdentityState) -> Router {
         )
         .route("/v1/organizations/{org}/webhooks/receipts", get(handle))
         .route("/v1/organizations/{org}/wallets/capabilities", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/subscription-offers",
+            get(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscription-quotes",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscription-quotes/{id}",
+            get(handle),
+        )
+        .route("/v1/organizations/{org}/billing/subscriptions", get(handle))
+        .route(
+            "/v1/organizations/{org}/billing/subscriptions/{id}/cancel",
+            post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/billing/subscriptions/{id}/reconcile",
+            post(handle),
+        )
         .route("/v1/organizations/{org}/wallets", get(handle).post(handle))
         .route("/v1/organizations/{org}/wallets/{wallet}", get(handle))
+        .route(
+            "/v1/organizations/{org}/wallets/{wallet}/ownership",
+            get(handle).post(handle),
+        )
+        .route(
+            "/v1/organizations/{org}/wallets/{wallet}/ownership-request",
+            post(handle),
+        )
         .route(
             "/v1/organizations/{org}/wallets/{wallet}/reconcile",
             post(handle),
@@ -1171,6 +1513,8 @@ async fn handle(
 ) -> Response {
     let method = request.method().clone();
     let path = request.uri().path().to_owned();
+    let public_solana_pay =
+        native_financial::enabled(&state.config) && native_financial::solana_pay::path(&path);
     let headers = request.headers().clone();
     let peer = request
         .extensions()
@@ -1204,9 +1548,14 @@ async fn handle(
                 ));
             }
         }
-        let implemented = staff::path(&path)
+        let implemented = (native_financial::enabled(&state.config)
+            && native_financial::path(&path))
+            || workspace_access::path(&path)
+            || staff::path(&path)
             || path == website_leads::PATH
             || integrations::path(&path)
+            || workflows::path(&path)
+            || wallet_provisioning::path(&path)
             || azums_platform::runtime::identity_path(&path)
             || paystack::path(&path)
             || native_wallets::enabled(&state.config) && native_wallets::path(&path);
@@ -1237,7 +1586,16 @@ async fn handle(
                 headers.get_all("x-azums-client-ip").iter().count() == 1,
             )
             .map_err(denied)?;
-        if method != Method::GET {
+        if public_solana_pay {
+            if headers.contains_key("authorization") {
+                return Err(denied(
+                    "public payer requests do not accept API credentials",
+                ));
+            }
+            let mut conn = state.pool.acquire().await?;
+            rate(&mut conn, &format!("native-public-payer:{peer}"), 10).await?;
+            rate(&mut conn, "native-public-payer:global", 120).await?;
+        } else if method != Method::GET {
             if headers
                 .get("origin")
                 .and_then(|h| h.to_str().ok())
@@ -1286,6 +1644,15 @@ async fn handle(
             rate(&mut conn, &format!("website-beta:{peer}"), 5).await?;
             rate(&mut conn, "website-beta:global", 30).await?;
         }
+        if method == Method::GET
+            && native_wallets::enabled(&state.config)
+            && let Some(org) = native_wallets::wallet_list_org(&path)
+            && let Some(query) = request.uri().query()
+        {
+            return native_wallets::list_with_query(&state, &headers, org, query)
+                .await
+                .map(ok);
+        }
         if (path.starts_with("/v1/auth/") || path.starts_with("/v1/internal/auth/"))
             && method != Method::GET
         {
@@ -1305,7 +1672,9 @@ async fn handle(
                         && (path.contains("/solana-indexer/") || path.contains("/base-indexer/"))
                 {
                     1048576
-                } else if path.split('/').nth(4) == Some("payout-batches") {
+                } else if path.split('/').nth(4) == Some("payout-batches")
+                    || wallet_provisioning::is_batch_collection(&path)
+                {
                     32768
                 } else if method == Method::POST
                     && path.split('/').nth(4) == Some("base-sponsorship")
@@ -1326,6 +1695,9 @@ async fn handle(
                 serde_json::from_slice(&bytes).map_err(|_| bad("valid JSON required"))?
             }
         };
+        if workspace_access::path(&path) {
+            return workspace_access::route(&state, &path, &headers).await;
+        }
         if path == website_leads::PATH {
             return website_leads::submit(&state, &headers, body).await;
         }
@@ -1375,6 +1747,32 @@ async fn handle(
             .headers_mut()
             .insert("retry-after", HeaderValue::from_static("60"));
     }
+    if public_solana_pay {
+        solana_pay_headers(&mut response);
+    }
+    response
+}
+
+fn solana_pay_headers(response: &mut Response) {
+    for (name, value) in [
+        ("access-control-allow-origin", "*"),
+        ("access-control-allow-methods", "GET, POST, OPTIONS"),
+        ("access-control-allow-headers", "Content-Type, Accept"),
+        ("cache-control", "no-store"),
+    ] {
+        response
+            .headers_mut()
+            .insert(name, HeaderValue::from_static(value));
+    }
+}
+async fn solana_pay_options(State(state): State<IdentityState>, request: Request) -> Response {
+    if !native_financial::enabled(&state.config)
+        || !native_financial::solana_pay::path(request.uri().path())
+    {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    let mut response = StatusCode::NO_CONTENT.into_response();
+    solana_pay_headers(&mut response);
     response
 }
 

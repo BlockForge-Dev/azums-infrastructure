@@ -32,7 +32,7 @@ def main():
  check('Solana-only capabilities require customer and separate company signatures; 100 mapped fixture sources are provisioned with no funded SOL claim',sources)
  def boundary():
   provider=(ROOT/LOCAL['AZUMS_SIGNER_KEY_DIRECTORY']/'provider_public.hex').read_text().strip();sponsor=(ROOT/LOCAL['AZUMS_SIGNER_KEY_DIRECTORY']/'sponsor_public.hex').read_text().strip();assert len({pub,provider,sponsor})==3
-  for project in ['azums-m06','azums-v2-sandbox']:
+  for project in [LOCAL['AZUMS_PROJECT_NAME'],SANDBOX['AZUMS_PROJECT_NAME']]:
    for service in ['api','worker-1','worker-2','lab','indexer']:
     name=project+'-'+service+('-1' if service not in ['worker-1','worker-2'] else '')
     result=subprocess.run(['docker','exec',name,'sh','-c','test ! -e /run/secrets/sponsor_private_key'],capture_output=True);assert result.returncode==0
@@ -102,8 +102,12 @@ def main():
  check('fee spikes, unverified token-account rent and unavailable quotes cannot create a signable sponsored template or invented rent spend',quotes)
  def expiry():
   p=new(ttl=5);pay.wait(c,o,p['id'],'expired_fixture');assert reservation(c,o,p)['state']=='released' and financial.auth(c,o,p)['state']=='released'
-  p=new(ttl=12);packet=pay.signer.complete(LOCAL,customer,p['template'],payout=True);compose(LOCAL,'stop','worker',capture=True)
-  try:c.call(r+'/payouts/'+p['id']+'/signed',packet);time.sleep(max(0,p['template']['expires_at']-time.time()+1))
+  # Stop workers before starting the short authorization clock.
+  compose(LOCAL,'stop','worker',capture=True)
+  try:
+   p=new(ttl=12);packet=pay.signer.complete(LOCAL,customer,p['template'],payout=True)
+   accepted=c.call(r+'/payouts/'+p['id']+'/signed',packet)['payout'];assert accepted['state']=='queued_fixture' and accepted['dispatch_attempts']==0
+   time.sleep(max(0,p['template']['expires_at']-time.time()+1))
   finally:compose(LOCAL,'start','worker',capture=True);wait_ready(LOCAL)
   pay.wait(c,o,p['id'],'action_required_fixture');assert reservation(c,o,p)['state']=='reserved' and financial.auth(c,o,p)['state']=='reserved';records['signed_expiry']=p
  check('only unsigned undispatched expiry releases both budgets; expired signed authority keeps company and customer holds for review',expiry)

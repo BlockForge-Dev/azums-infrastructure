@@ -1,0 +1,31 @@
+{
+  "status": "PASS_LOCAL_ENCRYPTED_CLONE_UPGRADE_AND_RESTRICTED_STARTUP",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "backup_directory": "staging-backup-f708bb0be9",
+  "encrypted_archive_sha256": "d388b39c2bb795860688c2c976e895de8b685790e3c68edc3a59bc2cb45173f0",
+  "operator_sha256": "cbfb6bf226b24f73fc946c3d834a6a8feb0ccb70a0ea5e9a51b31656ad73c590",
+  "facts": {
+    "migrations_before": 45,
+    "migrations_after": 68,
+    "original_tables_verified": 171,
+    "original_column_values_unchanged": true,
+    "prior_migration_journal_unchanged": true,
+    "actual_runtime": "azums_staging_runtime",
+    "actual_readiness_http_status": 200,
+    "runtime_mounts_exclude_migrator_operator": true,
+    "provider_settings_mounted": false,
+    "workers_started": false,
+    "host_ports_published": false,
+    "network": "network-disabled PostgreSQL clone namespace"
+  },
+  "elapsed_seconds": 44.488,
+  "provider_requests": 0,
+  "vps_used": false,
+  "live_records_modified": false,
+  "limitations": [
+    "Retained snapshot unless this is invoked on a separately approved fresh export.",
+    "Uses disposable identity secrets; historical account decryption/login remains untested.",
+    "No customer device, provider ownership or financial execution demonstrated."
+  ]
+}

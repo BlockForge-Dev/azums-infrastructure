@@ -1,0 +1,14 @@
+{
+  "status": "APPROVED_EXACT_UNUSED_NATIVE_PREPARATION_EXECUTION",
+  "answer": "i approve",
+  "decision_reference": "user-explicit-approval-of-request-85632ffe10ad2e35dceb31a80567447d70db7211375e8fc902bdc86fa92631a9",
+  "observed_utc": "2026-11-24T04:44:28.488963+00:00",
+  "request_sha256": "85632ffe10ad2e35dceb31a80567447d70db7211375e8fc902bdc86fa92631a9",
+  "artifact_index_sha256": "231d45b8b940ce3bf9b2f22d41f8b4a07660348a17f4b34666bd53f0917f2da1",
+  "source_sha256": "f351454ff6321d386baecee28e7da0e9cfb2cdd9c55d37740e4d5bb1f5b50e3b",
+  "one_unfunded_creation_limit": 1,
+  "funds_authorized": false,
+  "transaction_signing_authorized": false,
+  "production_changes_authorized": false,
+  "push_authorized": false
+}

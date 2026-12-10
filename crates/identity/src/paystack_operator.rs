@@ -3,6 +3,9 @@ use super::paystack_client::Paystack;
 use serde_json::{Value, json};
 use std::{fs::OpenOptions, io::Write, path::Path};
 pub async fn run(args: Vec<String>) -> Result<(), &'static str> {
+    if args.first().map(String::as_str) == Some("subscription-probe") {
+        return super::paystack_probe::run(&args[1..]).await;
+    }
     if args.len() == 4 && args[0] == "prepare-currency" {
         return prepare_currency(Path::new(&args[1]), Path::new(&args[2]), &args[3]).await;
     }

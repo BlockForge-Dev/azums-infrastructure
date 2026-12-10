@@ -9,3 +9,8 @@ Use `import { AzumsClient } from './dist/index.js'` from the downloaded package.
 Amounts remain exact raw-unit strings. Customer-signed public envelopes and external approvals are separate from SDK transport; customer private signing material must never enter the SDK. Human-only approval, treasury, billing and consent actions remain in the MFA workspace.
 
 Source generation: `python tools/generate_v2_m30.py`. Build/type-check with TypeScript 5.9.3 using `tsc -p sdk/typescript/tsconfig.json`. No runtime dependency is required. The repository's `tools/package_v2_m30_sdk.py` creates the deterministic local ZIP. No npm publication, independent usability study, hosted deployment or real provider acceptance is implied.
+
+
+## Native financial webhook verification
+
+The `@azums/sdk/webhooks` export (or downloaded `./dist/webhooks.js`) provides `verifyWebhook({secret,eventId,timestamp,signature,body})`. Use it on your server with the original request bytes, before JSON parsing. The secret belongs in private server configuration. A valid signature is not deduplication: atomically persist the unique verified event ID together with its business effect, commit, then acknowledge. A repeat returns 2xx without repeating the effect. See `docs/native-webhook-delivery.md` for the exact HMAC construction, timestamp tolerance, retry/dead-letter behavior and deployment boundaries. The existing M30 request client remains scoped to its historical generated contract; this additive verifier does not claim that client can call every new native endpoint.

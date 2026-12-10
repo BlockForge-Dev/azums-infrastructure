@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "scope": "INDEPENDENT_QA_FRESH_LOGIN_AND_CUSTOMER_READ_WORKFLOWS",
+  "fresh_browser_without_founder_session": true,
+  "qa_account_reused": true,
+  "qa_email": "support@getazums.com",
+  "browser_sandbox_enabled": true,
+  "routes": [
+    {
+      "path": "/app/overview",
+      "status": 200,
+      "heading": "Overview",
+      "rendered": true
+    },
+    {
+      "path": "/app/wallets",
+      "status": 200,
+      "heading": "Wallets",
+      "rendered": true
+    },
+    {
+      "path": "/app/collections",
+      "status": 200,
+      "heading": "Collections",
+      "rendered": true
+    },
+    {
+      "path": "/app/checkout",
+      "status": 200,
+      "heading": "Checkout",
+      "rendered": true
+    },
+    {
+      "path": "/app/payouts",
+      "status": 200,
+      "heading": "Payouts",
+      "rendered": true
+    },
+    {
+      "path": "/app/treasury",
+      "status": 200,
+      "heading": "Treasury",
+      "rendered": true
+    },
+    {
+      "path": "/app/gas",
+      "status": 200,
+      "heading": "Gas sponsorship",
+      "rendered": true
+    },
+    {
+      "path": "/app/cross-chain",
+      "status": 200,
+      "heading": "Cross-chain",
+      "rendered": true
+    },
+    {
+      "path": "/app/compliance",
+      "status": 200,
+      "heading": "Compliance",
+      "rendered": true
+    },
+    {
+      "path": "/app/outcomes",
+      "status": 200,
+      "heading": "Verified outcomes",
+      "rendered": true
+    },
+    {
+      "path": "/app/recovery",
+      "status": 200,
+      "heading": "Recovery",
+      "rendered": true
+    },
+    {
+      "path": "/app/billing",
+      "status": 200,
+      "heading": "Billing",
+      "rendered": true
+    },
+    {
+      "path": "/app/developers",
+      "status": 200,
+      "heading": "Developers",
+      "rendered": true
+    },
+    {
+      "path": "/app/team",
+      "status": 200,
+      "heading": "Team",
+      "rendered": true
+    },
+    {
+      "path": "/app/support",
+      "status": 200,
+      "heading": "Support",
+      "rendered": true
+    }
+  ],
+  "reads": [
+    {
+      "path": "/v1/organizations/{own_workspace}/wallets",
+      "status": 200
+    },
+    {
+      "path": "/v1/organizations/{own_workspace}/billing/status",
+      "status": 200
+    },
+    {
+      "path": "/v1/organizations/{own_workspace}/billing/checkouts",
+      "status": 200
+    },
+    {
+      "path": "/v1/organizations/{own_workspace}/billing/receipts",
+      "status": 200
+    },
+    {
+      "path": "/v1/organizations/{own_workspace}/billing/subscriptions",
+      "status": 200
+    },
+    {
+      "path": "/v1/organizations/{own_workspace}/integrations",
+      "status": 200
+    }
+  ],
+  "wallet_capabilities": {
+    "assets": [
+      "USDC"
+    ],
+    "balance_is_ledger_credit": false,
+    "balance_provider_configured": true,
+    "customer_private_keys_required_by_server": false,
+    "environment": "staging",
+    "mainnet_enabled": false,
+    "manual_enrollment_available": false,
+    "mode": "customer_passkey_testnet",
+    "networks": [
+      "solana_devnet",
+      "base_sepolia"
+    ],
+    "provisioning_available": false,
+    "provisioning_window_configured": false,
+    "request_id": "52a737fb-73e9-471d-93d8-c02514a38b10",
+    "wallet_provider_configured": true
+  },
+  "source_commit": "0ec3492835cb030abba9cb33857433d1ce36f127",
+  "api_interception_used": false,
+  "virtual_authenticator_used": false,
+  "task_owned_qa_account_only": true,
+  "founder_credentials_accessed": false,
+  "customer_mfa_verified": true,
+  "pending_setup_status": 200,
+  "empty_pending_set_from_postgres": true,
+  "cross_tenant_status": 404,
+  "customer_cookie_staff_rejected": true,
+  "uncaught_browser_errors": 0,
+  "actual_wallet_dialog_checked": true,
+  "screenshot_captured": true,
+  "provider_creation_attempted": false,
+  "enrollment_window_opened": false,
+  "financial_execution_attempted": false,
+  "recorded_at": "2026-11-19T21:51:21.137Z"
+}

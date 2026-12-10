@@ -1,0 +1,22 @@
+✔ rejects wrong origins, changed frozen targets, expired guards and unexpected parameters without device or provider calls (102.0954ms)
+✔ review decline never requests a credential or consumes a browser attempt (5.7544ms)
+✔ cancelled device approval consumes this original browser attempt and never retries (34.2493ms)
+✔ wrong RP, missing verification, changed challenge or approval after expiry cannot submit (22.6207ms)
+✔ one exact WebAuthn-approved body uses the fixed provider endpoint and retains only reconciliation metadata (8.4877ms)
+✔ a lost provider reply is unknown and cannot be retried (6.7144ms)
+✔ a reviewed replacement has the same single-workspace boundary and cannot reuse any consumed case (19.2564ms)
+✔ a verified continuation consumes one candidate without clearing historical markers (10.139ms)
+✔ invalid continuation evidence never opens a device prompt (58.9543ms)
+✔ pre-reservation no-effect evidence cannot ignore a consumed browser marker (11.618ms)
+✔ another historical consumed case blocks continuation and remains retained (3.6622ms)
+✔ continuation cancellation and lost response each consume one browser allowance (12.017ms)
+✔ bounded original nonacceptance preserves history without asserting a provider rejection (6.1588ms)
+✔ missing original bound, provider clock or complete coverage never opens a device prompt (38.1087ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.704

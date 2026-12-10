@@ -1,0 +1,18 @@
+{
+  "status": "FAIL_LOCAL_LINUX_BUILD",
+  "exit_code": 4294967295,
+  "source_sha256": "c66b325cf22096de71b96abd459290d5384dc50d3f8d79e6b8114727f374a968",
+  "source_files": 874,
+  "checkpoint_commit": "956c626195b9c763e5733128b18cc142b2e6ccb8",
+  "build_inputs": "50919f42e406e071e67de87850d459b69ae360228404fe803e31820473836436",
+  "tag": "azums-wallet-candidate:c66b325cf220",
+  "elapsed_seconds": 406.181,
+  "build_log_sha256": "9c25c63199a0e0d29044506ad193b288dcefd0a71c4a13fec2610dfdcde941a0",
+  "build_network": "none",
+  "provider_requests": 0,
+  "vps_used": false,
+  "uploaded": false,
+  "deployed": false,
+  "pushed": false,
+  "source_unchanged": false
+}

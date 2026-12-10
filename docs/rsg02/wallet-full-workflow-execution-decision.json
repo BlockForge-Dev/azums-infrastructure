@@ -1,0 +1,17 @@
+{
+  "status": "APPROVED_FULL_ONE_UNFUNDED_WALLET_SEQUENCE",
+  "observed_utc": "2026-11-23T20:32:50.893737+00:00",
+  "decision_reference": "user-explicit-full-wallet-sequence-approval-after-20261123T201018Z-status-review",
+  "answer": "Install the tested repair -> reconcile the old attempt -> submit one device-approved creation -> verify the actual customer-only ownership configuration and accounts -> prove control with your saved passkey. i aprove",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "reviewed_method_sha256": "3db946481a5edfe4f79917b0c1a9ec6996827e073f5ada857f7c72154ea02a90",
+  "foundation_request_sha256": "cbb92953224ed83ef1ee1ec6bea4d91fa865a734370a05215c714d8429027b5d",
+  "native_creation_limit": 1,
+  "requires_genuine_device_approval": true,
+  "retained_registration_required": true,
+  "no_retry_after_uncertainty": true,
+  "funds_authorized": false,
+  "production_authorized": false,
+  "signing_or_export_authorized": false,
+  "temporary_reusable_policy_authorized": false
+}

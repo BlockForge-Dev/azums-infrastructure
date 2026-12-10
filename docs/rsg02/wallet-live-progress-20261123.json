@@ -1,0 +1,22 @@
+{
+  "status": "STAGING_REPAIR_INSTALLED_WAITING_NATIVE_DEVICE_READINESS",
+  "observed_utc": "2026-11-23T22:18:20.700502+00:00",
+  "source_sha256": "6feb75ca9ac0e45b9154efbc663d952574ac9a7843fa0da0af0a7a6207ce758c",
+  "staging_schema": 72,
+  "staging_image": "sha256:f5efd2ded0f8b70618db4340409f8132b7b3562df73ce4ea926091ecd8a28eac",
+  "historical_rows_and_sequences_preserved": true,
+  "lovable_ui_preserved": true,
+  "founder_session_verified": true,
+  "dedicated_unarmed_device_card_visible": true,
+  "new_native_window_issued": false,
+  "provider_creation_submitted": false,
+  "ownership_verified": false,
+  "old_guard_retained": true,
+  "provider_readiness_budget_private_queries": 40,
+  "provider_creation_limit": 1,
+  "funds_authorized": false,
+  "policy_or_reusable_provider_credentials_added": false,
+  "public_pricing_reference": "https://www.turnkey.com/pricing",
+  "expected_provider_creation_cost_usd": 0,
+  "pricing_limitations": "Public Pay As You Go includes up to 1000 wallets; no provider transaction-signing activity is in scope. No account plan change or purchase is authorized."
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS_GENUINE_RUST_TESTNET_BALANCE_READBACK",
+  "exit_code": 0,
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "provider": "alchemy",
+  "rpc_reads_bound": 9,
+  "wallet_creation_repeated": false,
+  "signing_funding_broadcast_requested": false,
+  "verified_zero_assets": [
+    {
+      "network": "solana_devnet",
+      "assets": [
+        {
+          "decimal": "0",
+          "decimals": 9,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "SOL",
+          "token_identifier": null
+        },
+        {
+          "decimal": "0",
+          "decimals": 6,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "USDC",
+          "token_identifier": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+        }
+      ]
+    },
+    {
+      "network": "base_sepolia",
+      "assets": [
+        {
+          "decimal": "0",
+          "decimals": 18,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "ETH",
+          "token_identifier": null
+        },
+        {
+          "decimal": "0",
+          "decimals": 6,
+          "raw": "0",
+          "spendable_raw": null,
+          "symbol": "USDC",
+          "token_identifier": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        }
+      ]
+    }
+  ]
+}

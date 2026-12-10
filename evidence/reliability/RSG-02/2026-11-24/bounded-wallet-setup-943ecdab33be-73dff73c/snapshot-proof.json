@@ -1,0 +1,15 @@
+{
+  "status": "PASS_ACTUAL_ISOLATED_SCHEMA74_ROLLOUT_PROJECTION",
+  "facts": [
+    "actual schema73 snapshot executes",
+    "schema74 nullable-column projection retains actual old table/journal/sequence digest",
+    "financial record mutation rejected",
+    "sequence mutation rejected"
+  ],
+  "rollout_remote_sha256": "4017a65370290dda85bebed00e7d6e2a380cb01ca860ae5df8b31c85130f7c38",
+  "source_sha256": "943ecdab33bea97f62f9cdff167b0a93fda59e61bb40c94d88d6032a101bc646",
+  "provider_queries": 0,
+  "ssh_sessions": 0,
+  "synthetic_records_only": true,
+  "cleanup_exit_code": 0
+}

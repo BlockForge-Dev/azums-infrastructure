@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "GENUINE_PAYSTACK_TEST_BROWSER_PAYMENT_AND_RUST_VERIFICATION",
+  "api_interception_used": false,
+  "organization_id": "1b8a71b3-9762-4aca-9e13-2946df0a3666",
+  "checkout_id": "7e8342b5-f518-4933-a15a-0c9266b6896a",
+  "checkout_count": 1,
+  "checkout_state": "paid",
+  "currency": "NGN",
+  "amount_minor": "13392111",
+  "verified_receipts": 1,
+  "active_grants": 1,
+  "subscription_count": 0,
+  "dispatch_states": [
+    "dispatching"
+  ],
+  "subscription_states": [],
+  "verified_invoice_count": 0,
+  "live_money_used": false,
+  "provider_security_challenge_bypassed": false,
+  "recorded_at": "2026-11-19T13:02:12.289Z"
+}

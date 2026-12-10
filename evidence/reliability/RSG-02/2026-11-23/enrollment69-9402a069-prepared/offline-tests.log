@@ -1,0 +1,66 @@
+{"status": "SEPARATE_ENROLLMENT_APPROVAL_REQUIRED", "provider_requests": 0, "ssh_sessions": 0, "candidate_id": "ca25da64-0a28-4d4c-91d6-fcd2b32d3670"}
+{"status": "SEPARATE_STAGING_UI_APPROVAL_REQUIRED", "ssh_sessions": 0, "provider_requests": 0}
+test_bad_network_stops_before_watchdog (test_enrollment69.PreflightDispatchTests.test_bad_network_stops_before_watchdog) ... ok
+test_foreign_customer_cannot_consume_replacement (test_enrollment69.PreflightDispatchTests.test_foreign_customer_cannot_consume_replacement) ... ok
+test_runtime_operator_access_cannot_consume_replacement (test_enrollment69.PreflightDispatchTests.test_runtime_operator_access_cannot_consume_replacement) ... ok
+test_stale_focus_cannot_consume_replacement (test_enrollment69.PreflightDispatchTests.test_stale_focus_cannot_consume_replacement) ... ok
+test_database_and_identity_sources_cannot_change_during_enrollment (test_enrollment69.RunnerTests.test_database_and_identity_sources_cannot_change_during_enrollment) ... ok
+test_default_inert_without_approval (test_enrollment69.RunnerTests.test_default_inert_without_approval) ... ok
+test_missing_approval_holds (test_enrollment69.RunnerTests.test_missing_approval_holds) ... ok
+test_remote_hold_survives_transport_result_handling (test_enrollment69.RunnerTests.test_remote_hold_survives_transport_result_handling) ... ERROR
+test_reservation_expiry_cap_and_no_duplicate_action (test_enrollment69.RunnerTests.test_reservation_expiry_cap_and_no_duplicate_action) ... ok
+test_two_way_handoff_over_real_local_pipes (test_enrollment69.RunnerTests.test_two_way_handoff_over_real_local_pipes) ... ERROR
+test_uncertain_operator_dispatch_is_not_repeated (test_enrollment69.RunnerTests.test_uncertain_operator_dispatch_is_not_repeated) ... ok
+test_change_retains_keys_networks_and_closed_dispatch (test_enrollment69.SpecTests.test_change_retains_keys_networks_and_closed_dispatch) ... ok
+test_foreign_scope_path_rejected (test_enrollment69.SpecTests.test_foreign_scope_path_rejected) ... ok
+test_replacement_exact_and_bounded (test_enrollment69.SpecTests.test_replacement_exact_and_bounded) ... ok
+test_stale_or_uncertain_closure_rejected (test_enrollment69.SpecTests.test_stale_or_uncertain_closure_rejected) ... ok
+test_wrong_image_user_and_flags_are_rejected (test_enrollment69.SpecTests.test_wrong_image_user_and_flags_are_rejected) ... ok
+test_complete_preflight_never_mints_scope_or_external_authority (test_enrollment_preflight_v2.EnrollmentPreflight.test_complete_preflight_never_mints_scope_or_external_authority) ... ok
+test_egress_or_unverified_network_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_egress_or_unverified_network_rejected) ... ok
+test_foreign_containers_and_stopped_services_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_foreign_containers_and_stopped_services_rejected) ... ok
+test_incomplete_or_stale_observations_fail_before_issuance (test_enrollment_preflight_v2.EnrollmentPreflight.test_incomplete_or_stale_observations_fail_before_issuance) ... ok
+test_missing_or_different_database_network_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_missing_or_different_database_network_rejected) ... ok
+test_preflight_does_not_mutate_inputs_or_grant_authority (test_enrollment_preflight_v2.EnrollmentPreflight.test_preflight_does_not_mutate_inputs_or_grant_authority) ... ok
+test_prepared_api_missing_backend_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_prepared_api_missing_backend_rejected) ... ok
+test_reproduces_old_prefix_assertion_with_two_staging_networks (test_enrollment_preflight_v2.EnrollmentPreflight.test_reproduces_old_prefix_assertion_with_two_staging_networks) ... ok
+test_unsafe_role_owner_watchdog_or_foreground_rejected (test_enrollment_preflight_v2.EnrollmentPreflight.test_unsafe_role_owner_watchdog_or_foreground_rejected) ... ok
+test_default_commands_are_inert (test_enrollment_run.EnrollmentRunner.test_default_commands_are_inert) ... ok
+test_missing_approval_blocks_both_controllers (test_enrollment_run.EnrollmentRunner.test_missing_approval_blocks_both_controllers) ... ok
+test_preparation_contains_no_arm_or_provider_submit (test_enrollment_run.EnrollmentRunner.test_preparation_contains_no_arm_or_provider_submit) ... ok
+test_readiness_requires_fresh_owner_mfa_and_exact_foreground_pid (test_enrollment_run.EnrollmentRunner.test_readiness_requires_fresh_owner_mfa_and_exact_foreground_pid) ... ok
+test_financial_dispatch_is_refused (test_enrollment_spec.Enrollment.test_financial_dispatch_is_refused) ... ok
+test_foreign_target_or_second_service_is_refused (test_enrollment_spec.Enrollment.test_foreign_target_or_second_service_is_refused) ... ok
+test_one_owner_one_candidate_exact_expiry (test_enrollment_spec.Enrollment.test_one_owner_one_candidate_exact_expiry) ... ok
+test_only_manual_scope_and_wallet_read_flag_added (test_enrollment_spec.Enrollment.test_only_manual_scope_and_wallet_read_flag_added) ... ok
+test_provider_key_in_app_is_refused (test_enrollment_spec.Enrollment.test_provider_key_in_app_is_refused) ... ok
+test_scope_path_outside_reviewed_folder_is_refused (test_enrollment_spec.Enrollment.test_scope_path_outside_reviewed_folder_is_refused) ... ok
+
+======================================================================
+ERROR: test_remote_hold_survives_transport_result_handling (test_enrollment69.RunnerTests.test_remote_hold_survives_transport_result_handling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\test_enrollment69.py", line 58, in test_remote_hold_survives_transport_result_handling
+    with self.assertRaises(AssertionError):runner.execute('open',{'approval_reference':'offline-held-test'})
+                                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\enrollment69_run.py", line 78, in execute
+    header={'action':action,'candidate_id':spec.CANDIDATE,'founder_approval_sha256':a['request_sha256'],'rollout_operation':'preparation69_63a3f4543eab448d81c3c0bf94f64485','foundation_operation':'foundation_continuation_9d4e66ebd0cd'}
+                                                                                    ~^^^^^^^^^^^^^^^^^^
+KeyError: 'request_sha256'
+
+======================================================================
+ERROR: test_two_way_handoff_over_real_local_pipes (test_enrollment69.RunnerTests.test_two_way_handoff_over_real_local_pipes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\test_enrollment69.py", line 51, in test_two_way_handoff_over_real_local_pipes
+    runner.execute('open',{'approval_reference':'offline-pipe-test'})
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\God\docs\rsg02\proposals\staging-wallet-rollout\enrollment69_run.py", line 78, in execute
+    header={'action':action,'candidate_id':spec.CANDIDATE,'founder_approval_sha256':a['request_sha256'],'rollout_operation':'preparation69_63a3f4543eab448d81c3c0bf94f64485','foundation_operation':'foundation_continuation_9d4e66ebd0cd'}
+                                                                                    ~^^^^^^^^^^^^^^^^^^
+KeyError: 'request_sha256'
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.354s
+
+FAILED (errors=2)

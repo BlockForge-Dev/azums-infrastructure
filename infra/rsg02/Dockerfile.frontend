@@ -1,0 +1,15 @@
+# Build context contains only credential-free, verified compiled presentation.
+ARG NODE_BASE
+FROM ${NODE_BASE}
+ARG ACCEPTED_SOURCE
+ARG CHECKPOINT_COMMIT
+LABEL org.opencontainers.image.title="Azums Lovable TypeScript presentation candidate" \
+      org.opencontainers.image.revision="${CHECKPOINT_COMMIT}" \
+      com.azums.accepted-source="${ACCEPTED_SOURCE}"
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 NITRO_HOST=0.0.0.0 NITRO_PORT=3000
+COPY --chown=node:node output/ .output/
+COPY --chown=node:node tools/ tools/
+USER node
+EXPOSE 3000
+CMD ["node", ".output/server/index.mjs"]

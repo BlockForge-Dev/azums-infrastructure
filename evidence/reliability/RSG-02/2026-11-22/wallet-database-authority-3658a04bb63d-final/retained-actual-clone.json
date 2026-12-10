@@ -1,0 +1,28 @@
+{
+  "status": "PASS_RETAINED_ACTUAL_COPY_MIGRATION_45_TO_68_RESTRICTED_AUTHORITY",
+  "source_sha256": "3658a04bb63d59dc86b0d519428568567ef3942a6ea4bf7bf43663373dc7a28a",
+  "image_id": "sha256:5be3af3c7862e8e100f4c099cc5e7ed34521122a3a47591a678bca8d820aba5b",
+  "historical_encrypted_backup_sha256": "d388b39c2bb795860688c2c976e895de8b685790e3c68edc3a59bc2cb45173f0",
+  "facts": {
+    "schema_before": 45,
+    "schema_after": 68,
+    "original_tables_verified": 171,
+    "all_original_column_values_unchanged": true,
+    "prior_migration_checksums_unchanged": true,
+    "restricted_migrator_and_runtime_executed": true,
+    "provider_settings_mounted": false,
+    "api_or_financial_workers_started": false,
+    "network": "disabled PostgreSQL namespace",
+    "historical_identity_decryption": false
+  },
+  "provider_requests": 0,
+  "new_vps_access": false,
+  "new_data_export": false,
+  "live_records_modified": false,
+  "operator_sha256": "46b9286ce4e6169e3692e7dcf249529182f5c7874e100ccbbadd02ede3529d50",
+  "limits": [
+    "Existing approved historical backup, not a new quiesced staging snapshot.",
+    "Identity key replaced with a disposable key; historical customer/session decryption is not tested.",
+    "No providers, user passkeys or genuine wallet creation tested."
+  ]
+}

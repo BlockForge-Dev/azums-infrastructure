@@ -5,6 +5,79 @@ use reqwest::{Client, StatusCode};
 use serde_json::{Value, json};
 use std::time::Duration;
 
+#[derive(Clone, Copy)]
+struct Acceptance {
+    org: uuid::Uuid,
+    expires: u64,
+}
+fn acceptance(
+    org: Option<&str>,
+    expires: Option<&str>,
+) -> Result<Option<Acceptance>, &'static str> {
+    let org = org.filter(|v| !v.is_empty());
+    let expires = expires.filter(|v| !v.is_empty());
+    match (org, expires) {
+        (None, None) => Ok(None),
+        (Some(org), Some(expires)) => {
+            let org =
+                uuid::Uuid::parse_str(org).map_err(|_| "invalid test acceptance workspace")?;
+            let expires = expires
+                .parse::<u64>()
+                .map_err(|_| "invalid test acceptance deadline")?;
+            if org.is_nil() || expires == 0 {
+                return Err("explicit test workspace and deadline required");
+            }
+            Ok(Some(Acceptance { org, expires }))
+        }
+        _ => Err("test acceptance workspace and deadline must be configured together"),
+    }
+}
+fn acceptance_config() -> Result<Option<Acceptance>, &'static str> {
+    acceptance(
+        std::env::var("AZUMS_PAYSTACK_TEST_ACCEPTANCE_ORGANIZATION_ID")
+            .ok()
+            .as_deref(),
+        std::env::var("AZUMS_PAYSTACK_TEST_ACCEPTANCE_EXPIRES_EPOCH")
+            .ok()
+            .as_deref(),
+    )
+}
+fn admitted(
+    environment: &str,
+    globally_ready: bool,
+    cohort: Option<Acceptance>,
+    org: uuid::Uuid,
+    now: u64,
+) -> bool {
+    environment == "staging"
+        && if let Some(cohort) = cohort {
+            cohort.org == org && now < cohort.expires
+        } else {
+            globally_ready
+        }
+}
+pub(super) fn purchase_allowed(config: &Config, org: uuid::Uuid) -> bool {
+    acceptance_config().is_ok_and(|cohort| {
+        admitted(
+            &config.environment,
+            std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() == Ok("true"),
+            cohort,
+            org,
+            super::now(),
+        )
+    })
+}
+pub(super) fn acceptance_restricted() -> bool {
+    // A malformed configuration must never advertise generally available purchases.
+    !matches!(acceptance_config(), Ok(None))
+}
+pub(super) fn acceptance_open() -> bool {
+    acceptance_config()
+        .ok()
+        .flatten()
+        .is_some_and(|a| super::now() < a.expires)
+}
+
 pub(super) enum Initialization {
     Ready(String),
     Rejected,
@@ -49,6 +122,7 @@ impl Paystack {
             version: super::pricing::catalog()?.version,
             approved: false,
             plans: vec![],
+            settlement_reference: None,
         };
         let signing_secret = match settings.get("webhook_signing_secret") {
             None | Some(Value::Null) => None,
@@ -68,6 +142,7 @@ impl Paystack {
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(5))
             .timeout(Duration::from_secs(20))
+            .user_agent("Azums-Staging-Integration/0.3")
             .build()
             .map_err(|_| "test transport unavailable")?;
         Ok(Self {
@@ -154,7 +229,10 @@ impl Paystack {
             // handling. Empty catalog, no initialization or paid entitlements.
             return Self::test_operator(std::path::Path::new(&path)).map(Some);
         }
-        if std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() != Ok("true") {
+        let cohort = acceptance_config()?;
+        if std::env::var("AZUMS_PAYSTACK_RECURRING_READY").as_deref() != Ok("true")
+            && cohort.is_none()
+        {
             return Err(
                 "recurring subscription reconciliation has not passed its staging acceptance gates",
             );
@@ -201,8 +279,31 @@ impl Paystack {
                 "annually" => &proposed.annual_minor,
                 _ => return Err("unsupported test billing interval"),
             };
-            if amount.as_deref() != Some(plan.amount_minor.as_str())
-                || plan.currency != "USD"
+            let usd = amount
+                .as_deref()
+                .ok_or("proposal amount missing")?
+                .parse::<u64>()
+                .map_err(|_| "invalid proposal amount")?;
+            let expected = match &catalog.settlement_reference {
+                None if plan.currency == "USD" => usd,
+                Some(reference)
+                    if reference.currency == plan.currency && reference.source_epoch > 0 =>
+                {
+                    let rate = azums_providers::fx::Rate {
+                        numerator: reference
+                            .rate_numerator
+                            .parse()
+                            .map_err(|_| "invalid reference numerator")?,
+                        denominator: reference
+                            .rate_denominator
+                            .parse()
+                            .map_err(|_| "invalid reference denominator")?,
+                    };
+                    rate.paystack_amount(usd, &plan.currency)?
+                }
+                _ => return Err("explicit settlement reference required"),
+            };
+            if plan.amount_minor != expected.to_string()
                 || plan.interval != interval
                 || plan.renewal != "automatic"
             {
@@ -270,6 +371,109 @@ impl Paystack {
             bytes.extend_from_slice(&chunk);
         }
         serde_json::from_slice(&bytes).map_err(|_| "invalid provider response")
+    }
+
+    pub(super) async fn resource(&self, kind: &str, code: &str) -> Result<Value, &'static str> {
+        if self.transport_only
+            || self.mode != "test"
+            || !matches!(kind, "plan" | "subscription" | "transaction")
+            || !super::paystack_model::identifier(code, 128)
+        {
+            return Err("fixed test provider resource required");
+        }
+        let response = self
+            .http
+            .get(format!("https://api.paystack.co/{kind}/{code}"))
+            .bearer_auth(&self.secret)
+            .send()
+            .await
+            .map_err(|_| "provider resource unavailable")?;
+        if !response.status().is_success() {
+            return Err("provider resource unavailable");
+        }
+        let value = Self::bounded_json(response).await?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err("provider resource rejected");
+        }
+        value
+            .get("data")
+            .cloned()
+            .ok_or("provider resource missing")
+    }
+    pub(super) async fn create_fixed_subscription(
+        &self,
+        customer: &str,
+        authorization: &str,
+        plan: &str,
+        start: &str,
+    ) -> Result<String, Initialization> {
+        if self.transport_only
+            || self.mode != "test"
+            || !customer.starts_with("CUS_")
+            || !authorization.starts_with("AUTH_")
+            || !plan.starts_with("PLN_")
+            || ![customer, authorization, plan]
+                .iter()
+                .all(|v| super::paystack_model::identifier(v, 128))
+            || !super::subscription_model::timestamp(start)
+        {
+            return Err(Initialization::Rejected);
+        }
+        let response=self.http.post("https://api.paystack.co/subscription").bearer_auth(&self.secret).json(&json!({"customer":customer,"authorization":authorization,"plan":plan,"start_date":start})).send().await.map_err(|_|Initialization::Unknown)?;
+        if matches!(
+            response.status(),
+            StatusCode::BAD_REQUEST
+                | StatusCode::UNAUTHORIZED
+                | StatusCode::FORBIDDEN
+                | StatusCode::UNPROCESSABLE_ENTITY
+        ) {
+            return Err(Initialization::Rejected);
+        }
+        if !response.status().is_success() {
+            return Err(Initialization::Unknown);
+        }
+        let value = Self::bounded_json(response)
+            .await
+            .map_err(|_| Initialization::Unknown)?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err(Initialization::Unknown);
+        }
+        value
+            .pointer("/data/subscription_code")
+            .and_then(Value::as_str)
+            .filter(|s| s.starts_with("SUB_") && super::paystack_model::identifier(s, 128))
+            .map(str::to_owned)
+            .ok_or(Initialization::Unknown)
+    }
+    pub(super) async fn cancel_fixed_subscription(
+        &self,
+        code: &str,
+        token: &str,
+    ) -> Result<(), &'static str> {
+        if self.transport_only
+            || self.mode != "test"
+            || !code.starts_with("SUB_")
+            || !super::paystack_model::identifier(code, 128)
+            || !super::paystack_model::identifier(token, 256)
+        {
+            return Err("fixed subscription identity required");
+        }
+        let response = self
+            .http
+            .post("https://api.paystack.co/subscription/disable")
+            .bearer_auth(&self.secret)
+            .json(&json!({"code":code,"token":token}))
+            .send()
+            .await
+            .map_err(|_| "cancellation outcome unknown")?;
+        if !response.status().is_success() {
+            return Err("cancellation not confirmed");
+        }
+        let value = Self::bounded_json(response).await?;
+        if value.get("status").and_then(Value::as_bool) != Some(true) {
+            return Err("cancellation not confirmed");
+        }
+        Ok(())
     }
 
     pub async fn initialize(
@@ -424,6 +628,24 @@ impl Paystack {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn acceptance_is_tenant_bound_and_expiry_does_not_become_global_access() {
+        let org = uuid::Uuid::from_u128(1);
+        let other = uuid::Uuid::from_u128(2);
+        let cohort = Some(Acceptance { org, expires: 100 });
+        assert!(admitted("staging", false, cohort, org, 99));
+        assert!(!admitted("staging", true, cohort, other, 99));
+        assert!(!admitted("staging", true, cohort, org, 100));
+        assert!(!admitted("production", true, cohort, org, 99));
+        assert!(!admitted("staging", false, None, org, 99));
+        assert!(admitted("staging", true, None, org, 99));
+        assert!(acceptance(Some(&org.to_string()), Some("100")).is_ok());
+        assert!(acceptance(Some(&org.to_string()), None).is_err());
+        assert!(acceptance(None, Some("100")).is_err());
+        assert!(acceptance(Some("bad"), Some("100")).is_err());
+        assert!(acceptance(Some(&uuid::Uuid::nil().to_string()), Some("100")).is_err());
+        assert!(acceptance(Some(&org.to_string()), Some("0")).is_err());
+    }
     #[tokio::test]
     async fn webhook_only_transport_cannot_initialize_or_verify_a_purchase() {
         let http = Client::builder()
@@ -440,6 +662,7 @@ mod tests {
                 version: "isolated".into(),
                 approved: false,
                 plans: vec![],
+                settlement_reference: None,
             },
             catalog_document: String::new(),
             catalog_sha256: String::new(),
@@ -455,6 +678,7 @@ mod tests {
             interval: "monthly".into(),
             renewal: "automatic".into(),
             provider_plan_code: None,
+            provisioned_wallet_limit: None,
             features: vec![],
         };
         assert!(matches!(
